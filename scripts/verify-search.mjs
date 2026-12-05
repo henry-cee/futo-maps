@@ -34,7 +34,7 @@ assert.equal(searchCampusPlaces("zzzxqv123").length,0);
 assert.equal(searchCampusPlaces(" ","All").length,0);
 assert.ok(searchCampusPlaces("senate building").some(p=>p.name==="Senate Building"));
 assert.ok(campusPlaces.some(p=>p.id==="chancellors-conference-centre"&&p.coordinates===null));
-assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&p.coordinates===null));
+assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
 
 assert.ok(searchCampusPlaces("FUTO Computer Science").some(p=>p.name.includes("Computer Science")));
@@ -53,4 +53,15 @@ assert.ok(searchCampusPlaces("Convocation Ground").some(p=>p.id==="convocation-g
 assert.ok(searchCampusPlaces("Market Square behind Catholic Church").some(p=>p.id==="market-square-catholic-church"));
 assert.ok(searchCampusPlaces("commercial building behind old registry").some(p=>p.id==="commercial-building-behind-old-registry"));
 assert.ok(searchCampusPlaces("SOES GPS study reference").some(p=>p.id==="soes-study-reference"));
+assert.ok(searchCampusPlaces("FUTO Mini Market").some(p=>p.id==="futo-mini-market"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Optometry Department").some(p=>p.id==="optometry-dept-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("500 Capacity Hall").some(p=>p.id==="lecture-theatre-500"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hall of Mercy").some(p=>p.id==="hall-of-mercy"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hall of Excellence 1000").some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("CARE FUTO").some(p=>p.id==="care-futo"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Micro Finance Bank").some(p=>p.id==="microfinance-bank"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petroleum-engineering"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("FUTO Bus Park").some(p=>p.id==="futo-bus-park"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("FUTO Secondary School").some(p=>p.id==="futo-secondary-school"&&Array.isArray(p.coordinates)));
+
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

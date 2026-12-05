@@ -19,11 +19,15 @@ The map covers FUTO and **Umuchima, Eziobodo and Ihiagwa**. Its regional search/
 
 ## Smart Search
 
-Search official names, abbreviations, buildings, aliases, villages and accommodation leads. Smart Search supports partial multiword queries and common typing mistakes. Filters include schools, colleges, departments, programmes, centres, hostels, residential facilities, communities, accommodation areas, general places and unpinned records. When a chosen category has no match, strong cross-category results remain visible.
+Search official names, abbreviations, buildings, roundabouts, aliases, villages and accommodation leads. Smart Search supports partial multiword queries and common typing mistakes. Filters include schools, colleges, departments, programmes, centres, hostels, residential facilities, communities, accommodation areas, general places and unpinned records. When a chosen category has no match, strong cross-category results remain visible.
+
+## Live location
+
+The Live Location control uses continuous high-accuracy browser GPS updates, moves the blue position marker as the device moves and recentres the map while following. It works without planning a route; route-follow mode also continues to show live GPS progress. Location access is requested only when the user starts it.
 
 ## Coordinate confidence
 
-There are 33 source-backed reference pins: 30 campus references and three approximate village-area references. **None is field-verified.** Name-only building and accommodation entries remain searchable without invented entrance coordinates. Selecting an accommodation lead associated with a village shows that village-area reference, not the individual entrance.
+There are 35 source-backed reference pins: 32 campus references and three approximate village-area references. The two roundabout references are the Old SEET Roundabout (Plus Code reference) and the approximate Macho Man Roundabout (published-map georeference). **None is field-verified.** Name-only building and accommodation entries remain searchable without invented entrance coordinates. Selecting an accommodation lead associated with a village shows that village-area reference, not the individual entrance.
 
 ## Checks
 

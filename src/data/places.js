@@ -70,9 +70,9 @@ const departments = groups.flatMap((group) => group.departments.map((name) => ({
   status:"catalogue-only",
   sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",
   researchSource:"FUTO University Admission Office programme directory",
-  researchSourceUrl:name === "Surveying and Geoinformatics" ? "https://futo.edu.ng/department/svg" : "https://futo.edu.ng/center/uao",
-  locationReference:name === "Surveying and Geoinformatics" ? "SOES Block C, first floor, last door on the right" : undefined,
-  locationReferenceSourceUrl:name === "Surveying and Geoinformatics" ? "https://futo.edu.ng/department/svg" : undefined,
+  researchSourceUrl:name === "Surveying and Geoinformatics" ? "https://futo.edu.ng/department/svg" : name === "Computer Science" ? "https://www.nacosfuto.com.ng/contact" : name === "Chemical Engineering" ? "https://ecorg-futo.org/contact/" : "https://futo.edu.ng/center/uao",
+  locationReference:name === "Surveying and Geoinformatics" ? "SOES Block C, first floor, last door on the right" : name === "Computer Science" ? "SICT Building, FUTO Permanent Site" : name === "Chemical Engineering" ? "Chemical Engineering Building, FUTO" : undefined,
+  locationReferenceSourceUrl:name === "Surveying and Geoinformatics" ? "https://futo.edu.ng/department/svg" : name === "Computer Science" ? "https://www.nacosfuto.com.ng/contact" : name === "Chemical Engineering" ? "https://ecorg-futo.org/contact/" : undefined,
   coordinates:null
 })));
 
@@ -113,7 +113,6 @@ const extras = [
   {id:"new-ict-block",name:"New ICT Block",kind:"Building",aliases:["ICT Block"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"seet-complex",name:"SEET Complex (Jonathan Building)",kind:"Building",aliases:["Jonathan Building","SEET Building","Goodluck Ebele Jonathan Engineering Complex"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"fst-building",name:"Food Science and Technology Building",kind:"Building",aliases:["FST Building"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
-  {id:"futo-guest-house",name:"FUTO Guest House",kind:"Facility",aliases:["Guest House"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"child-development-centre",name:"Child Development Centre",kind:"Facility",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"guild-building",name:"Guild Building",kind:"Facility",aliases:["Student Union Building"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"sports-extension",name:"Sports Extension",kind:"Facility",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -157,7 +156,9 @@ const extras = [
   {id:"wogds",name:"Institute for Women, Gender and Development Studies",kind:"Institute",aliases:["WoGDS"],description:"Institute. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
   {id:"pprc",name:"Public Procurement Research Centre",kind:"Research centre",aliases:["PPRC"],description:"Research centre. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
   {id:"gender-building",name:"Gender Building",kind:"Building",aliases:["Institute of Women Gender and Development Studies Building","CE-sPESS Building"],description:"CE-sPESS's official contact page identifies Gender Building as its location. A short Plus Code shown on that page is associated with a separately linked institution, so it is not used as this building's coordinate. The exact public entrance remains unverified.",status:"needs-verification",sourceReference:"CESPESS_OFFICIAL_CONTACT",researchSource:"CE-sPESS official Contact page",researchSourceUrl:"https://cespess.org.ng/contact-us/",coordinates:null},
-  {id:"soes-block-c",name:"SOES Block C",kind:"Academic building",aliases:["Block C SOES"],description:"FUTO's official Surveying and Geoinformatics page places the department office in SOES Block C, first floor, last door on the right. The block's building footprint and entrance coordinate are not field-verified.",status:"needs-verification",sourceReference:"FUTO_OFFICIAL_SURVEYING_DEPARTMENT_PAGE",researchSource:"FUTO Surveying and Geoinformatics department page",researchSourceUrl:"https://futo.edu.ng/department/svg",coordinates:null}
+  {id:"soes-block-c",name:"SOES Block C",kind:"Academic building",aliases:["Block C SOES"],description:"FUTO's official Surveying and Geoinformatics page places the department office in SOES Block C, first floor, last door on the right. The block's building footprint and entrance coordinate are not field-verified.",status:"needs-verification",sourceReference:"FUTO_OFFICIAL_SURVEYING_DEPARTMENT_PAGE",researchSource:"FUTO Surveying and Geoinformatics department page",researchSourceUrl:"https://futo.edu.ng/department/svg",coordinates:null},
+  {id:"sict-building",name:"SICT Building",kind:"Academic building",aliases:["School of Information and Communication Technology Building"],description:"The Computer Science department contact page identifies its location as the SICT Building at FUTO Permanent Site. The public entrance has not been independently surveyed.",status:"needs-verification",sourceReference:"NACOS_FUTO_COMPUTER_SCIENCE_CONTACT",researchSource:"NACOS FUTO Department of Computer Science contact page",researchSourceUrl:"https://www.nacosfuto.com.ng/contact",coordinates:null},
+  {id:"chemical-engineering-building",name:"Chemical Engineering Building",kind:"Academic building",aliases:["Department of Chemical Engineering Building"],description:"An FUTO research group identifies its facilities as being in the Chemical Engineering Building. The public entrance and building pin remain unverified.",status:"needs-verification",sourceReference:"FUTO_ECORG_CONTACT",researchSource:"FUTO Environmental, Composite & Optimization Research Group contact page",researchSourceUrl:"https://ecorg-futo.org/contact/",coordinates:null}
 ];
 
 const mappedCampusPlaces = [
@@ -275,7 +276,8 @@ export const campusSummary = {
   researchReferenceCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
   verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length,
   researchLeadCount:campusPlaces.filter((place) => place.coordinateStatus === "NAME_ONLY_RESEARCH_LEAD").length,
-  residentialFacilityCount:campusPlaces.filter((place) => place.kind === "Residential").length
+  residentialFacilityCount:campusPlaces.filter((place) => place.kind === "Residential").length,
+  masterPlanLegendEntryCount:researchPlaces.length
 };
 
 function normalise(value) {

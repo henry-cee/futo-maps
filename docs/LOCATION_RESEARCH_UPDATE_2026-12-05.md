@@ -2,12 +2,12 @@
 
 ## Outcome
 
-This research pass added **59 provisional map references** to previously searchable-but-unpinned places:
+This research pass added **61 provisional map references** to previously searchable-but-unpinned places:
 
-- **45 Google Maps / Plus Code records**. Each coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance.
+- **47 Google Maps / Plus Code records**. Each coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance.
 - **14 published-map digitizations**. These are manually estimated from a published FUTO map that includes geographic grid ticks. They are schematic map references, not survey-grade coordinates.
 
-The mapped catalogue now has **97 plotted references**: 94 campus references and three surrounding community-area references. The source-status breakdown is 15 OpenStreetMap features, 54 Google Maps Plus Code references, three third-party directory points and 25 other research references. **Zero are field-verified.** There are still **175 searchable but unpinned records**.
+The mapped catalogue now has **99 plotted references**: 96 campus references and three surrounding community-area references. The source-status breakdown is 15 OpenStreetMap features, 56 Google Maps Plus Code references, three third-party directory points and 25 other research references. **Zero are field-verified.** There are still **173 searchable but unpinned records**.
 
 The map’s active display window and routing limits have not been enlarged or changed by this update.
 
@@ -138,15 +138,27 @@ These digitizations should be used as campus orientation references only. They m
 
 The 2020 SAAT/FUTO study map labels Diamond Mini, Baptist Church, FUTO Main Gate, Optometry, Mini Market, St. Thomas Catholic Church, Anglican Chapel of Light, All Saints Chapel, FUTO Bus Park, SAAT Building, FUTO ICT, SMAT, Agricultural Extension, CARE FUTO and the Elvis Buka NASU Building. Its printed grid frame spans 5°19′40″N–5°22′04″N, which is materially south of the coordinate range shown by other FUTO maps and current campus references. It was therefore used only as a landmark/name cross-check, not to assign new point coordinates. [Figure 2, Oti et al. (2020)](https://www.ijard.com/journalarticles/Vol%2023%282%202020/45%20EFFECTS%20OF%20ORGANIC%20AND%20INORGANIC%20MANURE%20ON%20THE%20YIELD%20AND%20YIELD%20COMPONENTS%20OF%20UPLAND%20RICE%20IN%20OWERRI%20SOUTH%20EAST%20NIGERIA..pdf#page=4).
 
+
+## Fourth Google Maps research batch (2 more locations)
+
+Two existing auditorium records now have precise Google Maps Plus Code cell-centre references:
+
+| Location | Plus Code | Longitude | Latitude |
+|---|---|---:|---:|
+| FWT Auditorium / FWT Theatre | 9XJV+CPV | 6.994296875 | 5.3811125 |
+| SMAT Auditorium II | 9XJP+HVP | 6.987203125 | 5.3814625 |
+
+The names and aliases were attached to the existing FWT Auditorium and SMAT Auditorium catalogue entries, rather than creating duplicate search records.
+
 ## Remaining work
 
-The remaining 175 unpinned records still need more source research or an on-campus check. Highest-value targets include Access Bank, Ecobank, Chancellor's Conference Centre, Pharmacy Building, Old/New ICT blocks, remaining lecture theatres, labs, repeated master-plan labels, department buildings and accommodation entrances.
+The remaining 173 unpinned records still need more source research or an on-campus check. Highest-value targets include Access Bank, Ecobank, Chancellor's Conference Centre, Pharmacy Building, Old/New ICT blocks, remaining lecture theatres, labs, repeated master-plan labels, department buildings and accommodation entrances.
 
 No field survey was performed as part of this desk-research update. Before promoting any coordinate to `FIELD_VERIFIED`, record the building identity, GPS method/device, horizontal accuracy, date, entrance or footprint, surveyor and reviewer.
 
 ## Source references
 
-- Google Maps place-search results, searched 5 December 2026. Individual Plus Code links are attached to each record in `src/data/places.js`. The second and third research batches also include Maritime Building, Physics Department, SOSC Building, CCE, Registry, School Registry, Statistics, Biology and Geology. Senate Building and Old SEET Head references were updated using Google Maps listings.
+- Google Maps place-search results, searched 5 December 2026. Individual Plus Code links are attached to each record in `src/data/places.js`. The second through fourth research batches also include Maritime Building, Physics Department, SOSC Building, CCE, Registry, School Registry, Statistics, Biology, Geology, FWT Auditorium and SMAT Auditorium II. Senate Building and Old SEET Head references were updated using Google Maps listings.
 - Duruanyim et al. (2025), FUTO campus map reproduced as Figure 1 (published-map coordinate grid used for the 14 digitizations): https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2
 - Utah et al. (2026), Figure 1 reproducing the grid-marked FUTO map and naming campus landmarks; figure source is credited to Chinaza et al. (2023): https://journals.ipsintelligentsia.com/toxicology/index.php/ijt/article/download/22/22#page=3
 - FUTO University Admission Office programme directory: https://futo.edu.ng/center/uao

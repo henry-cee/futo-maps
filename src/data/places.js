@@ -2,16 +2,41 @@ import {researchPlaces} from "./researchPlaces.js";
 
 const groups = [
   { name:"School of Agriculture and Agricultural Technology", code:"SAAT", departments:["Agribusiness","Agricultural Economics","Agricultural Extension","Animal Science and Technology","Crop Science and Technology","Soil Science and Technology","Fisheries and Aquaculture Technology","Forestry and Wildlife Technology"] },
-  { name:"School of Engineering and Engineering Technology", code:"SEET", departments:["Agricultural and Biosystem Engineering","Biomedical Engineering","Chemical Engineering","Civil Engineering","Food Science and Technology","Materials and Metallurgical Engineering","Mechanical Engineering","Petroleum Engineering","Polymer and Textile Engineering"] },
-  { name:"School of Electrical Systems and Engineering Technology", code:"SESET", departments:["Computer Engineering","Electrical Power Systems Engineering","Electronics Engineering","Mechatronics Engineering","Telecommunications Engineering"] },
+  { name:"School of Engineering and Engineering Technology", code:"SEET", departments:["Agricultural and Biosystem Engineering","Biomedical Engineering","Chemical Engineering","Civil Engineering","Food Science and Technology","Material and Metallurgical Engineering","Mechanical Engineering","Petroleum Engineering","Polymer and Textile Engineering"] },
+  { name:"School of Electrical Systems and Engineering Technology", code:"SESET", departments:["Computer Engineering","Electrical (Power Systems) Engineering","Electronics Engineering","Mechatronics Engineering","Telecommunications Engineering"] },
   { name:"School of Basic Medical Sciences", code:"SBMS", departments:["Human Anatomy","Human Physiology"] },
-  { name:"School of Information and Communication Technology", code:"SICT", departments:["Computer Science","Cyber Security","Information Technology","Software Engineering"] },
-  { name:"School of Logistics and Innovation Technology", code:"SLIT", departments:["Entrepreneurship Studies and Innovation","Finance and Innovation Technology","Logistics and Transport Technology","Maritime Science and Technology","Project Management Technology","Supply Chain Management"] },
-  { name:"School of Biological Sciences", code:"SOBS", departments:["Biochemistry","Biological Science","Biotechnology","Forensic Science","Microbiology"], aliases:["Biology"] },
-  { name:"School of Environmental Sciences", code:"SOES", departments:["Architecture","Building Technology","Environmental Management","Estate Management and Valuation","Quantity Surveying","Surveying and Geoinformatics","Urban and Regional Planning"], aliases:["Estate Management and Evaluation"] },
+  { name:"School of Information and Communication Technology", code:"SICT", departments:["Computer Science","Cybersecurity","Information Technology","Software Engineering"] },
+  { name:"School of Logistics and Innovation Technology", code:"SLIT", departments:["Entrepreneurship and Innovation","Finance and Innovation Technology","Logistics and Transport Technology","Maritime Science and Technology","Project Management Technology","Supply Chain Management"] },
+  { name:"School of Biological Sciences", code:"SOBS", departments:["Biochemistry","Biology","Biotechnology","Forensic Science","Microbiology"] },
+  { name:"School of Environmental Sciences", code:"SOES", departments:["Architecture","Building Technology","Environmental Management","Estate Management and Valuation","Quantity Surveying","Surveying and Geoinformatics","Urban and Regional Planning"] },
   { name:"School of Physical Sciences", code:"SOPS", departments:["Chemistry","Geology","Mathematics","Physics","Science Laboratory Technology","Statistics"] },
   { name:"School of Health Technology", code:"SOHT", departments:["Dental Technology","Environmental Health Science","Optometry","Prosthetics and Orthotics","Public Health Technology","Radiography"] }
 ];
+
+const departmentAliases = {
+  "Animal Science and Technology":["Animal science technology","Animal Science & Technology"],
+  "Fisheries and Aquaculture Technology":["Fisheries & Aquaculture Technology"],
+  "Forestry and Wildlife Technology":["Forestry & Wildlife Technology"],
+  "Crop Science and Technology":["Crop Science & Technology"],
+  "Material and Metallurgical Engineering":["Materials and Metallurgical Engineering"],
+  "Agricultural and Biosystem Engineering":["Agricultural Engineering"],
+  "Polymer and Textile Engineering":["Polymer Engineering"],
+  "Electrical (Power Systems) Engineering":["Electrical Power Systems Engineering","Electrical Engineering"],
+  "Electronics Engineering":["Electronic Engineering"],
+  "Mechatronics Engineering":["Mechatronic Engineering"],
+  "Telecommunications Engineering":["Telecommunication Engineering"],
+  "Cybersecurity":["Cyber Security"],
+  "Entrepreneurship and Innovation":["Entrepreneurship & Innovation","Entrepreneurship Studies and Innovation"],
+  "Finance and Innovation Technology":["Finance & Innovation Technology"],
+  "Maritime Science and Technology":["Maritime Science & Technology","Maritime Technology and Logistics"],
+  "Supply Chain Management":["Logistics and Supply Chain Management"],
+  "Biology":["Biological Science"],
+  "Estate Management and Valuation":["Estate Management & Valuation","Estate Management and Evaluation"],
+  "Food Science and Technology":["Food Science And Technology"],
+  "Prosthetics and Orthotics":["Prosthetics & Orthotics"],
+  "Urban and Regional Planning":["Urban & Regional Planning"],
+  "Surveying and Geoinformatics":["Surveying & Geoinformatics"]
+};
 
 function slug(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -23,8 +48,11 @@ const schools = groups.map((group) => ({
   shortName:group.code,
   kind:"School",
   aliases:[group.code].concat(group.aliases || []),
-  description:"Academic school at FUTO. Exact building position and entrance need field verification.",
+  description:"Academic school listed by FUTO. Its programme name is sourced from university information; its building and entrance are not field-verified.",
   status:"catalogue-only",
+  sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",
+  researchSource:"FUTO University Admission Office programme directory",
+  researchSourceUrl:"https://futo.edu.ng/center/uao",
   coordinates:null
 }));
 
@@ -33,14 +61,17 @@ const departments = groups.flatMap((group) => group.departments.map((name) => ({
   name,
   kind:"Department",
   school:group.code,
-  aliases:[],
-  description:"Listed under " + group.code + ". Exact building, entrance and map position need verification.",
+  aliases:departmentAliases[name] || [],
+  description:"Undergraduate programme listed by FUTO. This catalogue entry does not claim an exact departmental building or entrance.",
   status:"catalogue-only",
+  sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",
+  researchSource:"FUTO University Admission Office programme directory",
+  researchSourceUrl:"https://futo.edu.ng/center/uao",
   coordinates:null
 })));
 
 const extras = [
-  {id:"futo-main-gate",name:"FUTO Main Entrance",kind:"Landmark",aliases:["FUTO Main Gate","Main Gate","Front Gate","Ihiagwa Gate","FUTO Entrance"],description:"Approximate Main Entrance reference associated with the published FUTO site address CX2M+4MC. Confirm the exact gate threshold on site before relying on it for precise navigation.",status:"research-reference",coordinates:[6.9847783,5.4022068],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"NEMSA public FUTO site record (GPS; address CX2M+4MC)",coordinateSourceUrl:"https://nemsa.gov.ng/admin-request-for-inspection-rea-solar-mini-grid/entry/1541751/"},
+  {id:"futo-main-gate",name:"FUTO Main Entrance",kind:"Landmark",aliases:["FUTO Main Gate","Main Gate","Front Gate","FUTO Entrance"],description:"Approximate Main Entrance reference associated with the published FUTO site address CX2M+4MC. Confirm the exact gate threshold on site before relying on it for precise navigation.",status:"research-reference",coordinates:[6.9847783,5.4022068],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"NEMSA public FUTO site record (GPS; address CX2M+4MC)",coordinateSourceUrl:"https://nemsa.gov.ng/admin-request-for-inspection-rea-solar-mini-grid/entry/1541751/"},
   {id:"senate-building",name:"Senate Building",kind:"Building",aliases:["FUTO Senate Building","Senate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"chancellors-conference-centre",name:"Chancellor's Conference Centre",kind:"Facility",aliases:["Chancellor Conference Center"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"convocation-ground",name:"Convocation Ground",kind:"Landmark",aliases:["Convocation Square","Convocation Arena"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -120,25 +151,25 @@ const extras = [
 ];
 
 const mappedCampusPlaces = [
-  {id:"administrative-building",name:"Administrative Building",kind:"Building",aliases:["ADMIN","Admin Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99147,5.38443],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197261872",coordinateLicense:"ODbL"},
+  {id:"administrative-building",name:"Administrative Building",kind:"Building",aliases:["ADMIN","Admin Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99147,5.38443],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197261872",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197261872",coordinateLicense:"ODbL"},
   {id:"dept-architecture",name:"Architecture",kind:"Department",school:"SOES",aliases:["Department of Architecture"],description:"Google Maps-listed department location (Plus Code 9XMR+QHJ). The pin uses the centre of the expanded full Plus Code cell; the exact building entrance has not been field-survey verified.",status:"google-maps-mapped",coordinates:[6.991390625,5.3847625],coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",coordinateSource:"Google Maps place listing · Plus Code 9XMR+QHJ",coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XMR%2BQHJ%2C+Eziobo+460115%2C+Imo"},
   {id:"dept-biochemistry",name:"Biochemistry",kind:"Department",school:"SOBS",aliases:["Biochemistry Department","Department of Biochemistry Office Complex"],description:"Google Maps-listed department office complex (Plus Code 9XMV+93H). The pin uses the centre of the expanded full Plus Code cell; the exact building entrance has not been field-survey verified.",status:"google-maps-mapped",coordinates:[6.993015625,5.3836375],coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",coordinateSource:"Google Maps place listing · Plus Code 9XMV+93H",coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XMV%2B93H%2C+FUTO+Owerri+Imo"},
   {id:"biochemistry-laboratory",name:"Biochemistry Laboratory",kind:"Laboratory",aliases:["Biochemistry Lab","SOBS Biochemistry Lab"],description:"Separate Google Maps-listed Biochemistry Lab location (Plus Code 9XMR+9V8); this is a laboratory point, not the department office complex.",status:"google-maps-mapped",coordinates:[6.992390625,5.3835125],coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",coordinateSource:"Google Maps place listing · Plus Code 9XMR+9V8",coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XMR%2B9V8%2C+FUTO+Owerri+Imo"},
-  {id:"gst-building",name:"GST Building",kind:"Building",aliases:["General Studies Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99177,5.38587],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197265487",coordinateLicense:"ODbL"},
-  {id:"saat-building",name:"SAAT Building",kind:"Building",aliases:["SAAT Faculty Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99342,5.38405],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264691",coordinateLicense:"ODbL"},
-  {id:"saat-faculty",name:"SAAT Faculty",kind:"Academic building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99375,5.38362],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264690",coordinateLicense:"ODbL"},
-  {id:"soes-auditorium",name:"SOES Auditorium",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99079,5.38404],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264110",coordinateLicense:"ODbL"},
-  {id:"studio-2",name:"Studio 2",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99105,5.38447],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264109",coordinateLicense:"ODbL"},
-  {id:"studio-4",name:"Studio 4",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99145,5.38402],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264108",coordinateLicense:"ODbL"},
-  {id:"soes-surveying-department",name:"SOES Surveying Department",kind:"Building",aliases:["Surveying Department"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99304,5.38522],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264111",coordinateLicense:"ODbL"},
-  {id:"soes-faculty-building",name:"SOES Faculty Building",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99365,5.38512],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264112",coordinateLicense:"ODbL"},
-  {id:"soes-lecture-theatre",name:"SOES Lecture Theatre",kind:"Lecture hall",aliases:["SOES Lecture Theater"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99397,5.38535],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264113",coordinateLicense:"ODbL"},
-  {id:"soes-faculty",name:"SOES Faculty",kind:"Academic unit",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99334,5.38504],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"node/11109037935",coordinateLicense:"ODbL"},
-  {id:"entrepreneurship-building",name:"Entrepreneurship Studies Building",kind:"Building",aliases:["Entrepreneurial Studies Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99021,5.38384],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264106",coordinateLicense:"ODbL"},
-  {id:"soes-extension",name:"SOES Extension",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99197,5.38382],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264107",coordinateLicense:"ODbL"},
-  {id:"architecture-studio-5",name:"Architecture Studio 5",kind:"Building",aliases:["Studio 5"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99048,5.38298],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264104",coordinateLicense:"ODbL"},
-  {id:"department-building-osm",name:"DEPARTMENT",kind:"Building",aliases:["Department Building","Unnamed Department Block"],description:"This generic name is the exact OpenStreetMap label for a mapped university-building feature; its specific department identity has not been confirmed.",status:"osm-mapped",coordinates:[6.9927,5.38335],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264689",coordinateLicense:"ODbL"},
-  {id:"hall-of-excellence",name:"SOPS Theatre",kind:"Lecture hall",aliases:["Hall of Excellence","Sops Theatre Futo","School of Physical Sciences Theatre"],description:"Third-party GPS listing position. This pin is provisional and has not been checked by a FUTO field survey.",status:"third-party-mapped",coordinates:[6.99506,5.38247],coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"WorldPlaces GPS listing",coordinateSourceUrl:"https://nigeria.worldplaces.me/view-place/74161848-sops-theatre-futo.html"},
+  {id:"gst-building",name:"GST Building",kind:"Building",aliases:["General Studies Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99177,5.38587],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197265487",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197265487",coordinateLicense:"ODbL"},
+  {id:"saat-building",name:"SAAT Building",kind:"Building",aliases:["SAAT Faculty Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99342,5.38405],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264691",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264691",coordinateLicense:"ODbL"},
+  {id:"saat-faculty",name:"SAAT Faculty",kind:"Academic building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99375,5.38362],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264690",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264690",coordinateLicense:"ODbL"},
+  {id:"soes-auditorium",name:"SOES Auditorium",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99079,5.38404],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264110",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264110",coordinateLicense:"ODbL"},
+  {id:"studio-2",name:"Studio 2",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99105,5.38447],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264109",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264109",coordinateLicense:"ODbL"},
+  {id:"studio-4",name:"Studio 4",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99145,5.38402],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264108",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264108",coordinateLicense:"ODbL"},
+  {id:"soes-surveying-department",name:"SOES Surveying Department",kind:"Building",aliases:["Surveying Department"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99304,5.38522],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264111",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264111",coordinateLicense:"ODbL"},
+  {id:"soes-faculty-building",name:"SOES Faculty Building",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99365,5.38512],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264112",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264112",coordinateLicense:"ODbL"},
+  {id:"soes-lecture-theatre",name:"SOES Lecture Theatre",kind:"Lecture hall",aliases:["SOES Lecture Theater"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99397,5.38535],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264113",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264113",coordinateLicense:"ODbL"},
+  {id:"soes-faculty",name:"SOES Faculty",kind:"Academic unit",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99334,5.38504],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"node/11109037935",coordinateSourceUrl:"https://www.openstreetmap.org/node/11109037935",coordinateLicense:"ODbL"},
+  {id:"entrepreneurship-building",name:"Entrepreneurship Studies Building",kind:"Building",aliases:["Entrepreneurial Studies Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99021,5.38384],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264106",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264106",coordinateLicense:"ODbL"},
+  {id:"soes-extension",name:"SOES Extension",kind:"Building",aliases:[],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99197,5.38382],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264107",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264107",coordinateLicense:"ODbL"},
+  {id:"architecture-studio-5",name:"Architecture Studio 5",kind:"Building",aliases:["Studio 5"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99048,5.38298],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264104",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264104",coordinateLicense:"ODbL"},
+  {id:"department-building-osm",name:"DEPARTMENT",kind:"Building",aliases:["Department Building","Unnamed Department Block"],description:"This generic name is the exact OpenStreetMap label for a mapped university-building feature; its specific department identity has not been confirmed.",status:"osm-mapped",coordinates:[6.9927,5.38335],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197264689",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197264689",coordinateLicense:"ODbL"},
+  {id:"sops-theatre",name:"SOPS Theatre",kind:"Lecture hall",aliases:["Sops Theatre Futo","School of Physical Sciences Theatre"],description:"Third-party GPS listing position. This pin is provisional and has not been checked by a FUTO field survey.",status:"third-party-mapped",coordinates:[6.99506,5.38247],coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"WorldPlaces GPS listing",coordinateSourceUrl:"https://nigeria.worldplaces.me/view-place/74161848-sops-theatre-futo.html"},
   {id:"sos-building",name:"SOS Building",kind:"Building",aliases:["SOS Building Futo"],description:"Third-party GPS listing position. This pin is provisional and has not been checked by a FUTO field survey.",status:"third-party-mapped",coordinates:[6.99592,5.38213],coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"WorldPlaces GPS listing",coordinateSourceUrl:"https://nigeria.worldplaces.me/view-place/83010501-sos-building-futo.html"},
   {id:"dept-information-technology",name:"Information Technology",kind:"Department",school:"SICT",aliases:["Information Technology Department, FUTO","ICT Department","IFT Department"],description:"Google Maps-listed Department of Information Technology location (Plus Code 9XPR+CXP), cross-checked against FUTO’s official departmental page and official building photograph. Google categorises this listing inconsistently, so confirm the current entrance with SICT before relying on it for precise arrival.",status:"google-maps-mapped",coordinates:[6.992640625,5.3863875],coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",coordinateSource:"Google Maps place listing · Plus Code 9XPR+CXP; FUTO official IFT page/photo",coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XPR%2BCXP%2C+FUTO+Owerri+Imo"},
   {id:"dept-biomedical-engineering",name:"Biomedical Engineering",kind:"Department",school:"SEET",aliases:["Department of Biomedical Engineering FUTO"],description:"Google Maps-listed main Department of Biomedical Engineering location (Plus Code 9XJX+C6W). A separate annex listing exists, but this pin uses the main department listing. The exact entrance has not been field-survey verified.",status:"google-maps-mapped",coordinates:[6.998265625,5.3815125],coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",coordinateSource:"Google Maps place listing · Plus Code 9XJX+C6W",coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XJX%2BC6W%2C+Eziobo+460115%2C+Imo"}
@@ -197,24 +228,25 @@ const researchLabelEntries = [
   {id:"fwt-auditorium",name:"FWT Auditorium",kind:"Auditorium",aliases:[],sourceReference:"FUTO_OFFICIAL_EVENTS"},
   {id:"ace-fuels-multipurpose-hall",name:"ACE-FUELS Multipurpose Hall",kind:"Conference facility",aliases:["ACE-FUELS Multi-Purpose Hall"],sourceReference:"FUTO_OFFICIAL_EVENTS"},
   {id:"futowa-event-hall",name:"FUTOWA Event Hall",kind:"Event venue",aliases:["FUTO Women Association Event Hall"],sourceReference:"FUTO_OFFICIAL_EVENTS"}
-].filter((place) => !extras.some((existing) => existing.id === place.id || (place.id === "elvis-buka-nasu-building" && existing.id === "nasu-building"))).map((place) => ({
+].filter((place) => !extras.some((existing) =>
+  existing.id === place.id ||
+  (place.id === "elvis-buka-nasu-building" && existing.id === "nasu-building") ||
+  normalise(existing.name) === normalise(place.name) ||
+  (existing.aliases || []).some((alias) => normalise(alias) === normalise(place.name)) ||
+  (place.aliases || []).some((alias) => normalise(alias) === normalise(existing.name))
+)).map((place) => ({
   ...place,
   description:"This name appears in a FUTO institutional notice, current university events listing, or published campus map. Its precise map pin, entrance and current status still need verification.",
   status:"needs-verification",
   coordinates:null
 }));
 
-const regionalCommunityPlaces = [
-  {id:"community-umuchima",name:"Umuchima Community Area",kind:"Community",aliases:["Umuchima","Umuchima lodges","Umuchima student lodges","FUTO lodges in Umuchima","Hostels around Umuchima"],description:"Approximate community-area reference calculated from the published Umuchima 2 and Umuchima 3 study coordinates. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0393056,5.3976389],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (valid 7°E entries only)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
-  {id:"community-eziobodo",name:"Eziobodo Community Area",kind:"Community",aliases:["Eziobodo","Eziobodo lodges","Eziobodo student lodges","FUTO lodges in Eziobodo","Hostels around Eziobodo"],description:"Approximate Eziobodo study-area reference from a published GPS location. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0266667,5.3800000],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (Eziobodo 1)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
-  {id:"community-ihiagwa",name:"Ihiagwa Community Area",kind:"Community",aliases:["Ihiagwa","Ihiagwa lodges","Ihiagwa student lodges","FUTO lodges in Ihiagwa","Hostels around Ihiagwa"],description:"Approximate community-area reference calculated from the three published Ihiagwa study coordinates. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0287963,5.4031481],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (Ihiagwa 1–3)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"}
-];
-const existingCatalogueEntries = extras.concat(regionalCommunityPlaces, researchLabelEntries, schools, departments);
+const existingCatalogueEntries = extras.concat(researchLabelEntries, schools, departments);
 const curatedResearchPlaces = researchPlaces.filter((candidate) => !existingCatalogueEntries.some((existing) =>
   normalise(existing.name) === normalise(candidate.name) ||
   (existing.aliases || []).some((alias) => normalise(alias) === normalise(candidate.name))
 ));
-const baseCampusPlaces = extras.concat(regionalCommunityPlaces, researchLabelEntries, curatedResearchPlaces, schools, departments);
+const baseCampusPlaces = extras.concat(researchLabelEntries, curatedResearchPlaces, schools, departments);
 const osmMappedById = new Map(mappedCampusPlaces.map((place) => [place.id, place]));
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
@@ -229,7 +261,7 @@ export const campusSummary = {
   researchReferenceCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
   verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length,
   researchLeadCount:campusPlaces.filter((place) => place.coordinateStatus === "NAME_ONLY_RESEARCH_LEAD").length,
-  hostelLeadCount:campusPlaces.filter((place) => place.kind === "Hostel").length
+  residentialFacilityCount:campusPlaces.filter((place) => place.kind === "Residential").length
 };
 
 function normalise(value) {

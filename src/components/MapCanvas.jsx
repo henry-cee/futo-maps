@@ -4,6 +4,7 @@ import workerUrl from"maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import"maplibre-gl/dist/maplibre-gl.css";
 import{campusPlaces}from"../data/places.js";
 import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
+import{createRegionalBlurClipPath}from"../lib/regionalBlur.js";
 setWorkerUrl(workerUrl);
 
 const START={center:[7.0195,5.3925],zoom:12.65};
@@ -275,36 +276,27 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
   mapRef.current=map;
    const blurOverlay=document.createElement("div");
    blurOverlay.className="regional-buffer-blur";
-   const blurPanels=Array.from({length:4},()=>{
-    const panel=document.createElement("div");
-    panel.className="regional-buffer-blur-panel";
-    blurOverlay.appendChild(panel);
-    return panel;
-   });
    node.current.appendChild(blurOverlay);
    blurOverlayRef.current=blurOverlay;
+   let lastBlurClipPath="";
    const updateRegionalBlur=()=>{
     if(!node.current||!mapRef.current||!blurOverlayRef.current)return;
     const width=node.current.clientWidth,height=node.current.clientHeight;
-    const nw=map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.north]);
-    const ne=map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.north]);
-    const se=map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.south]);
-    const sw=map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south]);
-    const clamp=(value,maximum)=>Math.max(0,Math.min(maximum,value));
-    const left=clamp((nw.x+sw.x)/2,width),right=clamp((ne.x+se.x)/2,width);
-    const top=clamp((nw.y+ne.y)/2,height),bottom=clamp((sw.y+se.y)/2,height);
-    const rectangles=[
-     {left:0,top:0,width,height:top},
-     {left:0,top:bottom,width,height:Math.max(0,height-bottom)},
-     {left:0,top,width:left,height:Math.max(0,bottom-top)},
-     {left:right,top,width:Math.max(0,width-right),height:Math.max(0,bottom-top)}
-    ];
-    rectangles.forEach((rect,index)=>{
-     const panel=blurPanels[index];
-     panel.style.left=rect.left+"px";panel.style.top=rect.top+"px";
-     panel.style.width=rect.width+"px";panel.style.height=rect.height+"px";
-     panel.style.display=rect.width>0&&rect.height>0?"block":"none";
-    });
+    if(!width||!height)return;
+    // Project all four corners on every render. The resulting quadrilateral
+    // follows map bearing/rotation, so no rectangular blur strips overlap it.
+    const corners={
+     nw:map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.north]),
+     ne:map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.north]),
+     se:map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.south]),
+     sw:map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south])
+    };
+    const clipPath=createRegionalBlurClipPath(width,height,corners);
+    if(clipPath!==lastBlurClipPath){
+     blurOverlay.style.clipPath=clipPath;
+     blurOverlay.style.webkitClipPath=clipPath;
+     lastBlurClipPath=clipPath;
+    }
    };
    map.on("render",updateRegionalBlur);
    map.on("resize",updateRegionalBlur);

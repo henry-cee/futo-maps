@@ -32,3 +32,6 @@ npm install
 npm test
 npm run build
 ```
+
+
+Regional map restoration verified in source; production workflow triggered from this commit.

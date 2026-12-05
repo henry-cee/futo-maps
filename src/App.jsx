@@ -124,6 +124,7 @@ export default function App() {
             setOriginMode("current");
             setOriginPlace(null);
             setMapOrigin(null);
+            setRouteResult(null);
             setRouteMessage("Your GPS position is outside the expanded FUTO and nearby-community map area. Move into this region and update your location.");
           }
           setNotice("Your GPS position is outside the regional coverage area and is not displayed on this map.");
@@ -135,6 +136,7 @@ export default function App() {
           setOriginMode("current");
           setOriginPlace(null);
           setMapOrigin(null);
+          setRouteResult(null);
           setRouteMessage("Your current GPS position is selected as the starting point.");
         }
         setNotice("Your GPS marker stays on this device. When you calculate a route, the selected coordinates are sent to the public routing service.");
@@ -231,7 +233,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={mapOrigin} destinationPoint={mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
@@ -254,8 +256,8 @@ export default function App() {
             <div className="origin-shortcuts">
               <button className={originMode==="main-gate"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("main-gate");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("FUTO Main Entrance selected as the starting point.");}}><MapPin size={15}/> FUTO Main Entrance</button>
               <button className={originMode==="current"?"origin-chip selected":"origin-chip"} onClick={()=>locate(true)}><LocateFixed size={15}/> Current location</button>
-              <button className={originMode==="roundabout"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("roundabout");setOriginPlace(roundabout);setOriginQuery("");setMapOrigin(null);setRouteMessage("SEET Head Roundabout selected. Its exact pin still needs verification.");}}><Compass size={15}/> SEET Head Roundabout</button>
-              <button className={originMode==="place"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("place");setOriginPlace(null);setActiveRouteField("origin");setRouteMessage("Search for any school, department, building, landmark or facility in FUTO.");}}><Search size={15}/> Search any place</button>
+              <button className={originMode==="roundabout"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("roundabout");setOriginPlace(roundabout);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("SEET Head Roundabout selected. Its exact pin still needs verification.");}}><Compass size={15}/> SEET Head Roundabout</button>
+              <button className={originMode==="place"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("place");setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");setRouteMessage("Search for any school, department, building, landmark or facility in FUTO.");}}><Search size={15}/> Search any place</button>
               <button className={originMode==="map"?"origin-chip selected":"origin-chip"} onClick={()=>{setMapPickMode("origin");setRouteMessage("Tap anywhere on the map to set your starting point.");}}><MapPin size={15}/> Pick on map</button>
             </div>
             {originMode==="current"&&<div className="route-origin-summary"><LocateFixed size={15}/><span>{gps?"Current GPS location selected":locationState==="loading"?"Getting your location…":"GPS location not set"}</span><button onClick={()=>locate(true)}>Update</button></div>}
@@ -263,17 +265,17 @@ export default function App() {
             {originMode==="roundabout"&&<div className="route-origin-summary"><Compass size={15}/><span>SEET Head Roundabout</span><small>Main hub · pin pending</small></div>}
             {originMode==="map"&&<div className="route-origin-summary"><MapPin size={15}/><span>{mapOrigin?"Map point selected":"Tap the map to choose your starting point"}</span></div>}
             {originMode==="place"&&<div className="route-search-wrap">
-              <label className="route-field destination-field"><Search size={16}/><input value={originQuery} onFocus={()=>setActiveRouteField("origin")} onChange={(event)=>{setOriginQuery(event.target.value);setOriginPlace(null);setActiveRouteField("origin");}} placeholder="Smart search starting place in FUTO" aria-label="Smart search starting place"/></label>
+              <label className="route-field destination-field"><Search size={16}/><input value={originQuery} onFocus={()=>setActiveRouteField("origin")} onChange={(event)=>{setOriginQuery(event.target.value);setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");}} placeholder="Smart search starting place in FUTO" aria-label="Smart search starting place"/></label>
               {activeRouteField==="origin"&&originQuery.trim()&&<div className="route-suggestions" role="listbox">{originResults.length?originResults.map((place)=><button key={place.id} role="option" aria-selected={originPlace?.id===place.id} onClick={()=>selectRoutePlace("origin",place)}><span><strong>{place.name}</strong><small>{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO place. Try another school, building, landmark or facility.</p>}</div>}
             </div>}
             <label className="field-label destination-label">DESTINATION</label>
             <div className="route-shortcuts-row"><button className="map-pick-inline" onClick={()=>{setMapPickMode("destination");setRouteMessage("Tap anywhere on the map to set your destination.");}}><MapPin size={14}/> Pick on map</button></div>
             <div className="route-search-wrap">
-              <label className="route-field destination-field"><Search size={16}/><input value={destinationQuery} onFocus={()=>setActiveRouteField("destination")} onChange={(event)=>{setDestinationQuery(event.target.value);setDestinationPlace(null);setMapDestination(null);setActiveRouteField("destination");}} placeholder="Smart search any FUTO destination" aria-label="Smart search destination"/></label>
+              <label className="route-field destination-field"><Search size={16}/><input value={destinationQuery} onFocus={()=>setActiveRouteField("destination")} onChange={(event)=>{setDestinationQuery(event.target.value);setDestinationPlace(null);setMapDestination(null);setRouteResult(null);setActiveRouteField("destination");}} placeholder="Smart search any FUTO destination" aria-label="Smart search destination"/></label>
               {activeRouteField==="destination"&&destinationQuery.trim()&&<div className="route-suggestions" role="listbox">{destinationResults.length?destinationResults.map((place)=><button key={place.id} role="option" aria-selected={destinationPlace?.id===place.id} onClick={()=>selectRoutePlace("destination",place)}><span><strong>{place.name}</strong><small>{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO destination. Try a school, building, landmark or facility.</p>}</div>}
             </div>
             {(destinationPlace||mapDestination)&&<p className="route-selection"><Check size={13}/> Destination selected: {destinationPlace?.name||"Map point"}</p>}
-            <div className="travel-mode-row"><button className={mode==="walk"?"mode-choice selected":"mode-choice"} onClick={()=>setMode("walk")}><Footprints size={16}/> Walk</button><button className={mode==="transport"?"mode-choice selected":"mode-choice"} onClick={()=>setMode("transport")}><Bus size={16}/> Road / vehicle</button></div>
+            <div className="travel-mode-row"><button className={mode==="walk"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("walk");setRouteResult(null);}}><Footprints size={16}/> Walk</button><button className={mode==="transport"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("transport");setRouteResult(null);}}><Bus size={16}/> Road / vehicle</button></div>
             <button className="primary-button route-button" onClick={checkRoute} disabled={routeLoading}>{routeLoading?<RefreshCw size={16} className="refresh-spinning"/>:<Navigation size={16}/>} {routeLoading?"Finding route…":"Find route"}</button>
             {routeMessage&&<p className="route-status-message" role="status">{routeMessage}</p>}
             {routeResult&&<div className="route-result-card" aria-live="polite">

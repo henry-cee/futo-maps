@@ -98,6 +98,9 @@ assert.ok(searchCampusPlaces("School of Computing and Information Technology").s
 assert.ok(searchCampusPlaces("School of Environmental Sciences Staff Offices").some(p=>p.id==="school-soes"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="dept-human-physiology"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Environmental Technology").some(p=>p.id==="soes-faculty-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SOPS Theatre").some(p=>p.id==="sops-theatre"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SOBS Hall").some(p=>p.id==="old-seet-head"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Biological Sciences Hall").some(p=>p.id==="old-seet-head"&&Array.isArray(p.coordinates)));
 
 
 

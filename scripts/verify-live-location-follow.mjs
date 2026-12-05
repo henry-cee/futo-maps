@@ -13,9 +13,14 @@ const toggleStart=app.indexOf("const toggleLiveLocation=()=>{");
 const navigationStart=app.indexOf("const startNavigation=()=>",toggleStart);
 assert.ok(toggleStart>=0&&navigationStart>toggleStart,"Live GPS toggle handler must exist");
 const toggle=app.slice(toggleStart,navigationStart);
-assert.match(toggle,/if\(liveLocationActive\)[\s\S]*?setLiveLocationFollowing\(false\)[\s\S]*?setNotice\("Map follow paused\. Your GPS marker will keep moving live\."\)/);
-assert.match(toggle,/setLiveLocationFollowing\(true\)/);
-assert.doesNotMatch(toggle,/stopLiveLocation\(\)/,"Turning map-follow off must not stop the live GPS watch");
+const activeToggleStart=toggle.indexOf("if(liveLocationActive){");
+const activeToggleEnd=toggle.indexOf("if(!navigator.geolocation?.watchPosition)",activeToggleStart);
+assert.ok(activeToggleStart>=0&&activeToggleEnd>activeToggleStart,"Existing GPS tracking must expose a separate follow toggle");
+const activeToggle=toggle.slice(activeToggleStart,activeToggleEnd);
+assert.match(activeToggle,/setLiveLocationFollowing\(false\)/);
+assert.match(activeToggle,/setNotice\("Map follow paused\. Your GPS marker will keep moving live\."\)/);
+assert.match(activeToggle,/setLiveLocationFollowing\(true\)/);
+assert.doesNotMatch(activeToggle,/stopLiveLocation\(\)/,"Turning map-follow off must not stop the live GPS watch");
 
 const gpsEffectStart=map.indexOf("const showLiveGps=liveLocationActive||followUserLocation;");
 assert.ok(gpsEffectStart>=0,"GPS marker must keep its live styling independently of map following");

@@ -227,7 +227,7 @@ const mappedCampusPlaces = [
   googleMapReference("dept-public-health-technology","Public Health Technology","Department","9XPR+VFP",[6.991203125,5.3872125],["Department of Public Health Technology"],{school:"SOHT"}),
   googleMapReference("dept-prosthetics-and-orthotics","Prosthetics and Orthotics","Department","9XPR+X9M",[6.990921875,5.3874625],["Department of Prosthetics and Orthotics"],{school:"SOHT"}),
   googleMapReference("dept-environmental-health-science","Environmental Health Science","Department","9XPR+G4G",[6.9903281250000004,5.3863125],["Department of Environmental Health Science"],{school:"SOHT"}),
-  googleMapReference("university-library","University Library","Library","9XPW+G57",[6.995421875,5.3862875],["FUTO Library","Central Library","E-Library","FUTO Bookshop"]),
+  googleMapReference("university-library","University Library","Library","9XPW+G57",[6.995421875,5.3862875],["FUTO Library","Central Library","E-Library"]),
   googleMapReference("care-futo","CARE FUTO","Research centre","9XQR+8X4",[6.992453125,5.3882625],["CARE FUTO Study Site","Centre for Agricultural Research","Centre for Agricultural Research and Extension"]),
   googleMapReference("futo-ict-building","FUTO ICT Building","Academic building","9XPV+RRG",[6.994578125,5.3870625],["ICT Building","Computer Centre","University Computer Centre"]),
   googleMapReference("futowa-event-hall","FUTOWA Event Hall","Event venue","9XQV+R35",[6.9927343749999995,5.3895124999999995],["FUTOWA Complex","FUTO Women Association Event Hall"]),
@@ -290,6 +290,13 @@ const mappedCampusPlaces = [
   googleMapReference("all-saints-chapel","All Saints Chapel","Place of worship","9XPX+676",[6.998140625,5.3855375],["All Saints' Chapel","StASC FUTO"]),
   googleMapReference("dept-computer-science","Computer Science","Department","9XVP+3FC",[6.986140625,5.3926875],["Computer Science Department","Department of Computer Science FUTO"],{school:"SICT"}),
   {id:"access-bank",name:"Access Bank",kind:"Service",aliases:["Diamond Bank","Access Bank FUTO","Access Bank Plc Ret Shop - Futo (017)"],description:"Access Bank Plc Ret Shop – Futo (017) is listed on Llile-Obinze Road at FUTO. A public branch directory provides coordinates 6.98472 E, 5.39156 N from open map data (checked October 2026). The point is a directory map reference, not a surveyed entrance. The separate 2020 map label “Diamond Mini” is not assumed to be this branch until checked on site.",status:"research-reference",coordinates:[6.98472,5.39156],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"BusyBuddies Access Bank FUTO branch record · open map coordinates (checked October 2026)",coordinateSourceUrl:"https://busybuddiesng.com/business/access-bank-plc-ret-shop-futo-017-owerri"},
+  // Google Maps references cross-checked with FUTO institutional sources on 5 December 2026.
+  googleMapReference("futo-bookstore","FUTO Bookstore","Shop","9XPW+C44",[6.995328125,5.3860125],["FUTO Bookshop","University Bookshop"]),
+  googleMapReference("ies","Institute of Erosion Studies","Institute","9XHX+8C6",[6.998515625,5.3782875],["IES","Institute of Erosion Studies FUTO"]),
+  googleMapReference("ace-fuels","ACE-FUELS Complex","Research centre","CX2M+9PW",[6.984328125,5.4009875],["African Centre of Excellence in Future Energies and Electrochemical Systems","ACE-FUELS"]),
+  googleMapReference("wogds","Institute for Women, Gender and Development Studies","Institute","9XQV+P93",[6.993421875,5.3892625],["WoGDS","IWoGDS","Institute of Women, Gender and Development Studies"],{description:"Google Maps lists the Institute for Women, Gender and Development Studies at Plus Code 9XQV+P93. This point is only a few metres from the existing Gender Building / CE-sPESS reference, so the institute may share the same complex; the separate searchable pin is retained pending signage and entrance verification."}),
+  googleMapReference("macho-man-roundabout","Macho Man Roundabout","Landmark","9XRP+MMW",[6.986703125,5.3917375],["Macho Man Round About","Macho Man","Ikenga Roundabout"],{description:"Google Maps lists the FUTO Macho Man landmark at Plus Code 9XRP+MMW. The Google Maps cell-centre reference replaces the earlier broad campus-map estimate; the exact roundabout centre and safe pedestrian approach still need field verification."}),
+
 
 
 ];

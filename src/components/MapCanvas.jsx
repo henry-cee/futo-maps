@@ -3,10 +3,10 @@ import{LngLatBounds,Map as MapLibreMap,Marker,NavigationControl,ScaleControl,set
 import workerUrl from"maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import"maplibre-gl/dist/maplibre-gl.css";
 import{campusPlaces}from"../data/places.js";
-import{FUTO_MAP_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
+import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
-const START={center:[6.9915,5.3925],zoom:13.25};
+const START={center:[7.0180,5.3950],zoom:11.25};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 const DARK_STYLE="https://tiles.openfreemap.org/styles/dark";
 
@@ -153,7 +153,7 @@ function applyFutoCartography(map,theme){
     "symbol-placement":"point",
     "text-field":["get","name"],
     "text-font":["Noto Sans Regular"],
-    "text-size":["interpolate",["linear"],["zoom"],11.2,8,13.5,9.5,16,11.5,19,14],
+    "text-size":["interpolate",["linear"],["zoom"],10.7,7.7,12,8.8,13.5,9.5,16,11.5,19,14],
     "text-max-width":12,
     "text-padding":3,
     "text-offset":[0,0],
@@ -206,7 +206,13 @@ function applyFutoCartography(map,theme){
  ["futo-map-area-mask","futo-map-area-outline"].forEach(id=>{
   if(map.getSource(id))map.removeSource(id);
  });
- const maskOuter=[[-50,-50],[50,-50],[50,50],[-50,50],[-50,-50]];
+ const maskOuter=[
+  [MAP_PAN_BOUNDS[0][0],MAP_PAN_BOUNDS[0][1]],
+  [MAP_PAN_BOUNDS[1][0],MAP_PAN_BOUNDS[0][1]],
+  [MAP_PAN_BOUNDS[1][0],MAP_PAN_BOUNDS[1][1]],
+  [MAP_PAN_BOUNDS[0][0],MAP_PAN_BOUNDS[1][1]],
+  [MAP_PAN_BOUNDS[0][0],MAP_PAN_BOUNDS[0][1]]
+];
  const maskInner=[
   [FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south],
   [FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.north],
@@ -223,7 +229,7 @@ function applyFutoCartography(map,theme){
   id:"futo-map-area-mask",
   type:"fill",
   source:"futo-map-area-mask",
-  paint:{"fill-color":dark?"#111a14":"#dfe7e0","fill-opacity":1}
+  paint:{"fill-color":dark?"#17241b":"#dfe8e2","fill-opacity":0.12,"fill-blur":2.5}
  });
  map.addSource("futo-map-area-outline",{type:"geojson",data:FUTO_MAP_WINDOW_FEATURE});
  map.addLayer({
@@ -233,7 +239,7 @@ function applyFutoCartography(map,theme){
   paint:{
    "line-color":dark?"#d7bd83":"#236b45",
    "line-width":2,
-   "line-opacity":0.95,
+   "line-opacity":0.72,
    "line-dasharray":[2,1.5]
   }
  });
@@ -247,7 +253,7 @@ function applyFutoCartography(map,theme){
 }
 
 export default function MapCanvas({onReady,userLocation,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme);
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme),blurOverlayRef=useRef(null);
  useEffect(()=>{themeRef.current=theme;},[theme]);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
@@ -256,9 +262,9 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
    style:theme==="dark"?DARK_STYLE:LIGHT_STYLE,
    center:START.center,
    zoom:START.zoom,
-   minZoom:12.0,
+   minZoom:9.8,
    maxZoom:20,
-   maxBounds:FUTO_MAP_BOUNDS,
+   maxBounds:MAP_PAN_BOUNDS,
    maxPitch:0,
    dragRotate:false,
    renderWorldCopies:false,
@@ -267,6 +273,43 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
    touchPitch:false
   });
   mapRef.current=map;
+   const blurOverlay=document.createElement("div");
+   blurOverlay.className="regional-buffer-blur";
+   const blurPanels=Array.from({length:4},()=>{
+    const panel=document.createElement("div");
+    panel.className="regional-buffer-blur-panel";
+    blurOverlay.appendChild(panel);
+    return panel;
+   });
+   node.current.appendChild(blurOverlay);
+   blurOverlayRef.current=blurOverlay;
+   const updateRegionalBlur=()=>{
+    if(!node.current||!mapRef.current||!blurOverlayRef.current)return;
+    const width=node.current.clientWidth,height=node.current.clientHeight;
+    const nw=map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.north]);
+    const ne=map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.north]);
+    const se=map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.south]);
+    const sw=map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south]);
+    const clamp=(value,maximum)=>Math.max(0,Math.min(maximum,value));
+    const left=clamp((nw.x+sw.x)/2,width),right=clamp((ne.x+se.x)/2,width);
+    const top=clamp((nw.y+ne.y)/2,height),bottom=clamp((sw.y+se.y)/2,height);
+    const rectangles=[
+     {left:0,top:0,width,height:top},
+     {left:0,top:bottom,width,height:Math.max(0,height-bottom)},
+     {left:0,top,width:left,height:Math.max(0,bottom-top)},
+     {left:right,top,width:Math.max(0,width-right),height:Math.max(0,bottom-top)}
+    ];
+    rectangles.forEach((rect,index)=>{
+     const panel=blurPanels[index];
+     panel.style.left=rect.left+"px";panel.style.top=rect.top+"px";
+     panel.style.width=rect.width+"px";panel.style.height=rect.height+"px";
+     panel.style.display=rect.width>0&&rect.height>0?"block":"none";
+    });
+   };
+   map.on("render",updateRegionalBlur);
+   map.on("resize",updateRegionalBlur);
+   map.once("load",updateRegionalBlur);
+
   map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
   map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
   map.on("style.load",()=>applyFutoCartography(map,themeRef.current));
@@ -379,17 +422,20 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
   if(!map)return;
   placeMarker.current?.remove();
   placeMarker.current=null;
-  if(!selectedPlace?.coordinates||!isWithinFutoMapArea(selectedPlace.coordinates))return;
-  const el=document.createElement("div");
-  el.className="place-marker-label";
-  const dot=document.createElement("span");
-  dot.className="place-marker-dot";
-  const label=document.createElement("span");
-  label.className="place-marker-text";
-  label.textContent=selectedPlace.name;
-  el.append(dot,label);
-  placeMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat(selectedPlace.coordinates).addTo(map);
-  map.flyTo({center:selectedPlace.coordinates,zoom:18,duration:800});
- },[selectedPlace]);
- return <div className="map-canvas" ref={node} aria-label="Interactive map of the FUTO campus working area"/>
+  const hasPlacePin=Array.isArray(selectedPlace?.coordinates)&&isWithinFutoMapArea(selectedPlace.coordinates);
+   const areaCoordinates=selectedPlace?.communityReferenceCoordinates;
+   const hasAreaReference=!hasPlacePin&&Array.isArray(areaCoordinates)&&isWithinFutoMapArea(areaCoordinates);
+   if(!hasPlacePin&&!hasAreaReference)return;
+   const markerCoordinates=hasPlacePin?selectedPlace.coordinates:areaCoordinates;
+   const el=document.createElement("div");
+   el.className=hasAreaReference?"place-marker-label area-reference-marker":"place-marker-label";
+   const dot=document.createElement("span");
+   dot.className="place-marker-dot";
+   const label=document.createElement("span");
+   label.className="place-marker-text";
+   label.textContent=hasAreaReference?(selectedPlace.community||"Nearby")+" area reference — not exact place":selectedPlace.name;
+   el.append(dot,label);
+   placeMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat(markerCoordinates).addTo(map);
+   map.flyTo({center:markerCoordinates,zoom:hasAreaReference?13.4:18,duration:800});},[selectedPlace]);
+ return <div className="map-canvas" ref={node} aria-label="Interactive regional map of FUTO, Umuchima, Eziobodo and Ihiagwa"/>
 }

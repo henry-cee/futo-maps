@@ -6,7 +6,7 @@ A checked item means the software or a research record exists; it does not mean 
 
 - [x] Restrict active catalogue, map-picked endpoints and GPS display to a FUTO campus working extent.
 - [x] Remove nearby-community anchors and off-campus accommodation leads.
-- [x] Reconcile ten academic schools and 58 undergraduate departments against FUTO's Admission Office programme list.
+- [x] Reconcile the UAO list of 11 schools and one Centre: 58 departmental entries across ten conventional schools, Medicine & Surgery under College of Medicine, and three CE-sPESS Centre programmes.
 - [x] Preserve published name variations as aliases and document discrepancies between university pages.
 - [x] Keep plan-only names searchable but unpinned if no reliable coordinate exists.
 - [x] Separate SOPS Theatre from Hall of Excellence.
@@ -15,12 +15,13 @@ A checked item means the software or a research record exists; it does not mean 
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
 - [ ] Verify full campus perimeter, gates, roads, footpaths, building footprints and public entrances.
 - [ ] Survey departments, offices, labs, lecture venues, annexes and facilities with coordinate, method, accuracy, date, surveyor and reviewer.
+- [ ] Verify the building/entrance for College of Medicine and CE-sPESS; current UAO entries establish academic units/programmes, not physical building coordinates.
 - [ ] Resolve duplicated/unclear master-plan entries, including repeated Short Lecture Theatre and Guest House labels and unreadable entry 43 against original plan/signage.
 
 ## Group 2 — Search and discovery
 
 - [x] Search names, acronyms, aliases, partial words and misspellings.
-- [x] Add School, Department, Residential and Place filters.
+- [x] Add School, Department, Programme, Centre, Residential and Place filters.
 - [x] Save places in the current browser.
 - [ ] Add reviewed user-submitted corrections.
 - [ ] Validate against current school, department and campus-facility directories.

@@ -312,5 +312,50 @@ export const researchPlaces = [
     coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
     coordinateSource:"Google Maps Stan Villa listing · Plus Code 9XGX+QFV (cell centre)",
     coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XGX%2BQFV%2C+Eziobodo+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("parliament-lodge","Parliament Lodge","Hostel",[],"Eziobodo"),
+    description:"Google Maps lists Parliament Lodge at Plus Code 92G2+239 in Eziobodo. The short code is recovered relative to FUTO and plotted at its exact cell centre; the lodge entrance has not been field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[7.000234375,5.3750375],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Parliament Lodge listing · Plus Code 92G2+239 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92G2%2B239%2C+Eziobodo+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("twin-empire-lodge","Twin Empire Lodge","Hostel",[],"Eziobodo"),
+    description:"Google Maps lists Twin Empire Lodge at Plus Code 92G2+3XR in Eziobodo. The short code is recovered relative to FUTO and plotted at its exact cell centre; the specific compound entrance is not field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[7.002390625,5.3752375],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Twin Empire Lodge listing · Plus Code 92G2+3XR (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92G2%2B3XR%2C+Eziobodo+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("eden-lodge","Eden Lodge","Hostel",[],"Umuchima"),
+    description:"Google Maps lists Eden Lodge at Plus Code 92Q2+MG4, near the SUG Resources Centre on Umuchima FUTO Road. The short code is recovered relative to FUTO and plotted at its exact cell centre; the lodge entrance is not field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[7.001328125,5.3891375],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Eden Lodge listing · Plus Code 92Q2+MG4 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92Q2%2BMG4%2C+Umuchima+FUTO+Road+Ihiagwa+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("brook-lodge","The Brook Lodge","Hostel",["Brook Lodge"],"Umuchima"),
+    description:"Google Maps lists The Brook Lodge at Plus Code 9XRX+36F in the Lafarge area of Umuchima, Ihiagwa. The listing describes it as opposite Mac Joe Lodge; the short code is recovered relative to FUTO and plotted at its exact cell centre, not a surveyed entrance.",
+    status:"google-maps-mapped",
+    coordinates:[6.998046875,5.3901875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps The Brook Lodge listing · Plus Code 9XRX+36F (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XRX%2B36F%2C+Lafarge+Area+Umuchima+Ihiagwa+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("ambassadors-villa","Ambassador's Villa","Hostel",["Ambassadors Villa"],"Eziobodo"),
+    description:"Google Maps lists Ambassador's Villa at Plus Code 9XGW+4W7 in Eziobodo. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound entrance is not field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[6.997296875,5.3752875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Ambassador's Villa listing · Plus Code 9XGW+4W7 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XGW%2B4W7%2C+Eziobodo+460115+Imo+Nigeria"
   })
 ];

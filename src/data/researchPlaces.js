@@ -111,7 +111,17 @@ export const researchPlaces = [
   plan(89,"plan-bukateria","Bukateria","Food",["Cafeteria"]),
   plan(90,"plan-nasu-building","NASU Building","Facility",["Elvis Buka NASU Building"]),
  ({
+ ({
     ...articleHostel("hostel-a","Hostel A","Hostel",[],null),
+    description:"Google Maps lists FUTO Hostel A at Plus Code 92P2+54J. The short code is recovered relative to FUTO and plotted at the exact Plus Code cell centre; a separate borehole-water sampling coordinate in a 2024 study refers to a sampling point, not necessarily the hostel building entrance.",
+    status:"google-maps-mapped",
+    coordinates:[7.000265625,5.3854625],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Hostel A listing · Plus Code 92P2+54J (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92P2%2B54J%2C+FUTO+Owerri+Imo",
+    researchSource:"Google Maps Hostel A listing; Nwachukwu et al. (2023), Plate 2.2 FUTO campus map; Osuji et al. (2024), hostel borehole study",
+    researchSourceUrl:"https://saudijournals.com/media/articles/SJCE_79_227-240.pdf#page=3"
+  }),
     description:"Google Maps lists FUTO Hostel A at Plus Code 92P2+54J. The short code is recovered relative to FUTO and plotted at its cell centre. A 2024 borehole-water study reports a separate Hostel A sampling coordinate roughly 200 m away, so this Google pin is a mapped facility reference, not the borehole point or a surveyed entrance.",
     status:"google-maps-mapped",
     coordinates:[7.00025078125,5.385379375],
@@ -122,7 +132,17 @@ export const researchPlaces = [
     researchSourceUrl:"https://saudijournals.com/media/articles/SJCE_79_227-240.pdf#page=3"
   }),
  ({
+ ({
     ...articleHostel("nddc-hostel","NDDC Hostel","Hostel",["NDDC"],null),
+    description:"A public Cybo hostel directory lists NDDC Hostel at Plus Code 92P5+M4W, and Nwachukwu et al. (2023), Plate 2.2, shows NDDC HOSTEL on its Google Maps view of FUTO. The short code is recovered relative to FUTO and plotted at its exact cell centre; the hall boundary and entrance remain unverified.",
+    status:"third-party-mapped",
+    coordinates:[7.007828125,5.3867375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Cybo Owerri hostel directory · Plus Code 92P5+M4W; cross-reference: Nwachukwu et al. (2023), Plate 2.2",
+    coordinateSourceUrl:"https://bedrijvengids.cybo.com/NG/owerri/hostels?p=3",
+    researchSource:"Nwachukwu et al. (2023), Plate 2.2 FUTO Google Maps view",
+    researchSourceUrl:"https://saudijournals.com/media/articles/SJCE_79_227-240.pdf#page=3"
+  }),
     description:"A public Cybo hostel directory lists NDDC Hostel at Plus Code 92P5+M4W, and Nwachukwu et al. (2023), Plate 2.2, shows NDDC HOSTEL on its Google Maps view of FUTO. The short code is recovered relative to FUTO and plotted at its cell centre; the exact hall boundary and entrance still need field verification.",
     status:"third-party-mapped",
     coordinates:[7.00775390625,5.386630625],
@@ -134,17 +154,76 @@ export const researchPlaces = [
   }),
  articleHostel("stan-lodge","Stan Lodge","Hostel",[],null),
  articleHostel("heros-lodge","Hero's Lodge","Hostel",["Heros Lodge"],null),
- articleHostel("mac-joe-hostels","Mac Joe Hostels","Hostel",["Mac Joe Hostel"],"Umuchima"),
- articleHostel("honey-due-hostel","Honey Due Hostel","Hostel",["Honeydew Hostel"],null),
- articleHostel("olyfrank-lodge","Olyfrank Lodge","Hostel",[],null),
- articleHostel("amic-lodge","Amic Lodge","Hostel",[],"Umuchima"),
+ ({
+    ...articleHostel("mac-joe-hostels","Mac Joe Hostels","Hostel",["Mac Joe Hostel"],"Umuchima"),
+    description:"Google Maps lists Mac Joe Hostels at Plus Code 9XRX+548 in the FUTO/Umuchima area. The short code is recovered relative to the nearby FUTO mapped grid and plotted at its exact cell centre, not a surveyed entrance.",
+    status:"google-maps-mapped",
+    coordinates:[6.999765625,5.39003],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Mac Joe Hostels listing · Plus Code 9XRX+548 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XRX%2B548%2C+Ihiagwa+Imo+Nigeria"
+  }),
+ ({
+    ...articleHostel("honey-due-hostel","Honey Due Hostel","Hostel",["Honeydew Hostel"],null),
+    description:"Google Maps lists Honey Due Hostel at Plus Code 92R2+3MF in Ihiagwa. The short code is recovered relative to FUTO and plotted at its exact cell centre; the precise hostel entrance is not field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[7.001671875,5.3901875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Honey Due Hostel listing · Plus Code 92R2+3MF (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R2%2B3MF%2C+Ihiagwa+Imo+Nigeria"
+  }),
+ ({
+    ...articleHostel("olyfrank-lodge","Olyfrank Lodge","Hostel",[],"Umuchima"),
+    description:"A public WorldOrgs Ihiagwa lodge directory lists Olyfrank Lodge at Plus Code 92Q2+PQ8 and describes it as a lodge in Umuchima near FUTO. The short code is recovered relative to FUTO and plotted at its exact cell centre, not a surveyed entrance.",
+    status:"third-party-mapped",
+    coordinates:[7.001953125,5.3892875],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Ihiagwa lodge directory · Plus Code 92Q2+PQ8",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/ihiagwa/lodge/olyfranklodge"
+  }),
+ ({
+    ...articleHostel("amic-lodge","Amic Lodge","Hostel",[],"Umuchima"),
+    description:"Google Maps lists Amic Lodge on Umuchima Road at Plus Code 92R2+RC3. The short code is recovered relative to FUTO and plotted at its exact cell centre; the building entrance is not field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[7.001046875,5.3920125],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Amic Lodge listing · Plus Code 92R2+RC3 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R2%2BRC3%2C+Umuchima+Road+Ihiagwa+Imo"
+  }),
  articleHostel("mavick-lodge","Mavick Lodge","Hostel",["Mavick Lodge Umuchima"],"Umuchima"),
  articleHostel("arushi-estate","Arushi Estate","Residential",[],null),
- articleHostel("emirate-suite","Emirate Suite","Hostel",[],null),
+ ({
+    ...articleHostel("emirate-suite","Emirate Suite","Hostel",[],null),
+    description:"Google Maps lists Emirate Suite at Plus Code 92R5+PH9 in Ihiagwa. The short code is recovered relative to FUTO and plotted at its exact cell centre, not a surveyed entrance.",
+    status:"google-maps-mapped",
+    coordinates:[7.008984375,5.3917875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Emirate Suite listing · Plus Code 92R5+PH9 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R5%2BPH9%2C+Ihiagwa+Imo+Nigeria"
+  }),
  communityLead({id:"research-eagles-lodge",name:"Eagles Lodge",kind:"Hostel",community:"Eziobodo",publicAddress:"Off Holiness Lodge, Eziobodo (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
  communityLead({id:"research-holiness-lodge",name:"Holiness Lodge",kind:"Hostel",community:"Eziobodo",publicAddress:"Eziobodo (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
  communityLead({id:"research-onyia-towers",name:"Onyia Towers",kind:"Landmark",community:"Umuchima",publicAddress:"Umuchima (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
  communityLead({id:"research-amausa-lodge-area",name:"Amausa Student Accommodation Area",kind:"Accommodation area",community:"Amausa",researchSource:"Heartland Homes public FUTO accommodation overview",researchSourceUrl:"https://www.heartlandhomes.com.ng/"}),
  communityLead({id:"research-backgate-lodge-area",name:"FUTO Back Gate Student Accommodation Area",kind:"Accommodation area",community:"FUTO Back Gate",researchSource:"Heartland Homes public FUTO accommodation overview",researchSourceUrl:"https://www.heartlandhomes.com.ng/"})
 
+ articleHostel("hostel-e","Hostel E","Hostel",["FUTO Hostel E"],null),
+ ({
+   ...articleHostel("golden-empire-lodge","Golden Empire Lodge","Hostel",[],"Umuchima"),
+   description:"Google Maps lists Golden Empire Lodge at Plus Code 92R2+JVH, at Mavick Junction on Umuchima Road near FUTO. The short code is recovered relative to FUTO and plotted at its exact cell centre, not a surveyed entrance.",
+   status:"google-maps-mapped",
+   coordinates:[7.002234375,5.3915625],
+   coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+   coordinateSource:"Google Maps Golden Empire Lodge listing · Plus Code 92R2+JVH (recovered relative to FUTO; cell centre)",
+   coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R2%2BJVH%2C+Mavick+Junction+Umuchima+Road+FUTO"
+ }),
+ ({
+   ...articleHostel("foj-lodge","F.O.J Lodge","Hostel",["FOJ Lodge"],"Umuchima"),
+   description:"Google Maps lists F.O.J Lodge at Plus Code 92R2+WM8 on Onyia Street, beside Mavick Lodge in the Ihiagwa/Umuchima area. The short code is recovered relative to FUTO and plotted at its exact cell centre, not a surveyed entrance.",
+   status:"google-maps-mapped",
+   coordinates:[7.001703125,5.3922875],
+   coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+   coordinateSource:"Google Maps F.O.J Lodge listing · Plus Code 92R2+WM8 (recovered relative to FUTO; cell centre)",
+   coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R2%2BWM8%2C+Onyia+Street+Ihiagwa+Imo"
+ }),
 ];

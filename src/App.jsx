@@ -47,6 +47,7 @@ export default function App() {
   const [navigation,setNavigation]=useState(null);
   const navigationWatchRef=useRef(null);
   const [liveLocationActive,setLiveLocationActive]=useState(false);
+  const [liveLocationFollowing,setLiveLocationFollowing]=useState(false);
   const liveLocationWatchRef=useRef(null);
 
   useEffect(()=>{
@@ -127,15 +128,30 @@ export default function App() {
   const toggleSaved=place=>setSavedPlaceIds(current=>{const next=new Set(current);if(next.has(place.id))next.delete(place.id);else next.add(place.id);return next;});
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
-  const stopLiveLocation=()=>{if(liveLocationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(liveLocationWatchRef.current);liveLocationWatchRef.current=null;setLiveLocationActive(false);};
+  const stopLiveLocation=()=>{
+    if(liveLocationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(liveLocationWatchRef.current);
+    liveLocationWatchRef.current=null;
+    setLiveLocationActive(false);
+    setLiveLocationFollowing(false);
+  };
   const toggleLiveLocation=()=>{
     const routeTracking=navigation?.status==="active"||navigation?.status==="acquiring";
     if(routeTracking){stopNavigation();setNotice("Route GPS following stopped. Your last position remains on the map.");return;}
-    if(liveLocationActive){stopLiveLocation();setNotice("Live location paused. Your last GPS position remains on the map.");return;}
-    if(!navigator.geolocation?.watchPosition){setLocationState("error");setNotice("This browser does not support continuous live GPS updates.");return;}
+    if(liveLocationActive){
+      if(liveLocationFollowing){
+        setLiveLocationFollowing(false);
+        setNotice("Map follow paused. Your GPS marker will keep moving live.");
+      }else{
+        setLiveLocationFollowing(true);
+        setNotice("Map is now following your live position.");
+      }
+      return;
+    }
+    if(!navigator.geolocation?.watchPosition){setLocationState("error");setNotice("This browser does not support continuous GPS updates.");return;}
     setLiveLocationActive(true);
+    setLiveLocationFollowing(true);
     setLocationState("loading");
-    setNotice("Starting live location. Allow precise location access and keep this page open while moving.");
+    setNotice("Starting GPS. Allow precise location access and keep this page open while moving.");
     try{
       liveLocationWatchRef.current=navigator.geolocation.watchPosition(position=>{
         const latitude=position.coords.latitude;
@@ -147,13 +163,13 @@ export default function App() {
           setNotice("");
         }else{
           setLocationState("outside");
-          setNotice("Live GPS is updating, but your position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
+          setNotice("GPS is updating, but your position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
         }
       },error=>{
         if(error.code===1){
           stopLiveLocation();
           setLocationState("error");
-          setNotice("Location permission was denied. Allow precise location access to use Live Location.");
+          setNotice("Location permission was denied. Allow precise location access to use GPS tracking.");
         }else{
           setNotice("GPS signal is temporarily unavailable. Keep location enabled and wait for another reading.");
         }
@@ -161,7 +177,7 @@ export default function App() {
     }catch(error){
       stopLiveLocation();
       setLocationState("error");
-      setNotice("Live Location could not start in this browser. Check location permission and try again.");
+      setNotice("GPS tracking could not start in this browser. Check location permission and try again.");
     }
   };
   const startNavigation=()=>{
@@ -344,7 +360,7 @@ export default function App() {
     }
   };
 
-  const followingCurrentLocation=liveLocationActive||navigation?.status==="active"||navigation?.status==="acquiring";
+  const followingCurrentLocation=liveLocationFollowing||navigation?.status==="active"||navigation?.status==="acquiring";
 
   return (
     <main className="app-shell" data-theme={theme}>
@@ -357,7 +373,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} followUserLocation={followingCurrentLocation} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive} followUserLocation={followingCurrentLocation} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
@@ -422,7 +438,7 @@ export default function App() {
       </aside>
       {mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>FUTO, Umuchima, Eziobodo and Ihiagwa stay visible normally. Turn on Live Location to follow your movement.</small></div>
-      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Stop live location":"Start live location"} title={followingCurrentLocation?"Stop live location":"Start live location"}><LocateFixed size={19}/></button>{followingCurrentLocation&&<div className="live-location-pill"><i/> LIVE LOCATION</div>}<button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-view-switch"><button className="view-active"><Layers3 size={15}/> Map</button><button disabled title="Satellite imagery requires a separately licensed source"><Images size={15}/> Satellite</button></div></div>
+      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Stop live location":"Start live location"} title={followingCurrentLocation?"Stop live location":"Start live location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-view-switch"><button className="view-active"><Layers3 size={15}/> Map</button><button disabled title="Satellite imagery requires a separately licensed source"><Images size={15}/> Satellite</button></div></div>
       <div className="map-bottom-note"><span><ShieldCheck size={14}/> Buildings, roads & POIs labelled</span><span>FUTO features awaiting survey</span></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
       {settingsOpen&&<div className="settings-backdrop" onClick={()=>setSettingsOpen(false)}>

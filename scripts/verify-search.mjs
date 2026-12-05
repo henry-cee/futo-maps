@@ -63,5 +63,13 @@ assert.ok(searchCampusPlaces("Micro Finance Bank").some(p=>p.id==="microfinance-
 assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petroleum-engineering"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Bus Park").some(p=>p.id==="futo-bus-park"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Secondary School").some(p=>p.id==="futo-secondary-school"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("St Thomas Aquinas Catholic Chaplaincy").some(p=>p.id==="catholic-church"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Anglican Chapel of Light").some(p=>p.id==="anglican-church-outpost"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hostel C Dorm").some(p=>p.id==="hostel-c-dorm"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SAAT New Lecture Hall").some(p=>p.id==="saat-new-lecture-hall"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("STACC Chapel of Adoration").some(p=>p.id==="stacc-chapel-of-adoration"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("STACC Hall of Glory").some(p=>p.id==="stacc-hall-of-glory"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("STACC Multipurpose Centre").some(p=>p.id==="stacc-multipurpose-centre"&&Array.isArray(p.coordinates)));
+
 
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

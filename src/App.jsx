@@ -128,15 +128,38 @@ export default function App() {
   const startNavigation=()=>{
     if(!routeResult?.geometry?.coordinates?.length){setNavigation({status:"error",message:"Find a route before starting GPS progress."});return;}
     if(!navigator.geolocation?.watchPosition){setNavigation({status:"error",message:"This browser does not support continuous GPS updates."});return;}
-    stopNavigation();setNavigation({status:"acquiring",message:"Waiting for a GPS fix. Keep location permission enabled."});
+    stopNavigation();
+    setNavigation({status:"acquiring",message:"Getting a fresh, high-accuracy GPS reading. Keep location enabled."});
     navigationWatchRef.current=navigator.geolocation.watchPosition(position=>{
       const current=[position.coords.longitude,position.coords.latitude];
       const progress=calculateRouteProgress(routeResult.geometry.coordinates,current);
       const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
+      const speedMetersPerSecond=Number.isFinite(position.coords.speed)?Math.max(0,position.coords.speed):null;
       const offRoute=progress.distanceFromRouteMeters>Math.max(70,accuracy*2);
       setGps({latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy});
-      setNavigation({status:"active",...progress,accuracy,offRoute,message:offRoute?"You appear to be away from the suggested route. Check your position and local access. No automatic rerouting is active.":"GPS progress is estimated against the mapped route."});
-    },error=>{if(navigationWatchRef.current!==null)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation({status:"error",message:error.code===1?"GPS permission was denied. Allow location access to follow the route.":"GPS update failed. Check reception and try again."});},{enableHighAccuracy:true,timeout:20000,maximumAge:3000});
+      setNavigation({
+        status:"active",
+        ...progress,
+        accuracy,
+        speedMetersPerSecond,
+        updatedAt:position.timestamp||Date.now(),
+        offRoute,
+        message:offRoute
+          ?"Live GPS is updating, but you appear to be away from the suggested route. Check your position and local access. No automatic rerouting is active."
+          :"Live GPS tracking is active. The map follows your current position and route progress updates with each fresh GPS reading."
+      });
+    },error=>{
+      if(error.code===1){
+        if(navigationWatchRef.current!==null)navigator.geolocation.clearWatch(navigationWatchRef.current);
+        navigationWatchRef.current=null;
+        setNavigation({status:"error",message:"GPS permission was denied. Allow precise location access to follow the route."});
+      }else{
+        // Keep the watch alive for a later fix; temporary timeouts should not end navigation.
+        setNavigation(current=>current
+          ?{...current,message:"Waiting for the next fresh GPS reading. Keep location enabled and try an open outdoor area."}
+          :{status:"acquiring",message:"Waiting for a fresh GPS reading. Keep location enabled and try an open outdoor area."});
+      }
+    },{enableHighAccuracy:true,timeout:30000,maximumAge:0});
   };
   useEffect(()=>()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);},[]);
   const onMapStatus=useCallback((value)=>setMapStatus(value),[]);
@@ -285,7 +308,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} followUserLocation={navigation?.status==="active"} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
@@ -333,7 +356,7 @@ export default function App() {
             {routeMessage&&<p className="route-status-message" role="status">{routeMessage}</p>}
             {routeResult&&<div className="route-result-card" aria-live="polite">
               <div className="route-result-summary"><div><strong>{routeResult.distanceMeters>=1000?(routeResult.distanceMeters/1000).toFixed(2)+" km":Math.round(routeResult.distanceMeters)+" m"}</strong><small>Route distance</small></div><div><strong>{Math.max(1,Math.round(routeResult.durationSeconds/60))} min</strong><small>Estimated {mode==="walk"?"walking":"road"} time</small></div></div>
-              <div className="route-result-head"><strong>{routeResult.fromLabel} → {routeResult.toLabel}</strong><button onClick={()=>{stopNavigation();setRouteResult(null);}}>Clear route</button></div><div className="route-follow-actions"><button className="save-place-button" onClick={navigation?.status==="active"?stopNavigation:startNavigation}>{navigation?.status==="active"?"Stop GPS progress":"Follow route with GPS"}</button></div>{navigation&&<div className="route-progress-card" aria-live="polite"><strong>{navigation.status==="active"?Math.round(navigation.progressPercent)+"% route progress":navigation.status==="acquiring"?"Acquiring GPS…":"GPS progress unavailable"}</strong>{navigation.status==="active"&&<><div className="route-progress-track"><span style={{width:navigation.progressPercent+"%"}}/></div><div className="route-progress-metrics"><span>{navigation.remainingMeters>=1000?(navigation.remainingMeters/1000).toFixed(2)+" km":Math.round(navigation.remainingMeters)+" m"} remaining</span><span>{Math.round(navigation.distanceFromRouteMeters)} m from route</span></div><small>GPS accuracy ±{Math.round(navigation.accuracy)} m</small></>}<p>{navigation.message}</p></div>}
+              <div className="route-result-head"><strong>{routeResult.fromLabel} → {routeResult.toLabel}</strong><button onClick={()=>{stopNavigation();setRouteResult(null);}}>Clear route</button></div><div className="route-follow-actions"><button className="primary-button route-button route-follow-button" aria-pressed={navigation?.status==="active"} onClick={navigation?.status==="active"||navigation?.status==="acquiring"?stopNavigation:startNavigation}>{navigation?.status==="active"?<LocateFixed size={17}/>:navigation?.status==="acquiring"?<RefreshCw size={17} className="refresh-spinning"/>:<Navigation size={17}/>} {navigation?.status==="active"?"Stop GPS progress":navigation?.status==="acquiring"?"Waiting for GPS…":"Follow route with GPS"}</button></div>{navigation&&<div className="route-progress-card" aria-live="polite"><div className="route-progress-heading"><strong>{navigation.status==="active"?Math.round(navigation.progressPercent)+"% route progress":navigation.status==="acquiring"?"Acquiring GPS…":"GPS progress unavailable"}</strong>{navigation.status==="active"&&<span className="gps-live-indicator"><i/> LIVE GPS</span>}</div>{navigation.status==="active"&&<><div className="route-progress-track"><span style={{width:navigation.progressPercent+"%"}}/></div><div className="route-progress-metrics"><span>{navigation.remainingMeters>=1000?(navigation.remainingMeters/1000).toFixed(2)+" km":Math.round(navigation.remainingMeters)+" m"} remaining</span><span>{Math.round(navigation.distanceFromRouteMeters)} m from route</span></div><small>GPS accuracy ±{Math.round(navigation.accuracy)} m · Updated {new Date(navigation.updatedAt||Date.now()).toLocaleTimeString()}</small>{navigation.speedMetersPerSecond!==null&&navigation.speedMetersPerSecond!==undefined&&<small>Estimated current speed: {(navigation.speedMetersPerSecond*3.6).toFixed(1)} km/h</small>}</>}<p>{navigation.message}</p></div>}
               {routeResult.approximateDestination&&<p className="route-approx-note">This is an approximate community reference, not a specific hostel or lodge entrance. Pick the exact lodge location on the map for a precise route.</p>}
               {routeResult.steps.length>0&&<ol className="route-step-list">{routeResult.steps.slice(0,10).map((step,index)=><li key={index}><span>{step.instruction}</span><small>{step.distanceMeters>=1000?(step.distanceMeters/1000).toFixed(1)+" km":Math.round(step.distanceMeters)+" m"}</small></li>)}</ol>}
               <p className="route-approx-note">Route source: {routeResult.source}. Check local access and road signs; mapped paths can be incomplete.</p>

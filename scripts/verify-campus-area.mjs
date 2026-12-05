@@ -26,8 +26,10 @@ for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);asse
 assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));
 assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&p.coordinates===null));
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
-assert.equal(campusSummary.schoolCount,10);
-assert.equal(campusSummary.departmentCount,58);
+assert.equal(campusSummary.schoolCount,11);
+assert.equal(campusSummary.departmentCount,59);
+assert.equal(campusSummary.centreCount,1);
+assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.residentialFacilityCount,4);
 assert.equal(searchCampusPlaces("umuchima").length,0);

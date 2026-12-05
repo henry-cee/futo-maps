@@ -48,7 +48,7 @@ const schools = groups.map((group) => ({
   id:"school-" + group.code.toLowerCase(),
   name:group.name,
   shortName:group.code,
-  kind:"School",
+  kind:group.code === "COM" ? "College" : "School",
   aliases:[group.code].concat(group.aliases || []),
   description:"Academic school listed by FUTO. Its programme name is sourced from university information; its building and entrance are not field-verified.",
   status:"catalogue-only",
@@ -61,7 +61,7 @@ const schools = groups.map((group) => ({
 const departments = groups.flatMap((group) => group.departments.map((name) => ({
   id:"dept-" + slug(name),
   name,
-  kind:"Department",
+  kind:group.code === "COM" ? "Programme" : "Department",
   school:group.code,
   aliases:departmentAliases[name] || [],
   description:name === "Surveying and Geoinformatics"

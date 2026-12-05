@@ -289,7 +289,7 @@ function applyFutoCartography(map,theme){
 
 }
 
-export default function MapCanvas({onReady,userLocation,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
+export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme);
  useEffect(()=>{themeRef.current=theme;},[theme]);
  useEffect(()=>{
@@ -403,20 +403,20 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
   if(!map)return;
   if(!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude])){gpsMarker.current?.remove();gpsMarker.current=null;return;}
   const coordinates=[userLocation.longitude,userLocation.latitude];
+  const showLiveGps=liveLocationActive||followUserLocation;
   if(!gpsMarker.current){
    const el=document.createElement("div");
-   el.className=followUserLocation?"gps-marker gps-marker-live":"gps-marker";
-   el.setAttribute("aria-label",followUserLocation?"Live GPS position":"Your current location");
+   el.className=showLiveGps?"gps-marker gps-marker-live":"gps-marker";
+   el.setAttribute("aria-label",showLiveGps?"Live GPS position":"Your current location");
    gpsMarker.current=new Marker({element:el}).setLngLat(coordinates).addTo(map);
    if(followUserLocation)map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),17),duration:450,essential:true});
-   else map.flyTo({center:coordinates,zoom:17,duration:800});
   }else{
    gpsMarker.current.setLngLat(coordinates);
-   gpsMarker.current.getElement().className=followUserLocation?"gps-marker gps-marker-live":"gps-marker";
-   gpsMarker.current.getElement().setAttribute("aria-label",followUserLocation?"Live GPS position":"Your current location");
+   gpsMarker.current.getElement().className=showLiveGps?"gps-marker gps-marker-live":"gps-marker";
+   gpsMarker.current.getElement().setAttribute("aria-label",showLiveGps?"Live GPS position":"Your current location");
    if(followUserLocation)map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.5),duration:450,essential:true});
   }
- },[userLocation,followUserLocation]);
+ },[userLocation,liveLocationActive,followUserLocation]);
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;

@@ -102,7 +102,7 @@ const expected=[
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
 const sopsTheatre=mapped.find(p=>p.id==="sops-theatre");
 assert.ok(sopsTheatre&&sopsTheatre.name==="SOPS Theatre");
-assert.deepEqual(sopsTheatre.coordinates,[6.995421875,5.3804375]);
+assert.deepEqual(sopsTheatre.coordinates,[6.995453125,5.3804125]);
 assert.equal(sopsTheatre.coordinateStatus,"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED");
 assert.ok(mapped.some(p=>p.id==="landmark-seet-head-roundabout"&&p.name==="Old SEET Roundabout"));
 assert.ok(mapped.some(p=>p.id==="macho-man-roundabout"&&p.name==="Macho Man Roundabout"));

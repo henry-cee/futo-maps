@@ -269,6 +269,19 @@ const mappedCampusPlaces = [
   googleMapReference("stacc-hall-of-glory","STACC Hall of Glory","Hall","9XQW+3W8",[6.997328125,5.387662499999999],["STACC Hall of Glory FUTO"]),
   googleMapReference("stacc-multipurpose-centre","STACC Multipurpose Centre","Event venue","9XPW+WPP",[6.996828125,5.3873375],["St Thomas Aquinas Multipurpose Centre","STACC Centre"]),
 
+  // Additional Google Maps campus listings verified in the second research pass.
+  googleMapReference("maritime-building","Maritime Building","Building","9XPR+838",[6.990203125,5.3857875],["Maritime Science and Technology Building"]),
+  googleMapReference("dept-physics","Physics","Department","9XJW+C56",[6.995390625,5.3810375],["Physics Department","Department of Physics"],{school:"SOPS"}),
+  googleMapReference("sosc-building","SOSC Building","Academic building","9XJW+V7G",[6.995703125,5.3821875],["SOSC","School of Sciences Complex"]),
+  googleMapReference("centre-continuing-education","Centre for Continuing Education (CCE)","Centre","9XMX+P8F",[6.998296875,5.3843125],["CCE","FUTO CCE","Centre for Continuing Education"]),
+  googleMapReference("registry","Registry, Federal University of Technology, Owerri","Office","9XHX+G2V",[6.997546875,5.3788625],["FUTO Registry","Registry FUTO"]),
+  googleMapReference("school-registry","School Registry","Office","9XMW+JG8",[6.996328125,5.3840375],["Registry School Office"],{description:"Google Maps has a separate “School Registry” listing at 9XMW+JG8, close to but not identical with the separate Registry listing and the mapped Old Registry reference. Keep the three names distinct until signage and their exact office functions are checked on site."}),
+  googleMapReference("dept-statistics","Statistics","Department","9XMW+M42",[6.995265625,5.3841375],["Statistics Department","Department of Statistics"],{school:"SOPS"}),
+  googleMapReference("dept-biology","Biology","Department","9XMW+J29",[6.992609375,5.3840375],["Biology Department","Department of Biology"],{school:"SOBS"}),
+  googleMapReference("dept-geology","Geology","Department","9XJW+JM6",[6.996640625,5.3815375],["Geology Department","Department of Geology"],{school:"SOPS"}),
+  googleMapReference("senate-building","Senate Building","Building","9XVP+3FP",[6.986203125,5.3927125],["FUTO Senate Building","Senate"],{description:"Google Maps has a current Senate Building listing at 9XVP+3FP. Its point is spatially consistent with the published grid-map location. A 2023 GPS study table reports a conflicting point very close to the OSM SOES Faculty feature, so the Google listing is used as the primary Senate pin pending field survey; the older sample is not treated as a second Senate building."}),
+  googleMapReference("old-seet-head","Old SEET Head Building","Academic building","9XMW+PGG",[6.996328125,5.3843125],["Old SEET Head","Old Seat Head","Old SEET Head Building"],{description:"Google Maps lists Old SEET Head at 9XMW+PGG. A 2023 GPS study sample reports a nearby but different coordinate; this Google listing is used as the primary map reference pending an on-site check of the building identity and entrance."}),
+
 
   // Additional Google Maps and directory references verified in the second research pass.
   googleMapReference("all-saints-chapel","All Saints Chapel","Place of worship","9XPX+676",[6.998140625,5.3855375],["All Saints' Chapel","StASC FUTO"]),

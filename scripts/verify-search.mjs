@@ -45,6 +45,10 @@ assert.ok(searchCampusPlaces("near Eziobodo student lodge").some(p=>p.community=
 assert.ok(searchCampusPlaces("Ihiagwa village").some(p=>p.id==="community-ihiagwa"));
 assert.ok(searchCampusPlaces("Female Hostel C").some(p=>p.id==="female-hostel-c"));
 assert.ok(searchCampusPlaces("Old SEET Head").some(p=>p.id==="old-seet-head"));
+assert.ok(searchCampusPlaces("Old SEET Roundabout").some(p=>p.id==="landmark-seet-head-roundabout"));
+assert.ok(searchCampusPlaces("SEET Head Round About").some(p=>p.id==="landmark-seet-head-roundabout"));
+assert.ok(searchCampusPlaces("Macho Man Roundabout").some(p=>p.id==="macho-man-roundabout"));
+assert.ok(searchCampusPlaces("Macho Man roundabout after the bridge").some(p=>p.id==="macho-man-roundabout"));
 assert.ok(searchCampusPlaces("Convocation Ground").some(p=>p.id==="convocation-ground"));
 assert.ok(searchCampusPlaces("Market Square behind Catholic Church").some(p=>p.id==="market-square-catholic-church"));
 assert.ok(searchCampusPlaces("commercial building behind old registry").some(p=>p.id==="commercial-building-behind-old-registry"));

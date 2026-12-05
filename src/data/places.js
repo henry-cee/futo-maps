@@ -277,7 +277,7 @@ const mappedCampusPlaces = [
   googleMapReference("registry","Registry, Federal University of Technology, Owerri","Office","9XHX+G2V",[6.997546875,5.3788625],["FUTO Registry","Registry FUTO"]),
   googleMapReference("school-registry","School Registry","Office","9XMW+JG8",[6.996328125,5.3840375],["Registry School Office"],{description:"Google Maps has a separate “School Registry” listing at 9XMW+JG8, close to but not identical with the separate Registry listing and the mapped Old Registry reference. Keep the three names distinct until signage and their exact office functions are checked on site."}),
   googleMapReference("dept-statistics","Statistics","Department","9XMW+M42",[6.995265625,5.3841375],["Statistics Department","Department of Statistics"],{school:"SOPS"}),
-  googleMapReference("dept-biology","Biology","Department","9XMW+J29",[6.992609375,5.3840375],["Biology Department","Department of Biology"],{school:"SOBS"}),
+  googleMapReference("dept-biology","Biology","Department","9XMW+J29",[6.992609375,5.3840375],["Biology Department","Department of Biology","Biological Science"],{school:"SOBS"}),
   googleMapReference("dept-geology","Geology","Department","9XJW+JM6",[6.996640625,5.3815375],["Geology Department","Department of Geology"],{school:"SOPS"}),
 
   googleMapReference("fwt-auditorium","FWT Auditorium","Auditorium","9XJV+CPV",[6.994296875,5.3811125],["FWT Theatre","FWT Auditorium FUTO"]),

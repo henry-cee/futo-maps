@@ -6,7 +6,7 @@ import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapCanvasSource=await readFile(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
 assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must be included in always-visible campus map labels");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,139,"Expected 136 campus and community references plus three regional community anchors, including the latest hostel and lodge listings");
+assert.equal(mapped.length,144,"Expected 141 campus and community references plus three regional community anchors, including the latest Eziobodo and Umuchima lodge listings");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -16,7 +16,7 @@ const counts={
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
 counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED").length;
-assert.deepEqual(counts,{osm:15,google:91,thirdParty:8,research:23,field:0,userObserved:2});
+assert.deepEqual(counts,{osm:15,google:96,thirdParty:8,research:23,field:0,userObserved:2});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const expected=[
@@ -162,6 +162,12 @@ assert.ok(searchCampusPlaces("Ikechi Ehirim Lodge").some(p=>p.id==="research-ike
 assert.ok(searchCampusPlaces("Deprist Hostel").some(p=>p.id==="research-deprist-hostel"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("St. Judes Hostel").some(p=>p.id==="research-st-judes-hostel"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Stan Villa").some(p=>p.id==="research-stan-villa"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Parliament Lodge").some(p=>p.id==="research-parliament-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Twin Empire Lodge").some(p=>p.id==="research-twin-empire-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Eden Lodge").some(p=>p.id==="research-eden-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("The Brook Lodge").some(p=>p.id==="research-brook-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Ambassador's Villa").some(p=>p.id==="research-ambassadors-villa"&&Array.isArray(p.coordinates)));
+
 assert.ok(searchCampusPlaces("Hostel F").some(p=>p.id==="postgraduate-hostel"&&Array.isArray(p.coordinates)));
 
 
@@ -185,6 +191,12 @@ for (const [id,coords] of [
   ["sug-resources-center",[7.000890625,5.3880375]],
   ["research-hostel-d",[6.999015625,5.3885875]],
   ["research-stan-villa",[6.998671875,5.3769875]],
+  ["research-parliament-lodge",[7.000234375,5.3750375]],
+  ["research-twin-empire-lodge",[7.002390625,5.3752375]],
+  ["research-eden-lodge",[7.001328125,5.3891375]],
+  ["research-brook-lodge",[6.998046875,5.3901875]],
+  ["research-ambassadors-villa",[6.997296875,5.3752875]],
+
 
 
 
@@ -219,14 +231,14 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,139);
+assert.equal(campusSummary.mappedCoordinateCount,144);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
 assert.equal(campusSummary.unpinnedPlaceCount,152);
-assert.equal(campusPlaces.length,291);
+assert.equal(campusPlaces.length,296);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);

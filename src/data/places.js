@@ -306,28 +306,61 @@ function normalise(value){return String(value??"").toLowerCase().normalize("NFKD
 function editDistance(a,b){
  if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;if(Math.abs(a.length-b.length)>2)return 3;
  const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
- for(let i=0;i<=a.length;i++)d[i][0]=i;for(let j=0;j<=b.length;j++)d[0][j]=j;
- for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];
+ for(let i=0;i<=a.length;i++)d[i][0]=i;
+ for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
 }
-function scoreWord(q,w){if(q===w)return 100;if(q.length>=2&&w.startsWith(q))return 88;if(q.length>=4&&w.includes(q))return 78;if(q.length>=4&&w.length>=4){const distance=editDistance(q,w),limit=q.length>=9?2:1;if(distance<=limit)return distance===1?74:64;}return 0;}
+function scoreWord(queryWord,candidateWord){
+ if(queryWord===candidateWord)return 100;
+ if(queryWord.length>=2&&candidateWord.startsWith(queryWord))return 94;
+ if(queryWord.length>=3&&candidateWord.includes(queryWord))return 82;
+ if(queryWord.length>=4&&candidateWord.length>=3&&queryWord.startsWith(candidateWord))return 72;
+ if(queryWord.length>=5&&candidateWord.length>=4){
+  const distance=editDistance(queryWord,candidateWord);
+  const limit=queryWord.length>=8?2:1;
+  if(distance>0&&distance<=limit)return distance===1?76:65;
+ }
+ return 0;
+}
+const SEARCH_FILLER_WORDS=new Set(["the","of","and","in","on","at","to","for","near","around","within","campus","university","futo"]);
 function scoreText(candidate,query){
- if(!candidate)return 0;const text=normalise(candidate);if(!text)return 0;if(text===query)return 180;if((" "+text+" ").includes(" "+query+" "))return 160;
- const q=query.split(" ").filter(Boolean),words=text.split(" ").filter(Boolean);if(!q.length||!words.length)return 0;
- const scores=q.map(token=>words.reduce((best,word)=>Math.max(best,scoreWord(token,word)),0));const coverage=scores.filter(score=>score>0).length/q.length;if(coverage<0.75)return 0;
- return scores.reduce((sum,score)=>sum+score,0)/q.length*(0.72+0.28*coverage);
+ if(!candidate)return 0;
+ const text=normalise(candidate);
+ if(!text)return 0;
+ if(text===query)return 220;
+ if(text.includes(query))return 190;
+ const rawTokens=query.split(" ").filter(Boolean);
+ let tokens=rawTokens.length>1?rawTokens.filter(token=>!SEARCH_FILLER_WORDS.has(token)):rawTokens;
+ if(!tokens.length)tokens=rawTokens;
+ const words=text.split(" ").filter(Boolean);
+ if(!tokens.length||!words.length)return 0;
+ const scores=tokens.map(token=>words.reduce((best,word)=>Math.max(best,scoreWord(token,word)),0));
+ const coverage=scores.filter(score=>score>0).length/tokens.length;
+ if(coverage<(tokens.length>1?0.5:1))return 0;
+ const average=scores.reduce((sum,score)=>sum+score,0)/tokens.length;
+ return average*(0.7+0.3*coverage)+coverage*22+(coverage===1?6:0);
 }
 const ACADEMIC_FILTER_KINDS=new Set(["School","College","Department","Programme","Centre"]);
 function placeMatchesFilter(place,filter){if(filter==="All")return true;if(filter==="Unpinned")return !Array.isArray(place.coordinates);if(filter==="Place")return !ACADEMIC_FILTER_KINDS.has(place.kind);return place.kind===filter;}
 export function searchCampusPlaces(rawQuery,filter="All"){
- const query=normalise(rawQuery);if(!query)return [];
+ const query=normalise(rawQuery);
+ if(!query)return [];
  const ranked=campusPlaces.map(place=>{
-  const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])];
-  const combinedFields=fields.filter(Boolean).join(" ");
-  const scores=[scoreText(combinedFields,query),...fields.map(value=>scoreText(value,query))].filter(score=>score>0);
-  return {...place,score:scores.length?Math.max(...scores):0};
+  const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])].filter(Boolean);
+  const individualScore=Math.max(0,...fields.map((value,index)=>scoreText(value,query)*(index===0?1.12:1)));
+  // Combine fields too: "hostel in Umuchima" matches its lodge name and community field.
+  const combinedScore=scoreText(fields.join(" "),query)*0.94;
+  return {...place,score:Math.max(individualScore,combinedScore)};
  })
- .filter(place=>place.score>=52).sort((a,b)=>b.score-a.score||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
- const filtered=ranked.filter(place=>placeMatchesFilter(place,filter));return (filtered.length?filtered:ranked).slice(0,30);
+ .filter(place=>place.score>=43)
+ .sort((a,b)=>b.score-a.score||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
+ const filtered=ranked.filter(place=>placeMatchesFilter(place,filter));
+ // Preserve cross-category matches when the selected filter has no result.
+ return (filtered.length?filtered:ranked).slice(0,40);
 }
 
 export const featuredDestinations = [

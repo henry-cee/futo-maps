@@ -10,14 +10,14 @@ This is the first runnable application foundation, not yet a survey-accurate nav
 - Zoom, reset and browser GPS location marker.
 - Directory seed for ten FUTO school groupings and their department names.
 - Smart Search across schools, departments, buildings, landmarks, transport locations, facilities, services and aliases.
-- Directions origin choices: current GPS, SEET Head Roundabout, searched FUTO place, or a point tapped on the map.
-- Destination choices: searched FUTO place or a point tapped on the map.
+- Directions origin choices: FUTO Main Entrance by default, current GPS, SEET Head Roundabout, searched FUTO place, or a point tapped on the map.
+- Destination choices: searched FUTO place or a point tapped anywhere in the expanded FUTO/nearby-community view.
 - One-finger map panning; light/dark appearance with original FUTO green styling.
 - High-contrast building footprints and outlines in both themes.
 - Named building labels, POI labels, road labels and water/place labels wherever underlying vector-map data supplies those features.
 - Dedicated labels for FUTO buildings with OpenStreetMap-derived coordinates; these appear as mapped, not field-survey verified.
 - SEET Head Roundabout as the proposed primary orientation landmark.
-- Directions interface with Smart Search and flexible endpoints; walking and campus transport choices are present while reliable routing awaits verified campus paths.
+- Directions with public OpenStreetMap/FOSSGIS foot and car routing profiles, route geometry, distance, estimated time and available turn instructions.
 - PWA manifest, app-shell service worker and GitHub Pages deployment workflow.
 
 ## Run locally
@@ -34,9 +34,9 @@ Create a production build:
 ## Data status
 The directory includes named places transcribed from published FUTO campus map/master-plan references, but there are currently **0 verified campus place coordinates**. All such names remain subject to confirmation against current campus signage and records. The map camera is approximate. The official campus boundary, SEET Head Roundabout pin, building footprints, entrances, roads and walkways still need authoritative verification and field survey. Smart Search supports endpoint selection now, but turn-by-turn routing and travel-time estimates remain unavailable until verified coordinates and a connected campus path network exist. The map is not yet strictly clipped to the legal campus boundary. Map labels and building footprints depend on existing OpenStreetMap/OpenMapTiles coverage; gaps require FUTO survey and verification. Do not use this prototype to claim accurate navigation distances or travel times.
 
-## FUTO-only map coverage
+## FUTO and nearby-community coverage
 
-The interactive basemap is constrained to a documented operational map window around the currently mapped FUTO campus core. The camera is bounded, the area outside the window is masked, and GPS/map-picked route points outside the window are rejected. This display window includes every current source-mapped point and is checked in the deployment workflow. It is **not** a legally surveyed university property boundary; see [docs/CAMPUS_MAP_AREA.md](docs/CAMPUS_MAP_AREA.md) before treating its outline as authoritative.
+The interactive basemap now covers FUTO, Umuchima, Eziobodo and Ihiagwa. Community reference pins are approximate study-area anchors, not individual hostel addresses. Route requests are calculated by the public FOSSGIS routing service using OpenStreetMap paths/roads; the service logs route requests. The regional rectangle is **not** a legal FUTO boundary; see [docs/CAMPUS_MAP_AREA.md](docs/CAMPUS_MAP_AREA.md).
 
 The splash-screen footer credits **made by Gozie**.
 

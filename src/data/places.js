@@ -279,6 +279,9 @@ const mappedCampusPlaces = [
   googleMapReference("dept-statistics","Statistics","Department","9XMW+M42",[6.995265625,5.3841375],["Statistics Department","Department of Statistics"],{school:"SOPS"}),
   googleMapReference("dept-biology","Biology","Department","9XMW+J29",[6.992609375,5.3840375],["Biology Department","Department of Biology"],{school:"SOBS"}),
   googleMapReference("dept-geology","Geology","Department","9XJW+JM6",[6.996640625,5.3815375],["Geology Department","Department of Geology"],{school:"SOPS"}),
+
+  googleMapReference("fwt-auditorium","FWT Auditorium","Auditorium","9XJV+CPV",[6.994296875,5.3811125],["FWT Theatre","FWT Auditorium FUTO"]),
+  googleMapReference("smat-auditorium","SMAT Auditorium","Auditorium","9XJP+HVP",[6.987203125,5.3814625],["SMAT Auditorium II","SLIT Auditorium","SMAT Hall"]),
   googleMapReference("senate-building","Senate Building","Building","9XVP+3FP",[6.986203125,5.3927125],["FUTO Senate Building","Senate"],{description:"Google Maps has a current Senate Building listing at 9XVP+3FP. Its point is spatially consistent with the published grid-map location. A 2023 GPS study table reports a conflicting point very close to the OSM SOES Faculty feature, so the Google listing is used as the primary Senate pin pending field survey; the older sample is not treated as a second Senate building."}),
   googleMapReference("old-seet-head","Old SEET Head Building","Academic building","9XMW+PGG",[6.996328125,5.3843125],["Old SEET Head","Old Seat Head","Old SEET Head Building"],{description:"Google Maps lists Old SEET Head at 9XMW+PGG. A 2023 GPS study sample reports a nearby but different coordinate; this Google listing is used as the primary map reference pending an on-site check of the building identity and entrance."}),
 

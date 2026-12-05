@@ -2,7 +2,7 @@
 
 ## Scope
 
-FUTO MAPS covers campus locations only. Nearby settlements and off-campus accommodation are excluded. Google Maps is linked only where a Plus Code is recorded; Google tiles, imagery, Street View and proprietary labels are not copied.
+FUTO MAPS covers FUTO and nearby communities Umuchima, Eziobodo and Ihiagwa. Accommodation leads are searchable, but exact hostel entrances are not inferred. Google Maps is linked only where a Plus Code is recorded; Google tiles, imagery, Street View and proprietary labels are not copied.
 
 ## Academic catalogue
 
@@ -24,7 +24,7 @@ Published-page differences are preserved:
 
 ## Coordinate references
 
-The active plotted set contains 23 FUTO points; none is field-verified.
+The active plotted set contains 26 references: 23 FUTO campus points and three nearby community-area references. None is field-verified.
 
 ### Google Maps Plus Code cell centres (5)
 
@@ -85,6 +85,10 @@ A December 2024 student project, [Development of a GIS Based Land Information Sy
 FUTO's ACE-FUELS Environmental and Social Management Plan includes a campus schematic (printed page 6) with longitude/latitude graticule ticks, building footprints, major/minor road symbols and the Otamiri River. Its tick labels cover approximately 6°59′30″E–7°00′00″E and 5°23′00″N–5°23′20″N. The map is useful for visual cross-checking the arrangement of central-campus buildings and roads, but its labels are too small for a dependable full transcription and the figure is not a legal property boundary or a survey-grade GIS dataset. It covers the depicted campus core, not necessarily all FUTO land. No new pins were derived from this raster figure.
 
 Source: [ACE-FUELS FUTO Environmental and Social Management Plan, Figure 2 (2019), printed page 6](https://acefuels-futo.org/wp-content/uploads/2024/03/ACE-FUELS-FUTO-ESMP-2019-v2.pdf#page=6).
+
+## Nearby villages and accommodation leads
+
+Approximate area references are included for Umuchima, Eziobodo and Ihiagwa. Accommodation leads such as Hostel A, NDDC Hostel, Stan Lodge, Hero's Lodge, Mac Joe Hostels, Honey Due Hostel, Olyfrank Lodge, Amic Lodge, Mavick Lodge, Arushi Estate, Emirate Suite, Eagles Lodge, Holiness Lodge and Onyia Towers are searchable. They do not have invented individual entrance coordinates.
 
 ## Name-only campus research leads
 

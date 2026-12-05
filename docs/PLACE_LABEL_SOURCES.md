@@ -80,6 +80,12 @@ SOPS Theatre is distinct from Hall of Excellence; the old dataset incorrectly re
 
 A December 2024 student project, [Development of a GIS Based Land Information System: A Case Study of FUTO](https://www.scribd.com/document/889270621/Final-Completion-To-Be-Corrected), reports 20 building points and 26 road/access points for a section of campus covering about 2 km². It lists UTM Zone 32N coordinates and a Tersus GPS/Nuwa Tersus field-survey workflow. The public copy does not give enough datum, control, per-point accuracy or approval information to safely convert and publish its coordinates. None of these points has been loaded into the map. Request original files and metadata through the Surveying and Geoinformatics Department, and independently verify before use.
 
+## FUTO-published georeferenced campus schematic
+
+FUTO's ACE-FUELS Environmental and Social Management Plan includes a campus schematic (printed page 6) with longitude/latitude graticule ticks, building footprints, major/minor road symbols and the Otamiri River. Its tick labels cover approximately 6°59′30″E–7°00′00″E and 5°23′00″N–5°23′20″N. The map is useful for visual cross-checking the arrangement of central-campus buildings and roads, but its labels are too small for a dependable full transcription and the figure is not a legal property boundary or a survey-grade GIS dataset. It covers the depicted campus core, not necessarily all FUTO land. No new pins were derived from this raster figure.
+
+Source: [ACE-FUELS FUTO Environmental and Social Management Plan, Figure 2 (2019), printed page 6](https://acefuels-futo.org/wp-content/uploads/2024/03/ACE-FUELS-FUTO-ESMP-2019-v2.pdf#page=6).
+
 ## Name-only campus research leads
 
 The Updated FUTO Master Plan in the African Development Bank's February 2024 ESIA has a 90-entry numbered legend (printed page 58): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59.

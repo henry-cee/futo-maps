@@ -104,7 +104,7 @@ assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));
 assert.ok(mapped.some(p=>p.id==="landmark-seet-head-roundabout"&&p.name==="Old SEET Roundabout"));
 assert.ok(mapped.some(p=>p.id==="macho-man-roundabout"&&p.name==="Macho Man Roundabout"));
 for (const [id,coords] of [
- ["futo-bookstore",[6.995328125,5.3860125]],
+ ["university-bookshop",[6.995328125,5.3860125]],
  ["ies",[6.998515625,5.3782875]],
  ["ace-fuels",[6.984328125,5.4009875]],
  ["wogds",[6.993421875,5.3892625]]
@@ -114,7 +114,7 @@ for (const [id,coords] of [
  assert.deepEqual(place.coordinates,coords);
  assert.equal(place.coordinateStatus,"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED");
 }
-assert.ok(searchCampusPlaces("FUTO Bookstore").some(p=>p.id==="futo-bookstore"));
+assert.ok(searchCampusPlaces("FUTO Bookstore").some(p=>p.id==="university-bookshop"));
 assert.ok(searchCampusPlaces("Institute of Erosion Studies").some(p=>p.id==="ies"));
 assert.ok(searchCampusPlaces("ACE-FUELS").some(p=>p.id==="ace-fuels"));
 assert.ok(searchCampusPlaces("IWoGDS").some(p=>p.id==="wogds"));
@@ -131,7 +131,7 @@ assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,103);
-assert.equal(campusSummary.unpinnedPlaceCount,170);
+assert.equal(campusSummary.unpinnedPlaceCount,169);
 assert.equal(campusPlaces.length,272);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);

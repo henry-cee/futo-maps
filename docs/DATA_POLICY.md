@@ -10,13 +10,14 @@ Acceptable inputs:
 - Original photographs and 360-degree imagery with appropriate permissions.
 - Aerial/satellite imagery with a licence permitting map display and derivative work.
 
-Each published feature must record a stable ID, geometry, source, source URL, licence basis where applicable, survey date, accuracy, verification status and reviewer. The campus point overlay includes OpenStreetMap-derived features with source element IDs and a small set of third-party GPS directory leads. OSM points are marked OSM-mapped; directory-sourced points are marked third-party-mapped. Neither group is represented as field-survey verified.
+Each published feature must record a stable ID, geometry, source, source URL, licence basis where applicable, survey date, accuracy, verification status and reviewer. The map point overlay includes OpenStreetMap-derived features, third-party GPS directory leads, a FUTO entrance coordinate from a public site record, and community-area reference coordinates from a published study. Research-reference points are marked unverified and are not represented as surveyed village centres or individual lodge entrances.
 
 The current prototype uses the OpenFreeMap Liberty style with MapLibre GL JS as a development basemap connection. This is not a guarantee of unlimited capacity or the final production tile-hosting arrangement. The public OpenStreetMap raster tile endpoint is not used. Before broad public launch, select a tile service sized for usage or self-host vector tiles.
 
 Privacy:
 - GPS is requested only after a user action.
-- This prototype does not upload or persist user GPS coordinates.
+- GPS is requested only after a user action and the app does not persist location history.
+- When a user explicitly requests a route, the chosen start and destination coordinates are sent to the public FOSSGIS OSRM routing server. FOSSGIS says these requests are saved in server log files.
 - Live location sharing must be visible, opt-in, time-limited and revocable.
 - Transport tracking requires explicit participant consent.
 - Do not expose student location histories by default.

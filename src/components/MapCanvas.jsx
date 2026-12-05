@@ -6,7 +6,7 @@ import{campusPlaces}from"../data/places.js";
 import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
-const START={center:[7.0180,5.3950],zoom:11.25};
+const START={center:[7.0195,5.3925],zoom:11.35};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 const DARK_STYLE="https://tiles.openfreemap.org/styles/dark";
 
@@ -89,7 +89,7 @@ function applyFutoCartography(map,theme){
    type:"symbol",
    source:"openmaptiles",
    "source-layer":"building",
-   minzoom:13.8,
+   minzoom:12.6,
    filter:["any",["has","name"],["has","name:en"],["has","name_en"]],
    layout:{
     "symbol-placement":"point",
@@ -135,10 +135,10 @@ function applyFutoCartography(map,theme){
    id:"futo-osm-circles",
    type:"circle",
    source:"futo-osm-campus",
-   minzoom:13,
+   minzoom:10.9,
    paint:{
-    "circle-radius":["interpolate",["linear"],["zoom"],13,3.8,16,5,19,6],
-    "circle-color":["match",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e",dark?"#edbd79":"#176a48"],
+    "circle-radius":["interpolate",["linear"],["zoom"],10.9,3.5,13,4.2,16,5.2,19,6.2],
+    "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e",dark?"#edbd79":"#176a48"],
     "circle-stroke-color":dark?"#f8faf7":"#ffffff",
     "circle-stroke-width":1.6,
     "circle-opacity":0.98
@@ -148,19 +148,19 @@ function applyFutoCartography(map,theme){
    id:"futo-osm-labels",
    type:"symbol",
    source:"futo-osm-campus",
-   minzoom:11.2,
+   minzoom:10.7,
    layout:{
     "symbol-placement":"point",
     "text-field":["get","name"],
     "text-font":["Noto Sans Regular"],
-    "text-size":["interpolate",["linear"],["zoom"],10.7,7.7,12,8.8,13.5,9.5,16,11.5,19,14],
+    "text-size":["interpolate",["linear"],["zoom"],10.7,8.6,12,9.5,13.5,10.3,16,11.8,19,14],
     "text-max-width":12,
     "text-padding":3,
     "text-offset":[0,0],
     "text-anchor":"bottom",
     "text-allow-overlap":false,
     "text-ignore-placement":false,
-    "symbol-sort-key":["match",["get","kind"],"Building",0,"Lecture hall",1,"Academic building",2,3]
+    "symbol-sort-key":["match",["get","kind"],"Community",0,"Building",1,"Lecture hall",2,"Academic building",3,4]
    },
    paint:{
     "text-color":dark?"#f5f8f5":"#1f3b2a",
@@ -175,7 +175,7 @@ function applyFutoCartography(map,theme){
    type:"symbol",
    source:"openmaptiles",
    "source-layer":"poi",
-   minzoom:12,
+   minzoom:11.2,
    filter:["any",["has","name"],["has","name:en"],["has","name_en"]],
    layout:{
     "symbol-placement":"point",
@@ -330,6 +330,8 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
    placeMarker.current?.remove();
    originMarker.current?.remove();
    destinationMarker.current?.remove();
+   blurOverlayRef.current?.remove();
+   blurOverlayRef.current=null;
    map.remove();
    mapRef.current=null;
   };

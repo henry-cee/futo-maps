@@ -4,7 +4,7 @@
 
 ## Result
 
-The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 94 sourced campus reference points plus three nearby-community reference points (97 plotted references total); **zero are field-verified**. Another 175 searchable records remain unpinned. The December 2026 desk-research passes added 45 Google Maps Plus Code references and 14 approximate digitizations from published map imagery, and updated the Senate Building and Old SEET Head references using current Google listings.
+The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 96 sourced campus reference points plus three nearby-community reference points (99 plotted references total); **zero are field-verified**. Another 173 searchable records remain unpinned. The December 2026 desk-research passes added 47 Google Maps Plus Code references and 14 approximate digitizations from published map imagery, and updated the Senate Building and Old SEET Head references using current Google listings.
 
 Umuchima, Eziobodo and Ihiagwa area references and published accommodation leads are included as non-field-verified map/search references.
 
@@ -42,7 +42,7 @@ Sources: https://futo.edu.ng/center/uao and https://futo.edu.ng/schools.
 | Source type | Count | Status |
 |---|---:|---|
 | OpenStreetMap objects | 15 | Mapped, not field-verified |
-| Google Maps Plus Code cell centres | 54 | Listed, not field-verified (45 added in this research pass) |
+| Google Maps Plus Code cell centres | 56 | Listed, not field-verified (47 added in this research pass) |
 | Third-party directory points | 3 | Mapped, not field-verified |
 | Published GPS study reference points | 6 | Readings reported in a 2023 study; not independently field-verified by our project |
 | Roundabout map references | 2 | One Plus Code reference and one approximate published-map georeference; neither field-verified |
@@ -115,7 +115,7 @@ Source: [Development of a GIS Based Land Information System: A Case Study of FUT
 
 ## Additional official building references
 
-- **CE-sPESS / Gender Building:** The official CE-sPESS contact page identifies its location as Gender Building, FUTO. Gender Building now has a Google Maps Plus Code cell-centre reference (9XQV+M9R), while the CE-sPESS Centre's separate catalogue entry remains unpinned until its own identity and entrance are confirmed. St. Thomas Aquinas Catholic Chaplaincy, Anglican Chapel of Light, Hostel C, several STACC facilities, Maritime Building, Physics, SOSC Building, CCE, Registry, School Registry, Statistics, Biology and Geology also have Google Maps Plus Code cell-centre references. [CE-sPESS contact page](https://cespess.org.ng/contact-us/).
+- **CE-sPESS / Gender Building:** The official CE-sPESS contact page identifies its location as Gender Building, FUTO. Gender Building now has a Google Maps Plus Code cell-centre reference (9XQV+M9R), while the CE-sPESS Centre's separate catalogue entry remains unpinned until its own identity and entrance are confirmed. St. Thomas Aquinas Catholic Chaplaincy, Anglican Chapel of Light, Hostel C, several STACC facilities, Maritime Building, Physics, SOSC Building, CCE, Registry, School Registry, Statistics, Biology, Geology, FWT Theatre and SMAT Auditorium II also have Google Maps Plus Code cell-centre references. [CE-sPESS contact page](https://cespess.org.ng/contact-us/).
 - **Surveying and Geoinformatics:** FUTO's official departmental page says its office is in SOES Block C, first floor, last door on the right. This is useful room-level written guidance, but it does not establish the block's verified footprint or a public entrance coordinate. [FUTO department page](https://futo.edu.ng/department/svg).
 
 ## Evidence still required

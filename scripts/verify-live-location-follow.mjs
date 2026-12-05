@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+
+const app=readFileSync(new URL("../src/App.jsx",import.meta.url),"utf8");
+const map=readFileSync(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
+const css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
+
+assert.match(app,/const \[liveLocationFollowing,setLiveLocationFollowing\]=useState\(false\)/);
+assert.match(app,/const followingCurrentLocation=liveLocationFollowing\|\|navigation\?\.status/);
+assert.match(app,/userLocation=\{gps\} liveLocationActive=\{liveLocationActive\} followUserLocation=\{followingCurrentLocation\}/);
+
+const toggleStart=app.indexOf("const toggleLiveLocation=()=>{");
+const navigationStart=app.indexOf("const startNavigation=()=>",toggleStart);
+assert.ok(toggleStart>=0&&navigationStart>toggleStart,"Live GPS toggle handler must exist");
+const toggle=app.slice(toggleStart,navigationStart);
+assert.match(toggle,/if\(liveLocationActive\)[\s\S]*?setLiveLocationFollowing\(false\)[\s\S]*?setNotice\("Map follow paused\. Your GPS marker will keep moving live\."\)/);
+assert.match(toggle,/setLiveLocationFollowing\(true\)/);
+assert.doesNotMatch(toggle,/stopLiveLocation\(\)/,"Turning map-follow off must not stop the live GPS watch");
+
+const gpsEffectStart=map.indexOf("const showLiveGps=liveLocationActive||followUserLocation;");
+assert.ok(gpsEffectStart>=0,"GPS marker must keep its live styling independently of map following");
+const gpsEffectEnd=map.indexOf("},[userLocation,liveLocationActive,followUserLocation]);",gpsEffectStart);
+assert.ok(gpsEffectEnd>gpsEffectStart,"GPS marker effect dependency list must include both states");
+const gpsEffect=map.slice(gpsEffectStart,gpsEffectEnd);
+assert.match(gpsEffect,/gpsMarker\.current\.setLngLat\(coordinates\)/);
+assert.match(gpsEffect,/if\(followUserLocation\)map\.easeTo/);
+assert.doesNotMatch(gpsEffect,/map\.flyTo/,"GPS updates must not automatically move the map outside explicit follow mode");
+
+assert.doesNotMatch(app,/LIVE LOCATION|live-location-pill|Start live location|Stop live location/,"The LIVE LOCATION text pill and wording must be removed");
+assert.doesNotMatch(css,/live-location-pill/,"The old LIVE LOCATION pill styling must be removed");
+
+console.log("Live GPS verification passed: marker updates continuously, camera follows only when requested, and no LIVE LOCATION pill remains.");

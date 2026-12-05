@@ -219,8 +219,8 @@
 
 /* Sharp clear region; the surrounding pannable buffer is genuinely blurred. */
 .regional-buffer-blur{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.regional-buffer-blur-panel{position:absolute;display:block;backdrop-filter:blur(16px) saturate(.42);-webkit-backdrop-filter:blur(16px) saturate(.42);background:rgba(221,231,223,.48)}
-.app-shell[data-theme="dark"] .regional-buffer-blur-panel{background:rgba(15,27,19,.56)}
+.regional-buffer-blur-panel{position:absolute;display:block;pointer-events:none;backdrop-filter:blur(30px) saturate(.24) contrast(.78);-webkit-backdrop-filter:blur(30px) saturate(.24) contrast(.78);background:rgba(221,231,223,.62)}
+.app-shell[data-theme="dark"] .regional-buffer-blur-panel{background:rgba(15,27,19,.68)}
 .maplibregl-marker{z-index:3}
 .maplibregl-control-container{z-index:4}
 .area-reference-marker .place-marker-dot{background:#3f84a7;border-style:dashed}

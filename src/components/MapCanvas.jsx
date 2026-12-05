@@ -116,7 +116,7 @@ function applyFutoCartography(map,theme){
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
-  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"]);
+  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED","USER_OBSERVED_NOT_FIELD_VERIFIED"]);
   const mappedPlaces=campusPlaces.filter(place=>
    Array.isArray(place.coordinates)&&mappedStatuses.has(place.coordinateStatus)&&isWithinFutoMapArea(place.coordinates)
   );

@@ -4,8 +4,8 @@
 export const FUTO_MAP_WINDOW = Object.freeze({
   west:6.9740,south:5.3650,east:7.0650,north:5.4200
 });
-// Small, deliberately non-searchable pan buffer beyond the clear regional area.
-// It leaves just enough blurred margin for map orientation without widening the blurred area.
+// Small, deliberately non-searchable navigation margin beyond the clear regional area.
+// The margin stays fully visible and unblurred while allowing comfortable map panning.
 export const MAP_PAN_BUFFER = Object.freeze({longitude:0.015,latitude:0.01});
 export const MAP_PAN_BOUNDS = [
   [FUTO_MAP_WINDOW.west-MAP_PAN_BUFFER.longitude,FUTO_MAP_WINDOW.south-MAP_PAN_BUFFER.latitude],

@@ -258,9 +258,11 @@ export const campusPlaces = baseCampusPlaces.map((place) => {
 }).concat(mappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)));
 export const campusSummary = {
   schoolCount:schools.length,
-  departmentCount:departments.length,
+  departmentCount:departments.filter((place) => place.school !== "COM").length,
+  collegeProgrammeCount:departments.filter((place) => place.school === "COM").length,
   centreCount:campusPlaces.filter((place) => place.kind === "Centre").length,
   centreProgrammeCount:campusPlaces.filter((place) => place.kind === "Programme" && place.school === "CE-sPESS").length,
+  totalUndergraduateProgrammes:departments.length + campusPlaces.filter((place) => place.kind === "Programme" && place.school === "CE-sPESS").length,
   mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
   googleMapsCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED").length,
   thirdPartyCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED").length,

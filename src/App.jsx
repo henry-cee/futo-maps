@@ -198,6 +198,15 @@ export default function App() {
     setNotice("Start from FUTO Main Entrance by default, then search for a destination or pick any point on the expanded regional map.");
   };
 
+  const beginMapPick=(field)=>{
+    setActiveRouteField("");
+    setMapPickMode(field);
+    setPanel(false);
+    setRouteMessage(field==="origin"
+      ?"Tap the map to choose your starting point."
+      :"Tap the map to choose your destination. A route will be calculated automatically.");
+  };
+
   const selectRoutePlace=(field,place)=>{
     if(field==="origin"){
       setOriginMode("place");
@@ -216,28 +225,6 @@ export default function App() {
       ? place.name+" selected. This is an approximate community reference, not a specific lodge address."
       : place.name+" selected. Its exact position may still need field verification.");
   };
-
-  const handleMapPick=useCallback((point)=>{
-    if(!isWithinFutoMapArea([point.longitude,point.latitude])){
-      setRouteMessage("Choose a point inside the expanded FUTO and nearby-community map area.");
-      return;
-    }
-    if(mapPickMode==="origin"){
-      setOriginMode("map");
-      setOriginPlace(null);
-      setOriginQuery("");
-      setMapOrigin(point);
-      setRouteResult(null);
-      setRouteMessage("Starting point selected on the regional map. Select a destination next.");
-    }else if(mapPickMode==="destination"){
-      setDestinationPlace(null);
-      setDestinationQuery("");
-      setMapDestination(point);
-      setRouteResult(null);
-      setRouteMessage("Destination selected on the regional map.");
-    }
-    setMapPickMode("");
-  },[mapPickMode]);
 
   const checkRoute=async()=>{
     if(originMode==="place"&&!originPlace){setRouteMessage("Search for and select a starting place from the suggestions.");return;}
@@ -259,6 +246,52 @@ export default function App() {
       setRouteMessage("Route found: "+distance+" · estimated "+minutes+" min. The line follows the available OpenStreetMap "+(mode==="walk"?"footpath":"road")+" network.");
     }catch(error){setRouteResult(null);setRouteMessage(error instanceof Error?error.message:"A route could not be calculated. Please try again.");}
     finally{setRouteLoading(false);}
+  };  const checkRoute=async({destinationPoint=null,reopenPanel=false}={})=>{
+    if(originMode==="place"&&!originPlace){setRouteMessage("Search for and select a starting place from the suggestions.");if(reopenPanel)setPanel(true);return;}
+    if(originMode==="current"&&!gps){setRouteMessage(locationState==="outside"?"Your GPS position is outside the expanded FUTO and nearby-community map area. Move into this region and update your location.":"Your GPS position is not ready. Tap Current location and allow location access.");if(reopenPanel)setPanel(true);return;}
+    if(originMode==="map"&&!mapOrigin){setRouteMessage("Choose a starting point on the map.");if(reopenPanel)setPanel(true);return;}
+    if(!destinationPoint&&!destinationPlace&&!mapDestination){setRouteMessage("Search for a destination or use Pick on map to choose its exact position.");if(reopenPanel)setPanel(true);return;}
+    const originCoordinates=originMode==="current"&&gps?[gps.longitude,gps.latitude]:originMode==="map"&&mapOrigin?[mapOrigin.longitude,mapOrigin.latitude]:originMode==="main-gate"?mainGate?.coordinates:originMode==="roundabout"?roundabout?.coordinates:originPlace?.coordinates;
+    const destinationCoordinates=destinationPoint?[destinationPoint.longitude,destinationPoint.latitude]:mapDestination?[mapDestination.longitude,mapDestination.latitude]:destinationPlace?.coordinates;
+    if(!originCoordinates){setRouteMessage("This starting place has no mapped pin. Choose FUTO Main Entrance, use GPS, or pick a point on the map.");if(reopenPanel)setPanel(true);return;}
+    if(!destinationCoordinates){setRouteMessage("This place has no mapped pin yet. Use Pick on map and tap the exact building or lodge location.");if(reopenPanel)setPanel(true);return;}
+    if(!isWithinFutoMapArea(originCoordinates)||!isWithinFutoMapArea(destinationCoordinates)){setRouteMessage("Both endpoints must be inside the expanded FUTO, Umuchima, Eziobodo and Ihiagwa coverage area.");if(reopenPanel)setPanel(true);return;}
+    stopNavigation();
+    setRouteLoading(true);setRouteResult(null);setRouteMessage("Calculating a mapped "+(mode==="walk"?"walking":"road")+" route…");
+    try{
+      const result=await requestCampusRoute(originCoordinates,destinationCoordinates,mode);
+      const distance=result.distanceMeters>=1000?(result.distanceMeters/1000).toFixed(2)+" km":Math.round(result.distanceMeters)+" m";
+      const minutes=Math.max(1,Math.round(result.durationSeconds/60));
+      setRouteResult({...result,originCoordinates,destinationCoordinates,fromLabel:originMode==="main-gate"?"FUTO Main Entrance":originMode==="current"?"Current location":originMode==="map"?"Map starting point":originPlace?.name||"SEET Head Roundabout",toLabel:destinationPoint||mapDestination?"Selected map point":destinationPlace?.name||"Selected destination",approximateDestination:!destinationPoint&&destinationPlace?.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"});
+      setRouteMessage("Route found: "+distance+" · estimated "+minutes+" min. The line follows the available OpenStreetMap "+(mode==="walk"?"footpath":"road")+" network.");
+    }catch(error){setRouteResult(null);setRouteMessage(error instanceof Error?error.message:"A route could not be calculated. Please try again.");}
+    finally{setRouteLoading(false);if(reopenPanel)setPanel(true);}
+  };
+  
+  const handleMapPick=(point)=>{
+    if(!isWithinFutoMapArea([point.longitude,point.latitude])){
+      setRouteMessage("Choose a point inside the expanded FUTO and nearby-community map area.");
+      setPanel(true);
+      return;
+    }
+    if(mapPickMode==="origin"){
+      setOriginMode("map");
+      setOriginPlace(null);
+      setOriginQuery("");
+      setMapOrigin(point);
+      setRouteResult(null);
+      setRouteMessage("Starting point selected on the regional map. Select a destination next.");
+      setMapPickMode("");
+      setPanel(true);
+    }else if(mapPickMode==="destination"){
+      setDestinationPlace(null);
+      setDestinationQuery("");
+      setMapDestination(point);
+      setRouteResult(null);
+      setMapPickMode("");
+      setRouteMessage("Destination selected. Calculating your route…");
+      void checkRoute({destinationPoint:point,reopenPanel:true});
+    }
   };
 
   return (
@@ -298,7 +331,7 @@ export default function App() {
               <button className={originMode==="current"?"origin-chip selected":"origin-chip"} onClick={()=>locate(true)}><LocateFixed size={15}/> Current location</button>
               <button className={originMode==="roundabout"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("roundabout");setOriginPlace(roundabout);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("SEET Head Roundabout selected. Its exact pin still needs verification.");}}><Compass size={15}/> SEET Head Roundabout</button>
               <button className={originMode==="place"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("place");setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");setRouteMessage("Search for any school, department, building, landmark or facility in FUTO.");}}><Search size={15}/> Search any place</button>
-              <button className={originMode==="map"?"origin-chip selected":"origin-chip"} onClick={()=>{setMapPickMode("origin");setRouteMessage("Tap anywhere on the map to set your starting point.");}}><MapPin size={15}/> Pick on map</button>
+              <button className={originMode==="map"?"origin-chip selected":"origin-chip"} onClick={()=>beginMapPick("origin")}><MapPin size={15}/> Pick on map</button>
             </div>
             {originMode==="current"&&<div className="route-origin-summary"><LocateFixed size={15}/><span>{gps?"Current GPS location selected":locationState==="loading"?"Getting your location…":"GPS location not set"}</span><button onClick={()=>locate(true)}>Update</button></div>}
             {originMode==="main-gate"&&<div className="route-origin-summary"><MapPin size={15}/><span>FUTO Main Entrance</span><small>Default starting point</small></div>}
@@ -309,7 +342,7 @@ export default function App() {
               {activeRouteField==="origin"&&originQuery.trim()&&<div className="route-suggestions" role="listbox">{originResults.length?originResults.map((place)=><button key={place.id} role="option" aria-selected={originPlace?.id===place.id} onClick={()=>selectRoutePlace("origin",place)}><span><strong>{place.name}</strong><small>{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO place. Try another school, building, landmark or facility.</p>}</div>}
             </div>}
             <label className="field-label destination-label">DESTINATION</label>
-            <div className="route-shortcuts-row"><button className="map-pick-inline" onClick={()=>{setMapPickMode("destination");setRouteMessage("Tap anywhere on the map to set your destination.");}}><MapPin size={14}/> Pick on map</button></div>
+            <div className="route-shortcuts-row"><button className="map-pick-inline" onClick={()=>beginMapPick("destination")}><MapPin size={14}/> Pick on map</button></div>
             <div className="route-search-wrap">
               <label className="route-field destination-field"><Search size={16}/><input value={destinationQuery} onFocus={()=>setActiveRouteField("destination")} onChange={(event)=>{setDestinationQuery(event.target.value);setDestinationPlace(null);setMapDestination(null);setRouteResult(null);setActiveRouteField("destination");}} placeholder="Smart search any FUTO destination" aria-label="Smart search destination"/></label>
               {activeRouteField==="destination"&&destinationQuery.trim()&&<div className="route-suggestions" role="listbox">{destinationResults.length?destinationResults.map((place)=><button key={place.id} role="option" aria-selected={destinationPlace?.id===place.id} onClick={()=>selectRoutePlace("destination",place)}><span><strong>{place.name}</strong><small>{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO destination. Try a school, building, landmark or facility.</p>}</div>}

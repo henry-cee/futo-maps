@@ -357,7 +357,7 @@ export const researchPlaces = [
     coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
     coordinateSource:"Google Maps Ambassador's Villa listing · Plus Code 9XGW+4W7 (recovered relative to FUTO; cell centre)",
     coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XGW%2B4W7%2C+Eziobodo+460115+Imo+Nigeria"
-  })
+  }),
   ({
     ...articleHostel("st-nicholas-hostel","St Nicholas Hostel","Hostel",["St Nicholas Hostel Eziobodo"],"Eziobodo"),
     description:"St Nicholas Hostel is listed in the Eziobodo student-hostel directory at Plus Code 9XHX+FRC. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",

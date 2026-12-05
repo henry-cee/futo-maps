@@ -76,6 +76,9 @@ assert.ok(searchCampusPlaces("School Registry").some(p=>p.id==="school-registry"
 assert.ok(searchCampusPlaces("Statistics Department").some(p=>p.id==="dept-statistics"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Biology Department").some(p=>p.id==="dept-biology"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Geology Department").some(p=>p.id==="dept-geology"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("FWT Theatre").some(p=>p.id==="fwt-auditorium"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SMAT Auditorium II").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
+
 
 
 assert.ok(searchCampusPlaces("St Thomas Aquinas Catholic Chaplaincy").some(p=>p.id==="catholic-church"&&Array.isArray(p.coordinates)));

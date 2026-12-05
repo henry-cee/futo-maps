@@ -38,7 +38,7 @@ const departments = groups.flatMap((group) => group.departments.map((name) => ({
 })));
 
 const extras = [
-  {id:"futo-main-gate",name:"FUTO Main Gate",kind:"Landmark",aliases:["Main Gate","Front Gate","Ihiagwa Gate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
+  {id:"futo-main-gate",name:"FUTO Main Entrance",kind:"Landmark",aliases:["FUTO Main Gate","Main Gate","Front Gate","Ihiagwa Gate","FUTO Entrance"],description:"Approximate Main Entrance reference associated with the published FUTO site address CX2M+4MC. Confirm the exact gate threshold on site before relying on it for precise navigation.",status:"research-reference",coordinates:[6.9847783,5.4022068],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"NEMSA public FUTO site record (GPS; address CX2M+4MC)",coordinateSourceUrl:"https://nemsa.gov.ng/admin-request-for-inspection-rea-solar-mini-grid/entry/1541751/"}
   {id:"senate-building",name:"Senate Building",kind:"Building",aliases:["FUTO Senate Building","Senate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"chancellors-conference-centre",name:"Chancellor's Conference Centre",kind:"Facility",aliases:["Chancellor Conference Center"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"convocation-ground",name:"Convocation Ground",kind:"Landmark",aliases:["Convocation Square","Convocation Arena"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -201,7 +201,12 @@ const researchLabelEntries = [
   coordinates:null
 }));
 
-const baseCampusPlaces = extras.concat(researchLabelEntries, schools, departments);
+const regionalCommunityPlaces = [
+  {id:"community-umuchima",name:"Umuchima Community Area",kind:"Community",aliases:["Umuchima","Umuchima lodges","Umuchima student lodges","FUTO lodges in Umuchima","Hostels around Umuchima"],description:"Approximate community-area reference calculated from the published Umuchima 2 and Umuchima 3 study coordinates. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0393056,5.3976389],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (valid 7°E entries only)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
+  {id:"community-eziobodo",name:"Eziobodo Community Area",kind:"Community",aliases:["Eziobodo","Eziobodo lodges","Eziobodo student lodges","FUTO lodges in Eziobodo","Hostels around Eziobodo"],description:"Approximate Eziobodo study-area reference from a published GPS location. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0266667,5.3800000],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (Eziobodo 1)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
+  {id:"community-ihiagwa",name:"Ihiagwa Community Area",kind:"Community",aliases:["Ihiagwa","Ihiagwa lodges","Ihiagwa student lodges","FUTO lodges in Ihiagwa","Hostels around Ihiagwa"],description:"Approximate community-area reference calculated from the three published Ihiagwa study coordinates. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0287963,5.4031481],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (Ihiagwa 1–3)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"}
+];
+const baseCampusPlaces = extras.concat(regionalCommunityPlaces, researchLabelEntries, schools, departments);
 const osmMappedById = new Map(mappedCampusPlaces.map((place) => [place.id, place]));
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
@@ -210,8 +215,9 @@ export const campusPlaces = baseCampusPlaces.map((place) => {
 export const campusSummary = {
   schoolCount:schools.length,
   departmentCount:departments.length,
-  mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
+  mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
   thirdPartyCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED").length,
+  researchReferenceCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
   verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length
 };
 

@@ -8,11 +8,14 @@ Live app: https://henry-cee.github.io/futo-maps/
 
 FUTO MAPS is limited to FUTO campus destinations. Nearby towns and off-campus accommodation areas such as Umuchima, Eziobodo and Ihiagwa are excluded from search, pins and route endpoints.
 
+The current university catalogue is based on FUTO's University Admission Office page: 11 schools and one Centre, with 58 departmental entries across the ten conventional schools, Medicine & Surgery under the College of Medicine, and three additional CE-sPESS programmes.
+
 The displayed campus working extent is a provisional rectangle around currently mapped FUTO references. It is **not** FUTO's legal/cadastral boundary. The approved GIS/CAD boundary must be obtained from the university before the app can claim an exact campus perimeter.
 
 ## Current features
 
-- Ten academic schools and 58 undergraduate departments.
+- 11 university schools/college entries and 58 departmental entries across the ten conventional schools.
+- College of Medicine's Medicine & Surgery programme and three CE-sPESS Centre programmes.
 - FUTO campus facilities, landmarks, lecture venues and name-only research leads.
 - Search by official names, acronyms, aliases, partial words and common misspellings.
 - Coordinate source and verification status for OSM, Google Maps-listed Plus Codes, third-party directories and site references.

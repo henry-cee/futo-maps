@@ -7,7 +7,7 @@ const VALHALLA_CLIENT_ID = "futo-maps.github.io";
 
 function assertPoint(point,label){
   if(!Array.isArray(point)||point.length<2||!Number.isFinite(point[0])||!Number.isFinite(point[1]))throw new Error(label+" has no mapped coordinate. Choose a point directly on the map.");
-  if(!isWithinFutoMapArea(point))throw new Error(label+" is outside the FUTO and nearby-community coverage area.");
+  if(!isWithinFutoMapArea(point))throw new Error(label+" is outside the FUTO campus working area.");
 }
 async function waitForSharedService(){
   const waitMs=Math.max(0,MIN_REQUEST_SPACING_MS-(Date.now()-lastRequestAt));

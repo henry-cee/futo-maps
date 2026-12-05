@@ -28,6 +28,9 @@ const expected=[
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
 assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));
 assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&p.coordinates===null));
+assert.equal(campusPlaces.filter(p=>p.id==="plan-short-lecture-theatre-9"||p.id==="plan-short-lecture-theatre-10").length,2);
+assert.equal(campusPlaces.filter(p=>p.id==="plan-slt-departmental-building-24"||p.id==="plan-slt-departmental-building-32").length,2);
+assert.equal(campusPlaces.filter(p=>p.id==="plan-futo-guest-house-55"||p.id==="plan-futo-guest-house-56").length,2);
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
 assert.equal(campusSummary.schoolCount,11);
 assert.equal(campusSummary.departmentCount,58);

@@ -24,6 +24,7 @@ jobs:
       - run: npm run verify:route-progress
       - run: npm run verify:routing
       - run: npm run verify:roundabout-visibility
+      - run: npm run verify:live-location-follow
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -6,17 +6,20 @@ FUTO MAPS covers campus locations only. Nearby settlements and off-campus accomm
 
 ## Academic catalogue
 
-The current searchable undergraduate catalogue contains ten schools and 58 departments, reconciled against:
+FUTO's current University Admission Office page says its undergraduate academic programmes are offered across **11 schools and one Centre**. The active catalogue reflects:
+- 58 departmental entries across the ten conventional academic schools;
+- Medicine & Surgery under the College of Medicine (the 11th school/college entry);
+- three CE-sPESS Centre programmes: Sustainable Environmental Studies, Sustainable Social Development and Procurement Management.
 
+Sources:
 - https://futo.edu.ng/center/uao
 - https://futo.edu.ng/schools
 
-FUTO pages conflict on some names:
-
-- Admission Office lists Geology under SOPS; the SOPS page lists five departments without Geology. The app retains Geology because it appears in the Admission Office undergraduate programme list.
-- SOES uses "Estate Management & Valuation" in the Admission Office and "Estate Management and Evaluation" on its school page; both resolve to one entry.
-- SLIT's Admission Office list includes Finance and Innovation Technology and Maritime Science and Technology; the school directory lists Estate Management and Valuation and Maritime Technology and Logistics. The app follows the Admission Office's six-programme list and documents this difference.
-- SEET/SESET have minor nomenclature variations retained as aliases.
+Published-page differences are preserved:
+- The UAO lists Geology under SOPS; the current SOPS school page lists five departments and omits Geology. The app retains Geology because it appears in the UAO's current undergraduate programme list.
+- SOES uses "Estate Management & Valuation" in the UAO and "Estate Management and Evaluation" on its school page; both resolve to one entry.
+- SLIT's UAO programme list includes Finance and Innovation Technology and Maritime Science and Technology; the school directory instead lists Estate Management and Valuation and Maritime Technology and Logistics. The app follows the UAO six-programme list and documents the difference.
+- SEET/SESET have minor naming variations retained as aliases.
 - Biology is the SOBS programme name; "Biological Science" remains a search alias.
 
 ## Coordinate references

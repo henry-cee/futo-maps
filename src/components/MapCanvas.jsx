@@ -110,13 +110,13 @@ function applyFutoCartography(map,theme){
    }
   },firstSymbol);
 
-  // Dedicated FUTO overlay: display named campus places that have OSM coordinates.
-  // These are mapped points, not field-survey verified survey control points.
+  // Dedicated FUTO overlay: display named FUTO campus places with attributable map coordinates.
+  // OSM and Google Maps pins are mapped references, not field-survey verified entrances.
   ["futo-osm-labels","futo-osm-circles"].forEach(id=>{
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
-  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"]);
+  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"]);
   const mappedPlaces=campusPlaces.filter(place=>
    Array.isArray(place.coordinates)&&mappedStatuses.has(place.coordinateStatus)&&isWithinFutoMapArea(place.coordinates)
   );

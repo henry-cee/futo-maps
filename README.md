@@ -27,7 +27,7 @@ The Live Location control uses continuous high-accuracy browser GPS updates, mov
 
 ## Coordinate confidence
 
-There are 35 source-backed reference pins: 32 campus references and three approximate village-area references. The two roundabout references are the Old SEET Roundabout (Plus Code reference) and the approximate Macho Man Roundabout (published-map georeference). **None is field-verified.** Name-only building and accommodation entries remain searchable without invented entrance coordinates. Selecting an accommodation lead associated with a village shows that village-area reference, not the individual entrance.
+There are 78 source-backed reference pins: 75 campus references and three approximate village-area references. The current source breakdown is 15 OpenStreetMap features, 34 Google Maps Plus Code cell-centre references, three third-party directory points and 26 other research references. **None is field-verified.** The latest desk-research pass added 43 locations (29 Google Maps Plus Code records and 14 digitizations from a published coordinate-grid campus map). These pins are approximate building/area references, not surveyed entrances. Another 150 records remain searchable but unpinned. Selecting an accommodation lead associated with a village shows that village-area reference, not the individual entrance. See [the December 2026 location research report](docs/LOCATION_RESEARCH_UPDATE_2026-12-05.md).
 
 ## Checks
 

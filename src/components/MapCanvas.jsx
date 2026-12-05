@@ -6,7 +6,7 @@ import{campusPlaces}from"../data/places.js";
 import{FUTO_MAP_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
-const START={center:[7.0180,5.3950],zoom:11.25};
+const START={center:[6.9915,5.3925],zoom:13.25};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 const DARK_STYLE="https://tiles.openfreemap.org/styles/dark";
 
@@ -198,7 +198,7 @@ function applyFutoCartography(map,theme){
   },firstSymbol);
  }
 
- // Hide every basemap feature outside the documented FUTO operational map window.
+ // Hide basemap features outside the provisional FUTO campus working extent.
  // The rectangular window is intentionally not presented as a legal land boundary.
  ["futo-map-area-mask","futo-map-area-outline"].forEach(id=>{
   if(map.getLayer(id))map.removeLayer(id);
@@ -256,7 +256,7 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
    style:theme==="dark"?DARK_STYLE:LIGHT_STYLE,
    center:START.center,
    zoom:START.zoom,
-   minZoom:10.8,
+   minZoom:12.0,
    maxZoom:20,
    maxBounds:FUTO_MAP_BOUNDS,
    maxPitch:0,
@@ -391,5 +391,5 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
   placeMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat(selectedPlace.coordinates).addTo(map);
   map.flyTo({center:selectedPlace.coordinates,zoom:18,duration:800});
  },[selectedPlace]);
- return <div className="map-canvas" ref={node} aria-label="Interactive map of FUTO, Umuchima, Eziobodo and Ihiagwa"/>
+ return <div className="map-canvas" ref={node} aria-label="Interactive map of the FUTO campus working area"/>
 }

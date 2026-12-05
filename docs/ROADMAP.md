@@ -1,63 +1,65 @@
 # FUTO MAPS grouped delivery roadmap
 
-The work is developed in coordinated groups. A checked item means the corresponding code exists; it does not mean the underlying real-world data has been field-verified or independently load-tested.
+A checked item means the software or a research record exists; it does not mean a boundary, building entrance or route has been field-verified.
 
 ## Group 1 — Geography and place research
-- [x] Expand regional view to FUTO, Umuchima, Eziobodo and Ihiagwa.
-- [x] Maintain separate status for coordinate-bearing references and name-only research leads.
-- [x] Add a wider FUTO Updated Master Plan name catalogue and published accommodation-name leads without inventing coordinates.
-- [x] Display source and verification status on place details.
-- [ ] Obtain current FUTO-approved geospatial/CAD/GIS data and permission for use.
-- [ ] Verify legal campus boundary, entrances, building footprints, roads, footpaths and every hostel/lodge entrance on the ground.
-- [ ] Record survey date, accuracy, reviewer, source and licence for every verified feature.
+
+- [x] Restrict active catalogue, map-picked endpoints and GPS display to a FUTO campus working extent.
+- [x] Remove nearby-community anchors and off-campus accommodation leads.
+- [x] Reconcile ten academic schools and 58 undergraduate departments against FUTO's Admission Office programme list.
+- [x] Preserve published name variations as aliases and document discrepancies between university pages.
+- [x] Keep plan-only names searchable but unpinned if no reliable coordinate exists.
+- [x] Separate SOPS Theatre from Hall of Excellence.
+- [x] Store source URLs and verification states for plotted coordinates.
+- [x] Add a Group 1 audit register.
+- [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
+- [ ] Verify full campus perimeter, gates, roads, footpaths, building footprints and public entrances.
+- [ ] Survey departments, offices, labs, lecture venues, annexes and facilities with coordinate, method, accuracy, date, surveyor and reviewer.
+- [ ] Resolve duplicated/unclear master-plan entries, including repeated Short Lecture Theatre and Guest House labels and unreadable entry 43 against original plan/signage.
 
 ## Group 2 — Search and discovery
-- [x] Search names, acronyms, aliases and partial words.
-- [x] Add fuzzy matching for common spelling errors.
-- [x] Add School, Department, Hostel and Place filters.
+
+- [x] Search names, acronyms, aliases, partial words and misspellings.
+- [x] Add School, Department, Residential and Place filters.
 - [x] Save places in the current browser.
-- [x] Show nearby coordinate-bearing references after the user enables GPS.
-- [ ] Add moderated, user-submitted corrections and verified editorial review.
-- [ ] Validate search coverage against current school/department and accommodation directories.
+- [ ] Add reviewed user-submitted corrections.
+- [ ] Validate against current school, department and campus-facility directories.
 
 ## Group 3 — Routing and navigation
-- [x] Choose FUTO Main Entrance, current GPS, a searchable place or a map-picked point as origin.
-- [x] Choose a searchable or map-picked destination.
-- [x] Request walking and road/vehicle routes from the public OSM/FOSSGIS router.
-- [x] Display route geometry, provisional distance/duration and available instructions.
-- [x] Add opt-in GPS route-progress and off-route distance indication with a Stop control.
-- [ ] Replace public general-purpose routing with an approved, surveyed campus path/road graph.
-- [ ] Verify access rules, gates, pedestrian shortcuts, road restrictions and accessible routes.
-- [ ] Add verified alternative routes, voice guidance, turn-by-turn navigation and safe automatic rerouting.
-- [ ] Field-test routes with students and campus operations before presenting them as dependable directions.
+
+- [x] Select FUTO Main Entrance, GPS, a searchable place or map-picked origin/destination.
+- [x] Request walking/road routes through public OSM/FOSSGIS routing with fallback.
+- [x] Show route geometry, provisional distance/duration and available instructions.
+- [x] Add opt-in GPS progress and off-route distance.
+- [x] Restrict route endpoints to the provisional campus working extent.
+- [ ] Replace the rectangle guard with approved boundary data.
+- [ ] Survey paths, roads, gates, access rules, restricted areas and accessible routes.
+- [ ] Field-test directions before presenting them as dependable navigation.
 
 ## Group 4 — Imagery and place profiles
-- [x] Place-detail cards show catalogue descriptions, source and coordinate status where available.
-- [ ] Secure permission/licensing for satellite or aerial imagery and select an imagery provider.
-- [ ] Build satellite/hybrid layer only after the source and licence are approved.
-- [ ] Collect original building/entrance photographs with consent and location metadata.
-- [ ] Capture and publish geotagged 360-degree panoramas with consent.
-- [ ] Add an indoor/Street View-like viewer only after coverage exists.
 
-## Group 5 — Offline, community services and production infrastructure
-- [x] Cache the PWA app shell and same-origin assets after first online load.
-- [x] Detect browser online/offline events and explain that external map/route services need connectivity.
-- [ ] Package licensed regional vector tiles and place data for offline use.
-- [ ] Provide an offline routing graph and downloadable updates.
-- [ ] Add a secure backend for moderated corrections, opt-in time-limited sharing and consent-based service updates.
-- [ ] Complete privacy impact, data protection and abuse-prevention reviews before any sharing feature.
-- [ ] Select production tile/routing infrastructure; add API controls, caching, backups, observability and incident processes.
-- [ ] Perform security, accessibility, device, network and load testing.
+- [x] Details show descriptions, sources and coordinate status.
+- [ ] Secure satellite/aerial imagery licences and permissions.
+- [ ] Collect original building/entrance photos with consent and location metadata.
+- [ ] Capture geotagged 360-degree panoramas with consent.
 
-## Group 6 — Continuous integration, quality and release
-- [x] GitHub Actions validates map bounds, fuzzy search and route-progress calculations.
-- [x] Production build runs before GitHub Pages deployment.
-- [ ] Test all map, search and routing flows on real Android/iOS devices and desktop browsers.
-- [ ] Field-check every plotted point and route before public navigation claims.
-- [ ] Test actual offline behaviour, GPS permission errors, poor connectivity and service outages.
-- [ ] Resolve release-blocking bugs, accessibility defects and performance issues.
-- [ ] Publish a release note, source/licence register and operational support process.
+## Group 5 — Offline and production infrastructure
+
+- [x] Cache PWA app shell and same-origin assets after first online load.
+- [x] Explain external map/routing connectivity requirements.
+- [ ] Package licensed FUTO vector tiles and place data for offline use.
+- [ ] Add offline routing and update packages.
+- [ ] Select production tile/routing infrastructure, API controls, caching, backups and monitoring.
+
+## Group 6 — Quality and release
+
+- [x] GitHub Actions validates campus scope, search, route progress and routing.
+- [x] Build runs before GitHub Pages deployment.
+- [ ] Test on real Android/iOS and desktop browsers.
+- [ ] Field-check each plotted point and route.
+- [ ] Test offline behaviour, GPS permission errors and weak connectivity.
+- [ ] Complete accessibility, security and performance reviews.
 
 ## Acceptance principle
 
-A place without verified coordinates remains searchable but unpinned. A route from general-purpose public data remains labelled provisional. Satellite/Street View, full offline maps and community-sharing features must not appear enabled until their required licences, content, backend and safety controls exist.
+A place without reliable coordinates remains searchable but unpinned. Map-listed coordinates remain provisional until surveyed. The current rectangle is not a legal property boundary.

@@ -10,7 +10,8 @@ const groups = [
   { name:"School of Biological Sciences", code:"SOBS", departments:["Biochemistry","Biology","Biotechnology","Forensic Science","Microbiology"] },
   { name:"School of Environmental Sciences", code:"SOES", departments:["Architecture","Building Technology","Environmental Management","Estate Management and Valuation","Quantity Surveying","Surveying and Geoinformatics","Urban and Regional Planning"] },
   { name:"School of Physical Sciences", code:"SOPS", departments:["Chemistry","Geology","Mathematics","Physics","Science Laboratory Technology","Statistics"] },
-  { name:"School of Health Technology", code:"SOHT", departments:["Dental Technology","Environmental Health Science","Optometry","Prosthetics and Orthotics","Public Health Technology","Radiography"] }
+  { name:"School of Health Technology", code:"SOHT", departments:["Dental Technology","Environmental Health Science","Optometry","Prosthetics and Orthotics","Public Health Technology","Radiography"] },
+  { name:"College of Medicine", code:"COM", departments:["Medicine and Surgery"] }
 ];
 
 const departmentAliases = {
@@ -34,6 +35,7 @@ const departmentAliases = {
   "Estate Management and Valuation":["Estate Management & Valuation","Estate Management and Evaluation"],
   "Food Science and Technology":["Food Science And Technology"],
   "Prosthetics and Orthotics":["Prosthetics & Orthotics"],
+  "Medicine and Surgery":["Medicine & Surgery","MBBS"],
   "Urban and Regional Planning":["Urban & Regional Planning"],
   "Surveying and Geoinformatics":["Surveying & Geoinformatics"]
 };
@@ -142,8 +144,10 @@ const extras = [
   {id:"eziobodo-entrance",name:"Eziobodo Entrance",kind:"Landmark",aliases:["Eziobodo Gate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"obinze-entrance",name:"Obinze Entrance",kind:"Landmark",aliases:["Obinze Gate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"landmark-seet-head-roundabout",name:"SEET Head Roundabout",kind:"Landmark",aliases:["SEET roundabout","SEET head","main navigation hub"],description:"Proposed primary orientation landmark. Its exact pin and connecting paths must be surveyed before directions are published.",status:"needs-survey",coordinates:null},
-  {id:"college-medicine",name:"College of Medicine",kind:"Academic unit",aliases:["Medicine and Surgery","MBBS"],description:"Academic unit. Exact map position requires verification.",status:"catalogue-only",coordinates:null},
-  {id:"cespess",name:"Centre for Space, Science and Engineering Studies (CE-sPESS)",kind:"Academic unit",aliases:["CE-sPESS"],description:"Academic unit. Confirm current programmes and facility details with FUTO.",status:"catalogue-only",coordinates:null},
+  {id:"cespess",name:"Centre of Excellence in Sustainable Procurement, Environmental and Social Standards (CE-sPESS)",kind:"Centre",aliases:["CE-sPESS","Centre for Excellence in Sustainable Procurement"],description:"FUTO's University Admission Office lists CE-sPESS as a centre offering three undergraduate programmes. Building location and public entrance are not yet verified.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
+  {id:"cespess-sustainable-environmental-studies",name:"Sustainable Environmental Studies",kind:"Programme",school:"CE-sPESS",aliases:[],description:"Undergraduate programme listed by FUTO under CE-sPESS. This is a programme listing, not a building location.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
+  {id:"cespess-sustainable-social-development",name:"Sustainable Social Development",kind:"Programme",school:"CE-sPESS",aliases:[],description:"Undergraduate programme listed by FUTO under CE-sPESS. This is a programme listing, not a building location.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
+  {id:"cespess-procurement-management",name:"Procurement Management",kind:"Programme",school:"CE-sPESS",aliases:[],description:"Undergraduate programme listed by FUTO under CE-sPESS. This is a programme listing, not a building location.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
   {id:"ies",name:"Institute of Erosion Studies",kind:"Institute",aliases:["IES"],description:"Institute. Exact building pin requires verification.",status:"catalogue-only",coordinates:null},
   {id:"ace-fuels",name:"African Centre of Excellence in Future Energies and Electrochemical Systems",kind:"Research centre",aliases:["ACE-FUELS"],description:"Research centre. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
   {id:"wogds",name:"Institute for Women, Gender and Development Studies",kind:"Institute",aliases:["WoGDS"],description:"Institute. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
@@ -255,6 +259,8 @@ export const campusPlaces = baseCampusPlaces.map((place) => {
 export const campusSummary = {
   schoolCount:schools.length,
   departmentCount:departments.length,
+  centreCount:campusPlaces.filter((place) => place.kind === "Centre").length,
+  centreProgrammeCount:campusPlaces.filter((place) => place.kind === "Programme" && place.school === "CE-sPESS").length,
   mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
   googleMapsCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED").length,
   thirdPartyCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -307,7 +313,7 @@ export function searchCampusPlaces(rawQuery, filter = "All") {
   const query = normalise(rawQuery);
   if (!query) return [];
   return campusPlaces
-    .filter((place) => filter === "All" || (filter === "Place" ? place.kind !== "School" && place.kind !== "Department" : place.kind === filter))
+    .filter((place) => filter === "All" || (filter === "Place" ? !["School","Department","Programme","Centre"].includes(place.kind) : place.kind === filter))
     .map((place) => {
       const scores = [scoreText(place.name, query), scoreText(place.shortName || "", query), scoreText(place.school || "", query)]
         .concat((place.aliases || []).map((alias) => scoreText(alias, query)));

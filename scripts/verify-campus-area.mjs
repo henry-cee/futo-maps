@@ -117,6 +117,27 @@ for (const [id,coords] of [
  ["ace-fuels",[6.984328125,5.4009875]],
  ["wogds",[6.993421875,5.3892625]]
 ]) {
+
+for (const [id,coords] of [
+  ["research-st-nicholas-hostel",[6.999515625,5.3786875]],
+  ["research-joj-lounge",[7.001796875,5.3737375]],
+  ["research-mac-jay-lodge",[7.001640625,5.3753875]],
+  ["research-wisdom-villa-lodge",[7.001953125,5.3745625]],
+  ["research-vital-lodge",[6.998609375,5.3759375]],
+  ["research-camico-lodge",[6.998546875,5.3751625]],
+  ["research-city-global-lodge",[7.000515625,5.3743875]],
+  ["research-jabulani-lodge",[7.000078125,5.3807125]],
+  ["research-city-of-david-hostel",[7.000828125,5.3760375]],
+  ["research-de-noble-lodge",[7.004359375,5.3717125]],
+  ["research-holy-family-lodge",[7.001359375,5.3747125]],
+  ["research-kings-arena-lodge",[6.996296875,5.3744625]],
+]) {
+  const place=mapped.find(p=>p.id===id);
+  assert.ok(place,"Missing third-party directory location "+id);
+  assert.deepEqual(place.coordinates,coords);
+  assert.equal(place.coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
+}
+
 for (const [id,coords] of [
   ["research-koko-mansion-hostel",[7.003359375,5.3944375]],
   ["research-mercy-and-grace-lodge",[7.010328125,5.3955625]],
@@ -208,18 +229,6 @@ for (const [id,coords] of [
   ["research-eden-lodge",[7.001328125,5.3891375]],
   ["research-brook-lodge",[6.998046875,5.3901875]],
   ["research-ambassadors-villa",[6.997296875,5.3752875]],
-  ["research-st-nicholas-hostel",[6.999515625,5.3786875]],
-  ["research-joj-lounge",[7.001796875,5.3737375]],
-  ["research-mac-jay-lodge",[7.001640625,5.3753875]],
-  ["research-wisdom-villa-lodge",[7.001953125,5.3745625]],
-  ["research-vital-lodge",[6.998609375,5.3759375]],
-  ["research-camico-lodge",[6.998546875,5.3751625]],
-  ["research-city-global-lodge",[7.000515625,5.3743875]],
-  ["research-jabulani-lodge",[7.000078125,5.3807125]],
-  ["research-city-of-david-hostel",[7.000828125,5.3760375]],
-  ["research-de-noble-lodge",[7.004359375,5.3717125]],
-  ["research-holy-family-lodge",[7.001359375,5.3747125]],
-  ["research-kings-arena-lodge",[6.996296875,5.3744625]],
 
 
 

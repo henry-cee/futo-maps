@@ -25,6 +25,8 @@ assert.ok(searchCampusPlaces("Mavick Lodge","Hostel").some(p=>p.name==="Mavick L
 assert.ok(searchCampusPlaces("Stan Lodge").some(p=>p.name==="Stan Lodge"));
 assert.ok(searchCampusPlaces("Eagles Lodge").some(p=>p.name==="Eagles Lodge"));
 assert.ok(searchCampusPlaces("Eziobodo hostel").some(p=>p.community==="Eziobodo"));
+assert.ok(searchCampusPlaces("student lodges in Umuchima").some(p=>p.community==="Umuchima"));
+assert.ok(searchCampusPlaces("hostel Umuchima").some(p=>p.community==="Umuchima"));
 assert.ok(searchCampusPlaces("futo main gate","Hostel").some(p=>p.id==="futo-main-gate"));
 assert.ok(searchCampusPlaces("umuchi").some(p=>p.id==="community-umuchima"));
 assert.ok(searchCampusPlaces("computer sci").some(p=>p.name.includes("Computer Science")));

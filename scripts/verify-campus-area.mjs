@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.js";
 import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
+const mapCanvasSource=await readFile(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
+assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must be included in always-visible campus map labels");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
 assert.equal(mapped.length,114,"Expected 111 campus references plus three village-area references, including five additional school/department map references");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));

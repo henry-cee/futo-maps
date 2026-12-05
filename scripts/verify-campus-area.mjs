@@ -6,7 +6,7 @@ import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapCanvasSource=await readFile(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
 assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must be included in always-visible campus map labels");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,114,"Expected 111 campus references plus three village-area references, including five additional school/department map references");
+assert.equal(mapped.length,118,"Expected 115 campus references plus three village-area references, including newly mapped hostel locations");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -16,7 +16,7 @@ const counts={
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
 counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED").length;
-assert.deepEqual(counts,{osm:15,google:72,thirdParty:1,research:24,field:0,userObserved:2});
+assert.deepEqual(counts,{osm:15,google:75,thirdParty:2,research:24,field:0,userObserved:2});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const expected=[
@@ -126,7 +126,14 @@ assert.ok(searchCampusPlaces("FUTO Bookstore").some(p=>p.id==="university-booksh
 assert.ok(searchCampusPlaces("Institute of Erosion Studies").some(p=>p.id==="ies"));
 assert.ok(searchCampusPlaces("ACE-FUELS").some(p=>p.id==="ace-fuels"));
 assert.ok(searchCampusPlaces("IWoGDS").some(p=>p.id==="wogds"));
+assert.ok(searchCampusPlaces("Hostel A").some(p=>p.id==="research-hostel-a"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("NDDC Hostel").some(p=>p.id==="research-nddc-hostel"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Post Graduate Hostel").some(p=>p.id==="postgraduate-hostel"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("TETFund Hostel").some(p=>p.id==="tetfund-hostel"&&Array.isArray(p.coordinates)));
 for (const [id,coords] of [
+  ["research-hostel-a",[7.00025078125,5.385379375]],
+  ["postgraduate-hostel",[7.00125078125,5.385875625]],
+  ["tetfund-hostel",[7.006003125,5.385875625]],
  ["pprc",[6.9963625,5.3802625]],
  ["dept-environmental-management",[6.99306875,5.3852125]],
  ["academic-planning-development-unit",[6.9952875,5.3840875]],
@@ -156,10 +163,12 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,114);
+assert.equal(campusSummary.mappedCoordinateCount,118);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
-assert.equal(campusSummary.unpinnedPlaceCount,160);
-assert.equal(campusPlaces.length,274);
+assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
+assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.00775390625,5.386630625]);
+assert.equal(campusSummary.unpinnedPlaceCount,158);
+assert.equal(campusPlaces.length,276);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);
@@ -179,4 +188,4 @@ const bufferPoint=[MAP_PAN_BOUNDS[0][0]+0.001,MAP_PAN_BOUNDS[0][1]+0.001];
 assert.ok(isWithinMapPanBounds(bufferPoint));
 assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
-console.log("Regional map verification passed: FUTO + three villages, 99 plotted references (96 campus + 3 village), including both roundabouts, 90 master-plan labels and unblurred pannable buffer.");
+console.log("Regional map verification passed: FUTO + three villages, 118 plotted locations, including corrected user pins, hostel references, both roundabouts, permanent labels and unblurred pannable buffer.");

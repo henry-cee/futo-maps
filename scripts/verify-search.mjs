@@ -91,6 +91,13 @@ assert.ok(searchCampusPlaces("School of Logistics and Innovation Technology").so
 assert.ok(searchCampusPlaces("School of Management Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SMAT").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SLIT Auditorium").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Agriculture and Agricultural Technology").some(p=>p.id==="school-saat"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Electrical Systems and Engineering Technology").some(p=>p.id==="school-seset"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Information and Communication Technology").some(p=>p.id==="school-sict"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Computing and Information Technology").some(p=>p.id==="school-sict"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Environmental Sciences Staff Offices").some(p=>p.id==="school-soes"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="dept-human-physiology"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Environmental Technology").some(p=>p.id==="soes-faculty-building"&&Array.isArray(p.coordinates)));
 
 
 

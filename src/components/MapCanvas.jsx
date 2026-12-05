@@ -149,6 +149,9 @@ function applyFutoCartography(map,theme){
    type:"symbol",
    source:"futo-osm-campus",
    minzoom:10.7,
+   // Old SEET Roundabout has a larger dedicated orange label below.
+   // Exclude it here to prevent the smaller green duplicate label.
+   filter:["!=",["get","id"],"landmark-seet-head-roundabout"],
    layout:{
     "symbol-placement":"point",
     "text-field":["get","name"],

@@ -65,6 +65,23 @@ The Updated FUTO Master Plan reproduced in the African Development Bank's Februa
 - Search, GPS display, map picking and route endpoints are guarded to the FUTO working extent.
 - The rectangle is provisional and is not represented as a cadastral boundary.
 
+
+
+## Supplemental campus GIS survey reference (not approved as app coordinates)
+
+A student project titled **Development of a GIS Based Land Information System: A Case Study of FUTO** (December 2024) reports a field survey covering a section of FUTO and an approximately 2 km² study area. It presents 20 building coordinate records and 26 road/access records, labels the coordinates as UTM Zone 32N, and lists a Tersus GPS and Nuwa Tersus for field data collection, with AutoCAD 2021 and ArcGIS 10.8 in the processing workflow.
+
+This is a student project hosted on Scribd, not a FUTO-approved GIS deliverable. The public report does not clearly state a datum, coordinate epoch, control/benchmark basis, independent accuracy assessment or coordinate uncertainty for each point. Its study area is only a section of FUTO, not the entire campus property. Its coordinates are therefore **not converted, not loaded as pins and not used as the campus boundary**.
+
+The report is a valuable lead for the next verification pass. Request the author's original geodatabase, raw survey files, equipment settings, datum/CRS definition, survey-control details, point-accuracy metadata and written permission through the Department of Surveying and Geoinformatics. Then compare the records against current signage and an independent survey before adopting any coordinate.
+
+Source: [Development of a GIS Based Land Information System: A Case Study of FUTO (December 2024)](https://www.scribd.com/document/889270621/Final-Completion-To-Be-Corrected).
+
+## Additional official building references
+
+- **CE-sPESS / Gender Building:** The official CE-sPESS contact page identifies its location as Gender Building, FUTO. The short Plus Code embedded on that page is associated with a separately linked institution and is not accepted as the centre's building coordinate. Gender Building and CE-sPESS therefore remain searchable but unpinned. [CE-sPESS contact page](https://cespess.org.ng/contact-us/).
+- **Surveying and Geoinformatics:** FUTO's official departmental page says its office is in SOES Block C, first floor, last door on the right. This is useful room-level written guidance, but it does not establish the block's verified footprint or a public entrance coordinate. [FUTO department page](https://futo.edu.ng/department/svg).
+
 ## Evidence still required
 
 1. Obtain the FUTO-approved GIS/CAD/cadastral boundary and written permission from Physical Planning and Development.

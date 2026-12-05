@@ -36,4 +36,11 @@ assert.ok(searchCampusPlaces("senate building").some(p=>p.name==="Senate Buildin
 assert.ok(campusPlaces.some(p=>p.id==="chancellors-conference-centre"&&p.coordinates===null));
 assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&p.coordinates===null));
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
+
+assert.ok(searchCampusPlaces("FUTO Computer Science").some(p=>p.name.includes("Computer Science")));
+assert.ok(searchCampusPlaces("computer sci").some(p=>p.name.includes("Computer Science")));
+assert.ok(searchCampusPlaces("FUTO biochmistry").some(p=>p.name==="Biochemistry"));
+assert.ok(searchCampusPlaces("hostel in Umuchima").some(p=>p.community==="Umuchima"||p.id==="community-umuchima"));
+assert.ok(searchCampusPlaces("near Eziobodo student lodge").some(p=>p.community==="Eziobodo"||p.id==="community-eziobodo"));
+assert.ok(searchCampusPlaces("Ihiagwa village").some(p=>p.id==="community-ihiagwa"));
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

@@ -256,7 +256,7 @@ const mappedCampusPlaces = [
   researchMapReference("plan-futo-guest-house-55","FUTO Guest House","Guest house",[7.00241,5.38429],["FUTO Guest House · first master-plan listing"]),
   researchMapReference("futo-secondary-school","FUTO Secondary School","School",[7.00367,5.38548],["Federal Government Secondary School FUTO","FUTO International Secondary School"]),
   researchMapReference("futo-back-gate","FUTO Back Gate","Landmark",[7.00756,5.39262],["Back Gate"]),
-  researchMapReference("dept-petroleum-engineering","Petroleum Engineering","Department",[7.00341,5.38310],["Department of Petroleum Engineering"],{school:"SEET"})
+  researchMapReference("dept-petroleum-engineering","Petroleum Engineering","Department",[7.00341,5.38310],["Department of Petroleum Engineering"],{school:"SEET"}),
 
 
 

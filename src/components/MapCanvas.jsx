@@ -185,14 +185,14 @@ function applyFutoCartography(map,theme){
     "text-max-width":10,
     "text-padding":4,
     "text-offset":[0,0],
-    "text-variable-anchor":["top","bottom","left","right"],
+    "text-anchor":"bottom",
     "text-allow-overlap":false,
     "text-ignore-placement":false
    },
    paint:{
-    "text-color":dark?"#fff0cf":"#34483b",
+    "text-color":dark?"#ffffff":"#172d20",
     "text-halo-color":dark?"#19170f":"#ffffff",
-    "text-halo-width":dark?2:1.7,
+    "text-halo-width":dark?2.7:2.3,
     "text-halo-blur":0.3
    }
   },firstSymbol);

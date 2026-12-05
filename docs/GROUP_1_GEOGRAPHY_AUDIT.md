@@ -1,12 +1,12 @@
 # Group 1 — Geography and place-research audit
 
-**Audit date:** 5 December 2026 · **Scope:** FUTO campus only
+**Audit date:** 5 December 2026 · **Scope:** FUTO and nearby communities Umuchima, Eziobodo and Ihiagwa
 
 ## Result
 
 The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 23 sourced campus reference points; **zero are field-verified**. Academic programmes and facilities without reliable coordinates remain searchable but unpinned.
 
-Nearby community anchors and off-campus accommodation leads have been removed. FUTO-campus residential facilities remain.
+Umuchima, Eziobodo and Ihiagwa area references and published accommodation leads are included as non-field-verified map/search references.
 
 ## Academic inventory
 
@@ -57,13 +57,13 @@ Third-party points are SOPS Theatre and SOS Building. SOPS Theatre is distinct f
 
 The Updated FUTO Master Plan reproduced in the African Development Bank's February 2024 ESIA contains a 90-entry legend (printed page 58). It is a name/relationship drawing, not a georeferenced coordinate layer. Two Short Lecture Theatre labels and two Guest House labels repeat; entry 43 is unreadable in the extracted text and is not guessed. Repeated-name locations need confirmation from the original plan, signage and field observation.
 
-## FUTO-only controls
+## Regional coverage controls
 
-- Nearby-community anchors for Umuchima, Eziobodo and Ihiagwa are removed.
-- Off-campus lodge/accommodation leads are removed.
+- Umuchima, Eziobodo and Ihiagwa community-area reference points are included.
+- Published accommodation leads are searchable but do not have individual verified pins.
 - FUTO-campus residential facilities remain searchable.
-- Search, GPS display, map picking and route endpoints are guarded to the FUTO working extent.
-- The rectangle is provisional and is not represented as a cadastral boundary.
+- Search, GPS display, map picking and route endpoints use the wider FUTO-and-villages clear coverage window.
+- The clear regional rectangle and larger blurred pan buffer are display extents, not cadastral boundaries.
 
 
 

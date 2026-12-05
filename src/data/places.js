@@ -162,22 +162,24 @@ const extras = [
 ];
 
 const googleMapReference = (id,name,kind,plusCode,coordinates,aliases=[],extra={}) => ({
-  id,name,kind,aliases,...extra,
+  id,name,kind,aliases,
   description:"Google Maps place listing with Plus Code " + plusCode + ". The plotted coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance or footprint. Confirm the exact entrance on site before relying on it for precise arrival.",
   status:"google-maps-mapped",
   coordinates,
   coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
   coordinateSource:"Google Maps place listing · Plus Code " + plusCode + " (recovered relative to FUTO; cell centre)",
-  coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(plusCode + ", FUTO, Owerri, Imo, Nigeria")
+  coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(plusCode + ", FUTO, Owerri, Imo, Nigeria"),
+  ...extra
 });
-const researchMapReference = (id,name,kind,coordinates,aliases=[]) => ({
+const researchMapReference = (id,name,kind,coordinates,aliases=[],extra={}) => ({
   id,name,kind,aliases,
   description:"Approximate position digitized from the coordinate grid on the published FUTO campus map reproduced as Figure 1 in Duruanyim et al. (2025), citing Eke and Emelue (2020). This is a schematic map reference, not a surveyed building footprint or entrance; field confirmation is required.",
   status:"research-reference",
   coordinates,
   coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",
   coordinateSource:"Duruanyim et al. (2025), Fig. 1 (reproducing Eke & Emelue, 2020) · approximate grid digitization",
-  coordinateSourceUrl:"https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2"
+  coordinateSourceUrl:"https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2",
+  ...extra
 });
 
 const mappedCampusPlaces = [

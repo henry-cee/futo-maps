@@ -12,8 +12,10 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:73,thirdParty:2,research:24,field:0});
-assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
+counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED").length;
+assert.deepEqual(counts,{osm:15,google:72,thirdParty:1,research:24,field:0,userObserved:2});
+assert.ok(mapped.every(p=>p.coordinateSource));
+assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["dept-architecture",[6.991390625,5.3844625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -22,7 +24,7 @@ const expected=[
  ["dept-information-technology",[6.992453125,5.3860875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["dept-biomedical-engineering",[6.998078125,5.3811125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["senate-building",[6.986203125,5.3927125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
- ["convocation-ground",[7.00085,5.38679],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED"],
+ ["convocation-ground",[6.98460,5.39135],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["female-hostel-c",[6.99713,5.37874],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["old-seet-head",[6.996328125,5.3843125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["commercial-building-behind-old-registry",[6.99623,5.37924],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -50,7 +52,7 @@ const expected=[
   ["dept-environmental-health-science",[6.9903281250000004,5.3863125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["university-library",[6.995421875,5.3862875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["care-futo",[6.992453125,5.3882625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["futo-ict-building",[6.994578125,5.3870625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-ict-building",[6.99813,5.38332],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["futowa-event-hall",[6.9927343749999995,5.3895124999999995],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["gender-building",[6.993390625,5.389237499999999],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["sosc-extension-building",[6.995203125,5.3836375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -152,6 +154,7 @@ assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,114);
+assert.equal(campusSummary.userObservedCoordinateCount,2);
 assert.equal(campusSummary.unpinnedPlaceCount,160);
 assert.equal(campusPlaces.length,274);
 assert.equal(campusSummary.residentialFacilityCount,6);

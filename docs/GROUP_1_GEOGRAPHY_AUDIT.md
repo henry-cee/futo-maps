@@ -4,7 +4,7 @@
 
 ## Result
 
-The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 85 sourced campus reference points plus three nearby-community reference points (88 plotted references total); **zero are field-verified**. Another 181 searchable records remain unpinned. The December 2026 desk-research pass added 36 Google Maps Plus Code references and 14 approximate digitizations from published map imagery.
+The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 94 sourced campus reference points plus three nearby-community reference points (97 plotted references total); **zero are field-verified**. Another 175 searchable records remain unpinned. The December 2026 desk-research passes added 45 Google Maps Plus Code references and 14 approximate digitizations from published map imagery, and updated the Senate Building and Old SEET Head references using current Google listings.
 
 Umuchima, Eziobodo and Ihiagwa area references and published accommodation leads are included as non-field-verified map/search references.
 
@@ -42,7 +42,7 @@ Sources: https://futo.edu.ng/center/uao and https://futo.edu.ng/schools.
 | Source type | Count | Status |
 |---|---:|---|
 | OpenStreetMap objects | 15 | Mapped, not field-verified |
-| Google Maps Plus Code cell centres | 41 | Listed, not field-verified (36 added in this research pass) |
+| Google Maps Plus Code cell centres | 54 | Listed, not field-verified (45 added in this research pass) |
 | Third-party directory points | 3 | Mapped, not field-verified |
 | Published GPS study reference points | 6 | Readings reported in a 2023 study; not independently field-verified by our project |
 | Roundabout map references | 2 | One Plus Code reference and one approximate published-map georeference; neither field-verified |
@@ -51,7 +51,7 @@ Sources: https://futo.edu.ng/center/uao and https://futo.edu.ng/schools.
 | Nearby community-area anchors | 3 | Approximate area references, not individual facility positions |
 | Field survey | 0 | None |
 
-Google Plus Code references: Architecture (9XMR+QHJ), Biochemistry Office Complex (9XMV+93H), Biochemistry Laboratory (9XMR+9V8), Information Technology (9XPR+CXP), Biomedical Engineering (9XJX+C6W), FUTO Mini Market (9XQX+P96), Optometry Department (9XQW+F6P), 500-Capacity Lecture Theatre (9XPV+X56), Hall of Mercy (9XQV+462), Hall of Excellence 1000-capacity listing (9XQR+FC6), SMAT Complex (9XPR+MM6), Agricultural Extension (9XJV+P58), FUTO Micro Finance Bank (9XJW+QM8), SBMS Building (9XHX+XF5), SEET Complex (9XMX+JM5), SEET and SOHT school listings, Public Health Technology, Prosthetics and Orthotics, Environmental Health Science, University Library, CARE FUTO, FUTO ICT Building, FUTOWA Event Hall, Gender Building, SOSC Extension, FUTO Bus Service Unit, Health Centre, JUPEB Lecture Hall III, School of Science Lecture Theatre, Workshop 2, SAAT Extension, Senate Conference Hall and the Institute of Environmental Health and Justice. These are cell centres, not surveyed entrances. The IT Maps category is inconsistent; BME's pin refers to the main listing, not the separate annex. All 36 new Plus Code records and cell-centre coordinates are listed in [the December 2026 research report](LOCATION_RESEARCH_UPDATE_2026-12-05.md).
+Google Plus Code references: Architecture (9XMR+QHJ), Biochemistry Office Complex (9XMV+93H), Biochemistry Laboratory (9XMR+9V8), Information Technology (9XPR+CXP), Biomedical Engineering (9XJX+C6W), FUTO Mini Market (9XQX+P96), Optometry Department (9XQW+F6P), 500-Capacity Lecture Theatre (9XPV+X56), Hall of Mercy (9XQV+462), Hall of Excellence 1000-capacity listing (9XQR+FC6), SMAT Complex (9XPR+MM6), Agricultural Extension (9XJV+P58), FUTO Micro Finance Bank (9XJW+QM8), SBMS Building (9XHX+XF5), SEET Complex (9XMX+JM5), SEET and SOHT school listings, Public Health Technology, Prosthetics and Orthotics, Environmental Health Science, University Library, CARE FUTO, FUTO ICT Building, FUTOWA Event Hall, Gender Building, SOSC Extension, FUTO Bus Service Unit, Health Centre, JUPEB Lecture Hall III, School of Science Lecture Theatre, Workshop 2, SAAT Extension, Senate Conference Hall and the Institute of Environmental Health and Justice. These are cell centres, not surveyed entrances. The IT Maps category is inconsistent; BME's pin refers to the main listing, not the separate annex. All 45 new Plus Code records and cell-centre coordinates are listed in [the December 2026 research report](LOCATION_RESEARCH_UPDATE_2026-12-05.md).
 
 The 15 OSM references are Administrative Building, GST Building, SAAT Building, SAAT Faculty, SOES Auditorium, Studio 2, Studio 4, SOES Surveying Department, SOES Faculty Building, SOES Lecture Theatre, SOES Faculty, Entrepreneurship Studies Building, SOES Extension, Architecture Studio 5 and an unnamed `DEPARTMENT` building. The generic building is not assigned to a specific department.
 
@@ -115,7 +115,7 @@ Source: [Development of a GIS Based Land Information System: A Case Study of FUT
 
 ## Additional official building references
 
-- **CE-sPESS / Gender Building:** The official CE-sPESS contact page identifies its location as Gender Building, FUTO. Gender Building now has a Google Maps Plus Code cell-centre reference (9XQV+M9R), while the CE-sPESS Centre's separate catalogue entry remains unpinned until its own identity and entrance are confirmed. St. Thomas Aquinas Catholic Chaplaincy, Anglican Chapel of Light, Hostel C and several STACC facilities also have new Google Maps Plus Code cell-centre references. [CE-sPESS contact page](https://cespess.org.ng/contact-us/).
+- **CE-sPESS / Gender Building:** The official CE-sPESS contact page identifies its location as Gender Building, FUTO. Gender Building now has a Google Maps Plus Code cell-centre reference (9XQV+M9R), while the CE-sPESS Centre's separate catalogue entry remains unpinned until its own identity and entrance are confirmed. St. Thomas Aquinas Catholic Chaplaincy, Anglican Chapel of Light, Hostel C, several STACC facilities, Maritime Building, Physics, SOSC Building, CCE, Registry, School Registry, Statistics, Biology and Geology also have Google Maps Plus Code cell-centre references. [CE-sPESS contact page](https://cespess.org.ng/contact-us/).
 - **Surveying and Geoinformatics:** FUTO's official departmental page says its office is in SOES Block C, first floor, last door on the right. This is useful room-level written guidance, but it does not establish the block's verified footprint or a public entrance coordinate. [FUTO department page](https://futo.edu.ng/department/svg).
 
 ## Evidence still required
@@ -126,7 +126,7 @@ Source: [Development of a GIS Based Land Information System: A Case Study of FUT
 4. Verify the College of Medicine and CE-sPESS building entrances; the UAO page confirms programmes and academic units, not their physical positions.
 5. Confirm current signage, operating status and the distinct locations behind repeated master-plan labels.
 
-Until these inputs are received, searchable-but-unpinned or mapped-but-not-field-verified is the correct status. No location is marked `FIELD_VERIFIED`. The six published GPS sample points, 29 Google Maps Plus Code cell centres, 14 published-map digitizations and the other research references are provisional map references; none should be treated as an exact public entrance.
+Until these inputs are received, searchable-but-unpinned or mapped-but-not-field-verified is the correct status. No location is marked `FIELD_VERIFIED`. The six published GPS sample points, 45 new Google Maps Plus Code cell centres, 14 published-map digitizations and the other research references are provisional map references; none should be treated as an exact public entrance.
 
 ## Primary references
 

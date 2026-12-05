@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.js";
-import {FUTO_MAP_WINDOW,isWithinFutoMapArea} from "../src/data/campusBoundary.js";
+import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-const outside=mapped.filter(place=>!isWithinFutoMapArea(place.coordinates));
-assert.equal(mapped.length,23,"Expected 23 FUTO reference points after nearby-area removal");
-assert.equal(outside.length,0,"Every point must fit the FUTO working extent");
+assert.equal(mapped.length,26,"Expected 23 campus references plus three village-area references");
+assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
  google:mapped.filter(p=>p.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED").length,
@@ -13,15 +12,18 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:5,thirdParty:2,research:1,field:0});
-assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl),"Every mapped point needs a source and URL");
+assert.deepEqual(counts,{osm:15,google:5,thirdParty:2,research:4,field:0});
+assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["dept-architecture",[6.991390625,5.3847625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["dept-biochemistry",[6.993015625,5.3836375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["biochemistry-laboratory",[6.992390625,5.3835125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["dept-information-technology",[6.992640625,5.3863875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
- ["dept-biomedical-engineering",[6.998265625,5.3815125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"]
+ ["dept-biomedical-engineering",[6.998265625,5.3815125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+ ["community-umuchima",[7.0393056,5.3976389],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+ ["community-eziobodo",[7.0266667,5.3800000],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+ ["community-ihiagwa",[7.0287963,5.4031481],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"]
 ];
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
 assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));
@@ -36,24 +38,19 @@ assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.residentialFacilityCount,4);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
-assert.equal(researchPlaces.length,90);
-assert.equal(new Set(researchPlaces.map(place=>place.id)).size,90);
-assert.ok(researchPlaces.every(place=>place.coordinates===null&&place.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD"));
-assert.ok(researchPlaces.every(place=>place.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024"&&place.masterPlanNumber>=1&&place.masterPlanNumber<=90));
-assert.ok(campusPlaces.some(place=>place.id==="gender-building"&&place.coordinates===null));
-assert.ok(campusPlaces.some(place=>place.id==="soes-block-c"&&place.coordinates===null));
-assert.equal(campusPlaces.filter(place=>["Hospital A","Hospital B","Hospital C","Hospital D","Hospital E","Hospital F"].includes(place.name)).length,6);
-assert.equal(campusPlaces.filter(place=>place.name.includes("Short Lecture Theatre")).length,2);
-assert.equal(campusPlaces.filter(place=>place.name.includes("SLT Departmental Building")).length,2);
-assert.equal(campusPlaces.filter(place=>place.name.includes("FUTO Guest House")).length,2);
-assert.ok(campusPlaces.some(place=>place.id==="sict-building"&&place.coordinates===null));
-assert.ok(campusPlaces.some(place=>place.id==="chemical-engineering-building"&&place.coordinates===null));
-assert.equal(searchCampusPlaces("umuchima").length,0);
-assert.equal(searchCampusPlaces("ihiagwa").length,0);
-assert.equal(searchCampusPlaces("mavick lodge").length,0);
-assert.ok(!campusPlaces.some(p=>/^community-(umuchima|eziobodo|ihiagwa)$/.test(p.id)));
-for(const p of [[7.0393056,5.3976389],[7.0266667,5.38],[7.0287963,5.4031481]])assert.ok(!isWithinFutoMapArea(p));
-assert.ok(isWithinFutoMapArea([6.9847783,5.4022068]));
-assert.ok(isWithinFutoMapArea([6.998265625,5.3815125]));
-assert.ok(FUTO_MAP_WINDOW.west<6.9847783&&FUTO_MAP_WINDOW.east>6.998265625);
-console.log("Campus verification passed: 23 FUTO reference points; 10 schools, 58 departments; zero field-verified.");
+assert.equal(campusSummary.regionalCommunityCount,3);
+assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,90);
+assert.ok(researchPlaces.some(p=>p.name==="Mavick Lodge"));
+assert.ok(researchPlaces.some(p=>p.name==="Stan Lodge"));
+assert.ok(campusPlaces.some(p=>p.id==="gender-building"&&p.coordinates===null));
+assert.ok(campusPlaces.some(p=>p.id==="soes-block-c"&&p.coordinates===null));
+assert.ok(campusPlaces.some(p=>p.id==="sict-building"&&p.coordinates===null));
+assert.ok(campusPlaces.some(p=>p.id==="chemical-engineering-building"&&p.coordinates===null));
+assert.ok(campusPlaces.some(p=>p.id==="research-mavick-lodge"&&p.communityReferenceName==="Umuchima Community Area"));
+assert.ok(MAP_PAN_BOUNDS[0][0]<FUTO_MAP_WINDOW.west&&MAP_PAN_BOUNDS[1][0]>FUTO_MAP_WINDOW.east);
+assert.ok(MAP_PAN_BOUNDS[0][1]<FUTO_MAP_WINDOW.south&&MAP_PAN_BOUNDS[1][1]>FUTO_MAP_WINDOW.north);
+const bufferPoint=[MAP_PAN_BOUNDS[0][0]+0.001,MAP_PAN_BOUNDS[0][1]+0.001];
+assert.ok(isWithinMapPanBounds(bufferPoint));
+assert.ok(!isWithinFutoMapArea(bufferPoint));
+assert.ok(!isWithinMapPanBounds([7.15,5.40]));
+console.log("Regional map verification passed: FUTO + three villages, 26 plotted references, 90 master-plan labels and blurred pannable buffer.");

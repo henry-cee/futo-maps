@@ -1,69 +1,81 @@
-# FUTO MAPS place-label research register
+# FUTO place-label and coordinate sources
 
-## How labels are used
+## Scope
 
-Names are catalogued for search and discovery. A name appearing in a published campus map does **not** establish a modern coordinate, building footprint, entrance, or current operating status. Entries added from research maps therefore remain `needs-verification` with no coordinates until they can be matched to an authoritative geospatial feature or field survey.
+FUTO MAPS covers campus locations only. Nearby settlements and off-campus accommodation are excluded. Google Maps is linked only where a Plus Code is recorded; Google tiles, imagery, Street View and proprietary labels are not copied.
 
-Map labels that already exist in the OpenMapTiles data are rendered from the map provider's source data. FUTO's own mapped-point overlay is shown only for locations with explicit OpenStreetMap-backed coordinates. Buildings and points of interest are styled in both themes; the building fill and outline use the same light-theme colors in Light and Dark modes.
+## Academic catalogue
 
-## Primary source: FUTO updated master plan (2024)
+The current searchable undergraduate catalogue contains ten schools and 58 departments, reconciled against:
 
-The African Development Bank Environmental and Social Impact Assessment for the Energizing Education Programme Phase III, dated February 2024, reproduces the **UPDATED FUTO MASTER PLAN** and a 90-entry numbered legend. The legend names academic buildings, offices, banks, health facilities, lecture theatres, hostels, worship spaces and service points.
+- https://futo.edu.ng/center/uao
+- https://futo.edu.ng/schools
 
-Source: https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf (page 58 of report; PDF page containing the numbered legend).
+FUTO pages conflict on some names:
 
-The schematic shows the Otamiri River, campus road network, building footprints and numbered map features. Some individual building labels are too small to transcribe reliably; they have not been guessed.
+- Admission Office lists Geology under SOPS; the SOPS page lists five departments without Geology. The app retains Geology because it appears in the Admission Office undergraduate programme list.
+- SOES uses "Estate Management & Valuation" in the Admission Office and "Estate Management and Evaluation" on its school page; both resolve to one entry.
+- SLIT's Admission Office list includes Finance and Innovation Technology and Maritime Science and Technology; the school directory lists Estate Management and Valuation and Maritime Technology and Logistics. The app follows the Admission Office's six-programme list and documents this difference.
+- SEET/SESET have minor nomenclature variations retained as aliases.
+- Biology is the SOBS programme name; "Biological Science" remains a search alias.
 
-## Published campus maps and research sources
+## Coordinate references
 
-1. **Eke, B.C. and Emelue, H.U. (2020)**, “Measurement of background ionizing radiation in the Federal University of Technology Owerri, Nigeria using calibrated digital Geiger counter.” Figure 1 labels Front Gate, FUTO Bus Park, FUTO Water Processing Building, Senate Building, CEP International Conference Centre, Convocation Ground, Otamiri River, FUTO Back Gate, TETFUND 1000-Capacity Lecture Hall, FUTO Consult, Asiabaka's Square, Optometry Department, SOES, Entrepreneurship Building, Biochemistry, SAAT, SEET Roundabout, Computer Science, ICT Building, Guest House, Petroleum Engineering, Bike Stand, SMAT, Pilot Library, SLT Department, Workshop III and Old Registry.  
-   Source: https://pdfs.semanticscholar.org/8fc6/bbbada2195fbbcbac8f9345edf5b25ce786a.pdf
-2. **Duruanyim et al. (2025)**, FUTO campus map, Figure 1. Labels include Main Gate, Baptist Church, Senate Building, Diamond Mini, Optometry Department, FUTO Mini Market, St. Thomas Catholic Church, Anglican Chapel of Light, All Saints Chapel, FUTO Bus Park, FUTO ICT Building, Department of Agricultural Extension, SMAT Complex, CARE FUTO, NASU Building, FUTO Secondary School and nearby town labels.  
-   Source: https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397
-3. **ACE-FUELS FUTO ESMP (2019)**, Figure 2. Schematic map with latitude/longitude ticks, building footprints, major/minor roads and the river. The small individual footprint labels are not all legible at the available resolution.  
-   Source: https://acefuels-futo.org/wp-content/uploads/2024/03/ACE-FUELS-FUTO-ESMP-2019-v2.pdf
+The active plotted set contains 23 FUTO points; none is field-verified.
 
-## Google Maps and external map-data policy
+### Google Maps Plus Code cell centres (5)
 
-Google Maps can be used by a human reviewer as a visual cross-check for names and current public listings, but its proprietary map labels, tiles, or coordinates are not copied into this project. FUTO MAPS uses its declared map-tile and OpenStreetMap-derived data sources. The source attribution shown in the app remains visible.
+These are Plus Code cell centres, not surveyed entrance readings.
 
-## Verification status
+| Place | Plus Code | Longitude | Latitude |
+|---|---|---:|---:|
+| Architecture | 9XMR+QHJ | 6.991390625 | 5.3847625 |
+| Biochemistry Office Complex | 9XMV+93H | 6.993015625 | 5.3836375 |
+| Biochemistry Laboratory | 9XMR+9V8 | 6.992390625 | 5.3835125 |
+| Information Technology | 9XPR+CXP | 6.992640625 | 5.3863875 |
+| Biomedical Engineering | 9XJX+C6W | 6.998265625 | 5.3815125 |
 
-- The OSM-mapped campus-point list is still explicitly tagged `OSM_MAPPED_NOT_FIELD_VERIFIED`.
-- Research-derived additions have no coordinates and are not drawn as markers until a coordinate source can be verified.
-- The campus schematic is not treated as a field-surveyed pedestrian routing graph.
-- Exact building entrances, paths and road connections require approved GIS/CAD data or on-campus verification.
+The Information Technology listing has an inconsistent Google Maps category. The Biomedical Engineering point refers to the main listing, not its separate annex.
 
+### OpenStreetMap points (15)
 
-## Additional FUTO locations and venue cross-checks (2025–2026)
+Direct OSM source links are stored on each record; status is `OSM_MAPPED_NOT_FIELD_VERIFIED`:
 
-The searchable catalogue also includes facility and venue names from FUTO's own notices and events pages. These are names and room/venue references, not claims that a separate building footprint or entrance has been surveyed.
+- Administrative Building — way/119726187
+- GST Building — way/1197265487
+- SAAT Building — way/1197264691
+- SAAT Faculty — way/1197264690
+- SOES Auditorium — way/1197264110
+- Studio 2 — way/1197264109
+- Studio 4 — way/1197264108
+- SOES Surveying Department — OSM building feature
+- SOES Faculty Building — way/1197264112
+- SOES Lecture Theatre — way/1197264113
+- SOES Faculty — node/11109037935
+- Entrepreneurship Studies Building — OSM building feature
+- SOES Extension — way/1197264107
+- Architecture Studio 5 — way/1197264104
+- Unnamed `DEPARTMENT` building — way/1197264689; department identity unknown
 
-- FUTO's current events listing names the Forestry and Wildlife Technology (FWT) Hall, Convocation Arena, Prof. C.O.E. Onwuliri Conference Hall, SMAT Auditorium, CYB Auditorium, FWT Auditorium, ACE-FUELS Multipurpose Hall and FUTOWA Event Hall. Source: https://futo.edu.ng/all-events
-- FUTO's 2024/2025 registration notice locates the Admissions Unit and SOBS Hall on the first floor of the Old SEET Head Building, and directs students to the University Bookshop. Source: https://resources.futo.edu.ng/news/screening-and-registration-for-2024-2025-freshmen-commences/
-- FUTO's history page confirms the Otamiri River traverses the university site. Source: https://futo.edu.ng/history
-- FUTO's official schools directory is used to cross-check current school and department names. Source: https://futo.edu.ng/schools
+### Third-party points (2)
 
-## Provisional third-party GPS points
+- SOPS Theatre — https://nigeria.worldplaces.me/view-place/74161848-sops-theatre-futo.html
+- SOS Building — https://nigeria.worldplaces.me/view-place/83010501-sos-building-futo.html
 
-Four additional campus points have coordinates explicitly published by an independent public place directory. They are saved as `THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED`, with source URLs in the feature records. The directory coordinates are not treated as surveyed building centroids or door locations:
+SOPS Theatre is distinct from Hall of Excellence; the old dataset incorrectly reused the Hall of Excellence ID and alias.
 
-1. SOPS Theatre — 5.38247 N, 6.99506 E. Source: https://nigeria.worldplaces.me/view-place/74161848-sops-theatre-futo.html
-2. SOS Building — 5.38213 N, 6.99592 E. Source: https://nigeria.worldplaces.me/view-place/83010501-sos-building-futo.html
-3. Information Technology Department — 5.39358 N, 7.00068 E. Source: https://nigeria.worldplaces.me/view-place/28475496-information-technology-department-futo.html
-4. Department of Biomedical Engineering — 5.39518 N, 7.00157 E. Source: https://nigeria.worldplaces.me/view-place/59189843-department-of-biomedical-engineering-futo.html
+### Main Entrance reference (1)
 
-These four positions remain provisional and must be field-checked before turn-by-turn navigation. Nearby-place distances on third-party directory pages are not converted into inferred coordinates.
+- FUTO Main Entrance — https://nemsa.gov.ng/admin-request-for-inspection-rea-solar-mini-grid/entry/1541751/. This is an approximate FUTO site reference, not a surveyed gate threshold.
 
-Google Maps place-search results were reviewed as a discovery cross-check for names and public listings. No Google Maps coordinates, tiles, proprietary map labels, Street View images or Google place database were copied into the MapLibre map. Only independently documented feature names and coordinates are catalogued.
+## Name-only campus research leads
 
-## Expanded research-only directory additions (December 2026)
+The Updated FUTO Master Plan in the African Development Bank's February 2024 ESIA has a 90-entry numbered legend (printed page 58): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59.
 
-The catalogue adds name-only records from the FUTO Updated Master Plan legend (reproduced in the African Development Bank's 2024 ESIA) and accommodation names documented in a 2023 built-environment study. These are searchable entries with NAME_ONLY_RESEARCH_LEAD status and null coordinates. They are deliberately not drawn as pins and cannot be routed to as an exact destination until an exact point is selected or field-surveyed.
+The plan is a name inventory, not a georeferenced point layer. It repeats two Short Lecture Theatre labels and two Guest House labels; entry 43 is not legible enough in the extracted legend to guess. Other FUTO institutional notices and events add searchable venue names. Plan-only names remain unpinned until independently geolocated.
 
-- FUTO Updated Master Plan, numbered legend entries 1–90, report page 58 (PDF page 59): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59. The schematic/legend supplies labels and broad campus context, not a georeferenced coordinate for every entry. The unclear legend entry 43 is intentionally not guessed.
-- Nwachukwu et al., Saudi Journal of Civil Engineering, October 2023, 7(9), pp. 227–240: https://saudijournals.com/media/articles/SJCE_79_227-240.pdf#page=3. The study lists Hostel A, Hostel C, NDDC Hostel, Stan Lodge, Hero's Lodge, Mac Joe Hostels, Honey Due Hostel, Olyfrank Lodge, Amic Lodge, Mavick Lodge Umuchima, Arushi Estate and Emirate Suite. It also shows Google Maps interface material; this project uses the names as research leads only and does not copy Google tiles, coordinates or images.
-- Deeper Life Campus Fellowship, FUTO locations: https://dlcffuto.wordpress.com/about/. Text gives directional descriptions for an Eziobodo extension (opposite Eagles Lodge, off Holiness Lodge) and an Umuchima extension (opposite Onyia Towers). These are address leads, not coordinates.
-- Heartland Homes public accommodation overview: https://www.heartlandhomes.com.ng/. The page identifies accommodation areas including Umuchima, Amausa, Back Gate and Eziobodo. These broad area references are not individual lodge positions.
+## Boundary and field limitations
 
-A name appearing in a research publication or public directory does not prove the facility still operates, that its name is current, or where its entrance lies. Confirm each with FUTO or the accommodation operator and perform a field survey before adding coordinates or navigation claims. The regional map extent does not define FUTO's legal property boundary.
+The ESIA provides beacon coordinates for a separate 11.150-hectare energy-project site, not the full campus boundary. The Registrar's September 2025 notice directs permanent-site boundary enquiries to the Director, Physical Planning and Development Unit. The approved campus GIS/CAD boundary and reuse permission have not been supplied. The map rectangle is provisional only.
+
+No point is marked `FIELD_VERIFIED`; use the field survey guide before upgrading coordinate confidence.

@@ -213,5 +213,41 @@ export const researchPlaces = [
     coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
     coordinateSource:"Google Maps F.O.J Lodge listing · Plus Code 92R2+WM8 (recovered relative to FUTO; cell centre)",
     coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R2%2BWM8%2C+Onyia+Street+Ihiagwa+Imo"
+  }),
+  ({
+    ...articleHostel("lecture-hall-2","Lecture Hall 2","Lecture hall",["Old Lecture Hall 2"],null),
+    description:"Google Maps lists Lecture Hall 2 at Plus Code 9XHW+MQ6 in the FUTO/Eziobodo campus area. The short code is recovered relative to the FUTO map grid and plotted at its exact cell centre. Its relationship to the two separate Short Lecture Theatre entries in the master plan has not been established.",
+    status:"google-maps-mapped",
+    coordinates:[6.996890625,5.3791625],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Lecture Hall 2 listing · Plus Code 9XHW+MQ6 (cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XHW%2BMQ6%2C+Eziobo+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("campus-pilot-park","Campus Pilot Park","Transport",["Campus Pilot Park Eziobodo"],"Eziobodo"),
+    description:"Google Maps lists Campus Pilot Park at Plus Code 9XGX+PQ3 on Abissa Street, Eziobodo. The short code is recovered relative to the FUTO map grid and plotted at its exact cell centre; confirm the access point and current use on site.",
+    status:"google-maps-mapped",
+    coordinates:[6.999421875,5.3767625],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Campus Pilot Park listing · Plus Code 9XGX+PQ3 (cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XGX%2BPQ3%2C+Abissa+Street+Eziobodo+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("three-trees-a-castle","Three Trees A-Castle","Hostel",["Three Trees Castle","Three Trees Hostel"],"Eziobodo"),
+    description:"Google Maps lists Three Trees A-Castle at Plus Code 9XHX+RMC in Eziobodo. The short code is recovered relative to the FUTO map grid and plotted at its exact cell centre; this is a listing reference, not a surveyed entrance.",
+    status:"google-maps-mapped",
+    coordinates:[6.999140625,5.3795625],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Three Trees A-Castle listing · Plus Code 9XHX+RMC (cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XHX%2BRMC%2C+Eziobodo+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("dominion-city-extension","Dominion City Extension","Hostel",["Dominion City Extension Lodge"],"Eziobodo"),
+    description:"Google Maps lists Dominion City Extension at Plus Code 92G2+GP3 in Eziobodo. The short code is recovered relative to the FUTO/Eziobodo grid and plotted at its exact cell centre; verify the current lodge entrance and operating name on site.",
+    status:"google-maps-mapped",
+    coordinates:[7.001796875,5.3762625],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Dominion City Extension listing · Plus Code 92G2+GP3 (cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92G2%2BGP3%2C+Eziobodo+460115+Imo+Nigeria"
   })
 ];

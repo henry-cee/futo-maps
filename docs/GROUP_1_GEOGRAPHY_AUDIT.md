@@ -45,6 +45,7 @@ Sources: https://futo.edu.ng/center/uao and https://futo.edu.ng/schools.
 | Google Maps Plus Code cell centres | 5 | Listed, not field-verified |
 | Third-party directory points | 3 | Mapped, not field-verified |
 | Published GPS study reference points | 6 | Readings reported in a 2023 study; not independently field-verified by our project |
+| Roundabout map references | 2 | One Plus Code reference and one approximate published-map georeference; neither field-verified |
 | NEMSA FUTO site reference | 1 | Approximate reference, not field-verified |
 | Field survey | 0 | None |
 

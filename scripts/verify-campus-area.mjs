@@ -3,7 +3,7 @@ import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.
 import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,35,"Expected 32 campus references plus three village-area references, including two roundabouts");
+assert.equal(mapped.length,78,"Expected 32 campus references plus three village-area references, including two roundabouts");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -12,7 +12,7 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:5,thirdParty:3,research:12,field:0});
+assert.deepEqual(counts,{osm:15,google:34,thirdParty:3,research:26,field:0});
 assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -33,6 +33,49 @@ const expected=[
  ["community-umuchima",[7.0393056,5.3976389],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["community-eziobodo",[7.0266667,5.3800000],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["community-ihiagwa",[7.0287963,5.4031481],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"]
+  ["futo-mini-market",[6.9984375,5.3893125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["optometry-dept-building",[6.9955625,5.3886875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["lecture-theatre-500",[6.9929375,5.3874375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["hall-of-mercy",[6.9930625,5.3878125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["hall-of-excellence",[6.9910625,5.3886875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["smat-complex",[6.9916875,5.3866875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["agricultural-extension",[6.9929375,5.3818125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["microfinance-bank",[6.9966875,5.3819375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["sbms-building",[6.9986875,5.3799375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["seet-complex",[6.9991875,5.3840625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["school-seet",[6.9991875,5.3834375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["school-soht",[6.9913125,5.3870625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["dept-public-health-technology",[6.9911875,5.3871875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["dept-prosthetics-and-orthotics",[6.9909375,5.3874375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["dept-environmental-health-science",[6.9903125,5.3863125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["university-library",[6.9954375,5.3863125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["care-futo",[6.9924375,5.3883125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-ict-building",[6.9945625,5.3870625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futowa-event-hall",[6.9926875,5.3895625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["gender-building",[6.9934375,5.3891875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["sosc-extension-building",[6.9951875,5.3836875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-bus-service-unit",[6.9951875,5.3825625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-health-centre",[6.9955625,5.3885625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-jupeb-lecture-hall-iii",[6.9968125,5.3806875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["school-of-science-lecture-theatre",[6.9954375,5.3803125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["workshop-2",[6.9969375,5.3811875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["saat-extension",[6.9935625,5.3826875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["senate-conference-hall",[6.9870625,5.3919375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["institute-environmental-health-justice",[6.9933125,5.3893125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-bus-park",[6.98467,5.40286],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["futo-water",[6.98470,5.39357],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["cep-international-conference-centre",[6.98348,5.39167],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["tetfund-1000-capacity-lecture-hall",[6.99222,5.38929],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["futo-consult",[6.99370,5.38798],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["asiabakas-square",[6.99881,5.38839],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["pilot-library",[6.99204,5.38119],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["bike-stand",[7.00741,5.38685],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["workshop-iii",[6.99670,5.38012],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["old-registry",[6.99652,5.37857],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["plan-futo-guest-house-55",[7.00241,5.38429],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["futo-secondary-school",[7.00367,5.38548],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["futo-back-gate",[7.00756,5.39262],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["dept-petroleum-engineering",[7.00341,5.38310],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
 ];
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
 assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));

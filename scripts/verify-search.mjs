@@ -67,6 +67,16 @@ assert.ok(searchCampusPlaces("All Saints Chapel").some(p=>p.id==="all-saints-cha
 assert.ok(searchCampusPlaces("Computer Science FUTO").some(p=>p.id==="dept-computer-science"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Access Bank").some(p=>p.id==="access-bank"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("University Computer Centre").some(p=>p.id==="futo-ict-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Maritime Building").some(p=>p.id==="maritime-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Physics Department").some(p=>p.id==="dept-physics"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SOSC Building").some(p=>p.id==="sosc-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Centre for Continuing Education").some(p=>p.id==="centre-continuing-education"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Registry FUTO").some(p=>p.id==="registry"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School Registry").some(p=>p.id==="school-registry"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Statistics Department").some(p=>p.id==="dept-statistics"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Biology Department").some(p=>p.id==="dept-biology"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Geology Department").some(p=>p.id==="dept-geology"&&Array.isArray(p.coordinates)));
+
 
 assert.ok(searchCampusPlaces("St Thomas Aquinas Catholic Chaplaincy").some(p=>p.id==="catholic-church"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Anglican Chapel of Light").some(p=>p.id==="anglican-church-outpost"&&Array.isArray(p.coordinates)));

@@ -320,7 +320,12 @@ const ACADEMIC_FILTER_KINDS=new Set(["School","College","Department","Programme"
 function placeMatchesFilter(place,filter){if(filter==="All")return true;if(filter==="Unpinned")return !Array.isArray(place.coordinates);if(filter==="Place")return !ACADEMIC_FILTER_KINDS.has(place.kind);return place.kind===filter;}
 export function searchCampusPlaces(rawQuery,filter="All"){
  const query=normalise(rawQuery);if(!query)return [];
- const ranked=campusPlaces.map(place=>{const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])];const scores=fields.map(value=>scoreText(value,query)).filter(score=>score>0);return {...place,score:scores.length?Math.max(...scores):0};})
+ const ranked=campusPlaces.map(place=>{
+  const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])];
+  const combinedFields=fields.filter(Boolean).join(" ");
+  const scores=[scoreText(combinedFields,query),...fields.map(value=>scoreText(value,query))].filter(score=>score>0);
+  return {...place,score:scores.length?Math.max(...scores):0};
+ })
  .filter(place=>place.score>=52).sort((a,b)=>b.score-a.score||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
  const filtered=ranked.filter(place=>placeMatchesFilter(place,filter));return (filtered.length?filtered:ranked).slice(0,30);
 }

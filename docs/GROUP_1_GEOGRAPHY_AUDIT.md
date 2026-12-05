@@ -4,7 +4,7 @@
 
 ## Result
 
-The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 82 sourced campus reference points plus three nearby-community reference points (85 plotted references total); **zero are field-verified**. Another 143 searchable records remain unpinned. The December 2026 desk-research pass added 36 Google Maps Plus Code references and 14 approximate digitizations from published map imagery.
+The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 85 sourced campus reference points plus three nearby-community reference points (88 plotted references total); **zero are field-verified**. Another 181 searchable records remain unpinned. The December 2026 desk-research pass added 36 Google Maps Plus Code references and 14 approximate digitizations from published map imagery.
 
 Umuchima, Eziobodo and Ihiagwa area references and published accommodation leads are included as non-field-verified map/search references.
 

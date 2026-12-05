@@ -260,6 +260,16 @@ const mappedCampusPlaces = [
 
 
 
+  // Additional campus Google Maps listings cross-checked on 5 December 2026.
+  googleMapReference("catholic-church","St. Thomas Aquinas Catholic Chaplaincy","Place of worship","9XQW+CQ3",[6.996921875,5.3885125],["St. Thomas Catholic Church","St Thomas Catholic Church","St Thomas Aquinas Catholic Chaplaincy","STACC FUTO"]),
+  googleMapReference("anglican-church-outpost","Anglican Chapel of Light","Place of worship","9XPX+V3R",[6.997640625,5.3872375],["Anglican Church Outpost","Anglican Church of Light","ACOL FUTO"]),
+  googleMapReference("hostel-c-dorm","Hostel C","Hostel","9XQX+3P8",[6.999328125,5.3876625],["Hostel C Dorm","FUTO Hostel C"],{description:"Google Maps lists Hostel C at Plus Code 9XQX+3P8. This Google listing is separate from the Female Hostel C GPS sample point already in the catalogue, whose published coordinate is about 1 km away. Keep the two records distinct until their building identities are checked on site."}),
+  googleMapReference("saat-new-lecture-hall","SAAT New Lecture Hall","Lecture hall","9XMV+47W",[6.993203125,5.3828625],["SAAT New Lecture Theatre","SAAT Auditorium"]),
+  googleMapReference("stacc-chapel-of-adoration","STACC Chapel of Adoration","Place of worship","9XQX+925",[6.997609375,5.3883875],["Chapel of Adoration FUTO","St Thomas Aquinas Chapel of Adoration"]),
+  googleMapReference("stacc-hall-of-glory","STACC Hall of Glory","Hall","9XQW+3W8",[6.997328125,5.3876625],["STACC Hall of Glory FUTO"]),
+  googleMapReference("stacc-multipurpose-centre","STACC Multipurpose Centre","Event venue","9XPW+WPP",[6.996828125,5.3873375],["St Thomas Aquinas Multipurpose Centre","STACC Centre"]),
+
+
 ];
 
 const researchLabelEntries = [

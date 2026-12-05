@@ -2,12 +2,12 @@
 
 ## Outcome
 
-This research pass added **43 provisional map references** to previously searchable-but-unpinned places:
+This research pass added **50 provisional map references** to previously searchable-but-unpinned places:
 
-- **29 Google Maps / Plus Code records**. Each coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance.
+- **36 Google Maps / Plus Code records**. Each coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance.
 - **14 published-map digitizations**. These are manually estimated from a published FUTO map that includes geographic grid ticks. They are schematic map references, not survey-grade coordinates.
 
-The mapped catalogue now has **78 plotted references**: 75 campus references and three surrounding community-area references. The source-status breakdown is 15 OpenStreetMap features, 34 Google Maps Plus Code references, three third-party directory points and 26 other research references. **Zero are field-verified.** There are still **150 searchable but unpinned records**.
+The mapped catalogue now has **85 plotted references**: 82 campus references and three surrounding community-area references. The source-status breakdown is 15 OpenStreetMap features, 41 Google Maps Plus Code references, three third-party directory points and 26 other research references. **Zero are field-verified.** There are still **143 searchable but unpinned records**.
 
 The map’s active display window and routing limits have not been enlarged or changed by this update.
 
@@ -59,6 +59,22 @@ All coordinates are longitude, latitude. All status values are `GOOGLE_MAPS_LIST
 
 Google Maps search links can be formed from each Plus Code and the FUTO locality; the app stores these links as the source for each map entry.
 
+## Additional Google Maps / Plus Code locations (7)
+
+These seven records were added in a second Google Maps verification pass. All status values are `GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED`.
+
+| Location | Plus Code | Longitude | Latitude |
+|---|---|---:|---:|
+| St. Thomas Aquinas Catholic Chaplaincy | 9XQW+CQ3 | 6.996921875 | 5.3885125 |
+| Anglican Chapel of Light | 9XPX+V3R | 6.997640625 | 5.3872375 |
+| Hostel C (Google Maps listing) | 9XQX+3P8 | 6.999328125 | 5.3876625 |
+| SAAT New Lecture Hall | 9XMV+47W | 6.993203125 | 5.3828625 |
+| STACC Chapel of Adoration | 9XQX+925 | 6.997609375 | 5.3883875 |
+| STACC Hall of Glory | 9XQW+3W8 | 6.997328125 | 5.3876625 |
+| STACC Multipurpose Centre | 9XPW+WPP | 6.996828125 | 5.3873375 |
+
+Hostel C is kept separate from the earlier Female Hostel C GPS sample because the two published positions are materially different. The Google Maps results describe the newer listing as Hostel C in FUTO, but a field check is still needed to reconcile the two records.
+
 ## New published-map digitizations (14)
 
 All coordinates are approximate longitude, latitude values digitized from the grid-marked FUTO campus map. All status values are `RESEARCH_REFERENCE_NOT_FIELD_VERIFIED`.
@@ -89,8 +105,14 @@ These digitizations should be used as campus orientation references only. They m
 - **Chancellor's Conference Centre vs CEP International Conference Centre:** these names are not treated as interchangeable. The grid map supports the CEP conference-centre reference, while the master-plan Chancellor's Conference Centre remains unpinned.
 - **Hall of Excellence vs SOPS Theatre:** Google Maps contains separate listings, and local sources use the names inconsistently. The 1000-capacity Hall of Excellence listing is mapped separately with an explicit name-conflict warning; the pre-existing SOPS Theatre record is retained as its own destination.
 - **FUTO Guest House:** the first master-plan listing was digitized from the campus map. A second separately numbered Guest House entry remains unpinned because the map does not resolve the duplicate building.
+- **Hostel C:** a Google Maps listing at 9XQX+3P8 is now mapped separately from the existing Female Hostel C published GPS sample; the two positions do not agree, so they must be reconciled on site.
+- **STACC facilities:** the chapel, Hall of Glory and Multipurpose Centre are separate Google Maps listings around the St. Thomas Aquinas Chaplaincy and are mapped as their own destinations.
 - **Computer Science:** different online listings provide inconsistent locations. No unverified Google point was selected; the department remains searchable.
 - **Workshop 2 / Workshop 3:** separate workshop listings are retained rather than making the combined “Workshops 2 and 3” record claim one coordinate.
+
+## Additional map source reviewed but not used for coordinates
+
+The 2020 SAAT/FUTO study map labels Diamond Mini, Baptist Church, FUTO Main Gate, Optometry, Mini Market, St. Thomas Catholic Church, Anglican Chapel of Light, All Saints Chapel, FUTO Bus Park, SAAT Building, FUTO ICT, SMAT, Agricultural Extension, CARE FUTO and the Elvis Buka NASU Building. Its printed grid frame spans 5°19′40″N–5°22′04″N, which is materially south of the coordinate range shown by other FUTO maps and current campus references. It was therefore used only as a landmark/name cross-check, not to assign new point coordinates. [Figure 2, Oti et al. (2020)](https://www.ijard.com/journalarticles/Vol%2023%282%202020/45%20EFFECTS%20OF%20ORGANIC%20AND%20INORGANIC%20MANURE%20ON%20THE%20YIELD%20AND%20YIELD%20COMPONENTS%20OF%20UPLAND%20RICE%20IN%20OWERRI%20SOUTH%20EAST%20NIGERIA..pdf#page=4).
 
 ## Remaining work
 
@@ -100,7 +122,7 @@ No field survey was performed as part of this desk-research update. Before promo
 
 ## Source references
 
-- Google Maps place-search results, searched 5 December 2026. Individual Plus Code links are attached to each record in `src/data/places.js`.
+- Google Maps place-search results, searched 5 December 2026. Individual Plus Code links are attached to each record in `src/data/places.js`. The second-pass listings include St. Thomas Aquinas Catholic Chaplaincy, Anglican Chapel of Light, Hostel C, SAAT New Lecture Hall, STACC Chapel of Adoration, STACC Hall of Glory and STACC Multipurpose Centre.
 - Duruanyim et al. (2025), FUTO campus map reproduced as Figure 1 (published-map coordinate grid used for the 14 digitizations): https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2
 - Utah et al. (2026), Figure 1 reproducing the grid-marked FUTO map and naming campus landmarks; figure source is credited to Chinaza et al. (2023): https://journals.ipsintelligentsia.com/toxicology/index.php/ijt/article/download/22/22#page=3
 - FUTO University Admission Office programme directory: https://futo.edu.ng/center/uao

@@ -41,3 +41,6 @@ The regional coverage and blurred pan-buffer repair is now in the verified build
 
 
 Repeated master-plan labels are preserved as separate searchable destinations where the source legend numbers them separately.
+
+
+Smart Search now combines village, category and name fields when matching multi-part queries.

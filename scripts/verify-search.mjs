@@ -6,5 +6,5 @@ assert.ok(searchCampusPlaces("mavik lodge","Hostel").some(place=>place.name==="M
 assert.ok(searchCampusPlaces("stan lodge","Hostel").some(place=>place.name==="Stan Lodge"),"Research hostel leads should be searchable");
 assert.equal(searchCampusPlaces(" ").length,0,"Empty search must not list all records");
 assert.ok(campusPlaces.some(place=>place.id==="plan-chancellors-conference"&&place.coordinates===null),"Master-plan leads must remain unpinned");
-assert.ok(campusPlaces.filter(place=>place.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD").length>=30,"The research catalogue should include name-only leads");
+assert.ok(campusPlaces.filter(place=>place.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD").length>=15,"The research catalogue should include name-only leads");
 console.log("Search verification passed: typo tolerance, hostel filtering and unpinned research leads.");

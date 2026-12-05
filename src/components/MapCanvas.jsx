@@ -1,12 +1,12 @@
 import{useEffect,useRef}from"react";
-import{Map as MapLibreMap,Marker,NavigationControl,ScaleControl,setWorkerUrl}from"maplibre-gl";
+import{LngLatBounds,Map as MapLibreMap,Marker,NavigationControl,ScaleControl,setWorkerUrl}from"maplibre-gl";
 import workerUrl from"maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import"maplibre-gl/dist/maplibre-gl.css";
 import{campusPlaces}from"../data/places.js";
 import{FUTO_MAP_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
-const START={center:[6.9952,5.3861],zoom:14.8};
+const START={center:[7.0180,5.3950],zoom:11.25};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 const DARK_STYLE="https://tiles.openfreemap.org/styles/dark";
 
@@ -98,14 +98,14 @@ function applyFutoCartography(map,theme){
     "text-size":["interpolate",["linear"],["zoom"],13.8,8.5,16,11,20,14],
     "text-max-width":10,
     "text-padding":3,
-    "text-variable-anchor":["center","top","bottom","left","right"],
+    "text-anchor":"bottom","text-offset":[0,0],
     "text-allow-overlap":false,
     "text-ignore-placement":false
    },
    paint:{
     "text-color":dark?"#f2f7f3":"#263b2e",
     "text-halo-color":dark?"#111a14":"#ffffff",
-    "text-halo-width":dark?2:1.7,
+    "text-halo-width":dark?2.7:2.3,
     "text-halo-blur":0.3
    }
   },firstSymbol);
@@ -116,7 +116,7 @@ function applyFutoCartography(map,theme){
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
-  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED"]);
+  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"]);
   const mappedPlaces=campusPlaces.filter(place=>
    Array.isArray(place.coordinates)&&mappedStatuses.has(place.coordinateStatus)&&isWithinFutoMapArea(place.coordinates)
   );
@@ -138,7 +138,7 @@ function applyFutoCartography(map,theme){
    minzoom:13,
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],13,3.8,16,5,19,6],
-    "circle-color":["match",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83",dark?"#edbd79":"#176a48"],
+    "circle-color":["match",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e",dark?"#edbd79":"#176a48"],
     "circle-stroke-color":dark?"#f8faf7":"#ffffff",
     "circle-stroke-width":1.6,
     "circle-opacity":0.98
@@ -148,16 +148,16 @@ function applyFutoCartography(map,theme){
    id:"futo-osm-labels",
    type:"symbol",
    source:"futo-osm-campus",
-   minzoom:13.2,
+   minzoom:11.2,
    layout:{
     "symbol-placement":"point",
     "text-field":["get","name"],
     "text-font":["Noto Sans Regular"],
-    "text-size":["interpolate",["linear"],["zoom"],13.2,8.5,15,10,17,12,19,14],
+    "text-size":["interpolate",["linear"],["zoom"],11.2,8,13.5,9.5,16,11.5,19,14],
     "text-max-width":12,
     "text-padding":3,
-    "text-offset":[0,0.9],
-    "text-variable-anchor":["top","bottom","left","right"],
+    "text-offset":[0,0],
+    "text-anchor":"bottom",
     "text-allow-overlap":false,
     "text-ignore-placement":false,
     "symbol-sort-key":["match",["get","kind"],"Building",0,"Lecture hall",1,"Academic building",2,3]
@@ -165,7 +165,7 @@ function applyFutoCartography(map,theme){
    paint:{
     "text-color":dark?"#f5f8f5":"#1f3b2a",
     "text-halo-color":dark?"#17241b":"#ffffff",
-    "text-halo-width":dark?2.2:1.8,
+    "text-halo-width":dark?2.8:2.4,
     "text-halo-blur":0.25
    }
   },futoSymbolBefore);
@@ -175,7 +175,7 @@ function applyFutoCartography(map,theme){
    type:"symbol",
    source:"openmaptiles",
    "source-layer":"poi",
-   minzoom:13.5,
+   minzoom:12,
    filter:["any",["has","name"],["has","name:en"],["has","name_en"]],
    layout:{
     "symbol-placement":"point",
@@ -184,7 +184,7 @@ function applyFutoCartography(map,theme){
     "text-size":["interpolate",["linear"],["zoom"],13.5,8.5,16,11,19,13],
     "text-max-width":10,
     "text-padding":4,
-    "text-offset":[0,0.7],
+    "text-offset":[0,0],
     "text-variable-anchor":["top","bottom","left","right"],
     "text-allow-overlap":false,
     "text-ignore-placement":false
@@ -238,9 +238,15 @@ function applyFutoCartography(map,theme){
   }
  });
 
+ // Keep the app's named places and building labels above building fills and basemap labels.
+ // Anchoring names at the bottom positions text above each mapped building/point.
+ ["futo-osm-circles","futo-building-labels","futo-osm-labels","futo-poi-labels"].forEach(id=>{
+  if(map.getLayer(id))map.moveLayer(id);
+ });
+
 }
 
-export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint}){
+export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme);
  useEffect(()=>{themeRef.current=theme;},[theme]);
  useEffect(()=>{
@@ -250,7 +256,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,t
    style:theme==="dark"?DARK_STYLE:LIGHT_STYLE,
    center:START.center,
    zoom:START.zoom,
-   minZoom:14.2,
+   minZoom:10.8,
    maxZoom:20,
    maxBounds:FUTO_MAP_BOUNDS,
    maxPitch:0,
@@ -307,6 +313,29 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,t
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;
+  const renderRoute=()=>{
+   if(!map.isStyleLoaded())return;
+   const data=routeResult?.geometry
+    ?{type:"FeatureCollection",features:[{type:"Feature",properties:{name:"Selected route"},geometry:routeResult.geometry}]}
+    :{type:"FeatureCollection",features:[]};
+   if(map.getSource("futo-active-route"))map.getSource("futo-active-route").setData(data);
+   else map.addSource("futo-active-route",{type:"geojson",data});
+   const firstSymbol=(map.getStyle()?.layers||[]).find(layer=>layer.type==="symbol")?.id;
+   if(!map.getLayer("futo-active-route-casing"))map.addLayer({id:"futo-active-route-casing",type:"line",source:"futo-active-route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffffff","line-width":["interpolate",["linear"],["zoom"],11,6,17,10,20,12],"line-opacity":0.97}},firstSymbol);
+   if(!map.getLayer("futo-active-route-line"))map.addLayer({id:"futo-active-route-line",type:"line",source:"futo-active-route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#e18a24","line-width":["interpolate",["linear"],["zoom"],11,3.5,17,5.8,20,7],"line-opacity":1}},firstSymbol);
+   if(routeResult?.geometry?.coordinates?.length>1){
+    const coordinates=routeResult.geometry.coordinates;
+    const bounds=coordinates.reduce((acc,point)=>acc.extend(point),new LngLatBounds(coordinates[0],coordinates[0]));
+    map.fitBounds(bounds,{padding:{top:78,bottom:78,left:window.innerWidth<=760?55:435,right:65},maxZoom:17,duration:650});
+   }
+  };
+  map.on("style.load",renderRoute);
+  if(map.isStyleLoaded())renderRoute();
+  return()=>map.off("style.load",renderRoute);
+ },[routeResult]);
+ useEffect(()=>{
+  const map=mapRef.current;
+  if(!map)return;
   originMarker.current?.remove();
   originMarker.current=null;
   if(!originPoint||!isWithinFutoMapArea([originPoint.longitude,originPoint.latitude]))return;
@@ -355,5 +384,5 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,t
   placeMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat(selectedPlace.coordinates).addTo(map);
   map.flyTo({center:selectedPlace.coordinates,zoom:18,duration:800});
  },[selectedPlace]);
- return <div className="map-canvas" ref={node} aria-label="Interactive FUTO campus map"/>
+ return <div className="map-canvas" ref={node} aria-label="Interactive map of FUTO, Umuchima, Eziobodo and Ihiagwa"/>
 }

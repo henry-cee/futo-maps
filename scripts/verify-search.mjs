@@ -87,6 +87,10 @@ assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&Array.isArray
 assert.ok(searchCampusPlaces("NASU Building").some(p=>p.id==="nasu-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Elvis Buka NASU Building").some(p=>p.id==="nasu-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Health Technology Lecture Hall").some(p=>p.id==="soht-lecture-hall"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Logistics and Innovation Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("School of Management Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SMAT").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SLIT Auditorium").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
 
 
 

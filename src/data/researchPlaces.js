@@ -17,6 +17,8 @@ const plan = (masterPlanNumber,id,name,kind,aliases=[],note="") => ({
   researchSourceUrl:"https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59"
 });
 
+const articleHostel=(id,name,kind="Hostel",aliases=[],community=null)=>({id:"research-"+id,name,kind,aliases,community,description:"Accommodation name recorded in a published 2023 study of FUTO's built environment. The public study does not establish an independently verified coordinate or individual entrance for this listing; confirm the name and location before relying on it.",status:"needs-verification",coordinateStatus:"NAME_ONLY_RESEARCH_LEAD",coordinates:null,sourceReference:"NWACHUKWU_FUTO_STUDY_2023",researchSource:"Nwachukwu et al., Saudi Journal of Civil Engineering (2023)",researchSourceUrl:"https://saudijournals.com/media/articles/SJCE_79_227-240.pdf#page=3"});
+const communityLead=entry=>({...entry,aliases:entry.aliases||[],description:"Community accommodation or landmark reference from a public student/community information page. This is searchable context only; it is not an exact lodge address or map position.",status:"needs-verification",coordinateStatus:"NAME_ONLY_RESEARCH_LEAD",coordinates:null,sourceReference:entry.sourceReference||"PUBLIC_COMMUNITY_REFERENCE"});
 export const researchPlaces = [
   plan(1,"plan-senate-building","Senate Building","Building",["FUTO Senate Building"]),
   plan(2,"plan-chancellors-conference-center","Chancellor's Conference Center","Conference facility",["Chancellor's Conference Centre"]),
@@ -107,5 +109,22 @@ export const researchPlaces = [
   plan(87,"plan-ndic-hostel","NDIC Hostel","Residential"),
   plan(88,"plan-futo-quarters","FUTO Quarters","Residential"),
   plan(89,"plan-bukateria","Bukateria","Food",["Cafeteria"]),
-  plan(90,"plan-nasu-building","NASU Building","Facility",["Elvis Buka NASU Building"])
+  plan(90,"plan-nasu-building","NASU Building","Facility",["Elvis Buka NASU Building"]),
+ articleHostel("hostel-a","Hostel A","Hostel",[],null),
+ articleHostel("nddc-hostel","NDDC Hostel","Hostel",["NDDC"],null),
+ articleHostel("stan-lodge","Stan Lodge","Hostel",[],null),
+ articleHostel("heros-lodge","Hero's Lodge","Hostel",["Heros Lodge"],null),
+ articleHostel("mac-joe-hostels","Mac Joe Hostels","Hostel",["Mac Joe Hostel"],"Umuchima"),
+ articleHostel("honey-due-hostel","Honey Due Hostel","Hostel",["Honeydew Hostel"],null),
+ articleHostel("olyfrank-lodge","Olyfrank Lodge","Hostel",[],null),
+ articleHostel("amic-lodge","Amic Lodge","Hostel",[],"Umuchima"),
+ articleHostel("mavick-lodge","Mavick Lodge","Hostel",["Mavick Lodge Umuchima"],"Umuchima"),
+ articleHostel("arushi-estate","Arushi Estate","Residential",[],null),
+ articleHostel("emirate-suite","Emirate Suite","Hostel",[],null),
+ communityLead({id:"research-eagles-lodge",name:"Eagles Lodge",kind:"Hostel",community:"Eziobodo",publicAddress:"Off Holiness Lodge, Eziobodo (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
+ communityLead({id:"research-holiness-lodge",name:"Holiness Lodge",kind:"Hostel",community:"Eziobodo",publicAddress:"Eziobodo (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
+ communityLead({id:"research-onyia-towers",name:"Onyia Towers",kind:"Landmark",community:"Umuchima",publicAddress:"Umuchima (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
+ communityLead({id:"research-amausa-lodge-area",name:"Amausa Student Accommodation Area",kind:"Accommodation area",community:"Amausa",researchSource:"Heartland Homes public FUTO accommodation overview",researchSourceUrl:"https://www.heartlandhomes.com.ng/"}),
+ communityLead({id:"research-backgate-lodge-area",name:"FUTO Back Gate Student Accommodation Area",kind:"Accommodation area",community:"FUTO Back Gate",researchSource:"Heartland Homes public FUTO accommodation overview",researchSourceUrl:"https://www.heartlandhomes.com.ng/"})
+
 ];

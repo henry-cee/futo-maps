@@ -4,14 +4,15 @@ A checked item means the software or a research record exists; it does not mean 
 
 ## Group 1 — Geography and place research
 
-- [x] Restrict active catalogue, map-picked endpoints and GPS display to a FUTO campus working extent.
-- [x] Remove nearby-community anchors and off-campus accommodation leads.
+- [x] Restrict active catalogue, map-picked endpoints and GPS display to a clear FUTO-and-villages region.
+- [x] Keep all three nearby-community anchors and published accommodation leads.
 - [x] Reconcile the UAO list of 11 schools and one Centre: 58 departmental entries across ten conventional schools, Medicine & Surgery under College of Medicine, and three CE-sPESS Centre programmes.
 - [x] Preserve published name variations as aliases and document discrepancies between university pages.
 - [x] Keep plan-only names searchable but unpinned if no reliable coordinate exists.
 - [x] Separate SOPS Theatre from Hall of Excellence.
 - [x] Store source URLs and verification states for plotted coordinates.
 - [x] Add a Group 1 audit register and the complete 90-number master-plan label index.
+- [x] Restore FUTO, Umuchima, Eziobodo and Ihiagwa coverage with a larger blurred pannable buffer.
 - [x] Add the FUTO-published ACE-FUELS campus schematic as a visual layout reference, clearly distinguished from legal boundaries and survey-grade GIS.
 - [x] Add the publicly documented, but unapproved, 2024 student GIS survey as a research-only source; do not ingest its coordinates without datum and accuracy confirmation.
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.

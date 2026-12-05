@@ -217,10 +217,16 @@
 .app-shell[data-theme="dark"] .gps-live-indicator{color:#9fe0b2}
 @media(prefers-reduced-motion:reduce){.gps-marker-live:after,.gps-live-indicator i{animation:none}}
 
-/* Sharp clear region; the surrounding pannable buffer is genuinely blurred. */
-.regional-buffer-blur{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.regional-buffer-blur-panel{position:absolute;display:block;pointer-events:none;backdrop-filter:blur(30px) saturate(.24) contrast(.78);-webkit-backdrop-filter:blur(30px) saturate(.24) contrast(.78);background:rgba(221,231,223,.62)}
-.app-shell[data-theme="dark"] .regional-buffer-blur-panel{background:rgba(15,27,19,.68)}
+/* Small, strong blur only outside the clear regional map polygon.
+   One even-odd mask follows the rotated map shape, so panels cannot overlap. */
+.regional-buffer-blur{
+ position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;
+ clip-path:polygon(0% 0%,0% 0%,0% 0%);
+ -webkit-backdrop-filter:blur(44px) saturate(.1) contrast(.76);
+ backdrop-filter:blur(44px) saturate(.1) contrast(.76);
+ background:rgba(221,231,223,.46)
+}
+.app-shell[data-theme="dark"] .regional-buffer-blur{background:rgba(15,27,19,.54)}
 .maplibregl-marker{z-index:3}
 .maplibregl-control-container{z-index:4}
 .area-reference-marker .place-marker-dot{background:#3f84a7;border-style:dashed}

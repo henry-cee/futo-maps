@@ -226,27 +226,7 @@ export default function App() {
       : place.name+" selected. Its exact position may still need field verification.");
   };
 
-  const checkRoute=async()=>{
-    if(originMode==="place"&&!originPlace){setRouteMessage("Search for and select a starting place from the suggestions.");return;}
-    if(originMode==="current"&&!gps){setRouteMessage(locationState==="outside"?"Your GPS position is outside the expanded FUTO and nearby-community map area. Move into this region and update your location.":"Your GPS position is not ready. Tap Current location and allow location access.");return;}
-    if(originMode==="map"&&!mapOrigin){setRouteMessage("Choose a starting point on the map.");return;}
-    if(!destinationPlace&&!mapDestination){setRouteMessage("Search for a destination or use Pick on map to choose its exact position.");return;}
-    const originCoordinates=originMode==="current"&&gps?[gps.longitude,gps.latitude]:originMode==="map"&&mapOrigin?[mapOrigin.longitude,mapOrigin.latitude]:originMode==="main-gate"?mainGate?.coordinates:originMode==="roundabout"?roundabout?.coordinates:originPlace?.coordinates;
-    const destinationCoordinates=mapDestination?[mapDestination.longitude,mapDestination.latitude]:destinationPlace?.coordinates;
-    if(!originCoordinates){setRouteMessage("This starting place has no mapped pin. Choose FUTO Main Entrance, use GPS, or pick a point on the map.");return;}
-    if(!destinationCoordinates){setRouteMessage("This place has no mapped pin yet. Use Pick on map and tap the exact building or lodge location.");return;}
-    if(!isWithinFutoMapArea(originCoordinates)||!isWithinFutoMapArea(destinationCoordinates)){setRouteMessage("Both endpoints must be inside the expanded FUTO, Umuchima, Eziobodo and Ihiagwa coverage area.");return;}
-    stopNavigation();
-    setRouteLoading(true);setRouteResult(null);setRouteMessage("Calculating a mapped "+(mode==="walk"?"walking":"road")+" route…");
-    try{
-      const result=await requestCampusRoute(originCoordinates,destinationCoordinates,mode);
-      const distance=result.distanceMeters>=1000?(result.distanceMeters/1000).toFixed(2)+" km":Math.round(result.distanceMeters)+" m";
-      const minutes=Math.max(1,Math.round(result.durationSeconds/60));
-      setRouteResult({...result,originCoordinates,destinationCoordinates,fromLabel:originMode==="main-gate"?"FUTO Main Entrance":originMode==="current"?"Current location":originMode==="map"?"Map starting point":originPlace?.name||"SEET Head Roundabout",toLabel:mapDestination?"Selected map point":destinationPlace?.name||"Selected destination",approximateDestination:destinationPlace?.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"});
-      setRouteMessage("Route found: "+distance+" · estimated "+minutes+" min. The line follows the available OpenStreetMap "+(mode==="walk"?"footpath":"road")+" network.");
-    }catch(error){setRouteResult(null);setRouteMessage(error instanceof Error?error.message:"A route could not be calculated. Please try again.");}
-    finally{setRouteLoading(false);}
-  };  const checkRoute=async({destinationPoint=null,reopenPanel=false}={})=>{
+  const checkRoute=async({destinationPoint=null,reopenPanel=false}={})=>{
     if(originMode==="place"&&!originPlace){setRouteMessage("Search for and select a starting place from the suggestions.");if(reopenPanel)setPanel(true);return;}
     if(originMode==="current"&&!gps){setRouteMessage(locationState==="outside"?"Your GPS position is outside the expanded FUTO and nearby-community map area. Move into this region and update your location.":"Your GPS position is not ready. Tap Current location and allow location access.");if(reopenPanel)setPanel(true);return;}
     if(originMode==="map"&&!mapOrigin){setRouteMessage("Choose a starting point on the map.");if(reopenPanel)setPanel(true);return;}

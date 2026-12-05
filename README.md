@@ -47,3 +47,6 @@ Smart Search now combines village, category and name fields when matching multi-
 
 
 Accommodation search aliases now include village-specific student-lodge and hostel phrases.
+
+
+The outer map buffer is intentionally generous and uses a 30px blur; only the clear regional coverage is treated as searchable/routable map area.

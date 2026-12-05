@@ -283,7 +283,7 @@ function editDistance(a,b){
 function scoreText(candidate,query){
   if(!candidate)return 0;
   const text=normalise(candidate);
-  if(text===query)return 150;if(text.startsWith(query))return 120;if(text.includes(query))return 100;
+  if(text===query)return 150;if(query.length>=3&&text.startsWith(query))return 120;if(query.length>=5&&text.includes(query))return 100;
   const queryWords=query.split(" ").filter(Boolean),candidateWords=text.split(" ").filter(Boolean);
   if(!queryWords.length||!candidateWords.length)return 0;
   let total=0;
@@ -291,8 +291,8 @@ function scoreText(candidate,query){
     let best=0;
     for(const candidateWord of candidateWords){
       if(candidateWord===queryWord)best=Math.max(best,50);
-      else if(candidateWord.startsWith(queryWord)||queryWord.startsWith(candidateWord))best=Math.max(best,42);
-      else if(candidateWord.includes(queryWord)||queryWord.includes(candidateWord))best=Math.max(best,36);
+      else if(queryWord.length>=3&&candidateWord.length>=4&&(candidateWord.startsWith(queryWord)||queryWord.startsWith(candidateWord)))best=Math.max(best,42);
+      else if(queryWord.length>=5&&candidateWord.length>=5&&(candidateWord.includes(queryWord)||queryWord.includes(candidateWord)))best=Math.max(best,36);
       else if(queryWord.length>=4&&candidateWord.length>=4){
         const distance=editDistance(queryWord,candidateWord),allowance=1;
         if(distance<=allowance)best=Math.max(best,distance===1?38:29);

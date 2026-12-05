@@ -358,14 +358,13 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,t
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;
-  gpsMarker.current?.remove();
-  gpsMarker.current=null;
-  if(!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude]))return;
-  const el=document.createElement("div");
-  el.className="gps-marker";
-  el.setAttribute("aria-label","Your current location");
-  gpsMarker.current=new Marker({element:el}).setLngLat([userLocation.longitude,userLocation.latitude]).addTo(map);
-  map.flyTo({center:[userLocation.longitude,userLocation.latitude],zoom:17,duration:800});
+  if(!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude])){gpsMarker.current?.remove();gpsMarker.current=null;return;}
+  const coordinates=[userLocation.longitude,userLocation.latitude];
+  if(!gpsMarker.current){
+   const el=document.createElement("div");el.className="gps-marker";el.setAttribute("aria-label","Your current location");
+   gpsMarker.current=new Marker({element:el}).setLngLat(coordinates).addTo(map);
+   map.flyTo({center:coordinates,zoom:17,duration:800});
+  }else{gpsMarker.current.setLngLat(coordinates);}
  },[userLocation]);
  useEffect(()=>{
   const map=mapRef.current;

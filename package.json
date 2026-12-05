@@ -10,7 +10,10 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "verify:campus": "node scripts/verify-campus-area.mjs"
+    "verify:campus": "node scripts/verify-campus-area.mjs",
+    "verify:search": "node scripts/verify-search.mjs",
+    "verify:route-progress": "node scripts/verify-route-progress.mjs",
+    "test": "npm run verify:campus && npm run verify:search && npm run verify:route-progress"
   },
   "dependencies": {
     "lucide-react": "^1.87.0",

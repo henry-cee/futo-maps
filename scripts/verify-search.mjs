@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {campusPlaces,searchCampusPlaces} from "../src/data/places.js";
+assert.ok(searchCampusPlaces("biochmistry").some(place=>place.name==="Biochemistry"),"A one-character typo should find Biochemistry");
+assert.ok(searchCampusPlaces("umuchma").some(place=>/Umuchima/i.test(place.name)),"A typo should find the Umuchima reference");
+assert.ok(searchCampusPlaces("mavik lodge","Hostel").some(place=>place.name==="Mavick Lodge"),"Hostel filter and fuzzy search should work");
+assert.ok(searchCampusPlaces("stan lodge","Hostel").some(place=>place.name==="Stan Lodge"),"Research hostel leads should be searchable");
+assert.equal(searchCampusPlaces(" ").length,0,"Empty search must not list all records");
+assert.ok(campusPlaces.some(place=>place.id==="plan-chancellors-conference"&&place.coordinates===null),"Master-plan leads must remain unpinned");
+assert.ok(campusPlaces.filter(place=>place.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD").length>=30,"The research catalogue should include name-only leads");
+console.log("Search verification passed: typo tolerance, hostel filtering and unpinned research leads.");

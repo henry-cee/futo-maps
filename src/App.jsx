@@ -1,9 +1,11 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import {ArrowUpRight,Bus,Building2,Check,ChevronRight,Clock3,Compass,Footprints,GraduationCap,Images,Layers3,LocateFixed,MapPin,Menu,Minus,Moon,Navigation,Plus,RefreshCw,Route,Search,Settings,ShieldCheck,Sparkles,Sun,X} from "lucide-react";
+import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Download,Footprints,GraduationCap,Images,Layers3,LocateFixed,MapPin,Menu,Minus,Moon,Navigation,Plus,RefreshCw,Route,Search,Settings,ShieldCheck,Sparkles,Sun,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
 import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces} from "./data/places.js";
 import {requestCampusRoute} from "./lib/routing.js";
 import {isWithinFutoMapArea} from "./data/campusBoundary.js";
+import {haversineDistanceKm} from "./lib/geo.js";
+import {calculateRouteProgress} from "./lib/routeProgress.js";
 
 export default function App() {
   const [splashVisible,setSplashVisible]=useState(true);
@@ -39,10 +41,24 @@ export default function App() {
   const pullDistanceRef=useRef(0);
   const [pullDistance,setPullDistance]=useState(0);
   const [isRefreshing,setIsRefreshing]=useState(false);
+  const [isOnline,setIsOnline]=useState(()=>navigator.onLine);
+  const [savedPlaceIds,setSavedPlaceIds]=useState(()=>{try{return new Set(JSON.parse(localStorage.getItem("futo-maps-saved-places")||"[]"));}catch{return new Set();}});
+  const [installPrompt,setInstallPrompt]=useState(null);
+  const [navigation,setNavigation]=useState(null);
+  const navigationWatchRef=useRef(null);
 
   useEffect(()=>{
     try{localStorage.setItem("futo-maps-theme",theme);}catch{}
   },[theme]);
+  useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
+  useEffect(()=>{
+    const updateOnline=()=>setIsOnline(navigator.onLine);
+    const beforeInstall=event=>{event.preventDefault();setInstallPrompt(event);};
+    const installed=()=>setInstallPrompt(null);
+    window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);
+    window.addEventListener("beforeinstallprompt",beforeInstall);window.addEventListener("appinstalled",installed);
+    return()=>{window.removeEventListener("online",updateOnline);window.removeEventListener("offline",updateOnline);window.removeEventListener("beforeinstallprompt",beforeInstall);window.removeEventListener("appinstalled",installed);};
+  },[]);
 
   useEffect(()=>{
     const splashTimer=window.setTimeout(()=>setSplashVisible(false),1750);
@@ -95,12 +111,34 @@ export default function App() {
   },[isRefreshing]);
 
   const results=useMemo(()=>searchCampusPlaces(query,filter),[query,filter]);
+  const savedPlaces=useMemo(()=>campusPlaces.filter(place=>savedPlaceIds.has(place.id)),[savedPlaceIds]);
+  const nearbyPlaces=useMemo(()=>{
+    if(!gps)return [];
+    return campusPlaces.filter(place=>Array.isArray(place.coordinates)).map(place=>({...place,distanceKm:haversineDistanceKm(gps,{longitude:place.coordinates[0],latitude:place.coordinates[1]})})).sort((x,y)=>x.distanceKm-y.distanceKm).slice(0,5);
+  },[gps]);
   const originResults=useMemo(()=>searchCampusPlaces(originQuery),[originQuery]);
   const destinationResults=useMemo(()=>searchCampusPlaces(destinationQuery),[destinationQuery]);
   const mainGate=campusPlaces.find((place)=>place.id==="futo-main-gate");
   const roundabout=campusPlaces.find((place)=>place.id==="landmark-seet-head-roundabout");
 
   const onMapReady=useCallback((actions)=>{mapActions.current=actions;},[]);
+  const toggleSaved=place=>setSavedPlaceIds(current=>{const next=new Set(current);if(next.has(place.id))next.delete(place.id);else next.add(place.id);return next;});
+  const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
+  const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
+  const startNavigation=()=>{
+    if(!routeResult?.geometry?.coordinates?.length){setNavigation({status:"error",message:"Find a route before starting GPS progress."});return;}
+    if(!navigator.geolocation?.watchPosition){setNavigation({status:"error",message:"This browser does not support continuous GPS updates."});return;}
+    stopNavigation();setNavigation({status:"acquiring",message:"Waiting for a GPS fix. Keep location permission enabled."});
+    navigationWatchRef.current=navigator.geolocation.watchPosition(position=>{
+      const current=[position.coords.longitude,position.coords.latitude];
+      const progress=calculateRouteProgress(routeResult.geometry.coordinates,current);
+      const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
+      const offRoute=progress.distanceFromRouteMeters>Math.max(70,accuracy*2);
+      setGps({latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy});
+      setNavigation({status:"active",...progress,accuracy,offRoute,message:offRoute?"You appear to be away from the suggested route. Check your position and local access. No automatic rerouting is active.":"GPS progress is estimated against the mapped route."});
+    },error=>{if(navigationWatchRef.current!==null)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation({status:"error",message:error.code===1?"GPS permission was denied. Allow location access to follow the route.":"GPS update failed. Check reception and try again."});},{enableHighAccuracy:true,timeout:20000,maximumAge:3000});
+  };
+  useEffect(()=>()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);},[]);
   const onMapStatus=useCallback((value)=>setMapStatus(value),[]);
 
   const choose=(place)=>{
@@ -211,6 +249,7 @@ export default function App() {
     if(!originCoordinates){setRouteMessage("This starting place has no mapped pin. Choose FUTO Main Entrance, use GPS, or pick a point on the map.");return;}
     if(!destinationCoordinates){setRouteMessage("This place has no mapped pin yet. Use Pick on map and tap the exact building or lodge location.");return;}
     if(!isWithinFutoMapArea(originCoordinates)||!isWithinFutoMapArea(destinationCoordinates)){setRouteMessage("Both endpoints must be inside the expanded FUTO, Umuchima, Eziobodo and Ihiagwa coverage area.");return;}
+    stopNavigation();
     setRouteLoading(true);setRouteResult(null);setRouteMessage("Calculating a mapped "+(mode==="walk"?"walking":"road")+" route…");
     try{
       const result=await requestCampusRoute(originCoordinates,destinationCoordinates,mode);
@@ -244,12 +283,13 @@ export default function App() {
         <div className="panel-scroll" ref={panelScrollRef}>
           <div className="pull-refresh-indicator" style={{height:pullDistance,opacity:pullDistance>4?1:0}}><RefreshCw size={15} className={isRefreshing?"refresh-spinning":""}/><span>{isRefreshing?"Refreshing FUTO MAPS…":pullDistance>=68?"Release to refresh":"Pull down to refresh"}</span></div>
           <section className="welcome-block"><p className="eyebrow">YOUR CAMPUS, MAPPED</p><h1>Find your way<br/><span>around FUTO.</span></h1><p className="welcome-copy">Search FUTO, nearby student communities, schools and campus destinations from one place.</p></section>
+          {!isOnline&&<div className="offline-banner" role="status"><WifiOff size={15}/><span>You are offline. Cached app content and saved places may remain available; the live basemap and route service need internet.</span></div>}
           <section>
             <label className="search-box"><Search size={19}/><input value={query} onChange={(event)=>{setQuery(event.target.value);setSelected(null);}} placeholder="Search a school, department or place" aria-label="Search FUTO places"/>{query&&<button className="clear-search" onClick={()=>{setQuery("");setSelected(null);}} aria-label="Clear search"><X size={16}/></button>}<kbd>/</kbd></label>
-            <div className="filter-row">{["All","School","Department","Place"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
+            <div className="filter-row">{["All","School","Department","Hostel","Place"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
             {query.trim()&&<div className="search-results"><div className="results-heading"><span>SEARCH RESULTS</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong><small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
           </section>
-          {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><span className="eyebrow">{selected.kind.toUpperCase()}</span><h2>{selected.name}</h2>{selected.school&&<span className="school-tag">{selected.school}</span>}</div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><p>{selected.description}</p><div className="verification-line"><i className="verification-dot"/> Location awaiting field verification</div><div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><span className="detail-muted"><Images size={14}/> Photos to be added</span></div></section>}
+          {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><span className="eyebrow">{selected.kind.toUpperCase()}</span><h2>{selected.name}</h2>{selected.school&&<span className="school-tag">{selected.school}</span>}{selected.community&&<span className="school-tag">{selected.community}</span>}</div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><p>{selected.description}</p><div className="verification-line"><i className="verification-dot"/>{selected.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":Array.isArray(selected.coordinates)?"Mapped reference · not field verified":selected.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD"?"Research name only · no mapped pin":"Catalogue entry · position not verified"}</div>{selected.publicAddress&&<p className="place-public-address">Public reference: {selected.publicAddress}. This text is not a verified map pin.</p>}{selected.researchSource&&<div className="place-source-line">Source: {selected.researchSource}{selected.researchSourceUrl&&<> · <a href={selected.researchSourceUrl} target="_blank" rel="noreferrer">View source</a></>}</div>}<div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button><span className="detail-muted"><Images size={14}/> Imagery not yet available</span></div></section>}
           {directions&&<section className="directions-card">
             <div className="section-title-row"><div><p className="eyebrow">CAMPUS ROUTING</p><h2>Plan a journey</h2></div><button className="subtle-icon" onClick={()=>setDirections(false)} aria-label="Close directions"><X size={16}/></button></div>
             <label className="field-label">START FROM</label>
@@ -280,7 +320,7 @@ export default function App() {
             {routeMessage&&<p className="route-status-message" role="status">{routeMessage}</p>}
             {routeResult&&<div className="route-result-card" aria-live="polite">
               <div className="route-result-summary"><div><strong>{routeResult.distanceMeters>=1000?(routeResult.distanceMeters/1000).toFixed(2)+" km":Math.round(routeResult.distanceMeters)+" m"}</strong><small>Route distance</small></div><div><strong>{Math.max(1,Math.round(routeResult.durationSeconds/60))} min</strong><small>Estimated {mode==="walk"?"walking":"road"} time</small></div></div>
-              <div className="route-result-head"><strong>{routeResult.fromLabel} → {routeResult.toLabel}</strong><button onClick={()=>setRouteResult(null)}>Clear route</button></div>
+              <div className="route-result-head"><strong>{routeResult.fromLabel} → {routeResult.toLabel}</strong><button onClick={()=>{stopNavigation();setRouteResult(null);}}>Clear route</button></div><div className="route-follow-actions"><button className="save-place-button" onClick={navigation?.status==="active"?stopNavigation:startNavigation}>{navigation?.status==="active"?"Stop GPS progress":"Follow route with GPS"}</button></div>{navigation&&<div className="route-progress-card" aria-live="polite"><strong>{navigation.status==="active"?Math.round(navigation.progressPercent)+"% route progress":navigation.status==="acquiring"?"Acquiring GPS…":"GPS progress unavailable"}</strong>{navigation.status==="active"&&<><div className="route-progress-track"><span style={{width:navigation.progressPercent+"%"}}/></div><div className="route-progress-metrics"><span>{navigation.remainingMeters>=1000?(navigation.remainingMeters/1000).toFixed(2)+" km":Math.round(navigation.remainingMeters)+" m"} remaining</span><span>{Math.round(navigation.distanceFromRouteMeters)} m from route</span></div><small>GPS accuracy ±{Math.round(navigation.accuracy)} m</small></>}<p>{navigation.message}</p></div>
               {routeResult.approximateDestination&&<p className="route-approx-note">This is an approximate community reference, not a specific hostel or lodge entrance. Pick the exact lodge location on the map for a precise route.</p>}
               {routeResult.steps.length>0&&<ol className="route-step-list">{routeResult.steps.slice(0,10).map((step,index)=><li key={index}><span>{step.instruction}</span><small>{step.distanceMeters>=1000?(step.distanceMeters/1000).toFixed(1)+" km":Math.round(step.distanceMeters)+" m"}</small></li>)}</ol>}
               <p className="route-approx-note">Route data: FOSSGIS / OpenStreetMap. Check local access and road signs; mapped paths can be incomplete.</p>
@@ -288,10 +328,12 @@ export default function App() {
             <p className="route-disclaimer"><Clock3 size={14}/> Routes use OpenStreetMap footpaths or roads. Tapping Find route sends the selected start and destination coordinates to the public FOSSGIS router, which logs route requests.</p>
           </section>}
           {!query&&!selected&&!directions&&<section className="quick-section"><div className="section-title-row"><div><p className="eyebrow">START EXPLORING</p><h2>Popular places</h2></div><Sparkles size={18} className="sparkle-icon"/></div><div className="featured-list">{featuredDestinations.map((place)=><button className="featured-row" key={place.id} onClick={()=>choose(place)}><span className="featured-icon">{place.kind==="Landmark"?<Compass size={17}/>:<Building2 size={17}/>}</span><span><strong>{place.name}</strong><small>{place.kind==="Landmark"?"Primary orientation landmark":place.shortName}</small></span><ArrowUpRight size={16}/></button>)}</div></section>}
+          {!query&&!directions&&savedPlaces.length>0&&<section className="saved-places-section"><div className="section-title-row"><div><p className="eyebrow">ON THIS DEVICE</p><h2>Saved places</h2></div><BookmarkCheck size={17}/></div><div className="featured-list">{savedPlaces.map(place=><button className="featured-row" key={place.id} onClick={()=>choose(place)}><span className="featured-icon"><Bookmark size={16}/></span><span><strong>{place.name}</strong><small>{place.kind}{place.coordinates?" · mapped reference":" · research lead"}</small></span><ArrowUpRight size={15}/></button>)}</div></section>}
+          {!query&&!directions&&nearbyPlaces.length>0&&<section className="saved-places-section"><div className="section-title-row"><div><p className="eyebrow">BASED ON YOUR GPS</p><h2>Nearby mapped references</h2></div><LocateFixed size={17}/></div><div className="featured-list">{nearbyPlaces.map(place=><button className="featured-row" key={place.id} onClick={()=>choose(place)}><span className="featured-icon"><MapPin size={16}/></span><span><strong>{place.name}</strong><small>{place.distanceKm<1?Math.round(place.distanceKm*1000)+" m":place.distanceKm.toFixed(1)+" km"} away · position unverified</small></span><ArrowUpRight size={15}/></button>)}</div></section>}
           <section className="hub-card"><div className="hub-icon"><Compass size={19}/></div><div><span className="eyebrow">MAIN ORIENTATION POINT</span><strong>FUTO Main Entrance</strong><p>Default route origin. Start here, use GPS, or pick any mapped point across FUTO and its nearby student communities.</p></div></section>
-          <section className="map-status-card"><div className="map-status-head"><i className={mapStatus==="ready"?"status-dot":"status-dot muted"}/>{mapStatus==="ready"?"Base map connected":mapStatus==="degraded"?"Map connection interrupted":"Connecting to map…"}</div><p>Building footprints, road names and named points of interest are labelled wherever the underlying map data provides them. The catalogue includes {campusSummary.mappedCoordinateCount} mapped or research-reference points, including {campusSummary.researchReferenceCoordinateCount} approximate regional references. None has been field-verified; other catalogue entries remain searchable but unpinned.</p><div className="data-counts"><span><strong>{campusSummary.schoolCount}</strong> schools</span><span><strong>{campusSummary.departmentCount}</strong> departments</span><span><strong>{campusSummary.mappedCoordinateCount}</strong> mapped references</span><span><strong>{campusSummary.verifiedCoordinateCount}</strong> field-verified</span></div></section>
+          <section className="map-status-card"><div className="map-status-head"><i className={mapStatus==="ready"?"status-dot":"status-dot muted"}/>{mapStatus==="ready"?"Base map connected":mapStatus==="degraded"?"Map connection interrupted":"Connecting to map…"}</div><p>Building footprints, road names and named points of interest are labelled wherever the underlying map data provides them. The catalogue includes {campusSummary.mappedCoordinateCount} mapped or research-reference points, including {campusSummary.researchReferenceCoordinateCount} approximate regional references. None has been field-verified; other catalogue entries remain searchable but unpinned.</p><div className="data-counts"><span><strong>{campusSummary.schoolCount}</strong> schools</span><span><strong>{campusSummary.departmentCount}</strong> departments</span><span><strong>{campusSummary.hostelLeadCount}</strong> hostel records</span><span><strong>{campusSummary.researchLeadCount}</strong> name-only leads</span><span><strong>{campusSummary.verifiedCoordinateCount}</strong> verified</span></div>{installPrompt&&<button className="install-app-button" onClick={installApplication}><Download size={15}/> Install FUTO MAPS</button>}</section>
         </div>
-        <footer className="panel-footer"><span><ShieldCheck size={14}/> GPS stays on this device</span><span>© OpenStreetMap contributors</span></footer>
+        <footer className="panel-footer"><span><ShieldCheck size={14}/> GPS is used only when requested</span><span>© OpenStreetMap contributors</span></footer>
       </aside>
       {mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO REGIONAL VIEW</span><strong>Federal University of Technology, Owerri</strong><small>Regional coverage includes FUTO, Umuchima, Eziobodo and Ihiagwa; the display extent is approximate.</small></div>

@@ -1,3 +1,5 @@
+import {researchPlaces} from "./researchPlaces.js";
+
 const groups = [
   { name:"School of Agriculture and Agricultural Technology", code:"SAAT", departments:["Agribusiness","Agricultural Economics","Agricultural Extension","Animal Science and Technology","Crop Science and Technology","Soil Science and Technology","Fisheries and Aquaculture Technology","Forestry and Wildlife Technology"] },
   { name:"School of Engineering and Engineering Technology", code:"SEET", departments:["Agricultural and Biosystem Engineering","Biomedical Engineering","Chemical Engineering","Civil Engineering","Food Science and Technology","Materials and Metallurgical Engineering","Mechanical Engineering","Petroleum Engineering","Polymer and Textile Engineering"] },
@@ -206,7 +208,12 @@ const regionalCommunityPlaces = [
   {id:"community-eziobodo",name:"Eziobodo Community Area",kind:"Community",aliases:["Eziobodo","Eziobodo lodges","Eziobodo student lodges","FUTO lodges in Eziobodo","Hostels around Eziobodo"],description:"Approximate Eziobodo study-area reference from a published GPS location. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0266667,5.3800000],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (Eziobodo 1)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
   {id:"community-ihiagwa",name:"Ihiagwa Community Area",kind:"Community",aliases:["Ihiagwa","Ihiagwa lodges","Ihiagwa student lodges","FUTO lodges in Ihiagwa","Hostels around Ihiagwa"],description:"Approximate community-area reference calculated from the three published Ihiagwa study coordinates. This is not a surveyed village centre or a specific hostel entrance.",status:"research-reference",coordinates:[7.0287963,5.4031481],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published study-location table (Ihiagwa 1–3)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"}
 ];
-const baseCampusPlaces = extras.concat(regionalCommunityPlaces, researchLabelEntries, schools, departments);
+const existingCatalogueEntries = extras.concat(regionalCommunityPlaces, researchLabelEntries, schools, departments);
+const curatedResearchPlaces = researchPlaces.filter((candidate) => !existingCatalogueEntries.some((existing) =>
+  normalise(existing.name) === normalise(candidate.name) ||
+  (existing.aliases || []).some((alias) => normalise(alias) === normalise(candidate.name))
+));
+const baseCampusPlaces = extras.concat(regionalCommunityPlaces, researchLabelEntries, curatedResearchPlaces, schools, departments);
 const osmMappedById = new Map(mappedCampusPlaces.map((place) => [place.id, place]));
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
@@ -218,23 +225,59 @@ export const campusSummary = {
   mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
   thirdPartyCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED").length,
   researchReferenceCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
-  verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length
+  verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length,
+  researchLeadCount:campusPlaces.filter((place) => place.coordinateStatus === "NAME_ONLY_RESEARCH_LEAD").length,
+  hostelLeadCount:campusPlaces.filter((place) => place.kind === "Hostel").length
 };
 
 function normalise(value) {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+function editDistance(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  let previous = Array.from({length:b.length + 1}, (_, index) => index);
+  for (let row = 1; row <= a.length; row += 1) {
+    const current = [row];
+    let rowMinimum = row;
+    for (let column = 1; column <= b.length; column += 1) {
+      const value = Math.min(current[column - 1] + 1, previous[column] + 1, previous[column - 1] + (a[row - 1] === b[column - 1] ? 0 : 1));
+      current[column] = value;
+      rowMinimum = Math.min(rowMinimum, value);
+    }
+    if (rowMinimum > 2) return 3;
+    previous = current;
+  }
+  return previous[b.length];
+}
+
 function scoreText(candidate, query) {
   if (!candidate) return 0;
   const text = normalise(candidate);
-  if (text === query) return 120;
-  if (text.startsWith(query)) return 90;
-  if (text.includes(query)) return 65;
-  const words = query.split(" ").filter(Boolean);
-  const parts = text.split(" ");
-  const matched = words.filter((word) => parts.some((part) => part.startsWith(word))).length;
-  return words.length ? 35 * matched / words.length : 0;
+  if (text === query) return 140;
+  if (text.startsWith(query)) return 110;
+  if (text.includes(query)) return 85;
+  const queryWords = query.split(" ").filter(Boolean);
+  const candidateWords = text.split(" ").filter(Boolean);
+  if (!queryWords.length || !candidateWords.length) return 0;
+  let score = 0;
+  for (const queryWord of queryWords) {
+    let best = 0;
+    for (const candidateWord of candidateWords) {
+      if (candidateWord === queryWord) best = Math.max(best, 42);
+      else if (candidateWord.startsWith(queryWord) || queryWord.startsWith(candidateWord)) best = Math.max(best, 34);
+      else if (queryWord.length >= 4 && candidateWord.length >= 4) {
+        const distance = editDistance(queryWord, candidateWord);
+        const allowance = queryWord.length >= 8 ? 2 : 1;
+        if (distance <= allowance) best = Math.max(best, distance === 1 ? 31 : 26);
+      }
+    }
+    score += best;
+  }
+  return score / queryWords.length;
 }
 
 export function searchCampusPlaces(rawQuery, filter = "All") {
@@ -249,7 +292,7 @@ export function searchCampusPlaces(rawQuery, filter = "All") {
     })
     .filter((place) => place.score >= 25)
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-    .slice(0, 12);
+    .slice(0, 20);
 }
 
 export const featuredDestinations = [

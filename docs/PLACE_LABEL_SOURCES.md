@@ -56,3 +56,14 @@ Four additional campus points have coordinates explicitly published by an indepe
 These four positions remain provisional and must be field-checked before turn-by-turn navigation. Nearby-place distances on third-party directory pages are not converted into inferred coordinates.
 
 Google Maps place-search results were reviewed as a discovery cross-check for names and public listings. No Google Maps coordinates, tiles, proprietary map labels, Street View images or Google place database were copied into the MapLibre map. Only independently documented feature names and coordinates are catalogued.
+
+## Expanded research-only directory additions (December 2026)
+
+The catalogue adds name-only records from the FUTO Updated Master Plan legend (reproduced in the African Development Bank's 2024 ESIA) and accommodation names documented in a 2023 built-environment study. These are searchable entries with NAME_ONLY_RESEARCH_LEAD status and null coordinates. They are deliberately not drawn as pins and cannot be routed to as an exact destination until an exact point is selected or field-surveyed.
+
+- FUTO Updated Master Plan, numbered legend entries 1–90, report page 58 (PDF page 59): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59. The schematic/legend supplies labels and broad campus context, not a georeferenced coordinate for every entry. The unclear legend entry 43 is intentionally not guessed.
+- Nwachukwu et al., Saudi Journal of Civil Engineering, October 2023, 7(9), pp. 227–240: https://saudijournals.com/media/articles/SJCE_79_227-240.pdf#page=3. The study lists Hostel A, Hostel C, NDDC Hostel, Stan Lodge, Hero's Lodge, Mac Joe Hostels, Honey Due Hostel, Olyfrank Lodge, Amic Lodge, Mavick Lodge Umuchima, Arushi Estate and Emirate Suite. It also shows Google Maps interface material; this project uses the names as research leads only and does not copy Google tiles, coordinates or images.
+- Deeper Life Campus Fellowship, FUTO locations: https://dlcffuto.wordpress.com/about/. Text gives directional descriptions for an Eziobodo extension (opposite Eagles Lodge, off Holiness Lodge) and an Umuchima extension (opposite Onyia Towers). These are address leads, not coordinates.
+- Heartland Homes public accommodation overview: https://www.heartlandhomes.com.ng/. The page identifies accommodation areas including Umuchima, Amausa, Back Gate and Eziobodo. These broad area references are not individual lodge positions.
+
+A name appearing in a research publication or public directory does not prove the facility still operates, that its name is current, or where its entrance lies. Confirm each with FUTO or the accommodation operator and perform a field survey before adding coordinates or navigation claims. The regional map extent does not define FUTO's legal property boundary.

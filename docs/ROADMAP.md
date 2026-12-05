@@ -1,63 +1,63 @@
-# FUTO MAPS roadmap
+# FUTO MAPS grouped delivery roadmap
 
-## Phase 1 — application foundation
-- [x] React + Vite application
-- [x] Responsive mobile and desktop interface
-- [x] MapLibre map canvas and zoom controls
-- [x] FUTO school and department directory seed
-- [x] Local search across names, acronyms and aliases
-- [x] Device-only GPS location marker
-- [x] PWA manifest and app-shell service worker
-- [x] GitHub Pages build/deploy workflow
-- [x] User-selectable light/dark appearance, saved per browser; original FUTO green retained
-- [x] One-finger map panning on touch screens
-- [x] Smart-search origin and destination selection across schools, departments and named FUTO places
-- [x] Origin choices: current GPS location, SEET Head Roundabout, any searched place, or a point selected on the map
-- [x] Destination choices: any searched FUTO place or a point selected on the map
+The work is developed in coordinated groups. A checked item means the corresponding code exists; it does not mean the underlying real-world data has been field-verified or independently load-tested.
 
-## Phase 2 — verified FUTO geography
-- [ ] Obtain authoritative campus boundary polygon and approval to use it
-- [ ] Survey SEET Head Roundabout and all campus entrances
-- [ ] Verify historical master-plan place names and current operating status with FUTO
-- [x] Enhance building fill and outline contrast in dark and light map themes
-- [x] Add building-name labels from named OpenMapTiles building features
-- [x] Add dedicated map labels and markers for OSM-mapped FUTO buildings
-- [x] Add a small set of source-linked third-party GPS points with a separate unverified status
-- [x] Separate OSM-mapped location counts from field-verified pins
-- [x] Restore high-contrast POI labels in dark mode
-- [x] Improve road, place and water label contrast in dark mode
-- [ ] Survey remaining FUTO building footprints, labels, doors, roads, paths and junctions
-- [ ] Field-verify OSM-mapped FUTO names, building footprints and entrances
-- [ ] Record source, licence, survey date, accuracy and reviewer per feature
-- [x] Expand interactive map coverage to include FUTO, Umuchima, Eziobodo and Ihiagwa; keep the approximate regional display window separate from FUTO's legal property boundary
-- [ ] Obtain an authoritative campus boundary and replace the approximate operational window with an approved geofence
-- [ ] Prepare offline campus vector tiles
+## Group 1 — Geography and place research
+- [x] Expand regional view to FUTO, Umuchima, Eziobodo and Ihiagwa.
+- [x] Maintain separate status for coordinate-bearing references and name-only research leads.
+- [x] Add a wider FUTO Updated Master Plan name catalogue and published accommodation-name leads without inventing coordinates.
+- [x] Display source and verification status on place details.
+- [ ] Obtain current FUTO-approved geospatial/CAD/GIS data and permission for use.
+- [ ] Verify legal campus boundary, entrances, building footprints, roads, footpaths and every hostel/lodge entrance on the ground.
+- [ ] Record survey date, accuracy, reviewer, source and licence for every verified feature.
 
-## Phase 3 — routing
-- [ ] Georeference approved campus map plans and validate the campus boundary
-- [ ] Replace public routing with a FUTO-verified pedestrian/vehicle graph including accessibility and access restrictions
-- [ ] Make SEET Head Roundabout a featured hub, not a mandatory route waypoint
-- [x] Support Main Entrance default, GPS, selected mapped place, and map-picked origin/destination
-- [x] Calculate walking route geometry, distance, estimated time and available instructions from the public foot-routing graph
-- [x] Calculate road route geometry, distance, estimated time and available instructions from the public car-routing graph
-- [ ] Add permitted motorcycle-passenger estimates only after transport and route verification
-- [ ] Test routes with campus users and transport operators
+## Group 2 — Search and discovery
+- [x] Search names, acronyms, aliases and partial words.
+- [x] Add fuzzy matching for common spelling errors.
+- [x] Add School, Department, Hostel and Place filters.
+- [x] Save places in the current browser.
+- [x] Show nearby coordinate-bearing references after the user enables GPS.
+- [ ] Add moderated, user-submitted corrections and verified editorial review.
+- [ ] Validate search coverage against current school/department and accommodation directories.
 
-## Phase 4 — imagery
-- [ ] Obtain licensed high-resolution aerial imagery
-- [ ] Draw original vector footprints from approved data and surveys
-- [ ] Photograph buildings, entrances and landmarks
-- [ ] Capture geotagged 360-degree campus panoramas
+## Group 3 — Routing and navigation
+- [x] Choose FUTO Main Entrance, current GPS, a searchable place or a map-picked point as origin.
+- [x] Choose a searchable or map-picked destination.
+- [x] Request walking and road/vehicle routes from the public OSM/FOSSGIS router.
+- [x] Display route geometry, provisional distance/duration and available instructions.
+- [x] Add opt-in GPS route-progress and off-route distance indication with a Stop control.
+- [ ] Replace public general-purpose routing with an approved, surveyed campus path/road graph.
+- [ ] Verify access rules, gates, pedestrian shortcuts, road restrictions and accessible routes.
+- [ ] Add verified alternative routes, voice guidance, turn-by-turn navigation and safe automatic rerouting.
+- [ ] Field-test routes with students and campus operations before presenting them as dependable directions.
 
-## Phase 5 — live services and scale
-- [ ] Add visible, opt-in, time-limited live location sharing
-- [ ] Add consent-based transport location updates
-- [ ] Add moderated path closure and access reports
-- [ ] Host tiles and APIs with CDN and production capacity planning
-- [ ] Load-test concurrent traffic and complete security/privacy reviews
+## Group 4 — Imagery and place profiles
+- [x] Place-detail cards show catalogue descriptions, source and coordinate status where available.
+- [ ] Secure permission/licensing for satellite or aerial imagery and select an imagery provider.
+- [ ] Build satellite/hybrid layer only after the source and licence are approved.
+- [ ] Collect original building/entrance photographs with consent and location metadata.
+- [ ] Capture and publish geotagged 360-degree panoramas with consent.
+- [ ] Add an indoor/Street View-like viewer only after coverage exists.
 
-## Label coverage note
-Map labels are rendered from the underlying OpenMapTiles/OpenStreetMap vector features wherever names and geometries exist. Search also includes facility names from the FUTO updated master-plan legend, FUTO institutional notices and events, and independently published campus maps/directories. The master-plan legend is a reference directory, not a georeferenced coordinate dataset; catalogue entries without source-backed coordinates are not shown as fabricated map pins. A small set of third-party GPS points is displayed with an explicit provisional status, separate from OSM and field-survey records.
+## Group 5 — Offline, community services and production infrastructure
+- [x] Cache the PWA app shell and same-origin assets after first online load.
+- [x] Detect browser online/offline events and explain that external map/route services need connectivity.
+- [ ] Package licensed regional vector tiles and place data for offline use.
+- [ ] Provide an offline routing graph and downloadable updates.
+- [ ] Add a secure backend for moderated corrections, opt-in time-limited sharing and consent-based service updates.
+- [ ] Complete privacy impact, data protection and abuse-prevention reviews before any sharing feature.
+- [ ] Select production tile/routing infrastructure; add API controls, caching, backups, observability and incident processes.
+- [ ] Perform security, accessibility, device, network and load testing.
 
-## Accuracy rule
-Never publish guessed coordinates, distances, route times, traffic or live vehicle positions. Keep a place unpinned until its location is verified.
+## Group 6 — Continuous integration, quality and release
+- [x] GitHub Actions validates map bounds, fuzzy search and route-progress calculations.
+- [x] Production build runs before GitHub Pages deployment.
+- [ ] Test all map, search and routing flows on real Android/iOS devices and desktop browsers.
+- [ ] Field-check every plotted point and route before public navigation claims.
+- [ ] Test actual offline behaviour, GPS permission errors, poor connectivity and service outages.
+- [ ] Resolve release-blocking bugs, accessibility defects and performance issues.
+- [ ] Publish a release note, source/licence register and operational support process.
+
+## Acceptance principle
+
+A place without verified coordinates remains searchable but unpinned. A route from general-purpose public data remains labelled provisional. Satellite/Street View, full offline maps and community-sharing features must not appear enabled until their required licences, content, backend and safety controls exist.

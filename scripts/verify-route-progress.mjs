@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {calculateRouteProgress} from "../src/lib/routeProgress.js";
+const route=[[7,5.39],[7.001,5.39],[7.002,5.39]];
+const middle=calculateRouteProgress(route,[7.001,5.39]);
+assert.ok(Math.abs(middle.progressPercent-50)<1,"Midpoint fix should report approximately 50% progress");
+assert.ok(middle.remainingMeters>100&&middle.remainingMeters<130,"Remaining distance should be about half the route");
+assert.ok(calculateRouteProgress(route,[7.001,5.391]).distanceFromRouteMeters>90,"Off-route distance should be measurable");
+assert.throws(()=>calculateRouteProgress([[7,5.39]],[7,5.39]),/at least two/);
+assert.throws(()=>calculateRouteProgress(route,[NaN,5.39]),/current GPS/);
+console.log("Route-progress verification passed: progress, remaining and off-route distance.");

@@ -1,48 +1,58 @@
 # FUTO MAPS
 
-**Explore Every Corner.** An independent campus discovery and navigation project for the Federal University of Technology, Owerri.
+**Explore Every Corner.** An independent, mobile-first campus discovery and navigation project for the Federal University of Technology, Owerri and the nearby student communities of Umuchima, Eziobodo and Ihiagwa.
 
-This is the first runnable application foundation, not yet a survey-accurate navigation service. Place pins, route distances and journey times are intentionally withheld until the underlying data is verified.
+Live application: https://henry-cee.github.io/futo-maps/
 
-## Included
-- Responsive React + Vite single-page application.
-- MapLibre GL JS with the OpenFreeMap Liberty development style.
-- Zoom, reset and browser GPS location marker.
-- Directory seed for ten FUTO school groupings and their department names.
-- Smart Search across schools, departments, buildings, landmarks, transport locations, facilities, services and aliases.
-- Directions origin choices: FUTO Main Entrance by default, current GPS, SEET Head Roundabout, searched FUTO place, or a point tapped on the map.
-- Destination choices: searched FUTO place or a point tapped anywhere in the expanded FUTO/nearby-community view.
-- One-finger map panning; light/dark appearance with original FUTO green styling.
-- High-contrast building footprints and outlines in both themes.
-- Named building labels, POI labels, road labels and water/place labels wherever underlying vector-map data supplies those features.
-- Dedicated labels for FUTO buildings with OpenStreetMap-derived coordinates; these appear as mapped, not field-survey verified.
-- SEET Head Roundabout as the proposed primary orientation landmark.
-- Directions with public OpenStreetMap/FOSSGIS foot and car routing profiles, route geometry, distance, estimated time and available turn instructions.
-- PWA manifest, app-shell service worker and GitHub Pages deployment workflow.
+## What is implemented
 
-## Run locally
+- Responsive React + Vite application with MapLibre GL JS and an OpenFreeMap vector basemap.
+- Expanded regional map view for FUTO, Umuchima, Eziobodo and Ihiagwa. This rectangular view extent is not a legal FUTO property boundary.
+- Directory catalogue of FUTO schools, departments, campus facilities, landmarks and name-only accommodation research leads.
+- Local search across names, aliases, abbreviations, partial words and common one- or two-character misspellings; filters include schools, departments and hostels.
+- Place details display source and verification status. Public addresses or directional notes remain text references, not map pins.
+- Saved places stored only in the current browser.
+- GPS marker and nearby mapped-reference list after the user explicitly requests location access.
+- Walking and road/vehicle route requests through the public FOSSGIS OSRM service using OpenStreetMap path and road data.
+- Route line, provisional distance/duration, available maneuver instructions, map-picked endpoints and optional live GPS progress against the selected route.
+- Light/dark appearance, FUTO building styling, labels above mapped building points, mobile-first controls and an app-shell service worker.
+- CI checks for the regional catalogue, fuzzy search and route-progress calculations before GitHub Pages deployment.
+
+## Accuracy and data status
+
+The catalogue distinguishes coordinate-bearing mapped references from name-only research leads. The currently published set has **zero field-verified coordinates**. The Main Entrance, community reference points and other plotted coordinates are provisional or derived from third-party/OpenStreetMap sources; they are not surveyed building entrances. Individual hostel names may be searchable without a pin. No location, road, building footprint or lodge entrance is invented to fill a gap.
+
+A public route service can return a line, distance and estimated duration even when the underlying paths have not been checked on the ground. These outputs are **provisional routing estimates**, not an approved FUTO navigation network. Public data may omit private lanes, pedestrian shortcuts, gates, access restrictions or recent changes. Route following calculates GPS progress against the selected line; it is not voice navigation, traffic-aware routing, automatic rerouting or a guarantee that the route is accessible.
+
+## Imagery and offline limitations
+
+The basemap is a vector street map, not live satellite imagery. Satellite imagery and a Street View/360 experience are not enabled because the project does not yet have a suitably licensed imagery source or a consented, geotagged campus photo collection. Do not scrape or trace Google Maps imagery or proprietary place databases.
+
+The PWA service worker caches the application shell and same-origin assets after they have been loaded. It does **not** bundle external basemap tiles, provide an offline campus tile package or calculate routes offline. The online/offline indicator reflects the browser's connectivity signal and does not guarantee that every external service is reachable.
+
+## Privacy
+
+GPS is requested only after an explicit user action. Saved places and theme preferences are stored in the current browser. When a user requests a route, the selected start and destination coordinates are sent to the public FOSSGIS routing server; its privacy notice states that request logs are retained. Continuous GPS updates start only when the user taps **Follow route with GPS**, and stop when the user taps Stop or leaves the app. No live-location sharing or transport tracking service is currently provided.
+
+## Development
+
 Requires Node.js 22.12 or later.
 
     npm install
     npm run dev
 
-Create a production build:
+Validation and production build:
 
+    npm test
     npm run build
     npm run preview
 
-## Data status
-The directory includes named places transcribed from published FUTO campus map/master-plan references, but there are currently **0 verified campus place coordinates**. All such names remain subject to confirmation against current campus signage and records. The map camera is approximate. The official campus boundary, SEET Head Roundabout pin, building footprints, entrances, roads and walkways still need authoritative verification and field survey. Smart Search supports endpoint selection now, but turn-by-turn routing and travel-time estimates remain unavailable until verified coordinates and a connected campus path network exist. The map is not yet strictly clipped to the legal campus boundary. Map labels and building footprints depend on existing OpenStreetMap/OpenMapTiles coverage; gaps require FUTO survey and verification. Do not use this prototype to claim accurate navigation distances or travel times.
+## Data sources and attribution
 
-## FUTO and nearby-community coverage
+Campus catalogue names include FUTO institutional pages, the FUTO Updated Master Plan reproduced in the African Development Bank's 2024 project assessment, published campus maps and independent research publications. Third-party place/hostel names are research leads, not endorsements or confirmation of current operations. See docs/PLACE_LABEL_SOURCES.md, docs/DATA_POLICY.md and docs/FIELD_SURVEY_GUIDE.md.
 
-The interactive basemap now covers FUTO, Umuchima, Eziobodo and Ihiagwa. Community reference pins are approximate study-area anchors, not individual hostel addresses. Route requests are calculated by the public FOSSGIS routing service using OpenStreetMap paths/roads; the service logs route requests. The regional rectangle is **not** a legal FUTO boundary; see [docs/CAMPUS_MAP_AREA.md](docs/CAMPUS_MAP_AREA.md).
-
-The splash-screen footer credits **made by Gozie**.
+OpenStreetMap-derived data is used under the Open Database Licence (ODbL), with attribution shown in the map. The OpenFreeMap Liberty style is a development basemap connection; before broad public launch, choose a tile provider and plan capacity/terms. Public FOSSGIS routing is a shared public service, not production infrastructure.
 
 ## Deployment
-The workflow builds the dist directory and deploys it to GitHub Pages on pushes to main. In repository Settings, ensure Pages is configured to use **GitHub Actions**.
 
-Expected URL: https://henry-cee.github.io/futo-maps/
-
-See docs/ROADMAP.md and docs/DATA_POLICY.md. FUTO MAPS must use independently collected or appropriately licensed data and imagery. GPS is requested only after a user action and is not uploaded by this prototype.
+GitHub Actions validates the catalogue/search/route-progress calculations, builds dist, and deploys GitHub Pages on pushes to main. In repository Settings, Pages must use **GitHub Actions**.

@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run verify:campus
+      - run: npm run verify:search
+      - run: npm run verify:route-progress
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

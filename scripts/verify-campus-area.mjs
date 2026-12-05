@@ -3,7 +3,7 @@ import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.
 import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,108,"Expected 105 campus references plus three village-area references, including the NASU Building and SOHT Lecture Hall pins");
+assert.equal(mapped.length,109,"Expected 106 campus references plus three village-area references, including the SLIT school-area reference");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -12,7 +12,7 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:66,thirdParty:3,research:24,field:0});
+assert.deepEqual(counts,{osm:15,google:67,thirdParty:3,research:24,field:0});
 assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -123,7 +123,8 @@ for (const [id,coords] of [
  ["dept-environmental-management",[6.99306875,5.3852125]],
  ["academic-planning-development-unit",[6.9952875,5.3840875]],
  ["nasu-building",[6.99870625,5.3818625]],
- ["soht-lecture-hall",[6.98888125,5.3856375]]
+ ["soht-lecture-hall",[6.98888125,5.3856375]],
+ ["school-slit",[6.987484375,5.3813375]]
 ]) {
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing additional researched location "+id);
@@ -142,8 +143,8 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,108);
-assert.equal(campusSummary.unpinnedPlaceCount,166);
+assert.equal(campusSummary.mappedCoordinateCount,109);
+assert.equal(campusSummary.unpinnedPlaceCount,165);
 assert.equal(campusPlaces.length,274);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);

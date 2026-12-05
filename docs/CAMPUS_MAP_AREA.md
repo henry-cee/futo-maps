@@ -1,45 +1,43 @@
-# FUTO MAPS operational map area
+# FUTO MAPS regional coverage and routing
 
-## What the outline means
+## Regional coverage
 
-FUTO MAPS now restricts the interactive basemap to a bounded operational map window around the currently mapped FUTO campus core. The map camera cannot pan beyond the window, the basemap outside it is covered, and map-picked route endpoints and GPS markers are accepted only inside it.
+The old campus-core-only limit has been replaced with a wider local map area containing:
 
-**This is a map-display restriction, not a cadastral boundary, ownership statement, surveyed perimeter, or legal geofence for all FUTO land.** Do not use it to resolve land ownership, security, access, or boundary disputes.
+- FUTO and its Main Entrance
+- Umuchima
+- Eziobodo
+- Ihiagwa
 
-## Why the distinction matters
+The approximate regional display window is 6.9740° E to 7.0650° E and 5.3650° N to 5.4200° N. The map can pan and zoom across this local area. It is not intended to cover all of Imo State.
 
-FUTO's official history describes the permanent site as spanning land contributed by several surrounding communities and explains that the Otamiri River traverses the site. The university's public land notice dated 2 September 2025 explicitly directs members of the public to the Physical Planning and Development Unit for confirmation of the extent and boundaries of the university's permanent site. The prototype therefore does not claim to reproduce an authoritative property polygon.
+## Reference pins and their accuracy
 
-The ACE-FUELS FUTO Environmental and Social Management Plan (2019) contains a campus schematic with a coordinate grid, river, internal roads, and mapped building footprints. The African Development Bank's 2024 ESIA reproduces the updated FUTO master plan and a 90-entry facility legend. These are valuable map references, but they are not a downloadable, survey-approved parcel polygon.
+The FUTO Main Entrance point uses a published public FUTO site-coordinate record (GPS coordinates associated with address CX2M+4MC). It is a useful map reference, not a surveyed gate-threshold measurement.
 
-## Current operational window
+Community reference points are based on the coordinate table in the 2017 IJEAB study. Three community labels are searchable. The table includes some longitude entries written as 6°01′ E, which are inconsistent with the map's local 7°E geography; those malformed entries were excluded rather than treated as valid. Umuchima's point is an average of the two internally consistent Umuchima study readings; Ihiagwa's is an average of its three internally consistent readings; Eziobodo is represented by its internally consistent Eziobodo 1 reading. These are community study-area anchors, **not village-centre survey points and not individual hostel/lodge entrances**. All are marked as research references that still need field verification.
 
-The current window is:
+Search aliases include "Umuchima lodges", "Eziobodo lodges", "Ihiagwa lodges" and "FUTO lodges in…". A user can select **Pick on map** and tap the exact hostel/building entrance where no exact pin exists.
 
-- West: 6.9875° E
-- East: 7.0045° E
-- South: 5.3795° N
-- North: 5.3980° N
+## Directions and route display
 
-It was defined to contain the existing source-mapped campus point catalogue, with a modest display margin. It includes the current 21 OSM- and third-party-mapped campus points. A deployment check verifies that every coordinate-bearing catalogue entry remains within the window.
+Directions now start at **FUTO Main Entrance** by default. Users can switch to their current GPS, the SEET Head Roundabout, a searched mapped place, or a point selected on the map. The destination can be a searched mapped place or any point selected on the map. The map draws the returned route geometry, then shows distance, estimated time and available turn instructions.
 
-The rectangular edges are intentionally called the **operational map window**. They must not be interpreted as the university's actual property shape. The window focuses this release on the mapped campus core; it does not make a completeness claim about all university-owned land or every remote campus facility.
+Walking routes use the FOSSGIS foot profile. Road/vehicle routes use the FOSSGIS car profile. The system does not invent straight-line routes: if the routing graph cannot connect the selected endpoints, the app reports that no mapped route was found. OpenStreetMap coverage may omit private campus lanes, pedestrian shortcuts, restricted entrances, new roads or lodge driveways. The displayed route is a useful mapped route suggestion, not a guarantee of access or a live campus transport schedule.
 
-## Technical enforcement
+When a user taps **Find route**, the selected start and destination coordinates are sent to the public FOSSGIS routing service. Its published information says route requests are stored in server log files and asks clients to keep to at most one request per second and avoid heavy usage. For sustained public traffic, FUTO MAPS should move to a dedicated or self-hosted routing backend.
 
-- MapLibre maxBounds restricts camera movement to the operational window.
-- The app draws an inverse mask over all visible basemap content outside the window.
-- The dashed outline marks the edge of the map-display window only.
-- Map taps outside the window are ignored.
-- GPS positions outside the window are not rendered, and cannot be used as a current-location route origin.
-- Selected-place, route-origin, route-destination, and campus point-overlay markers are checked before display.
-- npm run verify:campus checks the full coordinate-bearing place catalogue. GitHub Actions runs this check before the production build.
+## Label placement
 
-## Sources and next step
+FUTO MAPS puts its custom mapped-location and building labels in the upper map-label layer, above building fill polygons and other map labels. Labels use a light/dark text halo and a top-of-pin text anchor so the names read above their mapped locations.
 
-1. [FUTO official history](https://futo.edu.ng/history) — describes the site and surrounding communities.
-2. [FUTO public land notice (2 September 2025)](https://nigeriahornnews.com/2025/09/13/caveat-public-notice-on-federal-university-of-technology-owerri-futo-land/) — states that the Physical Planning and Development Unit should confirm the extent and boundaries.
-3. [ACE-FUELS FUTO ESMP (2019)](https://acefuels-futo.org/wp-content/uploads/2024/03/ACE-FUELS-FUTO-ESMP-2019-v2.pdf) — includes the coordinate-referenced campus schematic.
-4. [African Development Bank ESIA, updated FUTO master plan (2024)](https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf) — reproduces the campus master plan and numbered facility legend.
+## Important boundary distinction
 
-The final replacement for this approximate map window should be an approved FUTO GIS/CAD/KML boundary obtained from the university's Physical Planning and Development Unit, with permission and metadata recorded before publication.
+**The regional rectangle is only a map coverage window. It is not FUTO's cadastral boundary, ownership statement, surveyed perimeter, or a legal geofence.** It intentionally covers nearby settlements where student accommodation is located. Do not use it to resolve property ownership or land disputes. A final high-accuracy layer should use approved FUTO GIS/CAD boundary and road data with documented permissions.
+
+## Sources
+
+1. [Published FUTO geographical map (Eke and Emelue, 2020)](https://www.researchgate.net/figure/Geographical-map-of-FUTO-Source-Eke-and-Emelue-2020_fig1_368866114) — Front Gate, internal road network and nearby communities together.
+2. [NEMSA public FUTO site-coordinate record](https://nemsa.gov.ng/admin-request-for-inspection-rea-solar-mini-grid/entry/1541751/) — FUTO site GPS coordinate and address CX2M+4MC.
+3. [IJEAB (2017), community study coordinates](https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf) — Ihiagwa, Umuchima and Eziobodo study locations.
+4. [FOSSGIS routing service information](https://routing.openstreetmap.de/about.html) — routing profiles, request logging and service-use policy.

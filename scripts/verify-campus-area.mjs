@@ -3,7 +3,7 @@ import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.
 import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,99,"Expected 96 campus references plus three village-area references, including both roundabouts");
+assert.equal(mapped.length,103,"Expected 100 campus references plus three village-area references, including both roundabouts and four new Google Maps references");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -12,7 +12,7 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:56,thirdParty:3,research:25,field:0});
+assert.deepEqual(counts,{osm:15,google:61,thirdParty:3,research:24,field:0});
 assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -29,7 +29,7 @@ const expected=[
  ["soes-study-reference",[6.99955,5.38924],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["market-square-catholic-church",[7.00015,5.39005],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["landmark-seet-head-roundabout",[6.996140625,5.3830375],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
- ["macho-man-roundabout",[6.98675,5.39103],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+ ["macho-man-roundabout",[6.986703125,5.3917375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["community-umuchima",[7.0393056,5.3976389],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["community-eziobodo",[7.0266667,5.3800000],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["community-ihiagwa",[7.0287963,5.4031481],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -103,6 +103,21 @@ for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);asse
 assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));
 assert.ok(mapped.some(p=>p.id==="landmark-seet-head-roundabout"&&p.name==="Old SEET Roundabout"));
 assert.ok(mapped.some(p=>p.id==="macho-man-roundabout"&&p.name==="Macho Man Roundabout"));
+for (const [id,coords] of [
+ ["futo-bookstore",[6.995328125,5.3860125]],
+ ["ies",[6.998515625,5.3782875]],
+ ["ace-fuels",[6.984328125,5.4009875]],
+ ["wogds",[6.993421875,5.3892625]]
+]) {
+ const place=mapped.find(p=>p.id===id);
+ assert.ok(place,"Missing newly researched location "+id);
+ assert.deepEqual(place.coordinates,coords);
+ assert.equal(place.coordinateStatus,"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED");
+}
+assert.ok(searchCampusPlaces("FUTO Bookstore").some(p=>p.id==="futo-bookstore"));
+assert.ok(searchCampusPlaces("Institute of Erosion Studies").some(p=>p.id==="ies"));
+assert.ok(searchCampusPlaces("ACE-FUELS").some(p=>p.id==="ace-fuels"));
+assert.ok(searchCampusPlaces("IWoGDS").some(p=>p.id==="wogds"));
 assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
 assert.equal(campusPlaces.filter(p=>p.id==="plan-short-lecture-theatre-9"||p.id==="plan-short-lecture-theatre-10").length,2);
 assert.equal(campusPlaces.filter(p=>p.id==="plan-slt-departmental-building-24"||p.id==="plan-slt-departmental-building-32").length,2);
@@ -115,9 +130,9 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,1);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,99);
-assert.equal(campusSummary.unpinnedPlaceCount,173);
-assert.equal(campusPlaces.length,271);
+assert.equal(campusSummary.mappedCoordinateCount,103);
+assert.equal(campusSummary.unpinnedPlaceCount,170);
+assert.equal(campusPlaces.length,272);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);

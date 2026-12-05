@@ -358,4 +358,112 @@ export const researchPlaces = [
     coordinateSource:"Google Maps Ambassador's Villa listing · Plus Code 9XGW+4W7 (recovered relative to FUTO; cell centre)",
     coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XGW%2B4W7%2C+Eziobodo+460115+Imo+Nigeria"
   })
+  ({
+    ...articleHostel("st-nicholas-hostel","St Nicholas Hostel","Hostel",["St Nicholas Hostel Eziobodo"],"Eziobodo"),
+    description:"St Nicholas Hostel is listed in the Eziobodo student-hostel directory at Plus Code 9XHX+FRC. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[6.999515625,5.3786875],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 9XHX+FRC (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/stnicholashosteleziobodo"
+  }),
+  ({
+    ...articleHostel("joj-lounge","J.O.J Lounge","Hostel",["JOJ Lounge","J O J Lounge"],"Eziobodo"),
+    description:"J.O.J Lounge is listed in the Eziobodo student-hostel directory at Plus Code 92F2+FPV. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.001796875,5.3737375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 92F2+FPV (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/jojlounge"
+  }),
+  ({
+    ...articleHostel("mac-jay-lodge","Mac-Jay Lodge","Hostel",["Mac Jay Lodge"],"Eziobodo"),
+    description:"Mac-Jay Lodge is listed in the Eziobodo student-hostel directory at Plus Code 92G2+5M2. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.001640625,5.3753875],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 92G2+5M2 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/macjaylodge"
+  }),
+  ({
+    ...articleHostel("wisdom-villa-lodge","Wisdom Villa Lodge","Hostel",["Wisdom Villa"],"Eziobodo"),
+    description:"Wisdom Villa Lodge is listed in the Eziobodo student-hostel directory at Plus Code 92F2+RQG. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.001953125,5.3745625],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 92F2+RQG (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/wisdomvillalodge"
+  }),
+  ({
+    ...articleHostel("vital-lodge","Vital Lodge","Hostel",["Vitals Lodge"],"Eziobodo"),
+    description:"Vital Lodge is listed in the Eziobodo student-hostel directory at Plus Code 9XGX+9CH. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[6.998609375,5.3759375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 9XGX+9CH (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/vitallodge"
+  }),
+  ({
+    ...articleHostel("camico-lodge","Camico Lodge","Hostel",["Camico Hostel"],"Eziobodo"),
+    description:"Camico Lodge is listed in the Eziobodo student-hostel directory at Plus Code 9XGX+3C7. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[6.998546875,5.3751625],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 9XGX+3C7 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/camicolodge"
+  }),
+  ({
+    ...articleHostel("city-global-lodge","City Global Lodge","Hostel",["City Global Hostel"],"Eziobodo"),
+    description:"City Global Lodge is listed in the Eziobodo student-hostel directory at Plus Code 92F2+Q62. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.000515625,5.3743875],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel listing · Plus Code 92F2+Q62 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/citygloballodge"
+  }),
+  ({
+    ...articleHostel("jabulani-lodge","Jabulani Lodge","Hostel",[],"Eziobodo"),
+    description:"Jabulani Lodge is listed in the Eziobodo student-hostel directory at Plus Code 92J2+72P. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.000078125,5.3807125],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel directory related-place listing · Plus Code 92J2+72P (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/wisdomvillalodge"
+  }),
+  ({
+    ...articleHostel("city-of-david-hostel","City of David Hostel","Hostel",[],"Eziobodo"),
+    description:"City of David Hostel is listed in the Eziobodo student-hostel directory at Plus Code 92G2+C88. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.000828125,5.3760375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel directory related-place listing · Plus Code 92G2+C88 (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/wisdomvillalodge"
+  }),
+  ({
+    ...articleHostel("de-noble-lodge","De Noble Lodge","Hostel",[],"Eziobodo"),
+    description:"De Noble Lodge is listed in the Eziobodo student-hostel directory at Plus Code 92C3+MPQ. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.004359375,5.3717125],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel directory related-place listing · Plus Code 92C3+MPQ (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/wisdomvillalodge"
+  }),
+  ({
+    ...articleHostel("holy-family-lodge","Holy Family Lodge","Hostel",["Holy Family lodge"],"Eziobodo"),
+    description:"Holy Family Lodge is listed in the Eziobodo student-hostel directory at Plus Code 92F2+VGQ. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.001359375,5.3747125],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel directory related-place listing · Plus Code 92F2+VGQ (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/wisdomvillalodge"
+  }),
+  ({
+    ...articleHostel("kings-arena-lodge","Kings Arena Lodge","Hostel",[],"Eziobodo"),
+    description:"Kings Arena Lodge is listed in the Eziobodo student-hostel directory at Plus Code 9XFW+QGM. The short code is recovered relative to FUTO and plotted at its exact cell centre; the compound boundary and entrance have not been field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[6.996296875,5.3744625],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Eziobodo hostel directory related-place listing · Plus Code 9XFW+QGM (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/eziobodo/hostel/wisdomvillalodge"
+  })
 ];

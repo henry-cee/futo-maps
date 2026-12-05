@@ -3,8 +3,7 @@ import{LngLatBounds,Map as MapLibreMap,Marker,NavigationControl,ScaleControl,set
 import workerUrl from"maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import"maplibre-gl/dist/maplibre-gl.css";
 import{campusPlaces}from"../data/places.js";
-import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
-import{createRegionalBlurClipPath}from"../lib/regionalBlur.js";
+import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
 const START={center:[7.0195,5.3925],zoom:12.65};
@@ -199,38 +198,14 @@ function applyFutoCartography(map,theme){
   },firstSymbol);
  }
 
- // Hide basemap features outside the provisional FUTO campus working extent.
- // The rectangular window is intentionally not presented as a legal land boundary.
+ // Keep a subtle guide to the FUTO-and-nearby-communities working window.
+ // This is a display/search extent, not a legal land boundary. No blur, tint,
+ // or masking is applied outside it; the basemap remains normally visible.
  ["futo-map-area-mask","futo-map-area-outline"].forEach(id=>{
   if(map.getLayer(id))map.removeLayer(id);
  });
  ["futo-map-area-mask","futo-map-area-outline"].forEach(id=>{
   if(map.getSource(id))map.removeSource(id);
- });
- const maskOuter=[
-  [MAP_PAN_BOUNDS[0][0],MAP_PAN_BOUNDS[0][1]],
-  [MAP_PAN_BOUNDS[1][0],MAP_PAN_BOUNDS[0][1]],
-  [MAP_PAN_BOUNDS[1][0],MAP_PAN_BOUNDS[1][1]],
-  [MAP_PAN_BOUNDS[0][0],MAP_PAN_BOUNDS[1][1]],
-  [MAP_PAN_BOUNDS[0][0],MAP_PAN_BOUNDS[0][1]]
-];
- const maskInner=[
-  [FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south],
-  [FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.north],
-  [FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.north],
-  [FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.south],
-  [FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south]
- ];
- map.addSource("futo-map-area-mask",{type:"geojson",data:{
-  type:"Feature",
-  properties:{name:"Mask outside FUTO operational map window"},
-  geometry:{type:"Polygon",coordinates:[maskOuter,maskInner]}
- }});
- map.addLayer({
-  id:"futo-map-area-mask",
-  type:"fill",
-  source:"futo-map-area-mask",
-  paint:{"fill-color":dark?"#17241b":"#dfe8e2","fill-opacity":0.12,"fill-blur":2.5}
  });
  map.addSource("futo-map-area-outline",{type:"geojson",data:FUTO_MAP_WINDOW_FEATURE});
  map.addLayer({
@@ -254,7 +229,7 @@ function applyFutoCartography(map,theme){
 }
 
 export default function MapCanvas({onReady,userLocation,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme),blurOverlayRef=useRef(null);
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme);
  useEffect(()=>{themeRef.current=theme;},[theme]);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
@@ -274,34 +249,6 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
    touchPitch:false
   });
   mapRef.current=map;
-   const blurOverlay=document.createElement("div");
-   blurOverlay.className="regional-buffer-blur";
-   node.current.appendChild(blurOverlay);
-   blurOverlayRef.current=blurOverlay;
-   let lastBlurClipPath="";
-   const updateRegionalBlur=()=>{
-    if(!node.current||!mapRef.current||!blurOverlayRef.current)return;
-    const width=node.current.clientWidth,height=node.current.clientHeight;
-    if(!width||!height)return;
-    // Project all four corners on every render. The resulting quadrilateral
-    // follows map bearing/rotation, so no rectangular blur strips overlap it.
-    const corners={
-     nw:map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.north]),
-     ne:map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.north]),
-     se:map.project([FUTO_MAP_WINDOW.east,FUTO_MAP_WINDOW.south]),
-     sw:map.project([FUTO_MAP_WINDOW.west,FUTO_MAP_WINDOW.south])
-    };
-    const clipPath=createRegionalBlurClipPath(width,height,corners);
-    if(clipPath!==lastBlurClipPath){
-     blurOverlay.style.clipPath=clipPath;
-     blurOverlay.style.webkitClipPath=clipPath;
-     lastBlurClipPath=clipPath;
-    }
-   };
-   map.on("render",updateRegionalBlur);
-   map.on("resize",updateRegionalBlur);
-   map.once("load",updateRegionalBlur);
-
   map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
   map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
   map.on("style.load",()=>applyFutoCartography(map,themeRef.current));
@@ -322,8 +269,6 @@ export default function MapCanvas({onReady,userLocation,followUserLocation=false
    placeMarker.current?.remove();
    originMarker.current?.remove();
    destinationMarker.current?.remove();
-   blurOverlayRef.current?.remove();
-   blurOverlayRef.current=null;
    map.remove();
    mapRef.current=null;
   };

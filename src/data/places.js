@@ -260,7 +260,7 @@ const mappedCampusPlaces = [
   researchMapReference("bike-stand","Bike Stand","Transport",[7.00741,5.38685],["Motorcycle Stand"]),
   researchMapReference("workshop-iii","Workshop III","Workshop",[6.99670,5.38012],["Workshop 3","Workshop Three"]),
   researchMapReference("old-registry","Old Registry","Office",[6.99652,5.37857],["FUTO Old Registry"]),
-  researchMapReference("plan-futo-guest-house-55","FUTO Guest House","Guest house",[7.00241,5.38429],["FUTO Guest House · first master-plan listing"]),
+  googleMapReference("plan-futo-guest-house-55","FUTO Guest House","Guest house","92M3+8CW",[7.003578125,5.3833625],["FUTO Guest House · first master-plan listing"],{description:"Google Maps lists FUTO Guest House at Plus Code 92M3+8CW. The code is recovered relative to the FUTO campus grid and plotted at its exact cell centre; this is a map reference, not a surveyed entrance.",researchSource:"Google Maps FUTO Guest House listing; FUTO Updated Master Plan (items 55 and 56)",researchSourceUrl:"https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59"}),
   researchMapReference("futo-secondary-school","FUTO Secondary School","School",[7.00367,5.38548],["Federal Government Secondary School FUTO","FUTO International Secondary School"]),
   researchMapReference("futo-back-gate","FUTO Back Gate","Landmark",[7.00756,5.39262],["Back Gate"]),
   researchMapReference("dept-petroleum-engineering","Petroleum Engineering","Department",[7.00341,5.38310],["Department of Petroleum Engineering"],{school:"SEET"}),

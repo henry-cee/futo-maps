@@ -29,16 +29,17 @@
 - [ ] Survey remaining FUTO building footprints, labels, doors, roads, paths and junctions
 - [ ] Field-verify OSM-mapped FUTO names, building footprints and entrances
 - [ ] Record source, licence, survey date, accuracy and reviewer per feature
-- [x] Restrict the interactive map to the documented FUTO operational map window; mask the outside area and reject out-of-window GPS/map-picked points
+- [x] Expand interactive map coverage to include FUTO, Umuchima, Eziobodo and Ihiagwa; keep the approximate regional display window separate from FUTO's legal property boundary
 - [ ] Obtain an authoritative campus boundary and replace the approximate operational window with an approved geofence
 - [ ] Prepare offline campus vector tiles
 
 ## Phase 3 — routing
 - [ ] Georeference approved campus map plans and validate the campus boundary
-- [ ] Build a routable pedestrian graph with accessibility and access restrictions
+- [ ] Replace public routing with a FUTO-verified pedestrian/vehicle graph including accessibility and access restrictions
 - [ ] Make SEET Head Roundabout a featured hub, not a mandatory route waypoint
-- [ ] Support GPS, any campus destination, or the hub as origin
-- [ ] Calculate walking distance and estimated time
+- [x] Support Main Entrance default, GPS, selected mapped place, and map-picked origin/destination
+- [x] Calculate walking route geometry, distance, estimated time and available instructions from the public foot-routing graph
+- [x] Calculate road route geometry, distance, estimated time and available instructions from the public car-routing graph
 - [ ] Add permitted motorcycle-passenger estimates only after transport and route verification
 - [ ] Test routes with campus users and transport operators
 

@@ -6,7 +6,7 @@ import{campusPlaces}from"../data/places.js";
 import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
-const START={center:[7.0195,5.3925],zoom:11.35};
+const START={center:[7.0195,5.3925],zoom:12.65};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 const DARK_STYLE="https://tiles.openfreemap.org/styles/dark";
 

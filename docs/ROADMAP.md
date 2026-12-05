@@ -12,6 +12,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Separate SOPS Theatre from Hall of Excellence.
 - [x] Store source URLs and verification states for plotted coordinates.
 - [x] Add a Group 1 audit register and the complete 90-number master-plan label index.
+- [x] Add the FUTO-published ACE-FUELS campus schematic as a visual layout reference, clearly distinguished from legal boundaries and survey-grade GIS.
 - [x] Add the publicly documented, but unapproved, 2024 student GIS survey as a research-only source; do not ingest its coordinates without datum and accuracy confirmation.
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.

@@ -6,7 +6,7 @@ Live app: https://henry-cee.github.io/futo-maps/
 
 ## Map coverage
 
-The clear map includes FUTO and **Umuchima, Eziobodo and Ihiagwa**. Its regional window is 6.9740°–7.0650° E and 5.3650°–5.4200° N. A larger pannable buffer extends around it; that buffer is strongly blurred and tinted so people can move the map without mistaking the extra space for core coverage. These are display extents, not legal property boundaries.
+The clear map includes FUTO and **Umuchima, Eziobodo and Ihiagwa**. Its regional window is 6.9740°–7.0650° E and 5.3650°–5.4200° N. A small outer pan margin extends only 0.015° longitude and 0.01° latitude beyond it. That margin has a very strong blur and follows the map's rotated shape without covering the clear region. These are display extents, not legal property boundaries.
 
 ## Catalogue
 
@@ -23,7 +23,7 @@ Search official names, abbreviations, buildings, aliases, villages and accommoda
 
 ## Coordinate confidence
 
-There are 26 source-backed reference pins: 23 campus references and three approximate village-area references. **None is field-verified.** Name-only building and accommodation entries remain searchable without invented entrance coordinates. Selecting an accommodation lead associated with a village shows that village-area reference, not the individual entrance.
+There are 33 source-backed reference pins: 30 campus references and three approximate village-area references. **None is field-verified.** Name-only building and accommodation entries remain searchable without invented entrance coordinates. Selecting an accommodation lead associated with a village shows that village-area reference, not the individual entrance.
 
 ## Checks
 
@@ -49,4 +49,4 @@ Smart Search now combines village, category and name fields when matching multi-
 Accommodation search aliases now include village-specific student-lodge and hostel phrases.
 
 
-The outer map buffer is intentionally generous and uses a 30px blur; only the clear regional coverage is treated as searchable/routable map area.
+The outer map buffer is intentionally small and uses a strong 44px rotation-safe blur mask; only the clear regional coverage is treated as searchable/routable map area.

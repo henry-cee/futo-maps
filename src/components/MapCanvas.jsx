@@ -328,8 +328,10 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,t
  },[destinationPoint]);
  useEffect(()=>{
   const map=mapRef.current;
-  if(!map||!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude]))return;
+  if(!map)return;
   gpsMarker.current?.remove();
+  gpsMarker.current=null;
+  if(!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude]))return;
   const el=document.createElement("div");
   el.className="gps-marker";
   el.setAttribute("aria-label","Your current location");
@@ -338,8 +340,10 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,t
  },[userLocation]);
  useEffect(()=>{
   const map=mapRef.current;
-  if(!map||!selectedPlace?.coordinates||!isWithinFutoMapArea(selectedPlace.coordinates))return;
+  if(!map)return;
   placeMarker.current?.remove();
+  placeMarker.current=null;
+  if(!selectedPlace?.coordinates||!isWithinFutoMapArea(selectedPlace.coordinates))return;
   const el=document.createElement("div");
   el.className="place-marker-label";
   const dot=document.createElement("span");

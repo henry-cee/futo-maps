@@ -104,7 +104,7 @@ const extras = [
   {id:"student-affairs-unit",name:"Student Affairs Unit",kind:"Service",aliases:["Student Affairs"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"maternity-building",name:"Maternity Building",kind:"Facility",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"microfinance-bank",name:"Micro Finance Bank",kind:"Service",aliases:["Microfinance Bank"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
-  {id:"workshops-2-3",name:"Workshops 2 and 3",kind:"Building",aliases:["Workshop 2","Workshop 3"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
+  {id:"workshops-2-3",name:"Workshops 2 and 3",kind:"Building",aliases:["Campus Workshops"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"scan-unit",name:"SCAN Unit",kind:"Service",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"food-cooperative-block",name:"Food Cooperative Block",kind:"Facility",aliases:["Food Co-operative Block"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"sbms-building",name:"School of Basic Medical Sciences Building",kind:"Building",aliases:["SBMS Building"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -161,6 +161,25 @@ const extras = [
   {id:"chemical-engineering-building",name:"Chemical Engineering Building",kind:"Academic building",aliases:["Department of Chemical Engineering Building"],description:"An FUTO research group identifies its facilities as being in the Chemical Engineering Building. The public entrance and building pin remain unverified.",status:"needs-verification",sourceReference:"FUTO_ECORG_CONTACT",researchSource:"FUTO Environmental, Composite & Optimization Research Group contact page",researchSourceUrl:"https://ecorg-futo.org/contact/",coordinates:null}
 ];
 
+const googleMapReference = (id,name,kind,plusCode,coordinates,aliases=[],extra={}) => ({
+  id,name,kind,aliases,...extra,
+  description:"Google Maps place listing with Plus Code " + plusCode + ". The plotted coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance or footprint. Confirm the exact entrance on site before relying on it for precise arrival.",
+  status:"google-maps-mapped",
+  coordinates,
+  coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+  coordinateSource:"Google Maps place listing · Plus Code " + plusCode + " (recovered relative to FUTO; cell centre)",
+  coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(plusCode + ", FUTO, Owerri, Imo, Nigeria")
+});
+const researchMapReference = (id,name,kind,coordinates,aliases=[]) => ({
+  id,name,kind,aliases,
+  description:"Approximate position digitized from the coordinate grid on the published FUTO campus map reproduced as Figure 1 in Duruanyim et al. (2025), citing Eke and Emelue (2020). This is a schematic map reference, not a surveyed building footprint or entrance; field confirmation is required.",
+  status:"research-reference",
+  coordinates,
+  coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",
+  coordinateSource:"Duruanyim et al. (2025), Fig. 1 (reproducing Eke & Emelue, 2020) · approximate grid digitization",
+  coordinateSourceUrl:"https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2"
+});
+
 const mappedCampusPlaces = [
   {id:"administrative-building",name:"Administrative Building",kind:"Building",aliases:["ADMIN","Admin Building"],description:"OpenStreetMap-mapped FUTO feature. Its point and current use have not yet been field-survey verified.",status:"osm-mapped",coordinates:[6.99147,5.38443],coordinateStatus:"OSM_MAPPED_NOT_FIELD_VERIFIED",coordinateSource:"way/1197261872",coordinateSourceUrl:"https://www.openstreetmap.org/way/1197261872",coordinateLicense:"ODbL"},
   {id:"dept-architecture",name:"Architecture",kind:"Department",school:"SOES",aliases:["Department of Architecture"],description:"Google Maps-listed department location (Plus Code 9XMR+QHJ). The pin uses the centre of the expanded full Plus Code cell; the exact building entrance has not been field-survey verified.",status:"google-maps-mapped",coordinates:[6.991390625,5.3847625],coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",coordinateSource:"Google Maps place listing · Plus Code 9XMR+QHJ",coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XMR%2BQHJ%2C+Eziobo+460115%2C+Imo"},
@@ -189,6 +208,55 @@ const mappedCampusPlaces = [
   {id:"commercial-building-behind-old-registry",name:"Commercial Building behind Old Registry",kind:"Building",aliases:["Behind Old Registry","Old Registry Commercial Building","Commercial Building behind the Old Registry"],description:"Published 2023 GPS sample reference described as a commercial building behind Old Registry. This is a study point, not an entrance survey.",status:"research-reference",coordinates:[6.99623,5.37924],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"Obiezi, Ejiogu & Verla (2023), handheld GPS sample point · Behind Old Registry",coordinateSourceUrl:"https://hspublishing.org/GRES/article/download/286/307/493#page=2"},
   {id:"soes-study-reference",name:"SOES GPS Study Reference",kind:"Reference point",aliases:["SOES GPS Point","SOES study location","School of Environmental Sciences reference"],description:"Published 2023 GPS sample point recorded as SOES. It is kept separate from the mapped SOES Faculty building because the study coordinate lies several hundred metres away; confirm the intended facility on site.",status:"research-reference",coordinates:[6.99955,5.38924],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"Obiezi, Ejiogu & Verla (2023), handheld GPS sample point · SOES",coordinateSourceUrl:"https://hspublishing.org/GRES/article/download/286/307/493#page=2"},
   {id:"market-square-catholic-church",name:"Market Square behind Catholic Church",kind:"Market",aliases:["Market Square","Market behind Catholic Church","FUTO Market Square"],description:"Published 2023 GPS sample reference for the Market Square behind the Catholic church. The pin is a research location reference, not a surveyed market entrance.",status:"research-reference",coordinates:[7.00015,5.39005],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"Obiezi, Ejiogu & Verla (2023), handheld GPS sample point · Market Square behind Catholic Church",coordinateSourceUrl:"https://hspublishing.org/GRES/article/download/286/307/493#page=2"},
+
+  // Google Maps Plus Code locations researched in December 2026.
+  googleMapReference("futo-mini-market","FUTO Mini Market","Shop","9XQX+P96",[6.9984375,5.3893125],["Mini Market","Campus Market"]),
+  googleMapReference("optometry-dept-building","Optometry Department Building","Building","9XQW+F6P",[6.9955625,5.3886875],["Department of Optometry","Optometry"]),
+  googleMapReference("lecture-theatre-500","500-Capacity Lecture Theatre","Lecture hall","9XPV+X56",[6.9929375,5.3874375],["500 Cap Lecture Theatre","NLT (500cap)","NLT","New Lecture Theatre","New Lecture Theater"]),
+  googleMapReference("hall-of-mercy","Hall of Mercy","Lecture hall","9XQV+462",[6.9930625,5.3878125],["Hall of Mercy Lecture Theatre","HOM"]),
+  googleMapReference("hall-of-excellence","Hall of Excellence","Lecture hall","9XQR+FC6",[6.9910625,5.3886875],[],{description:"Google Maps has a separate “Hall of Excellence 1000 Cap FUTO” listing at Plus Code 9XQR+FC6. A different listing also associates the SOPS Theatre name with Hall of Excellence, so the two catalogue records are deliberately kept separate pending a campus field check. This pin is the mapped 1000-capacity Hall of Excellence listing, not a field-verified entrance."}),
+  googleMapReference("smat-complex","SMAT Complex","Building","9XPR+MM6",[6.9916875,5.3866875],["School of Management Technology Complex","SMAT Building"]),
+  googleMapReference("agricultural-extension","Department of Agricultural Extension","Building","9XJV+P58",[6.9929375,5.3818125],["Agric. Extension Department","Agricultural Extension Building"]),
+  googleMapReference("microfinance-bank","Micro Finance Bank","Service","9XJW+QM8",[6.9966875,5.3819375],["Microfinance Bank","FUTO Microfinance Bank"]),
+  googleMapReference("sbms-building","School of Basic Medical Sciences Building","Building","9XHX+XF5",[6.9986875,5.3799375],["SBMS Building","School of Medical Sciences"],{description:"Google Maps listing is labelled “School of Medical Sciences” at Plus Code 9XHX+XF5 and is associated with FUTO. It is provisionally matched to the School of Basic Medical Sciences Building in the FUTO master-plan inventory; confirm the current building identity and entrance on site."}),
+  googleMapReference("seet-complex","SEET Complex (Jonathan Building)","Building","9XMX+JM5",[6.9991875,5.3840625],["Jonathan Building","SEET Building","Goodluck Ebele Jonathan Engineering Complex"]),
+  googleMapReference("school-seet","School of Engineering and Engineering Technology","School","9XMX+9MV",[6.9991875,5.3834375],["SEET"],{school:"SEET"}),
+  googleMapReference("school-soht","School of Health Technology","School","9XPR+RG8",[6.9913125,5.3870625],["SOHT"],{school:"SOHT"}),
+  googleMapReference("dept-public-health-technology","Public Health Technology","Department","9XPR+VFP",[6.9911875,5.3871875],["Department of Public Health Technology"],{school:"SOHT"}),
+  googleMapReference("dept-prosthetics-and-orthotics","Prosthetics and Orthotics","Department","9XPR+X9M",[6.9909375,5.3874375],["Department of Prosthetics and Orthotics"],{school:"SOHT"}),
+  googleMapReference("dept-environmental-health-science","Environmental Health Science","Department","9XPR+G4G",[6.9903125,5.3863125],["Department of Environmental Health Science"],{school:"SOHT"}),
+  googleMapReference("university-library","University Library","Library","9XPW+G57",[6.9954375,5.3863125],["FUTO Library","Central Library","E-Library","FUTO Bookshop"]),
+  googleMapReference("care-futo","CARE FUTO","Research centre","9XQR+8X4",[6.9924375,5.3883125],["CARE FUTO Study Site","Centre for Agricultural Research","Centre for Agricultural Research and Extension"]),
+  googleMapReference("futo-ict-building","FUTO ICT Building","Academic building","9XPV+RRG",[6.9945625,5.3870625],["ICT Building","Computer Centre"]),
+  googleMapReference("futowa-event-hall","FUTOWA Event Hall","Event venue","9XQV+R35",[6.9926875,5.3895625],["FUTOWA Complex","FUTO Women Association Event Hall"]),
+  googleMapReference("gender-building","Gender Building","Building","9XQV+M9R",[6.9934375,5.3891875],["CE-sPESS Building"]),
+  googleMapReference("sosc-extension-building","SOSC Extension Building","Academic building","9XMW+F34",[6.9951875,5.3836875],["SOSC Extension Ground Floor","SOSC Extension"]),
+  googleMapReference("futo-bus-service-unit","FUTO Bus Service Unit","Transport service","9XMW+23W",[6.9951875,5.3825625],["University Bus Service Unit"]),
+  googleMapReference("futo-health-centre","FUTO Health Centre","Health facility","9XQW+C65",[6.9955625,5.3885625],["FUTO Medicals"]),
+  googleMapReference("futo-jupeb-lecture-hall-iii","FUTO JUPEB Lecture Hall III","Lecture hall","9XJW+7PC",[6.9968125,5.3806875],["JUPEB Lecture Hall 3","Lecture Hall III"]),
+  googleMapReference("school-of-science-lecture-theatre","School of Science Lecture Theatre","Lecture hall","9XJW+45P",[6.9954375,5.3803125],["School of Science Lecture Theater"]),
+  googleMapReference("workshop-2","Workshop 2","Workshop","9XJW+FQQ",[6.9969375,5.3811875],["Engineering Workshop 2"]),
+  googleMapReference("saat-extension","SAAT Extension","Academic building","9XMV+3C4",[6.9935625,5.3826875],["Agricultural Extension SAAT location"]),
+  googleMapReference("senate-conference-hall","Senate Conference Hall","Conference facility","9XRP+QR4",[6.9870625,5.3919375],["FUTO Senate Conference Hall"]),
+  googleMapReference("institute-environmental-health-justice","Institute of Environmental Health and Justice","Research institute","9XQV+P85",[6.9933125,5.3893125],["Institute of Environmental Health & Justice"]),
+
+  // Additional references digitized from a published campus map with longitude/latitude grid ticks.
+  researchMapReference("futo-bus-park","FUTO Bus Park","Transport",[6.98467,5.40286],["Bus Park","Campus Bus Park"]),
+  researchMapReference("futo-water","FUTO Water","Facility",[6.98470,5.39357],["FUTO Water Processing Building","Water Processing Building"]),
+  researchMapReference("cep-international-conference-centre","CEP International Conference Centre","Conference facility",[6.98348,5.39167],["CEP Intl Conference Centre","CEP Conference Centre"]),
+  researchMapReference("tetfund-1000-capacity-lecture-hall","TETFUND 1000-Capacity Lecture Hall","Lecture hall",[6.99222,5.38929],["TETFUND 1000 Cap. Lecture Hall","TETFUND 1000 Capacity Lecture Hall"]),
+  researchMapReference("futo-consult","FUTO Consult","Service",[6.99370,5.38798],["FUTO Consultancy"]),
+  researchMapReference("asiabakas-square","Asiabaka's Square","Landmark",[6.99881,5.38839],["Asiabaka Square","Asiaba's Square"]),
+  researchMapReference("pilot-library","Pilot Library","Library",[6.99204,5.38119],["Pilot Plant Library"]),
+  researchMapReference("bike-stand","Bike Stand","Transport",[7.00741,5.38685],["Motorcycle Stand"]),
+  researchMapReference("workshop-iii","Workshop III","Workshop",[6.99670,5.38012],["Workshop 3","Workshop Three"]),
+  researchMapReference("old-registry","Old Registry","Office",[6.99652,5.37857],["FUTO Old Registry"]),
+  researchMapReference("plan-futo-guest-house-55","FUTO Guest House","Guest house",[7.00241,5.38429],["FUTO Guest House · first master-plan listing"]),
+  researchMapReference("futo-secondary-school","FUTO Secondary School","School",[7.00367,5.38548],["Federal Government Secondary School FUTO","FUTO International Secondary School"]),
+  researchMapReference("futo-back-gate","FUTO Back Gate","Landmark",[7.00756,5.39262],["Back Gate"]),
+  researchMapReference("dept-petroleum-engineering","Petroleum Engineering","Department",[7.00341,5.38310],["Department of Petroleum Engineering"],{school:"SEET"})
+
+
 
 ];
 

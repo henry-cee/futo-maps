@@ -4,7 +4,7 @@
 
 ## Result
 
-The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 23 sourced campus reference points; **zero are field-verified**. Academic programmes and facilities without reliable coordinates remain searchable but unpinned.
+The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 30 sourced campus reference points plus three nearby-community reference points (33 plotted references total); **zero are field-verified**. Academic programmes and facilities without reliable coordinates remain searchable but unpinned.
 
 Umuchima, Eziobodo and Ihiagwa area references and published accommodation leads are included as non-field-verified map/search references.
 
@@ -43,7 +43,8 @@ Sources: https://futo.edu.ng/center/uao and https://futo.edu.ng/schools.
 |---|---:|---|
 | OpenStreetMap objects | 15 | Mapped, not field-verified |
 | Google Maps Plus Code cell centres | 5 | Listed, not field-verified |
-| Third-party directory points | 2 | Mapped, not field-verified |
+| Third-party directory points | 3 | Mapped, not field-verified |
+| Published GPS study reference points | 6 | Readings reported in a 2023 study; not independently field-verified by our project |
 | NEMSA FUTO site reference | 1 | Approximate reference, not field-verified |
 | Field survey | 0 | None |
 
@@ -51,7 +52,22 @@ Google Plus Code references: Architecture (9XMR+QHJ), Biochemistry Office Comple
 
 The 15 OSM references are Administrative Building, GST Building, SAAT Building, SAAT Faculty, SOES Auditorium, Studio 2, Studio 4, SOES Surveying Department, SOES Faculty Building, SOES Lecture Theatre, SOES Faculty, Entrepreneurship Studies Building, SOES Extension, Architecture Studio 5 and an unnamed `DEPARTMENT` building. The generic building is not assigned to a specific department.
 
-Third-party points are SOPS Theatre and SOS Building. SOPS Theatre is distinct from Hall of Excellence; the old data incorrectly attached the SOPS Theatre point to Hall of Excellence. The Main Entrance marker is a public NEMSA FUTO site reference, not a surveyed gate threshold.
+Third-party points are SOPS Theatre, SOS Building and Convocation Ground. Convocation Ground uses the WorldPlaces GPS listing and remains provisional. SOPS Theatre is distinct from Hall of Excellence; the old data incorrectly attached the SOPS Theatre point to Hall of Excellence. The Main Entrance marker is a public NEMSA FUTO site reference, not a surveyed gate threshold.
+
+### Published GPS study points (6)
+
+A November 2023 FUTO-environment study reports GPS sample coordinates for six locations. We added them as visible research-reference pins, not as verified building footprints or entrance positions:
+
+| Place | Longitude | Latitude | Note |
+|---|---:|---:|---|
+| Senate Building | 6.99330 | 5.38499 | Very close to the OSM point labelled SOES Faculty; identity conflict needs field resolution |
+| Old SEET Head Building | 6.99609 | 5.38350 | The source table says “Old Seat Head”; the paper's description uses Old SEET Head |
+| Female Hostel C | 6.99713 | 5.37874 | GPS sampling point; not a hostel entrance survey |
+| Commercial Building behind Old Registry | 6.99623 | 5.37924 | GPS sampling point |
+| SOES GPS Study Reference | 6.99955 | 5.38924 | Kept distinct from the separate SOES Faculty point |
+| Market Square behind Catholic Church | 7.00015 | 5.39005 | GPS sampling point, not a market entrance survey |
+
+Source: Obiezi, Ejiogu & Verla (2023), *Assessment and Characterization of Indoor and Outdoor Air Quality of Selected Facilities in a University Environment Using Different Fuel Sources*, Table 1, printed page 55. The authors state that GPS readings were taken for the sample locations. Our project has not independently checked the readings or their current facility identity. [Study PDF](https://hspublishing.org/GRES/article/download/286/307/493#page=2).
 
 ## Master-plan review
 
@@ -96,7 +112,7 @@ Source: [Development of a GIS Based Land Information System: A Case Study of FUT
 4. Verify the College of Medicine and CE-sPESS building entrances; the UAO page confirms programmes and academic units, not their physical positions.
 5. Confirm current signage, operating status and the distinct locations behind repeated master-plan labels.
 
-Until these inputs are received, searchable-but-unpinned or mapped-but-not-field-verified is the correct status. No location is marked `FIELD_VERIFIED`.
+Until these inputs are received, searchable-but-unpinned or mapped-but-not-field-verified is the correct status. No location is marked `FIELD_VERIFIED`. The six published GPS sample points and Convocation Ground listing are provisional map references; none should be treated as an exact public entrance.
 
 ## Primary references
 

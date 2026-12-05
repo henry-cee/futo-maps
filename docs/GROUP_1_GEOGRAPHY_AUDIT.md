@@ -79,7 +79,7 @@ The Updated FUTO Master Plan reproduced in the African Development Bank's Februa
 - Published accommodation leads are searchable but do not have individual verified pins.
 - FUTO-campus residential facilities remain searchable.
 - Search, GPS display, map picking and route endpoints use the wider FUTO-and-villages clear coverage window.
-- The clear regional rectangle and small blurred outer pan margin are display extents, not cadastral boundaries. The outer margin is about 0.015° longitude by 0.01° latitude and its mask follows map rotation without overlapping the clear area.
+- The regional rectangle and small unblurred outer pan margin are display extents, not cadastral boundaries. The outer margin is about 0.015° longitude by 0.01° latitude. Basemap imagery remains fully visible throughout the allowed map area.
 
 
 

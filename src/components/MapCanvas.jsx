@@ -226,6 +226,67 @@ function applyFutoCartography(map,theme){
   if(map.getLayer(id))map.moveLayer(id);
  });
 
+ // Old SEET Roundabout is the primary campus orientation landmark.
+ // Give it dedicated layers outside the normal POI zoom thresholds so its
+ // marker and name stay visible at every zoom level allowed by this map.
+ ["futo-seet-roundabout-halo","futo-seet-roundabout-marker","futo-seet-roundabout-label"].forEach(id=>{
+  if(map.getLayer(id))map.removeLayer(id);
+ });
+ const oldSeetRoundaboutFilter=["==",["get","id"],"landmark-seet-head-roundabout"];
+ map.addLayer({
+  id:"futo-seet-roundabout-halo",
+  type:"circle",
+  source:"futo-osm-campus",
+  minzoom:0,
+  filter:oldSeetRoundaboutFilter,
+  paint:{
+   "circle-radius":["interpolate",["linear"],["zoom"],9.8,13,12,15,16,19,20,22],
+   "circle-color":dark?"#ffc85a":"#e39a19",
+   "circle-opacity":0.24,
+   "circle-stroke-width":0
+  }
+ });
+ map.addLayer({
+  id:"futo-seet-roundabout-marker",
+  type:"circle",
+  source:"futo-osm-campus",
+  minzoom:0,
+  filter:oldSeetRoundaboutFilter,
+  paint:{
+   "circle-radius":["interpolate",["linear"],["zoom"],9.8,6.5,12,7.5,16,9,20,10],
+   "circle-color":dark?"#ffd16c":"#d88908",
+   "circle-stroke-color":dark?"#fff8e5":"#ffffff",
+   "circle-stroke-width":2.2,
+   "circle-opacity":1
+  }
+ });
+ map.addLayer({
+  id:"futo-seet-roundabout-label",
+  type:"symbol",
+  source:"futo-osm-campus",
+  minzoom:0,
+  filter:oldSeetRoundaboutFilter,
+  layout:{
+   "symbol-placement":"point",
+   "text-field":"OLD SEET ROUNDABOUT",
+   "text-font":["Noto Sans Bold"],
+   "text-size":["interpolate",["linear"],["zoom"],9.8,9.5,12,11,16,14,20,17],
+   "text-max-width":16,
+   "text-padding":2,
+   "text-offset":[0,-1.15],
+   "text-anchor":"bottom",
+   "text-allow-overlap":true,
+   "text-ignore-placement":true,
+   "symbol-sort-key":-100
+  },
+  paint:{
+   "text-color":dark?"#fff0c4":"#694000",
+   "text-halo-color":dark?"#20190c":"#ffffff",
+   "text-halo-width":3,
+   "text-halo-blur":0.35
+  }
+ });
+
 }
 
 export default function MapCanvas({onReady,userLocation,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){

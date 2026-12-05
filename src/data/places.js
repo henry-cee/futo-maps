@@ -252,12 +252,24 @@ const researchLabelEntries = [
   coordinates:null
 }));
 
-const existingCatalogueEntries = extras.concat(mappedCampusPlaces, researchLabelEntries, schools, departments);
-const curatedResearchPlaces = researchPlaces.filter((candidate) => !existingCatalogueEntries.some((existing) =>
-  normalise(existing.name) === normalise(candidate.name) ||
-  (existing.aliases || []).some((alias) => normalise(alias) === normalise(candidate.name))
-));
-const baseCampusPlaces = extras.concat(researchLabelEntries, curatedResearchPlaces, schools, departments);
+const regionalCommunityPlaces = [
+ {id:"community-umuchima",name:"Umuchima Community Area",kind:"Community",aliases:["Umuchima","Umuchima village","Umuchima lodges","Umuchima student lodges","FUTO lodges in Umuchima","Hostels around Umuchima"],description:"Approximate community-area reference calculated from published Umuchima study locations. It identifies the surrounding village area, not a surveyed village centre or an individual hostel entrance.",status:"research-reference",coordinates:[7.0393056,5.3976389],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published FUTO-area study-location table (Umuchima sites)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
+ {id:"community-eziobodo",name:"Eziobodo Community Area",kind:"Community",aliases:["Eziobodo","Eziobodo village","Eziobodo lodges","Eziobodo student lodges","FUTO lodges in Eziobodo","Hostels around Eziobodo"],description:"Approximate Eziobodo study-area reference from a published GPS location. It is not a surveyed village centre or an individual hostel entrance.",status:"research-reference",coordinates:[7.0266667,5.3800000],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published FUTO-area study-location table (Eziobodo site)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"},
+ {id:"community-ihiagwa",name:"Ihiagwa Community Area",kind:"Community",aliases:["Ihiagwa","Ihiagwa village","Ihiagwa lodges","Ihiagwa student lodges","FUTO lodges in Ihiagwa","Hostels around Ihiagwa"],description:"Approximate community-area reference calculated from published Ihiagwa study locations. It is not a surveyed village centre or an individual hostel entrance.",status:"research-reference",coordinates:[7.0287963,5.4031481],coordinateStatus:"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",coordinateSource:"IJEAB 2017 published FUTO-area study-location table (Ihiagwa sites)",coordinateSourceUrl:"https://media.neliti.com/media/publications/238785-quantification-of-heavy-metals-using-con-2d05c589.pdf"}
+];
+
+const existingCatalogueEntries = extras.concat(mappedCampusPlaces,regionalCommunityPlaces,researchLabelEntries,schools,departments);
+const curatedResearchPlaces = researchPlaces
+ .filter(candidate=>!existingCatalogueEntries.some(existing=>
+  normalise(existing.name)===normalise(candidate.name)||
+  (existing.aliases||[]).some(alias=>normalise(alias)===normalise(candidate.name))||
+  (candidate.aliases||[]).some(alias=>normalise(alias)===normalise(existing.name))
+ ))
+ .map(candidate=>{
+  const communityAnchor=regionalCommunityPlaces.find(place=>candidate.community&&normalise(place.name.replace(" Community Area",""))===normalise(candidate.community));
+  return communityAnchor?{...candidate,communityReferenceName:communityAnchor.name,communityReferenceCoordinates:communityAnchor.coordinates,communityReferenceSourceUrl:communityAnchor.coordinateSourceUrl}:candidate;
+ });
+const baseCampusPlaces = extras.concat(regionalCommunityPlaces,researchLabelEntries,curatedResearchPlaces,schools,departments);
 const osmMappedById = new Map(mappedCampusPlaces.map((place) => [place.id, place]));
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
@@ -277,61 +289,33 @@ export const campusSummary = {
   verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length,
   researchLeadCount:campusPlaces.filter((place) => place.coordinateStatus === "NAME_ONLY_RESEARCH_LEAD").length,
   residentialFacilityCount:campusPlaces.filter((place) => place.kind === "Residential").length,
-  masterPlanLegendEntryCount:researchPlaces.length
+  masterPlanLegendEntryCount:researchPlaces.filter(place=>place.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,
+  regionalCommunityCount:regionalCommunityPlaces.length,
+  communityAccommodationLeadCount:campusPlaces.filter(place=>place.community).length,
+  unpinnedPlaceCount:campusPlaces.filter(place=>!Array.isArray(place.coordinates)).length
 };
 
-function normalise(value) {
-  return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-}
-
+function normalise(value){return String(value??"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
 function editDistance(a,b){
-  if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;if(Math.abs(a.length-b.length)>2)return 3;
-  const matrix=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
-  for(let row=0;row<=a.length;row+=1)matrix[row][0]=row;
-  for(let column=0;column<=b.length;column+=1)matrix[0][column]=column;
-  for(let row=1;row<=a.length;row+=1)for(let column=1;column<=b.length;column+=1){
-    matrix[row][column]=Math.min(matrix[row-1][column]+1,matrix[row][column-1]+1,matrix[row-1][column-1]+(a[row-1]===b[column-1]?0:1));
-    if(row>1&&column>1&&a[row-1]===b[column-2]&&a[row-2]===b[column-1])matrix[row][column]=Math.min(matrix[row][column],matrix[row-2][column-2]+1);
-  }
-  return matrix[a.length][b.length];
+ if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;if(Math.abs(a.length-b.length)>2)return 3;
+ const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=0;i<=a.length;i++)d[i][0]=i;for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];
 }
-
+function scoreWord(q,w){if(q===w)return 100;if(q.length>=2&&w.startsWith(q))return 88;if(q.length>=4&&w.includes(q))return 78;if(q.length>=4&&w.length>=4){const distance=editDistance(q,w),limit=q.length>=9?2:1;if(distance<=limit)return distance===1?74:64;}return 0;}
 function scoreText(candidate,query){
-  if(!candidate)return 0;
-  const text=normalise(candidate);
-  if(text===query)return 150;if(query.length>=3&&text.startsWith(query))return 120;if(query.length>=5&&text.includes(query))return 100;
-  const queryWords=query.split(" ").filter(Boolean),candidateWords=text.split(" ").filter(Boolean);
-  if(!queryWords.length||!candidateWords.length)return 0;
-  let total=0;
-  for(const queryWord of queryWords){
-    let best=0;
-    for(const candidateWord of candidateWords){
-      if(candidateWord===queryWord)best=Math.max(best,50);
-      else if(queryWord.length>=3&&candidateWord.length>=4&&(candidateWord.startsWith(queryWord)||queryWord.startsWith(candidateWord)))best=Math.max(best,42);
-      else if(queryWord.length>=5&&candidateWord.length>=5&&(candidateWord.includes(queryWord)||queryWord.includes(candidateWord)))best=Math.max(best,36);
-      else if(queryWord.length>=4&&candidateWord.length>=4){
-        const distance=editDistance(queryWord,candidateWord),allowance=1;
-        if(distance<=allowance)best=Math.max(best,distance===1?38:29);
-      }
-    }
-    total+=best;
-  }
-  return total/queryWords.length;
+ if(!candidate)return 0;const text=normalise(candidate);if(!text)return 0;if(text===query)return 180;if((" "+text+" ").includes(" "+query+" "))return 160;
+ const q=query.split(" ").filter(Boolean),words=text.split(" ").filter(Boolean);if(!q.length||!words.length)return 0;
+ const scores=q.map(token=>words.reduce((best,word)=>Math.max(best,scoreWord(token,word)),0));const coverage=scores.filter(score=>score>0).length/q.length;if(coverage<0.75)return 0;
+ return scores.reduce((sum,score)=>sum+score,0)/q.length*(0.72+0.28*coverage);
 }
-
-export function searchCampusPlaces(rawQuery, filter = "All") {
-  const query = normalise(rawQuery);
-  if (!query) return [];
-  return campusPlaces
-    .filter((place) => filter === "All" || (filter === "Place" ? !["School","Department","Programme","Centre"].includes(place.kind) : place.kind === filter))
-    .map((place) => {
-      const scores = [scoreText(place.name, query), scoreText(place.shortName || "", query), scoreText(place.school || "", query)]
-        .concat((place.aliases || []).map((alias) => scoreText(alias, query)));
-      return Object.assign({}, place, {score:Math.max(...scores)});
-    })
-    .filter((place) => place.score >= 22)
-    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-    .slice(0, 30);
+const ACADEMIC_FILTER_KINDS=new Set(["School","College","Department","Programme","Centre"]);
+function placeMatchesFilter(place,filter){if(filter==="All")return true;if(filter==="Unpinned")return !Array.isArray(place.coordinates);if(filter==="Place")return !ACADEMIC_FILTER_KINDS.has(place.kind);return place.kind===filter;}
+export function searchCampusPlaces(rawQuery,filter="All"){
+ const query=normalise(rawQuery);if(!query)return [];
+ const ranked=campusPlaces.map(place=>{const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])];const scores=fields.map(value=>scoreText(value,query)).filter(score=>score>0);return {...place,score:scores.length?Math.max(...scores):0};})
+ .filter(place=>place.score>=52).sort((a,b)=>b.score-a.score||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
+ const filtered=ranked.filter(place=>placeMatchesFilter(place,filter));return (filtered.length?filtered:ranked).slice(0,30);
 }
 
 export const featuredDestinations = [

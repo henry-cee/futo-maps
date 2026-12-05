@@ -24,7 +24,7 @@ Published-page differences are preserved:
 
 ## Coordinate references
 
-The active plotted set contains 26 references: 23 FUTO campus points and three nearby community-area references. None is field-verified.
+The active plotted set contains 33 references: 30 FUTO campus points and three nearby community-area references. None is field-verified.
 
 ### Google Maps Plus Code cell centres (5)
 
@@ -60,10 +60,26 @@ Direct OSM source links are stored on each record; status is `OSM_MAPPED_NOT_FIE
 - Architecture Studio 5 — way/1197264104
 - Unnamed `DEPARTMENT` building — way/1197264689; department identity unknown
 
-### Third-party points (2)
+### Third-party points (3)
 
 - SOPS Theatre — https://nigeria.worldplaces.me/view-place/74161848-sops-theatre-futo.html
 - SOS Building — https://nigeria.worldplaces.me/view-place/83010501-sos-building-futo.html
+- Convocation Ground — GPS 7.00085 E, 5.38679 N; https://nigeria.worldplaces.me/view-place/54681668-convocation-ground-federal-university-of-technology-owerri.html
+
+### Published GPS study points (6)
+
+A November 2023 study of FUTO facilities reports handheld GPS sample coordinates in Table 1 (printed page 55). The map uses these as research-reference pins, not surveyed entrances or verified building footprints.
+
+| Place | Longitude | Latitude |
+|---|---:|---:|
+| Senate Building | 6.99330 | 5.38499 |
+| Old SEET Head Building | 6.99609 | 5.38350 |
+| Female Hostel C | 6.99713 | 5.37874 |
+| Commercial Building behind Old Registry | 6.99623 | 5.37924 |
+| SOES GPS Study Reference | 6.99955 | 5.38924 |
+| Market Square behind Catholic Church | 7.00015 | 5.39005 |
+
+Source: Obiezi, Ejiogu & Verla (2023), *Assessment and Characterization of Indoor and Outdoor Air Quality of Selected Facilities in a University Environment Using Different Fuel Sources*, Table 1. The Senate sample coordinate is very close to an OSM point labelled SOES Faculty; those identities need on-site reconciliation. The paper spells Old SEET Head as “Old Seat Head” in the table, but its description elsewhere uses Old SEET Head. [Study PDF](https://hspublishing.org/GRES/article/download/286/307/493#page=2).
 
 SOPS Theatre is distinct from Hall of Excellence; the old dataset incorrectly reused the Hall of Excellence ID and alias.
 

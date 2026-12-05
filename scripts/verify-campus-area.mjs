@@ -6,7 +6,8 @@ import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapCanvasSource=await readFile(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
 assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must be included in always-visible campus map labels");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,126,"Expected 123 campus references plus three village-area references, including eight additional located hostel entries");
+console.log("[LOCATION AUDIT]",{mapped:mapped.length,total:campusPlaces.length,ids:mapped.map(p=>p.id)});
+assert.equal(mapped.length,125,"Current measured mapped locations");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,

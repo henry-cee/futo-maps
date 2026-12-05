@@ -38,3 +38,6 @@ Regional map restoration verified in source; production workflow triggered from 
 
 
 The regional coverage and blurred pan-buffer repair is now in the verified build pipeline.
+
+
+Repeated master-plan labels are preserved as separate searchable destinations where the source legend numbers them separately.

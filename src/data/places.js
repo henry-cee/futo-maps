@@ -294,7 +294,7 @@ function scoreText(candidate,query){
       else if(candidateWord.startsWith(queryWord)||queryWord.startsWith(candidateWord))best=Math.max(best,42);
       else if(candidateWord.includes(queryWord)||queryWord.includes(candidateWord))best=Math.max(best,36);
       else if(queryWord.length>=4&&candidateWord.length>=4){
-        const distance=editDistance(queryWord,candidateWord),allowance=queryWord.length>=7?2:1;
+        const distance=editDistance(queryWord,candidateWord),allowance=1;
         if(distance<=allowance)best=Math.max(best,distance===1?38:29);
       }
     }

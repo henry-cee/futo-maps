@@ -269,7 +269,7 @@ function applyFutoCartography(map,theme){
   layout:{
    "symbol-placement":"point",
    "text-field":"OLD SEET ROUNDABOUT",
-   "text-font":["Noto Sans Bold"],
+   "text-font":["Noto Sans Regular"],
    "text-size":["interpolate",["linear"],["zoom"],9.8,9.5,12,11,16,14,20,17],
    "text-max-width":16,
    "text-padding":2,

@@ -249,5 +249,68 @@ export const researchPlaces = [
     coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
     coordinateSource:"Google Maps Dominion City Extension listing · Plus Code 92G2+GP3 (cell centre)",
     coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92G2%2BGP3%2C+Eziobodo+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("hostel-d","Hostel D","Hostel",["FUTO Hostel D"],null),
+    description:"Google Maps lists FUTO Hostel D at Plus Code 9XQX+CJJ in Ihiagwa. The short code is recovered relative to the campus grid and plotted at its exact cell centre; the entrance has not been field-survey verified.",
+    status:"google-maps-mapped",
+    coordinates:[6.999015625,5.3885875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Hostel D listing · Plus Code 9XQX+CJJ (cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XQX%2BCJJ%2C+Ihiagwa+460115+Imo+Nigeria"
+  }),
+  ({
+    ...articleHostel("koko-mansion-hostel","Koko Mansion Hostel","Hostel",["Koko Mansion"],"Ihiagwa"),
+    description:"The public Ihiagwa hostel directory lists Koko Mansion Hostel at Plus Code 92V3+Q8H. The short code is recovered relative to FUTO and plotted at its cell centre; the exact compound entrance is not field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.003359375,5.3944375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Ihiagwa hostel directory · Plus Code 92V3+Q8H",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/ihiagwa/hostel"
+  }),
+  ({
+    ...articleHostel("mercy-and-grace-lodge","Mercy and Grace Lodge","Hostel",["Mercy & Grace Lodge"],"Ihiagwa"),
+    description:"The public Ihiagwa hostel directory lists Mercy and Grace Lodge at Plus Code 92W6+64G. The short code is recovered relative to FUTO and plotted at its cell centre; the compound entrance is not field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.010328125,5.3955625],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Ihiagwa hostel directory · Plus Code 92W6+64G",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/ihiagwa/hostel"
+  }),
+  ({
+    ...articleHostel("ikechi-ehirim-lodge","Ikechi Ehirim Lodge","Hostel",["Ikechi Ehirim"],"Ihiagwa"),
+    description:"The public Ihiagwa hostel directory lists Ikechi Ehirim Lodge at Plus Code 92W5+CQ9. The short code is recovered relative to FUTO and plotted at its cell centre; the exact lodge entrance is not field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.009484375,5.3960375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Ihiagwa hostel directory · Plus Code 92W5+CQ9",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/ihiagwa/hostel"
+  }),
+  ({
+    ...articleHostel("deprist-hostel","Deprist Hostel Umuelem Ihiagwa","Hostel",["Deprist Hostel"],"Ihiagwa"),
+    description:"The public Ihiagwa hostel directory lists Deprist Hostel Umuelem at Plus Code C224+HF7. The short code is recovered relative to the Ihiagwa/FUTO map grid and plotted at its cell centre; the specific hostel gate is not field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.006171875,5.4014125],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Ihiagwa hostel directory · Plus Code C224+HF7",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/ihiagwa/hostel"
+  }),
+  ({
+    ...articleHostel("st-judes-hostel","St. Judes Hostel","Hostel",["St Judes Hostel"],"Ihiagwa"),
+    description:"The public Ihiagwa hostel directory lists St. Judes Hostel at Plus Code C224+W5P. The short code is recovered relative to the Ihiagwa/FUTO map grid and plotted at its cell centre; the entrance is not field-survey verified.",
+    status:"third-party-mapped",
+    coordinates:[7.005453125,5.4023375],
+    coordinateStatus:"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",
+    coordinateSource:"WorldOrgs Ihiagwa hostel directory · Plus Code C224+W5P",
+    coordinateSourceUrl:"https://ng.worldorgs.com/catalog/ihiagwa/hostel"
+  }),
+  ({
+    ...articleHostel("stan-villa","Stan Villa","Hostel",["Stan Villa Eziobodo"],"Eziobodo"),
+    description:"Google Maps lists Stan Villa at Plus Code 9XGX+QFV in Eziobodo. This is kept separate from the catalogue's Stan Lodge because their identity as the same property has not been established. The short code is plotted at its cell centre, not a surveyed entrance.",
+    status:"google-maps-mapped",
+    coordinates:[6.998671875,5.3769875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Stan Villa listing · Plus Code 9XGX+QFV (cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=9XGX%2BQFV%2C+Eziobodo+460115+Imo+Nigeria"
   })
 ];

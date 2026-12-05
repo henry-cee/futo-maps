@@ -234,50 +234,39 @@ function normalise(value) {
   return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-function editDistance(a, b) {
-  if (a === b) return 0;
-  if (!a.length) return b.length;
-  if (!b.length) return a.length;
-  if (Math.abs(a.length - b.length) > 2) return 3;
-  let previous = Array.from({length:b.length + 1}, (_, index) => index);
-  for (let row = 1; row <= a.length; row += 1) {
-    const current = [row];
-    let rowMinimum = row;
-    for (let column = 1; column <= b.length; column += 1) {
-      const value = Math.min(current[column - 1] + 1, previous[column] + 1, previous[column - 1] + (a[row - 1] === b[column - 1] ? 0 : 1));
-      current[column] = value;
-      rowMinimum = Math.min(rowMinimum, value);
-    }
-    if (rowMinimum > 2) return 3;
-    previous = current;
+function editDistance(a,b){
+  if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;if(Math.abs(a.length-b.length)>2)return 3;
+  const matrix=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let row=0;row<=a.length;row+=1)matrix[row][0]=row;
+  for(let column=0;column<=b.length;column+=1)matrix[0][column]=column;
+  for(let row=1;row<=a.length;row+=1)for(let column=1;column<=b.length;column+=1){
+    matrix[row][column]=Math.min(matrix[row-1][column]+1,matrix[row][column-1]+1,matrix[row-1][column-1]+(a[row-1]===b[column-1]?0:1));
+    if(row>1&&column>1&&a[row-1]===b[column-2]&&a[row-2]===b[column-1])matrix[row][column]=Math.min(matrix[row][column],matrix[row-2][column-2]+1);
   }
-  return previous[b.length];
+  return matrix[a.length][b.length];
 }
 
-function scoreText(candidate, query) {
-  if (!candidate) return 0;
-  const text = normalise(candidate);
-  if (text === query) return 140;
-  if (text.startsWith(query)) return 110;
-  if (text.includes(query)) return 85;
-  const queryWords = query.split(" ").filter(Boolean);
-  const candidateWords = text.split(" ").filter(Boolean);
-  if (!queryWords.length || !candidateWords.length) return 0;
-  let score = 0;
-  for (const queryWord of queryWords) {
-    let best = 0;
-    for (const candidateWord of candidateWords) {
-      if (candidateWord === queryWord) best = Math.max(best, 42);
-      else if (candidateWord.startsWith(queryWord) || queryWord.startsWith(candidateWord)) best = Math.max(best, 34);
-      else if (queryWord.length >= 4 && candidateWord.length >= 4) {
-        const distance = editDistance(queryWord, candidateWord);
-        const allowance = queryWord.length >= 8 ? 2 : 1;
-        if (distance <= allowance) best = Math.max(best, distance === 1 ? 31 : 26);
+function scoreText(candidate,query){
+  if(!candidate)return 0;
+  const text=normalise(candidate);
+  if(text===query)return 150;if(text.startsWith(query))return 120;if(text.includes(query))return 100;
+  const queryWords=query.split(" ").filter(Boolean),candidateWords=text.split(" ").filter(Boolean);
+  if(!queryWords.length||!candidateWords.length)return 0;
+  let total=0;
+  for(const queryWord of queryWords){
+    let best=0;
+    for(const candidateWord of candidateWords){
+      if(candidateWord===queryWord)best=Math.max(best,50);
+      else if(candidateWord.startsWith(queryWord)||queryWord.startsWith(candidateWord))best=Math.max(best,42);
+      else if(candidateWord.includes(queryWord)||queryWord.includes(candidateWord))best=Math.max(best,36);
+      else if(queryWord.length>=4&&candidateWord.length>=4){
+        const distance=editDistance(queryWord,candidateWord),allowance=queryWord.length>=7?2:1;
+        if(distance<=allowance)best=Math.max(best,distance===1?38:29);
       }
     }
-    score += best;
+    total+=best;
   }
-  return score / queryWords.length;
+  return total/queryWords.length;
 }
 
 export function searchCampusPlaces(rawQuery, filter = "All") {
@@ -290,9 +279,9 @@ export function searchCampusPlaces(rawQuery, filter = "All") {
         .concat((place.aliases || []).map((alias) => scoreText(alias, query)));
       return Object.assign({}, place, {score:Math.max(...scores)});
     })
-    .filter((place) => place.score >= 25)
+    .filter((place) => place.score >= 22)
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-    .slice(0, 20);
+    .slice(0, 30);
 }
 
 export const featuredDestinations = [

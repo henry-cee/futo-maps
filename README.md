@@ -13,7 +13,7 @@ Live application: https://henry-cee.github.io/futo-maps/
 - Place details display source and verification status. Public addresses or directional notes remain text references, not map pins.
 - Saved places stored only in the current browser.
 - GPS marker and nearby mapped-reference list after the user explicitly requests location access.
-- Walking and road/vehicle route requests through the public FOSSGIS OSRM service using OpenStreetMap path and road data.
+- Walking and road/vehicle route requests through FOSSGIS OSRM, with a Valhalla/OpenStreetMap backup if the primary router is unavailable.
 - Route line, provisional distance/duration, available maneuver instructions, map-picked endpoints and optional live GPS progress against the selected route.
 - Light/dark appearance, FUTO building styling, labels above mapped building points, mobile-first controls and an app-shell service worker.
 - CI checks for the regional catalogue, fuzzy search and route-progress calculations before GitHub Pages deployment.
@@ -22,7 +22,7 @@ Live application: https://henry-cee.github.io/futo-maps/
 
 The catalogue distinguishes coordinate-bearing mapped references from name-only research leads. The currently published set has **zero field-verified coordinates**. The Main Entrance, community reference points and other plotted coordinates are provisional or derived from third-party/OpenStreetMap sources; they are not surveyed building entrances. Individual hostel names may be searchable without a pin. No location, road, building footprint or lodge entrance is invented to fill a gap.
 
-A public route service can return a line, distance and estimated duration even when the underlying paths have not been checked on the ground. These outputs are **provisional routing estimates**, not an approved FUTO navigation network. Public data may omit private lanes, pedestrian shortcuts, gates, access restrictions or recent changes. Route following calculates GPS progress against the selected line; it is not voice navigation, traffic-aware routing, automatic rerouting or a guarantee that the route is accessible.
+A public route service can return a line, distance and estimated duration even when the underlying paths have not been checked on the ground. These outputs are **provisional routing estimates**, not an approved FUTO navigation network. Public data may omit private lanes, pedestrian shortcuts, gates, access restrictions or recent changes. Route following calculates GPS progress against the selected line; it is not voice navigation, traffic-aware routing, automatic rerouting or a guarantee that the route is accessible. Requests can be sent to the public FOSSGIS OSRM service and, if it fails, the public Valhalla demo server.
 
 ## Imagery and offline limitations
 

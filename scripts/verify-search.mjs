@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {campusPlaces,searchCampusPlaces} from "../src/data/places.js";
-assert.ok(searchCampusPlaces("biochmistry").some(place=>place.name==="Biochemistry"),"A one-character typo should find Biochemistry");
+assert.ok(searchCampusPlaces("biochmistry").some(place=>place.name==="Biochemistry"),"A missing letter should find Biochemistry");
+assert.ok(searchCampusPlaces("biochemsitry").some(place=>place.name==="Biochemistry"),"A transposed pair of letters should find Biochemistry");
 assert.ok(searchCampusPlaces("umuchma").some(place=>/Umuchima/i.test(place.name)),"A typo should find the Umuchima reference");
 assert.ok(searchCampusPlaces("mavik lodge","Hostel").some(place=>place.name==="Mavick Lodge"),"Hostel filter and fuzzy search should work");
 assert.ok(searchCampusPlaces("stan lodge","Hostel").some(place=>place.name==="Stan Lodge"),"Research hostel leads should be searchable");

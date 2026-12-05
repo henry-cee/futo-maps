@@ -17,7 +17,7 @@
 ## External map services
 
 - The vector basemap is served by the configured OpenFreeMap style/tile service.
-- Route requests are sent to the public FOSSGIS OSRM service using OpenStreetMap data. Coordinates included in a route request are disclosed to that provider.
+- Route requests are sent to the public FOSSGIS OSRM service using OpenStreetMap data. If that request fails, FUTO MAPS tries the public Valhalla demo service. Coordinates are disclosed to whichever provider receives the request; the Valhalla request also includes the identifying X-Client-Id value required by its public-server guidance.
 - Third-party services have their own availability, logging and terms. This prototype does not control their retention policies.
 
 ## Not currently implemented

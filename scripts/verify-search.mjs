@@ -9,6 +9,9 @@ assert.ok(searchCampusPlaces("teaching hostels","Residential").some(p=>p.name===
 assert.ok(searchCampusPlaces("medicine and surgery","Department").some(p=>p.name==="Medicine and Surgery"));
 assert.ok(searchCampusPlaces("MBBS","Department").some(p=>p.name==="Medicine and Surgery"));
 assert.ok(searchCampusPlaces("CE-sPESS","Centre").some(p=>p.kind==="Centre"));
+assert.ok(searchCampusPlaces("Gender Building").some(p=>p.id==="gender-building"));
+assert.ok(searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-block-c"));
+assert.ok(searchCampusPlaces("Hospital A").some(p=>p.name==="Hospital A"));
 assert.ok(searchCampusPlaces("Sustainable Environmental Studies","Programme").some(p=>p.school==="CE-sPESS"));
 assert.equal(searchCampusPlaces("umuchima").length,0);
 assert.equal(searchCampusPlaces("ihiagwa").length,0);

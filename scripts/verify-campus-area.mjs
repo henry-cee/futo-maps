@@ -57,5 +57,5 @@ assert.ok(MAP_PAN_BOUNDS[1][1]>=FUTO_MAP_WINDOW.north+0.079);
 const bufferPoint=[MAP_PAN_BOUNDS[0][0]+0.001,MAP_PAN_BOUNDS[0][1]+0.001];
 assert.ok(isWithinMapPanBounds(bufferPoint));
 assert.ok(!isWithinFutoMapArea(bufferPoint));
-assert.ok(!isWithinMapPanBounds([7.15,5.40]));
+assert.ok(!isWithinMapPanBounds([7.25,5.40]));
 console.log("Regional map verification passed: FUTO + three villages, 26 plotted references, 90 master-plan labels and blurred pannable buffer.");

@@ -7,7 +7,7 @@ This research pass added **50 provisional map references** to previously searcha
 - **36 Google Maps / Plus Code records**. Each coordinate is the centre of the recovered Plus Code cell, not a surveyed building entrance.
 - **14 published-map digitizations**. These are manually estimated from a published FUTO map that includes geographic grid ticks. They are schematic map references, not survey-grade coordinates.
 
-The mapped catalogue now has **85 plotted references**: 82 campus references and three surrounding community-area references. The source-status breakdown is 15 OpenStreetMap features, 41 Google Maps Plus Code references, three third-party directory points and 26 other research references. **Zero are field-verified.** There are still **143 searchable but unpinned records**.
+The mapped catalogue now has **88 plotted references**: 85 campus references and three surrounding community-area references. The source-status breakdown is 15 OpenStreetMap features, 41 Google Maps Plus Code references, three third-party directory points and 26 other research references. **Zero are field-verified.** There are still **181 searchable but unpinned records**.
 
 The map’s active display window and routing limits have not been enlarged or changed by this update.
 

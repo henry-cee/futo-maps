@@ -71,6 +71,15 @@ SOPS Theatre is distinct from Hall of Excellence; the old dataset incorrectly re
 
 - FUTO Main Entrance — https://nemsa.gov.ng/admin-request-for-inspection-rea-solar-mini-grid/entry/1541751/. This is an approximate FUTO site reference, not a surveyed gate threshold.
 
+## Additional FUTO building references
+
+- **Gender Building:** The official CE-sPESS contact page names Gender Building, FUTO, as the centre's location. Its embedded shortened Plus Code is linked to a separate institution and is not used as a CE-sPESS coordinate. [CE-sPESS contact page](https://cespess.org.ng/contact-us/).
+- **SOES Block C:** FUTO's official Surveying and Geoinformatics page places the department office on the first floor, last door on the right. No coordinate for the building entrance is supplied. [Official department page](https://futo.edu.ng/department/svg).
+
+## Supplemental student GIS survey reference
+
+A December 2024 student project, [Development of a GIS Based Land Information System: A Case Study of FUTO](https://www.scribd.com/document/889270621/Final-Completion-To-Be-Corrected), reports 20 building points and 26 road/access points for a section of campus covering about 2 km². It lists UTM Zone 32N coordinates and a Tersus GPS/Nuwa Tersus field-survey workflow. The public copy does not give enough datum, control, per-point accuracy or approval information to safely convert and publish its coordinates. None of these points has been loaded into the map. Request original files and metadata through the Surveying and Geoinformatics Department, and independently verify before use.
+
 ## Name-only campus research leads
 
 The Updated FUTO Master Plan in the African Development Bank's February 2024 ESIA has a 90-entry numbered legend (printed page 58): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59.

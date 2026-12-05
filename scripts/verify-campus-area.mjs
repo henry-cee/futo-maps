@@ -117,6 +117,18 @@ for (const [id,coords] of [
  ["ace-fuels",[6.984328125,5.4009875]],
  ["wogds",[6.993421875,5.3892625]]
 ]) {
+for (const [id,coords] of [
+  ["research-koko-mansion-hostel",[7.003359375,5.3944375]],
+  ["research-mercy-and-grace-lodge",[7.010328125,5.3955625]],
+  ["research-ikechi-ehirim-lodge",[7.009484375,5.3960375]],
+  ["research-deprist-hostel",[7.006171875,5.4014125]],
+  ["research-st-judes-hostel",[7.005453125,5.4023375]],
+]) {
+  const place=mapped.find(p=>p.id===id);
+  assert.ok(place,"Missing third-party mapped location "+id);
+  assert.deepEqual(place.coordinates,coords);
+  assert.equal(place.coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
+}
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing newly researched location "+id);
  assert.deepEqual(place.coordinates,coords);
@@ -172,11 +184,6 @@ for (const [id,coords] of [
   ["futo-staff-school",[7.006140625,5.3841875]],
   ["sug-resources-center",[7.000890625,5.3880375]],
   ["research-hostel-d",[6.999015625,5.3885875]],
-  ["research-koko-mansion-hostel",[7.003359375,5.3944375]],
-  ["research-mercy-and-grace-lodge",[7.010328125,5.3955625]],
-  ["research-ikechi-ehirim-lodge",[7.009484375,5.3960375]],
-  ["research-deprist-hostel",[7.006171875,5.4014125]],
-  ["research-st-judes-hostel",[7.005453125,5.4023375]],
   ["research-stan-villa",[6.998671875,5.3769875]],
 
 

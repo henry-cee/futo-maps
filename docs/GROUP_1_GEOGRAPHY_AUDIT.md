@@ -67,6 +67,12 @@ The Updated FUTO Master Plan reproduced in the African Development Bank's Februa
 
 
 
+## FUTO-published georeferenced campus schematic
+
+FUTO's ACE-FUELS Environmental and Social Management Plan includes a campus schematic (printed page 6) with longitude/latitude graticule ticks, building footprints, major/minor road symbols and the Otamiri River. Its tick labels cover approximately 6°59′30″E–7°00′00″E and 5°23′00″N–5°23′20″N. The map is useful for visual cross-checking the arrangement of central-campus buildings and roads, but its labels are too small for a dependable full transcription and the figure is not a legal property boundary or a survey-grade GIS dataset. It covers the depicted campus core, not necessarily all FUTO land. No new pins were derived from this raster figure.
+
+Source: [ACE-FUELS FUTO Environmental and Social Management Plan, Figure 2 (2019), printed page 6](https://acefuels-futo.org/wp-content/uploads/2024/03/ACE-FUELS-FUTO-ESMP-2019-v2.pdf#page=6).
+
 ## Supplemental campus GIS survey reference (not approved as app coordinates)
 
 A student project titled **Development of a GIS Based Land Information System: A Case Study of FUTO** (December 2024) reports a field survey covering a section of FUTO and an approximately 2 km² study area. It presents 20 building coordinate records and 26 road/access records, labels the coordinates as UTM Zone 32N, and lists a Tersus GPS and Nuwa Tersus for field data collection, with AutoCAD 2021 and ArcGIS 10.8 in the processing workflow.

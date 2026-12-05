@@ -3,7 +3,7 @@ import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.
 import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,100,"Expected 97 campus references plus three village-area references, including both roundabouts");
+assert.equal(mapped.length,99,"Expected 96 campus references plus three village-area references, including both roundabouts");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -12,7 +12,7 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:56,thirdParty:3,research:26,field:0});
+assert.deepEqual(counts,{osm:15,google:56,thirdParty:3,research:25,field:0});
 assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -115,9 +115,9 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,1);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,100);
+assert.equal(campusSummary.mappedCoordinateCount,99);
 assert.equal(campusSummary.unpinnedPlaceCount,173);
-assert.equal(campusPlaces.length,272);
+assert.equal(campusPlaces.length,271);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);

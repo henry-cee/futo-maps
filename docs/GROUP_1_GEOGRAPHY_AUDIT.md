@@ -4,7 +4,7 @@
 
 ## Result
 
-The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 30 sourced campus reference points plus three nearby-community reference points (33 plotted references total); **zero are field-verified**. Academic programmes and facilities without reliable coordinates remain searchable but unpinned.
+The current FUTO Admission Office undergraduate list identifies 11 schools and one Centre. The active searchable catalogue represents 58 departmental entries across ten conventional schools, Medicine & Surgery under the College of Medicine, and three CE-sPESS programmes. The map contains 32 sourced campus reference points plus three nearby-community reference points (35 plotted references total); **zero are field-verified**. Academic programmes and facilities without reliable coordinates remain searchable but unpinned.
 
 Umuchima, Eziobodo and Ihiagwa area references and published accommodation leads are included as non-field-verified map/search references.
 
@@ -54,6 +54,13 @@ The 15 OSM references are Administrative Building, GST Building, SAAT Building, 
 
 Third-party points are SOPS Theatre, SOS Building and Convocation Ground. Convocation Ground uses the WorldPlaces GPS listing and remains provisional. SOPS Theatre is distinct from Hall of Excellence; the old data incorrectly attached the SOPS Theatre point to Hall of Excellence. The Main Entrance marker is a public NEMSA FUTO site reference, not a surveyed gate threshold.
 
+### Roundabout references (2)
+
+- **Old SEET Roundabout:** a local directory identifies “SEET Head Round About” with Plus Code **9XMW+6F6**. The shortened code is resolved relative to FUTO to a map point near the published Old SEET Head Building GPS reference. FUTO notices also identify the Old SEET Roundabout as a campus landmark. The centre of the junction has not been field-surveyed.
+- **Macho Man Roundabout:** FUTO's 2021 matriculation notice describes it as the roundabout after the bridge. Its provisional point is estimated from the georeferenced published FUTO campus map at the bridge-side roundabout; it is not a surveyed coordinate.
+
+Both points are searchable and labelled on the map as research references, not verified junction centres. Sources: [FUTO Resources registration notice](https://resources.futo.edu.ng/news/new-students-registration-procedure/), [Macho Man roundabout procession reference](https://www.campusinfo.com.ng/federal-university-of-technology-owerri-futo-issues-directive-to-all-matriculating-student-2020-2021/), [published georeferenced FUTO map](https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2).
+
 ### Published GPS study points (6)
 
 A November 2023 FUTO-environment study reports GPS sample coordinates for six locations. We added them as visible research-reference pins, not as verified building footprints or entrance positions:
@@ -78,7 +85,7 @@ The Updated FUTO Master Plan reproduced in the African Development Bank's Februa
 - Umuchima, Eziobodo and Ihiagwa community-area reference points are included.
 - Published accommodation leads are searchable but do not have individual verified pins.
 - FUTO-campus residential facilities remain searchable.
-- Search, GPS display, map picking and route endpoints use the wider FUTO-and-villages clear coverage window.
+- Search, GPS display, map picking and route endpoints use the wider FUTO-and-villages clear coverage window. Live Location can continuously update the device marker and follow the user without a planned route.
 - The regional rectangle and small unblurred outer pan margin are display extents, not cadastral boundaries. The outer margin is about 0.015° longitude by 0.01° latitude. Basemap imagery remains fully visible throughout the allowed map area.
 
 

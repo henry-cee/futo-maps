@@ -259,8 +259,15 @@ const regionalCommunityPlaces = [
 ];
 
 const existingCatalogueEntries = extras.concat(mappedCampusPlaces,regionalCommunityPlaces,researchLabelEntries,schools,departments);
+const preserveSeparateMasterPlanLabels = new Set([
+ "plan-short-lecture-theatre-9","plan-short-lecture-theatre-10",
+ "plan-slt-departmental-building-24","plan-slt-departmental-building-32",
+ "plan-futo-guest-house-55","plan-futo-guest-house-56",
+ "plan-hospital-a","plan-hospital-b","plan-hospital-c",
+ "plan-hospital-d","plan-hospital-e","plan-hospital-f"
+]);
 const curatedResearchPlaces = researchPlaces
- .filter(candidate=>!existingCatalogueEntries.some(existing=>
+ .filter(candidate=>preserveSeparateMasterPlanLabels.has(candidate.id)||!existingCatalogueEntries.some(existing=>
   normalise(existing.name)===normalise(candidate.name)||
   (existing.aliases||[]).some(alias=>normalise(alias)===normalise(candidate.name))||
   (candidate.aliases||[]).some(alias=>normalise(alias)===normalise(existing.name))

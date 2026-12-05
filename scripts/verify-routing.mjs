@@ -34,7 +34,7 @@ try{
   assert.ok(backup.source.includes("Valhalla"));
 
   await assert.rejects(()=>requestCampusRoute([6,5],[6.99,5.39],"walk"),/outside/);
-  console.log("Routing verification passed: walking profile, road profile, Valhalla fallback and regional guards.");
+  console.log("Routing verification passed: walking profile, road profile, Valhalla fallback and FUTO campus extent guards.");
 }finally{
   globalThis.fetch=originalFetch;
   Date.now=originalNow;

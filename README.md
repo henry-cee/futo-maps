@@ -44,3 +44,6 @@ Repeated master-plan labels are preserved as separate searchable destinations wh
 
 
 Smart Search now combines village, category and name fields when matching multi-part queries.
+
+
+Accommodation search aliases now include village-specific student-lodge and hostel phrases.

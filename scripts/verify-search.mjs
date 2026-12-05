@@ -78,6 +78,12 @@ assert.ok(searchCampusPlaces("Biology Department").some(p=>p.id==="dept-biology"
 assert.ok(searchCampusPlaces("Geology Department").some(p=>p.id==="dept-geology"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FWT Theatre").some(p=>p.id==="fwt-auditorium"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SMAT Auditorium II").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Public Procurement Research Centre").some(p=>p.id==="pprc"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Environmental Management").some(p=>p.id==="dept-environmental-management"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Academic Planning and Development Unit").some(p=>p.id==="academic-planning-development-unit"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("APDU").some(p=>p.id==="academic-planning-development-unit"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Directorate of General Studies").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
 
 
 

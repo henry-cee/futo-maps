@@ -6,7 +6,7 @@ Live app: https://henry-cee.github.io/futo-maps/
 
 ## Map coverage
 
-The clear map includes FUTO and **Umuchima, Eziobodo and Ihiagwa**. Its regional window is 6.9740°–7.0650° E and 5.3650°–5.4200° N. A small outer pan margin extends only 0.015° longitude and 0.01° latitude beyond it. That margin has a very strong blur and follows the map's rotated shape without covering the clear region. These are display extents, not legal property boundaries.
+The map covers FUTO and **Umuchima, Eziobodo and Ihiagwa**. Its regional search/routing window is 6.9740°–7.0650° E and 5.3650°–5.4200° N. A small outer pan margin extends 0.015° longitude and 0.01° latitude beyond it. The basemap remains fully visible and unblurred throughout the allowed map area. These are display extents, not legal property boundaries.
 
 ## Catalogue
 
@@ -37,7 +37,7 @@ npm run build
 Regional map restoration verified in source; production workflow triggered from this commit.
 
 
-The regional coverage and blurred pan-buffer repair is now in the verified build pipeline.
+The regional coverage and unblurred pan-navigation area are included in the verified build pipeline.
 
 
 Repeated master-plan labels are preserved as separate searchable destinations where the source legend numbers them separately.
@@ -49,4 +49,4 @@ Smart Search now combines village, category and name fields when matching multi-
 Accommodation search aliases now include village-specific student-lodge and hostel phrases.
 
 
-The outer map buffer is intentionally small and uses a strong 44px rotation-safe blur mask; only the clear regional coverage is treated as searchable/routable map area.
+The map has no blur or exterior tint effects. It remains draggable within the small outer pan margin, while search and routing use the FUTO-and-villages coverage window.

@@ -200,3 +200,19 @@
 
 .search-filter-note{margin:0;padding:8px 12px;border-bottom:1px solid #e7ece8;color:#8a6a32;background:#fffaf0;font-size:9px;line-height:1.4}
 .app-shell[data-theme="dark"] .search-filter-note{border-color:#4c422e;color:#e5d1a4;background:#2b271c}
+
+
+/* Prominent GPS route-follow action and live tracking feedback */
+.route-follow-actions{display:block;margin-top:10px}
+.route-follow-actions .route-follow-button{display:flex;width:100%;min-height:42px;margin-top:0}
+.route-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route-progress-heading>strong{display:block;color:#345b41;font-size:11px}
+.gps-live-indicator{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;color:#176a48;font-size:8px;font-weight:900;letter-spacing:.08em}
+.gps-live-indicator i{width:7px;height:7px;border-radius:50%;background:#23a45a;box-shadow:0 0 0 3px #23a45a22;animation:gps-live-dot 1.3s ease-in-out infinite}
+.gps-marker{position:relative}
+.gps-marker-live:after{content:"";position:absolute;inset:-9px;border:2px solid #2877e680;border-radius:50%;animation:gps-live-pulse 1.6s ease-out infinite;pointer-events:none}
+@keyframes gps-live-pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes gps-live-dot{0%,100%{opacity:1}50%{opacity:.45}}
+.app-shell[data-theme="dark"] .route-progress-heading>strong{color:#b9dec4}
+.app-shell[data-theme="dark"] .gps-live-indicator{color:#9fe0b2}
+@media(prefers-reduced-motion:reduce){.gps-marker-live:after,.gps-live-indicator i{animation:none}}

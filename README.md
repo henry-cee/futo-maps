@@ -35,3 +35,6 @@ npm run build
 
 
 Regional map restoration verified in source; production workflow triggered from this commit.
+
+
+The regional coverage and blurred pan-buffer repair is now in the verified build pipeline.

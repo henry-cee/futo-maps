@@ -216,3 +216,13 @@
 .app-shell[data-theme="dark"] .route-progress-heading>strong{color:#b9dec4}
 .app-shell[data-theme="dark"] .gps-live-indicator{color:#9fe0b2}
 @media(prefers-reduced-motion:reduce){.gps-marker-live:after,.gps-live-indicator i{animation:none}}
+
+/* Sharp clear region; the surrounding pannable buffer is genuinely blurred. */
+.regional-buffer-blur{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.regional-buffer-blur-panel{position:absolute;display:block;backdrop-filter:blur(16px) saturate(.42);-webkit-backdrop-filter:blur(16px) saturate(.42);background:rgba(221,231,223,.48)}
+.app-shell[data-theme="dark"] .regional-buffer-blur-panel{background:rgba(15,27,19,.56)}
+.maplibregl-marker{z-index:3}
+.maplibregl-control-container{z-index:4}
+.area-reference-marker .place-marker-dot{background:#3f84a7;border-style:dashed}
+.area-reference-marker .place-marker-text{border-style:dashed;color:#24536a}
+.app-shell[data-theme="dark"] .area-reference-marker .place-marker-text{color:#d9eff9;border-color:#79aeca}

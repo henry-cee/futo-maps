@@ -8,6 +8,7 @@ for(const layer of ["halo","marker","label"]){
  assert.match(source,expression,"Old SEET Roundabout "+layer+" layer must be active at every allowed zoom");
 }
 assert.match(source,/"text-field":"OLD SEET ROUNDABOUT"/);
+assert.match(source,/filter:\["!="\s*,\s*\["get","id"\]\s*,\s*"landmark-seet-head-roundabout"\]/,"General green campus labels must exclude Old SEET Roundabout so only the dedicated large orange label remains");
 assert.match(source,/"text-allow-overlap":true/,"Primary landmark label must not disappear due to label collisions");
 assert.match(source,/"text-ignore-placement":true/,"Primary landmark label must ignore ordinary symbol placement");
 assert.match(source,/\["==",\["get","id"\],"landmark-seet-head-roundabout"\]/);

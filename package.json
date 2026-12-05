@@ -13,8 +13,9 @@
     "verify:campus": "node scripts/verify-campus-area.mjs",
     "verify:search": "node scripts/verify-search.mjs",
     "verify:route-progress": "node scripts/verify-route-progress.mjs",
-    "test": "npm run verify:campus && npm run verify:search && npm run verify:route-progress && npm run verify:routing",
-    "verify:routing": "node scripts/verify-routing.mjs"
+    "test": "npm run verify:campus && npm run verify:search && npm run verify:route-progress && npm run verify:routing && npm run verify:roundabout-visibility",
+    "verify:routing": "node scripts/verify-routing.mjs",
+    "verify:roundabout-visibility": "node scripts/verify-roundabout-visibility.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.87.0",

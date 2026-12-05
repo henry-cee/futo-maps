@@ -187,7 +187,15 @@ export const researchPlaces = [
   communityLead({id:"research-onyia-towers",name:"Onyia Towers",kind:"Landmark",community:"Umuchima",publicAddress:"Umuchima (published fellowship directions)",researchSource:"Deeper Life Campus Fellowship, FUTO locations page",researchSourceUrl:"https://dlcffuto.wordpress.com/about/"}),
   communityLead({id:"research-amausa-lodge-area",name:"Amausa Student Accommodation Area",kind:"Accommodation area",community:"Amausa",researchSource:"Heartland Homes public FUTO accommodation overview",researchSourceUrl:"https://www.heartlandhomes.com.ng/"}),
   communityLead({id:"research-backgate-lodge-area",name:"FUTO Back Gate Student Accommodation Area",kind:"Accommodation area",community:"FUTO Back Gate",researchSource:"Heartland Homes public FUTO accommodation overview",researchSourceUrl:"https://www.heartlandhomes.com.ng/"}),
-  articleHostel("hostel-e","Hostel E","Hostel",["FUTO Hostel E"],null),
+  ({
+    ...articleHostel("hostel-e","Hostel E","Hostel",["FUTO Hostel E"],null),
+    description:"Google Maps lists FUTO Hostel E at Plus Code 92P2+R8Q, beside the Diamond Bank/Access Bank area in Ihiagwa. The short code is recovered relative to FUTO and plotted at its exact cell centre; this is a mapped facility reference, not a surveyed entrance.",
+    status:"google-maps-mapped",
+    coordinates:[7.000859375,5.3870875],
+    coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",
+    coordinateSource:"Google Maps Hostel E listing · Plus Code 92P2+R8Q (recovered relative to FUTO; cell centre)",
+    coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92P2%2BR8Q%2C+Ihiagwa+460115+Imo+Nigeria"
+  }),
   ({
     ...articleHostel("golden-empire-lodge","Golden Empire Lodge","Hostel",[],"Umuchima"),
     description:"Google Maps lists Golden Empire Lodge at Plus Code 92R2+JVH, at Mavick Junction on Umuchima Road near FUTO. The short code is recovered relative to FUTO and plotted at its exact cell centre, not a surveyed entrance.",

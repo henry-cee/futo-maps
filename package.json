@@ -11,9 +11,10 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "verify:campus": "node scripts/verify-campus-area.mjs",
+    "verify:regional-blur": "node scripts/verify-regional-blur.mjs",
     "verify:search": "node scripts/verify-search.mjs",
     "verify:route-progress": "node scripts/verify-route-progress.mjs",
-    "test": "npm run verify:campus && npm run verify:search && npm run verify:route-progress && npm run verify:routing",
+    "test": "npm run verify:campus && npm run verify:regional-blur && npm run verify:search && npm run verify:route-progress && npm run verify:routing",
     "verify:routing": "node scripts/verify-routing.mjs"
   },
   "dependencies": {

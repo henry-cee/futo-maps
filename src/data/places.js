@@ -384,11 +384,12 @@ const curatedResearchPlaces = researchPlaces
   return communityAnchor?{...candidate,communityReferenceName:communityAnchor.name,communityReferenceCoordinates:communityAnchor.coordinates,communityReferenceSourceUrl:communityAnchor.coordinateSourceUrl}:candidate;
  });
 const baseCampusPlaces = extras.concat(regionalCommunityPlaces,researchLabelEntries,curatedResearchPlaces,schools,departments);
-const osmMappedById = new Map(mappedCampusPlaces.map((place) => [place.id, place]));
+const uniqueMappedCampusPlaces = [...new Map(mappedCampusPlaces.map((place) => [place.id, place])).values()];
+const osmMappedById = new Map(uniqueMappedCampusPlaces.map((place) => [place.id, place]));
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
   return mapped ? {...place, ...mapped} : place;
-}).concat(mappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)));
+}).concat(uniqueMappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)));
 export const campusSummary = {
   schoolCount:schools.length,
   departmentCount:departments.filter((place) => place.school !== "COM").length,

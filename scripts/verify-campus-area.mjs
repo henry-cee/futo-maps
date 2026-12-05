@@ -12,7 +12,7 @@ const counts={
  research:mapped.filter(p=>p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
-assert.deepEqual(counts,{osm:15,google:72,thirdParty:3,research:24,field:0});
+assert.deepEqual(counts,{osm:15,google:73,thirdParty:2,research:24,field:0});
 assert.ok(mapped.every(p=>p.coordinateSource&&p.coordinateSourceUrl));
 const expected=[
  ["futo-main-gate",[6.9847783,5.4022068],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -100,7 +100,10 @@ const expected=[
   ["smat-auditorium",[6.987203125,5.3814625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
 ];
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
-assert.ok(mapped.some(p=>p.id==="sops-theatre"&&p.name==="SOPS Theatre"));
+const sopsTheatre=mapped.find(p=>p.id==="sops-theatre");
+assert.ok(sopsTheatre&&sopsTheatre.name==="SOPS Theatre");
+assert.deepEqual(sopsTheatre.coordinates,[6.995421875,5.3804375]);
+assert.equal(sopsTheatre.coordinateStatus,"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED");
 assert.ok(mapped.some(p=>p.id==="landmark-seet-head-roundabout"&&p.name==="Old SEET Roundabout"));
 assert.ok(mapped.some(p=>p.id==="macho-man-roundabout"&&p.name==="Macho Man Roundabout"));
 for (const [id,coords] of [

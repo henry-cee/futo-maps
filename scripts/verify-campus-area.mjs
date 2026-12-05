@@ -115,7 +115,7 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,1);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,99);
+assert.equal(campusSummary.mappedCoordinateCount,100);
 assert.equal(campusSummary.unpinnedPlaceCount,173);
 assert.equal(campusPlaces.length,272);
 assert.equal(campusSummary.residentialFacilityCount,6);

@@ -64,11 +64,15 @@ const departments = groups.flatMap((group) => group.departments.map((name) => ({
   kind:"Department",
   school:group.code,
   aliases:departmentAliases[name] || [],
-  description:"Undergraduate programme listed by FUTO. This catalogue entry does not claim an exact departmental building or entrance.",
+  description:name === "Surveying and Geoinformatics"
+    ? "FUTO's official department page places the office in SOES Block C, first floor, last door on the right. The building entrance coordinate is not field-verified."
+    : "Undergraduate programme listed by FUTO. This catalogue entry does not claim an exact departmental building or entrance.",
   status:"catalogue-only",
   sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",
   researchSource:"FUTO University Admission Office programme directory",
-  researchSourceUrl:"https://futo.edu.ng/center/uao",
+  researchSourceUrl:name === "Surveying and Geoinformatics" ? "https://futo.edu.ng/department/svg" : "https://futo.edu.ng/center/uao",
+  locationReference:name === "Surveying and Geoinformatics" ? "SOES Block C, first floor, last door on the right" : undefined,
+  locationReferenceSourceUrl:name === "Surveying and Geoinformatics" ? "https://futo.edu.ng/department/svg" : undefined,
   coordinates:null
 })));
 
@@ -127,7 +131,7 @@ const extras = [
   {id:"catholic-church",name:"Catholic Church",kind:"Place of worship",aliases:["St. Thomas Catholic Church","St Thomas Catholic Church","St. Thomas Aquinas Chaplaincy FUTO","St Thomas Aquinas Catholic Chaplaincy"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"anglican-church-outpost",name:"Anglican Church Outpost",kind:"Place of worship",aliases:["Anglican Church","Anglican Church of Light"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"all-saints-chapel",name:"All Saints Chapel",kind:"Place of worship",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
-  {id:"hospital-complex",name:"FUTO Hospital Complex",kind:"Health facility",aliases:["Hospital A","Hospital B","Hospital C","Hospital D","Hospital E","Hospital F"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
+  {id:"hospital-complex",name:"FUTO Hospital Complex",kind:"Health facility",aliases:["FUTO Hospital"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"teaching-hostels",name:"Teaching Hostels",kind:"Residential",aliases:["Teaching Hostel"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"ndic-hostel",name:"NDIC Hostel",kind:"Residential",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"futo-quarters",name:"FUTO Quarters",kind:"Residential",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -144,14 +148,16 @@ const extras = [
   {id:"eziobodo-entrance",name:"Eziobodo Entrance",kind:"Landmark",aliases:["Eziobodo Gate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"obinze-entrance",name:"Obinze Entrance",kind:"Landmark",aliases:["Obinze Gate"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"landmark-seet-head-roundabout",name:"SEET Head Roundabout",kind:"Landmark",aliases:["SEET roundabout","SEET head","main navigation hub"],description:"Proposed primary orientation landmark. Its exact pin and connecting paths must be surveyed before directions are published.",status:"needs-survey",coordinates:null},
-  {id:"cespess",name:"Centre of Excellence in Sustainable Procurement, Environmental and Social Standards (CE-sPESS)",kind:"Centre",aliases:["CE-sPESS","Centre for Excellence in Sustainable Procurement"],description:"FUTO's University Admission Office lists CE-sPESS as a centre offering three undergraduate programmes. Building location and public entrance are not yet verified.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
+  {id:"cespess",name:"Centre of Excellence in Sustainable Procurement, Environmental and Social Standards (CE-sPESS)",kind:"Centre",aliases:["CE-sPESS","Centre for Excellence in Sustainable Procurement"],description:"FUTO's University Admission Office lists CE-sPESS as a Centre with three undergraduate programmes. The official CE-sPESS contact page identifies its location as Gender Building, FUTO; the exact public entrance and map coordinate remain unverified.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
   {id:"cespess-sustainable-environmental-studies",name:"Sustainable Environmental Studies",kind:"Programme",school:"CE-sPESS",aliases:[],description:"Undergraduate programme listed by FUTO under CE-sPESS. This is a programme listing, not a building location.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
   {id:"cespess-sustainable-social-development",name:"Sustainable Social Development",kind:"Programme",school:"CE-sPESS",aliases:[],description:"Undergraduate programme listed by FUTO under CE-sPESS. This is a programme listing, not a building location.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
   {id:"cespess-procurement-management",name:"Procurement Management",kind:"Programme",school:"CE-sPESS",aliases:[],description:"Undergraduate programme listed by FUTO under CE-sPESS. This is a programme listing, not a building location.",status:"catalogue-only",sourceReference:"FUTO_UAO_CURRENT_PROGRAMMES",researchSource:"FUTO University Admission Office programme directory",researchSourceUrl:"https://futo.edu.ng/center/uao",coordinates:null},
   {id:"ies",name:"Institute of Erosion Studies",kind:"Institute",aliases:["IES"],description:"Institute. Exact building pin requires verification.",status:"catalogue-only",coordinates:null},
   {id:"ace-fuels",name:"African Centre of Excellence in Future Energies and Electrochemical Systems",kind:"Research centre",aliases:["ACE-FUELS"],description:"Research centre. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
   {id:"wogds",name:"Institute for Women, Gender and Development Studies",kind:"Institute",aliases:["WoGDS"],description:"Institute. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
-  {id:"pprc",name:"Public Procurement Research Centre",kind:"Research centre",aliases:["PPRC"],description:"Research centre. Exact facility location requires verification.",status:"catalogue-only",coordinates:null}
+  {id:"pprc",name:"Public Procurement Research Centre",kind:"Research centre",aliases:["PPRC"],description:"Research centre. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
+  {id:"gender-building",name:"Gender Building",kind:"Building",aliases:["Institute of Women Gender and Development Studies Building","CE-sPESS Building"],description:"CE-sPESS's official contact page identifies Gender Building as its location. A short Plus Code shown on that page is associated with a separately linked institution, so it is not used as this building's coordinate. The exact public entrance remains unverified.",status:"needs-verification",sourceReference:"CESPESS_OFFICIAL_CONTACT",researchSource:"CE-sPESS official Contact page",researchSourceUrl:"https://cespess.org.ng/contact-us/",coordinates:null},
+  {id:"soes-block-c",name:"SOES Block C",kind:"Academic building",aliases:["Block C SOES"],description:"FUTO's official Surveying and Geoinformatics page places the department office in SOES Block C, first floor, last door on the right. The block's building footprint and entrance coordinate are not field-verified.",status:"needs-verification",sourceReference:"FUTO_OFFICIAL_SURVEYING_DEPARTMENT_PAGE",researchSource:"FUTO Surveying and Geoinformatics department page",researchSourceUrl:"https://futo.edu.ng/department/svg",coordinates:null}
 ];
 
 const mappedCampusPlaces = [
@@ -245,7 +251,7 @@ const researchLabelEntries = [
   coordinates:null
 }));
 
-const existingCatalogueEntries = extras.concat(researchLabelEntries, schools, departments);
+const existingCatalogueEntries = extras.concat(mappedCampusPlaces, researchLabelEntries, schools, departments);
 const curatedResearchPlaces = researchPlaces.filter((candidate) => !existingCatalogueEntries.some((existing) =>
   normalise(existing.name) === normalise(candidate.name) ||
   (existing.aliases || []).some((alias) => normalise(alias) === normalise(candidate.name))

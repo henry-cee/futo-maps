@@ -112,7 +112,7 @@ function applyFutoCartography(map,theme){
 
   // Dedicated FUTO overlay: display named FUTO campus places with attributable map coordinates.
   // OSM and Google Maps pins are mapped references, not field-survey verified entrances.
-  ["futo-osm-labels","futo-osm-circles"].forEach(id=>{
+  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels"].forEach(id=>{
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
@@ -151,7 +151,11 @@ function applyFutoCartography(map,theme){
    minzoom:10.7,
    // Old SEET Roundabout has a larger dedicated orange label below.
    // Exclude it here to prevent the smaller green duplicate label.
-   filter:["!=",["get","id"],"landmark-seet-head-roundabout"],
+   filter:["all",
+     ["!=",["get","id"],"landmark-seet-head-roundabout"],
+     ["!=",["get","id"],"futo-ict-building"],
+     ["!=",["get","id"],"convocation-ground"]
+    ],
    layout:{
     "symbol-placement":"point",
     "text-field":["get","name"],
@@ -290,6 +294,37 @@ function applyFutoCartography(map,theme){
   }
  });
 
+// Keep the two user-corrected locations labelled like other campus points even
+// where nearby POI/building labels would normally suppress them through collision rules.
+map.addLayer({
+ id:"futo-user-observed-labels",
+ type:"symbol",
+ source:"futo-osm-campus",
+ minzoom:10.7,
+ filter:["any",
+  ["==",["get","id"],"futo-ict-building"],
+  ["==",["get","id"],"convocation-ground"]
+ ],
+ layout:{
+  "symbol-placement":"point",
+  "text-field":["get","name"],
+  "text-font":["Noto Sans Regular"],
+  "text-size":["interpolate",["linear"],["zoom"],10.7,8.6,12,9.5,13.5,10.3,16,11.8,19,14],
+  "text-max-width":12,
+  "text-padding":2,
+  "text-offset":[0,0],
+  "text-anchor":"bottom",
+  "text-allow-overlap":true,
+  "text-ignore-placement":true,
+  "symbol-sort-key":-101
+ },
+ paint:{
+  "text-color":dark?"#f5f8f5":"#1f3b2a",
+  "text-halo-color":dark?"#17241b":"#ffffff",
+  "text-halo-width":dark?2.8:2.4,
+  "text-halo-blur":0.25
+ }
+});
 }
 
 export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){

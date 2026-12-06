@@ -11,7 +11,7 @@ assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Pl
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,171,"Expected 171 mapped campus and community catalogue entries after the Guild Building / SUG Secretariat match");
+assert.equal(mapped.length,172,"Expected 172 mapped campus and community catalogue entries after the FUTO Press co-location reference");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -24,9 +24,13 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:11,google:96,thirdParty:15,research:23,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:11,google:96,thirdParty:15,research:24,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
+const futoPress=mapped.find(p=>p.id==="futo-press");
+assert.ok(futoPress,"FUTO Press should be mapped from its former Micro-Finance Bank building reference");
+assert.deepEqual(futoPress.coordinates,[6.996703125,5.3819125]);
+assert.equal(futoPress.coordinateStatus,"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED");
 const guildBuilding=mapped.find(p=>p.id==="guild-building");
 assert.ok(guildBuilding,"Guild Building must be pinned from the SUG Secretariat Hall listing");
 assert.deepEqual(guildBuilding.coordinates,[7.000765625,5.3873375]);
@@ -307,7 +311,7 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,171);
+assert.equal(campusSummary.mappedCoordinateCount,172);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,13);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
@@ -315,7 +319,7 @@ assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatu
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
-assert.equal(campusSummary.unpinnedPlaceCount,148);
+assert.equal(campusSummary.unpinnedPlaceCount,147);
 assert.equal(campusPlaces.length,319);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);

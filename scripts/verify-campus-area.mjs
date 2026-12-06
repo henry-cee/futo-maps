@@ -184,7 +184,8 @@ for (const [id,coords] of [
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing newly researched location "+id);
  assert.deepEqual(place.coordinates,coords);
- assert.equal(place.coordinateStatus,"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",id+" has unexpected coordinate source "+place.coordinateStatus);
+ const expectedStatus=id==="research-hostel-a"?"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED":"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
+  assert.equal(place.coordinateStatus,expectedStatus,id+" has unexpected coordinate source "+place.coordinateStatus);
 }
 assert.ok(searchCampusPlaces("FUTO Bookstore").some(p=>p.id==="university-bookshop"));
 assert.ok(searchCampusPlaces("Institute of Erosion Studies").some(p=>p.id==="ies"));

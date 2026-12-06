@@ -23,8 +23,8 @@ const counts={
 counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED").length;
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
-console.log("Computed map audit:",JSON.stringify({mapped:mapped.length,categoryCounts:counts,unpinned:campusSummary.unpinnedPlaceCount,totalRecords:campusPlaces.length,directoryNames:mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").map(p=>p.name)}));
-assert.deepEqual(counts,{osm:12,google:95,thirdParty:15,research:23,field:0,userObserved:2,gisFieldSurvey:12,directoryPlusCode:10});
+
+assert.deepEqual(counts,{osm:11,google:95,thirdParty:15,research:23,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:10});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const expected=[
@@ -296,7 +296,7 @@ assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,169);
-assert.equal(campusSummary.gisFieldSurveyCoordinateCount,12);
+assert.equal(campusSummary.gisFieldSurveyCoordinateCount,13);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,10);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");

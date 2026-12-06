@@ -177,9 +177,9 @@ for (const [id,coords] of [
   ["research-st-judes-hostel",[7.005453125,5.4023375]],
 ]) {
   const place=mapped.find(p=>p.id===id);
-  assert.ok(place,"Missing third-party mapped location "+id);
+  assert.ok(place,"Missing directory Plus Code location "+id);
   assert.deepEqual(place.coordinates,coords);
-  assert.equal(place.coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
+  assert.equal(place.coordinateStatus,"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED");
 }
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing newly researched location "+id);

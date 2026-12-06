@@ -116,7 +116,7 @@ function applyFutoCartography(map,theme){
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
-  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED","USER_OBSERVED_NOT_FIELD_VERIFIED"]);
+  const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED","USER_OBSERVED_NOT_FIELD_VERIFIED","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"]);
   const mappedPlaces=campusPlaces.filter(place=>
    Array.isArray(place.coordinates)&&mappedStatuses.has(place.coordinateStatus)&&isWithinFutoMapArea(place.coordinates)
   );
@@ -138,7 +138,7 @@ function applyFutoCartography(map,theme){
    minzoom:10.9,
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],10.9,3.5,13,4.2,16,5.2,19,6.2],
-    "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e",dark?"#edbd79":"#176a48"],
+    "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e",dark?"#edbd79":"#176a48"],
     "circle-stroke-color":dark?"#f8faf7":"#ffffff",
     "circle-stroke-width":1.6,
     "circle-opacity":0.98

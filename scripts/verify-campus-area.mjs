@@ -6,10 +6,12 @@ import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapCanvasSource=await readFile(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
 assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must be included in the campus map overlay");
 assert.match(mapCanvasSource,/id:"futo-user-observed-labels"/,"The two user-corrected places must have a dedicated permanent label layer");
+assert.match(mapCanvasSource,/GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED/,"GIS survey-derived references must enter the always-visible campus overlay");
+assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Plus Code hostel references must enter the campus map overlay");
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,156,"Expected 153 campus and community references plus three regional community anchors, including twelve additional Eziobodo hostel locations");
+assert.equal(mapped.length,175,"Expected 175 mapped campus and community catalogue entries after GIS fieldwork and Ihiagwa Plus Code batch");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
  osm:mapped.filter(p=>p.coordinateStatus==="OSM_MAPPED_NOT_FIELD_VERIFIED").length,
@@ -19,7 +21,9 @@ const counts={
  field:mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length
 };
 counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED").length;
-assert.deepEqual(counts,{osm:15,google:96,thirdParty:20,research:23,field:0,userObserved:2});
+counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
+counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
+assert.deepEqual(counts,{osm:11,google:96,thirdParty:20,research:23,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:10});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const expected=[
@@ -59,6 +63,29 @@ const expected=[
   ["university-library",[6.995421875,5.3862875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["care-futo",[6.992453125,5.3882625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-ict-building",[6.99813,5.38332],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+ ["soes-surveying-department",[6.99412529,5.38958174],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["dept-urban-and-regional-planning",[6.99495926,5.39016404],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["soes-lecture-theatre",[6.9950098,5.39122208],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["gst-building",[6.99273618,5.38855293],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["forensic-science-lecture-hall",[6.9913215,5.38848135],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["dept-public-health-lecture-hall",[6.99013339,5.38938268],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["dental-technology-department",[6.98750237,5.38574105],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["school-health-technology-lecture-hall",[6.98771284,5.38393887],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["architecture-administration-building",[6.99241319,5.38551086],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["soes-auditorium",[6.99370037,5.38544128],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["architecture-studio-building",[6.9930809,5.38606812],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["soes-staff-office",[6.99468385,5.38596707],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["optometry-dept-hall-administration",[6.9884109,5.38577563],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["research-hostel-a",[7.000265625,5.3854625],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["research-st-judes-hostel",[7.005453125,5.4023375],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["research-koko-mansion-hostel",[7.003359375,5.3944375],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["research-mercy-and-grace-lodge",[7.010328125,5.3955625],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["research-ikechi-ehirim-lodge",[7.009484375,5.3960375],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["research-deprist-hostel",[7.006171875,5.4014125],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["tamara-villa-hostel",[7.000421875,5.3932375],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["his-grace-lodge",[7.001953125,5.3893125],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["philo-extension-lodge",[7.002578125,5.3936125],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
+ ["chinedum-lodge",[7.004484375,5.4045125],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
   ["futowa-event-hall",[6.9927343749999995,5.3895124999999995],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["gender-building",[6.993390625,5.389237499999999],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["sosc-extension-building",[6.995203125,5.3836375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -267,14 +294,16 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,156);
+assert.equal(campusSummary.mappedCoordinateCount,175);
+assert.equal(campusSummary.gisFieldSurveyCoordinateCount,13);
+assert.equal(campusSummary.directoryPlusCodeCoordinateCount,10);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
-assert.equal(campusSummary.unpinnedPlaceCount,152);
-assert.equal(campusPlaces.length,308);
+assert.equal(campusSummary.unpinnedPlaceCount,144);
+assert.equal(campusPlaces.length,319);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);
@@ -294,4 +323,4 @@ const bufferPoint=[MAP_PAN_BOUNDS[0][0]+0.001,MAP_PAN_BOUNDS[0][1]+0.001];
 assert.ok(isWithinMapPanBounds(bufferPoint));
 assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
-console.log("Regional map verification passed: 126 plotted campus and regional locations, including corrected pins and expanded hostel coverage; all pinned records remain searchable and permanently labelled.");
+console.log("Regional map verification passed: 175 plotted campus and community locations, including user-corrected labels, GIS-derived buildings and Plus Code hostels; mapped pins remain searchable.");

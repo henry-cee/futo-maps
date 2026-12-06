@@ -137,4 +137,6 @@ assert.ok(searchCampusPlaces("First Baptist Church Ihiagwa").some(p=>p.id==="bap
 assert.ok(searchCampusPlaces("Guild Building").some(p=>p.id==="guild-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Student Union Building").some(p=>p.id==="guild-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SUG Resources Center").some(p=>p.id==="sug-resources-center"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("FUTO Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("University Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

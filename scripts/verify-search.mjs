@@ -113,4 +113,23 @@ assert.ok(searchCampusPlaces("STACC Hall of Glory").some(p=>p.id==="stacc-hall-o
 assert.ok(searchCampusPlaces("STACC Multipurpose Centre").some(p=>p.id==="stacc-multipurpose-centre"&&Array.isArray(p.coordinates)));
 
 
+assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Forensic Science Lecture Hall").some(p=>p.id==="forensic-science-lecture-hall"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Public Health Lecture Hall").some(p=>p.id==="dept-public-health-lecture-hall"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Dental Technology Department").some(p=>p.id==="dental-technology-department"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SOHT Lecture Hall").some(p=>p.id==="school-health-technology-lecture-hall"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Architecture Administration").some(p=>p.id==="architecture-administration-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Architecture Studio").some(p=>p.id==="architecture-studio-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SOES Staff Office").some(p=>p.id==="soes-staff-office"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Optometry Department Hall").some(p=>p.id==="optometry-dept-hall-administration"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hostel A").some(p=>p.id==="research-hostel-a"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("St. Judes Hostel").some(p=>p.id==="research-st-judes-hostel"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Koko Mansion Hostel").some(p=>p.id==="research-koko-mansion-hostel"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Mercy and Grace Lodge").some(p=>p.id==="research-mercy-and-grace-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Ikechi Ehirim Lodge").some(p=>p.id==="research-ikechi-ehirim-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Deprist Hostel").some(p=>p.id==="research-deprist-hostel"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Tamara Villa Hostel").some(p=>p.id==="tamara-villa-hostel"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("His Grace Lodge").some(p=>p.id==="his-grace-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Philo Extension Lodge").some(p=>p.id==="philo-extension-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Chinedum Lodge").some(p=>p.id==="chinedum-lodge"&&Array.isArray(p.coordinates)));
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

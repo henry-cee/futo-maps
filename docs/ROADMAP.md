@@ -18,7 +18,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Add the FUTO-published ACE-FUELS campus schematic as a visual layout reference, clearly distinguished from legal boundaries and survey-grade GIS.
 - [x] Add the publicly documented, but unapproved, 2024 student GIS survey as a research-only source; do not ingest its coordinates without datum and accuracy confirmation.
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.
-- [x] Map the SICT/ICTC Building using FUTO's 2024 venue notice and the public 9XPV+RRG Plus Code; keep it distinct from the user-corrected FUTO ICT Building and the unresolved Old ICT Building / New ICT Block master-plan entries.
+- [x] Map the ICTC Building / ICT Centre using FUTO's 2024 venue notice and the public 9XPV+RRG Plus Code; keep it distinct from the user-corrected FUTO ICT Building and the unresolved SICT, Old ICT Building and New ICT Block building identities.
 - [x] Map the Human Physiology Departmental Building using FUTO's official department page and the public 9XPR+H4 Plus Code.
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
 - [ ] Continue source research for all 147 unpinned catalogue records; prioritize Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.

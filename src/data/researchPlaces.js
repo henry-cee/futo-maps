@@ -62,7 +62,7 @@ export const researchPlaces = [
   plan(40,"plan-workshops-2-and-3","Workshops 2 & 3","Workshop",["Workshops 2 and 3","Workshop 2","Workshop 3"]),
   plan(41,"plan-scan-unit","SCAN Unit","Service"),
   plan(42,"plan-lecture-halls","Lecture Halls","Lecture hall",["FUTO Lecture Halls"]),
-  plan(43,"plan-unresolved-entry-43","Unresolved Master Plan Entry 43","Unresolved campus label",[],"The text extraction of item 43 is partly illegible (rendered as 'JU... ESTATE'). Its proper name is not guessed. Consult the original high-resolution plan and FUTO Physical Planning."),
+  plan(43,"plan-unresolved-entry-43","JU… ESTATE — unresolved master-plan label","Unresolved campus label",["JU ESTATE","JU… ESTATE","Master Plan Entry 43"],"The searchable text of the 2024 FUTO master-plan legend renders item 43 only partly as JU… ESTATE. The complete name and physical location remain unresolved; do not expand or pin it until the original plan and current signage are checked."),
   plan(44,"plan-food-cooperative-block","Food Cooperative Block","Facility",["Food Co-operative Block"]),
   plan(45,"plan-instrumentation-block","Instrumentation Block","Building",["Instrumentation Block Offices"]),
   plan(46,"plan-school-basic-medical-sciences","School of Basic Medical Sciences","School building",["SBMS Building"]),

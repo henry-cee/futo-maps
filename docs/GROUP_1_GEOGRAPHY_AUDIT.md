@@ -8,6 +8,10 @@ The current source-code verification expects **320 catalogue records: 174 with c
 
 FUTO’s official 2024 screening and registration notice assigns SAAT and SICT to the ICTC Building; the Computer Science contact page independently names the SICT Building. A public Google Maps result identifies an ICT Building at Plus Code 9XPV+RRG. It is now plotted as a provisional cell-centre reference. This is distinct from the user-corrected FUTO ICT Building point and from master-plan entries 49 (New ICT Block) and 65 (Old ICT Building), whose identities and exact positions remain unresolved.
 
+### Human Physiology Departmental Building map reference
+
+FUTO's official Human Physiology department page confirms the department, and a public Google Maps listing gives Plus Code 9XPR+H4. The app resolves this short code relative to FUTO and adds the Plus Code cell centre as a provisional building-area reference. It is not a field-surveyed entrance.
+
 ### Additional published venue leads
 
 - **PMF — 750-Capacity Hall:** A publicly shared FUTO Chemical Engineering 2024/2025 timetable defines PMF as the 750-Capacity Hall. This is a searchable name-only lead; its physical entrance is not geolocated. It remains separate from the master-plan P.M. Lecture Theatre pending confirmation.

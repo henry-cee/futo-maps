@@ -1,6 +1,6 @@
 # FUTO MAPS grouped delivery roadmap
 
-**Latest source audit (8 December 2026):** 320 catalogue records, 175 coordinate-bearing references and 145 searchable but unpinned records. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
+**Latest source audit (8 December 2026):** 320 catalogue records, 176 coordinate-bearing references and 144 searchable but unpinned records. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
 
 A checked item means the software or a research record exists; it does not mean a boundary, building entrance or route has been field-verified.
 
@@ -20,6 +20,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.
 - [x] Map the ICTC Building / ICT Centre using FUTO's 2024 venue notice and the public 9XPV+RRG Plus Code; keep it distinct from the user-corrected FUTO ICT Building and the unresolved SICT, Old ICT Building and New ICT Block building identities.
 - [x] Map the Human Physiology Departmental Building using FUTO's official department page and the public 9XPR+H4 Plus Code.
+- [x] Add the PMF 750-Capacity Hall as a provisional co-location reference using its public FUTO Consult Ltd address and the existing approximate FUTO Consult map reference; do not treat it as a surveyed entrance.
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
 - [ ] Continue source research for all 147 unpinned catalogue records; prioritize Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.
 - [ ] Verify full campus perimeter, gates, roads, footpaths, building footprints and public entrances.

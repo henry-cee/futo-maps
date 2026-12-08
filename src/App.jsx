@@ -33,6 +33,7 @@ export default function App() {
   const [panel,setPanel]=useState(true);
   const mapActions=useRef(null);
   const locationRequestRef=useRef(0);
+  const gpsFixRef=useRef(null);
   const panelScrollRef=useRef(null);
   const pullStartRef=useRef(null);
   const pullDistanceRef=useRef(0);
@@ -125,9 +126,16 @@ export default function App() {
     const longitude=position.coords.longitude;
     const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
     const fix={latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()};
+    const previous=gpsFixRef.current;
+    const olderThanCurrent=previous&&Number.isFinite(previous.updatedAt)&&fix.updatedAt<previous.updatedAt;
+    const lessAccurateAtSameTime=previous&&fix.updatedAt===previous.updatedAt&&fix.accuracy>previous.accuracy;
+    if(olderThanCurrent||lessAccurateAtSameTime){
+      return {fix:previous,inside:isWithinFutoMapArea([previous.longitude,previous.latitude]),ignored:true};
+    }
+    gpsFixRef.current=fix;
     setGps(fix);
     try{localStorage.setItem("futo-maps-last-location",JSON.stringify(fix));}catch{}
-    return {fix,inside:isWithinFutoMapArea([longitude,latitude])};
+    return {fix,inside:isWithinFutoMapArea([longitude,latitude]),ignored:false};
   };
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
@@ -154,6 +162,7 @@ export default function App() {
       const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=5*60*1000;
       if(valid){
         const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
+        gpsFixRef.current=fix;
         setGps(fix);
         const inside=isWithinFutoMapArea([fix.longitude,fix.latitude]);
         setLocationState(inside?"ready":"outside");
@@ -190,7 +199,7 @@ export default function App() {
       const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
       const speedMetersPerSecond=Number.isFinite(position.coords.speed)?Math.max(0,position.coords.speed):null;
       const offRoute=progress.distanceFromRouteMeters>Math.max(70,accuracy*2);
-      setGps({latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy});
+      persistGpsFix(position);
       setNavigation({
         status:"active",
         ...progress,
@@ -239,6 +248,25 @@ export default function App() {
     let hasLocation=false;
     setLocationState("loading");
     setNotice("Finding your location…");
+    try{
+      const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
+      const age=Date.now()-Number(cached?.updatedAt);
+      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=5*60*1000;
+      if(valid){
+        const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
+        if(!gpsFixRef.current||fix.updatedAt>=gpsFixRef.current.updatedAt)gpsFixRef.current=fix;
+        const current=gpsFixRef.current;
+        setGps(current);
+        hasLocation=true;
+        const inside=isWithinFutoMapArea([current.longitude,current.latitude]);
+        setLocationState(inside?"ready":"outside");
+        if(forDirections&&inside){
+          setOriginMode("current");setOriginPlace(null);setMapOrigin(null);setRouteResult(null);
+          setRouteMessage("Recent GPS position selected as the starting point while location refreshes.");
+        }
+        setNotice(inside?"Showing your recent position immediately while GPS refreshes…":"Your last known position is outside this map area. Refreshing GPS…");
+      }
+    }catch{}
 
     const applyPosition=(position)=>{
       if(requestId!==locationRequestRef.current)return;

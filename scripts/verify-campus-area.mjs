@@ -11,7 +11,7 @@ assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Pl
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,174,"Expected SOES Block C to be added while GST Building remains a separate mapped feature.");
+assert.equal(mapped.length,175,"Expected SOES Block C to be added while GST Building remains a separate mapped feature.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -25,7 +25,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:12,google:97,thirdParty:15,research:24,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:12,google:98,thirdParty:15,research:24,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const futoPress=mapped.find(p=>p.id==="futo-press");
@@ -73,6 +73,7 @@ const expected=[
   ["sbms-building",[6.998734375,5.3798875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["seet-complex",[6.9992343749999995,5.3840125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["sict-building",[6.9945625,5.3870625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+ ["physiology-building",[6.9903125,5.3864375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["school-seet",[6.999171875,5.383487499999999],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["school-soht",[6.991328125,5.3870375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["dept-public-health-technology",[6.991203125,5.3872125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],

@@ -1,5 +1,7 @@
 # FUTO Maps — location research update (5 December 2026)
 
+> **Later reconciliation (8 December 2026):** The current catalogue verification expects 319 records, 173 plotted coordinate references and 146 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total.
+
 ## Outcome
 
 This research pass added **61 provisional map references** to previously searchable-but-unpinned places:

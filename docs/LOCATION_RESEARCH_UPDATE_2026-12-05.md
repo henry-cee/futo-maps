@@ -1,6 +1,6 @@
 # FUTO Maps — location research update (5 December 2026)
 
-> **Later reconciliation (8 December 2026):** The current catalogue verification expects 319 records, 173 plotted coordinate references and 146 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total.
+> **Later reconciliation (8 December 2026):** The current catalogue verification expects 320 records, 173 plotted coordinate references and 147 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total. A separate PMF (750-Capacity Hall) name-only lead was added on December 8 from a publicly shared FUTO Chemical Engineering timetable; it does not change the plotted-coordinate count.
 
 ## Outcome
 

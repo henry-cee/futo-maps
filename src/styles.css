@@ -22,24 +22,6 @@
 @media(max-width:390px){.explore-panel{max-height:68vh}.data-counts{font-size:8px}.map-top-left{max-width:calc(100vw - 105px)}.map-top-left small{display:none}}
 /* Appearance settings and selectable themes */
 .panel-brand-actions,.mobile-actions{display:flex;align-items:center;gap:9px}
-.settings-trigger{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;color:var(--accent);background:transparent}
-.settings-trigger:hover{background:var(--accent-soft)}
-.settings-backdrop{position:absolute;z-index:20;inset:0;display:grid;place-items:center;padding:18px;background:#10171380;backdrop-filter:blur(5px)}
-.settings-dialog{width:min(430px,100%);max-height:min(90vh,680px);overflow:auto;padding:22px;border:1px solid #ffffff40;border-radius:22px;color:#25332a;background:#fff;box-shadow:0 24px 90px #0005}
-.settings-header{display:flex;align-items:center;gap:12px}
-.settings-heading-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:var(--accent);background:var(--accent-soft)}
-.settings-header .eyebrow{margin:0 0 4px}
-.settings-header h2{margin:0;font:800 20px/1.2 Manrope,sans-serif}
-.settings-close{margin-left:auto}
-.settings-description{margin:14px 0 18px;color:#78847c;font-size:12px;line-height:1.5}
-.settings-section{padding:16px 0;border-top:1px solid #e9eeea}
-.settings-label-row{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
-.settings-label-row strong{font-size:12px}
-.settings-label-row span{color:#8b978e;font-size:10px}
-.settings-theme-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.settings-theme-choice{display:flex;align-items:center;gap:9px;min-height:47px;padding:0 12px;border:1px solid #e3eae4;border-radius:11px;color:#68766d;background:#fbfdfb;text-align:left;font-size:12px;font-weight:700}
-.settings-theme-choice span{flex:1}
-.settings-theme-choice.chosen{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
 .accent-swatches{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
 .accent-swatch{display:grid;place-items:center;width:33px;height:33px;border:3px solid transparent;border-radius:50%;color:white;background:var(--swatch);box-shadow:0 0 0 1px #dce4dd}
 .accent-swatch.selected{outline:2px solid var(--swatch);outline-offset:3px}
@@ -47,53 +29,10 @@
 .custom-accent input{width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .custom-accent input::-webkit-color-swatch-wrapper{padding:0}
 .custom-accent input::-webkit-color-swatch{border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #dce4dd}
-.settings-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:13px;border:1px solid #e7ece8;border-radius:13px;background:#fafcfb}
 .preview-copy strong,.preview-copy small{display:block}
 .preview-copy strong{font-size:11px}
 .preview-copy small{margin-top:4px;color:#8b978e;font-size:9px}
 .preview-button{min-height:35px;padding:0 13px;border:0;border-radius:9px;color:white;background:var(--accent);font-size:10px;font-weight:700}
-.settings-footnote{display:flex;align-items:center;gap:6px;margin:14px 0 0;color:#89958d;font-size:9px}
-.app-shell[data-theme="dark"]{color:#e2ebe5;background:#101713;--accent-soft:#203629;--accent-border:#47745b}
-.app-shell[data-theme="dark"] .explore-panel{border-color:#34443a;background:#151f19f2;box-shadow:0 18px 60px #0008}
-.app-shell[data-theme="dark"] .panel-brand,.app-shell[data-theme="dark"] .panel-footer{border-color:#2d3b32;background:#151f19f5}
-.app-shell[data-theme="dark"] .brand-lockup strong,.app-shell[data-theme="dark"] .welcome-block h1,.app-shell[data-theme="dark"] .place-heading h2,.app-shell[data-theme="dark"] .section-title-row h2{color:#e5eee8}
-.app-shell[data-theme="dark"] .brand-lockup span,.app-shell[data-theme="dark"] .welcome-copy{color:#9ca99f}
-.app-shell[data-theme="dark"] .eyebrow{color:#89988d}
-.app-shell[data-theme="dark"] .search-box,.app-shell[data-theme="dark"] .search-results,.app-shell[data-theme="dark"] .featured-list,.app-shell[data-theme="dark"] .featured-row,.app-shell[data-theme="dark"] .filter-chip,.app-shell[data-theme="dark"] .map-status-card,.app-shell[data-theme="dark"] .route-field{border-color:#34443a;color:#bdcabe;background:#1b2820}
-.app-shell[data-theme="dark"] .search-box input,.app-shell[data-theme="dark"] .destination-field input{color:#e2ebe5}
-.app-shell[data-theme="dark"] .search-box kbd{border-color:#3a493f;color:#aebbb1;background:#223027}
-.app-shell[data-theme="dark"] .filter-chip.active{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
-.app-shell[data-theme="dark"] .results-heading,.app-shell[data-theme="dark"] .result-row,.app-shell[data-theme="dark"] .featured-row{border-color:#2b3930}
-.app-shell[data-theme="dark"] .result-text strong,.app-shell[data-theme="dark"] .featured-row strong{color:#dbe6de}
-.app-shell[data-theme="dark"] .result-row:hover,.app-shell[data-theme="dark"] .featured-row:hover{background:#243329}
-.app-shell[data-theme="dark"] .place-detail-card,.app-shell[data-theme="dark"] .directions-card{border-color:#34443a;background:#1a271f}
-.app-shell[data-theme="dark"] .place-detail-card>p,.app-shell[data-theme="dark"] .map-status-card>p,.app-shell[data-theme="dark"] .route-disclaimer{color:#a1afa5}
-.app-shell[data-theme="dark"] .hub-card{border-color:#5b5035;background:linear-gradient(120deg,#2c281d,#26241d)}
-.app-shell[data-theme="dark"] .hub-card strong{color:#eadbb8}
-.app-shell[data-theme="dark"] .hub-card p{color:#c0b18b}
-.app-shell[data-theme="dark"] .mode-choice{border-color:#3a493f;color:#b6c3b9;background:#1e2b23}
-.app-shell[data-theme="dark"] .mode-choice.selected{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
-.app-shell[data-theme="dark"] .data-counts{border-color:#34443a}
-.app-shell[data-theme="dark"] .map-top-left,.app-shell[data-theme="dark"] .map-bottom-note{border-color:#39483e;color:#bdcabe;background:#17221bec}
-.app-shell[data-theme="dark"] .map-top-left strong{color:#e0e9e3}
-.app-shell[data-theme="dark"] .map-top-left small{color:#9aa89e}
-.app-shell[data-theme="dark"] .map-control-group,.app-shell[data-theme="dark"] .map-tool-button,.app-shell[data-theme="dark"] .map-view-switch{border-color:#3a493f;background:#1a271f}
-.app-shell[data-theme="dark"] .map-control-group button,.app-shell[data-theme="dark"] .map-tool-button{color:#d3dfd6;background:#1a271f}
-.app-shell[data-theme="dark"] .map-control-group button+button{border-color:#3a493f}
-.app-shell[data-theme="dark"] .map-view-switch button{color:#aebbb1}
-.app-shell[data-theme="dark"] .map-view-switch .view-active{color:var(--accent);background:var(--accent-soft)}
-.app-shell[data-theme="dark"] .notice-toast{border-color:#3a493f;color:#dce7df;background:#17231df5}
-.app-shell[data-theme="dark"] .mobile-topbar{border-color:#35443a;background:#142019f5}
-.app-shell[data-theme="dark"] .mobile-topbar .icon-button{color:#d3dfd6;background:#233128}
-.app-shell[data-theme="dark"] .floating-directions{background:var(--accent)}
-.app-shell[data-theme="dark"] .settings-dialog{border-color:#3a493f;color:#e2ebe5;background:#17231d}
-.app-shell[data-theme="dark"] .settings-description,.app-shell[data-theme="dark"] .settings-label-row span,.app-shell[data-theme="dark"] .settings-footnote{color:#a1afa5}
-.app-shell[data-theme="dark"] .settings-section{border-color:#35443a}
-.app-shell[data-theme="dark"] .settings-theme-choice{border-color:#3a493f;color:#bbc8be;background:#1e2b23}
-.app-shell[data-theme="dark"] .settings-theme-choice.chosen{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
-.app-shell[data-theme="dark"] .settings-preview{border-color:#35443a;background:#1e2b23}
-.app-shell[data-theme="dark"] .preview-copy small{color:#a1afa5}
-@media(max-width:760px){.settings-dialog{padding:19px}.settings-backdrop{padding:12px}}
 
 /* Mobile pull-to-refresh interaction */
 .panel-scroll{overscroll-behavior-y:contain}
@@ -128,18 +67,6 @@
 .map-pick-banner{position:absolute;z-index:8;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:calc(100% - 24px);padding:10px 13px;border:1px solid #a9d4ba;border-radius:12px;color:#176a48;background:#f2faf4;box-shadow:0 7px 22px #13271b2a;font-size:11px;font-weight:700}
 .map-pick-banner button{border:0;color:#176a48;background:transparent;font-size:10px;font-weight:800}
 .map-canvas.map-picking{cursor:crosshair}
-.app-shell[data-theme="dark"] .origin-chip{border-color:#3a493f;color:#b9c7bc;background:#1e2b23}
-.app-shell[data-theme="dark"] .origin-chip.selected{border-color:#47745b;color:#c8e3d0;background:#203629}
-.app-shell[data-theme="dark"] .route-origin-summary{border-color:#3a493f;color:#d1ddd4;background:#1e2b23}
-.app-shell[data-theme="dark"] .route-origin-summary button{color:#9bd0ac}
-.app-shell[data-theme="dark"] .route-suggestions{border-color:#3a493f;background:#1a271f}
-.app-shell[data-theme="dark"] .route-suggestions button{border-color:#34443a}
-.app-shell[data-theme="dark"] .route-suggestions button:hover{background:#243329}
-.app-shell[data-theme="dark"] .route-suggestions strong{color:#dce8df}
-.app-shell[data-theme="dark"] .route-suggestions small,.app-shell[data-theme="dark"] .route-suggestions>p{color:#a3b0a7}
-.app-shell[data-theme="dark"] .route-status-message{border-color:#5b5035;color:#eadbb8;background:#2c281d}
-.app-shell[data-theme="dark"] .map-pick-banner{border-color:#47745b;color:#c8e3d0;background:#203629}
-.app-shell[data-theme="dark"] .map-pick-banner button{color:#c8e3d0}
 @media(max-width:760px){.map-pick-banner{top:calc(env(safe-area-inset-top) + 60px);font-size:10px}}
 
 .route-origin-marker,.route-destination-marker{width:20px;height:20px;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 9px #0006}
@@ -150,11 +77,8 @@
 .place-marker-label{display:flex;align-items:center;gap:7px;max-width:220px;transform:translateY(-3px);pointer-events:none}
 .place-marker-dot{width:17px;height:17px;flex:0 0 17px;border:3px solid #fff;border-radius:50%;background:#d99d34;box-shadow:0 2px 8px #0007}
 .place-marker-text{max-width:190px;overflow:hidden;padding:5px 8px;border:1px solid #dce7de;border-radius:7px;color:#24392b;background:#fff;font-size:10px;font-weight:800;line-height:1.25;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 8px #0003}
-.app-shell[data-theme="dark"] .place-marker-text{border-color:#8aa18f;color:#f0f6f1;background:#1b2a20}
 
 /* FUTO's own OSM-derived place labels and dark-mode map controls */
-.app-shell[data-theme="dark"] .maplibregl-ctrl-attrib{color:#dce8df;background:#152119dd}
-.app-shell[data-theme="dark"] .maplibregl-ctrl-scale{color:#f0f5f0;border-color:#b2c4b6;background:#152119e8}
 
 
 /* FUTO MAPS startup splash screen */
@@ -184,13 +108,6 @@
 .route-step-list li span{flex:1;color:#4b5d50;font-size:10px;line-height:1.4}
 .route-step-list li small{flex:0 0 auto;color:#97a298;font-size:9px}
 .route-approx-note{margin:10px 0 0;color:#879389;font-size:9px;line-height:1.5}
-.app-shell[data-theme="dark"] .route-result-card{border-color:#3b4b40;background:#1c2b21}
-.app-shell[data-theme="dark"] .route-result-summary{border-color:#35463b}
-.app-shell[data-theme="dark"] .route-result-summary strong{color:#b6dfc3}
-.app-shell[data-theme="dark"] .route-result-summary small,.app-shell[data-theme="dark"] .route-step-list li small,.app-shell[data-theme="dark"] .route-approx-note{color:#9eada2}
-.app-shell[data-theme="dark"] .route-result-head strong,.app-shell[data-theme="dark"] .route-step-list li span{color:#d3e0d6}
-.app-shell[data-theme="dark"] .route-result-head button{border-color:#3a493f;color:#c1d0c5;background:#243329}
-.app-shell[data-theme="dark"] .route-step-list li:before{color:#c1e0cb;background:#284331}
 
 
 /* Coordinated directory, offline and GPS progress additions */
@@ -199,10 +116,8 @@
 .save-place-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:0 10px;border:1px solid #d9e5db;border-radius:9px;color:#176a48;background:#f7fbf7;font-size:10px;font-weight:700;white-space:nowrap}
 .saved-places-section{margin-top:16px}.route-follow-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:10px}.route-progress-card{margin-top:10px;padding:11px;border:1px solid #dce9df;border-radius:11px;background:#fff}.route-progress-card>strong{display:block;color:#345b41;font-size:11px}.route-progress-track{height:7px;margin:9px 0;border-radius:9px;overflow:hidden;background:#e7eee8}.route-progress-track span{display:block;height:100%;border-radius:9px;background:#218050;transition:width .3s ease}.route-progress-metrics{display:flex;justify-content:space-between;gap:8px;color:#64766a;font-size:9px}.route-progress-card small{display:block;margin-top:5px;color:#89978d;font-size:9px}.route-progress-card p{margin:7px 0 0;color:#7b897f;font-size:9px;line-height:1.45}
 .install-app-button{display:inline-flex;align-items:center;gap:7px;min-height:34px;margin-top:10px;padding:0 11px;border:0;border-radius:9px;color:white;background:#176a48;font-size:10px;font-weight:700}
-.app-shell[data-theme="dark"] .offline-banner{border-color:#6c5733;color:#e8d4ab;background:#2c281d}.app-shell[data-theme="dark"] .place-public-address,.app-shell[data-theme="dark"] .place-source-line,.app-shell[data-theme="dark"] .route-progress-card p,.app-shell[data-theme="dark"] .route-progress-card small{color:#a8b7ac}.app-shell[data-theme="dark"] .place-source-line a{color:#a5d9b5}.app-shell[data-theme="dark"] .save-place-button{border-color:#3b5544;color:#b8dfc3;background:#1d3024}.app-shell[data-theme="dark"] .route-progress-card{border-color:#3a4b40;background:#19261e}.app-shell[data-theme="dark"] .route-progress-card>strong{color:#b9dec4}.app-shell[data-theme="dark"] .route-progress-track{background:#34463a}.app-shell[data-theme="dark"] .route-progress-metrics{color:#bbc9bf}
 
 .search-filter-note{margin:0;padding:8px 12px;border-bottom:1px solid #e7ece8;color:#8a6a32;background:#fffaf0;font-size:9px;line-height:1.4}
-.app-shell[data-theme="dark"] .search-filter-note{border-color:#4c422e;color:#e5d1a4;background:#2b271c}
 
 
 /* Prominent GPS route-follow action and live tracking feedback */
@@ -216,10 +131,7 @@
 .gps-marker-live:after{content:"";position:absolute;inset:-9px;border:2px solid #2877e680;border-radius:50%;animation:gps-live-pulse 1.6s ease-out infinite;pointer-events:none}
 @keyframes gps-live-pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @keyframes gps-live-dot{0%,100%{opacity:1}50%{opacity:.45}}
-.app-shell[data-theme="dark"] .route-progress-heading>strong{color:#b9dec4}
-.app-shell[data-theme="dark"] .gps-live-indicator{color:#9fe0b2}
 @media(prefers-reduced-motion:reduce){.gps-marker-live:after,.gps-live-indicator i{animation:none}}
 
 .area-reference-marker .place-marker-dot{background:#3f84a7;border-style:dashed}
 .area-reference-marker .place-marker-text{border-style:dashed;color:#24536a}
-.app-shell[data-theme="dark"] .area-reference-marker .place-marker-text{color:#d9eff9;border-color:#79aeca}

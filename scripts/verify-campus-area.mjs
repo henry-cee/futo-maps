@@ -11,7 +11,7 @@ assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Pl
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,172,"Lecture Hall 2 already existed as a mapped research catalogue entry; it must not be duplicated.");
+assert.equal(mapped.length,173,"Expected SOES Block C to be added while GST Building remains a separate mapped feature.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -25,7 +25,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:11,google:96,thirdParty:15,research:24,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:12,google:96,thirdParty:15,research:24,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const futoPress=mapped.find(p=>p.id==="futo-press");
@@ -83,7 +83,7 @@ const expected=[
  ["soes-surveying-department",[6.99412529,5.38958174],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["dept-urban-and-regional-planning",[6.99495926,5.39016404],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["soes-lecture-theatre",[6.9950098,5.39122208],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
- ["gst-building",[6.99273618,5.38855293],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["gst-building",[6.99177,5.38587],"OSM_MAPPED_NOT_FIELD_VERIFIED"],
  ["forensic-science-lecture-hall",[6.9913215,5.38848135],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["dept-public-health-lecture-hall",[6.99013339,5.38938268],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["dental-technology-department",[6.98750237,5.38574105],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
@@ -313,7 +313,7 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,172);
+assert.equal(campusSummary.mappedCoordinateCount,173);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,13);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
@@ -321,7 +321,7 @@ assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatu
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
-assert.equal(campusSummary.unpinnedPlaceCount,147);
+assert.equal(campusSummary.unpinnedPlaceCount,146);
 assert.equal(campusPlaces.length,319);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
@@ -330,7 +330,8 @@ assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_P
 assert.ok(researchPlaces.some(p=>p.name==="Mavick Lodge"));
 assert.ok(researchPlaces.some(p=>p.name==="Stan Lodge"));
 assert.ok(campusPlaces.some(p=>p.id==="gender-building"&&Array.isArray(p.coordinates)));
-assert.ok(campusPlaces.some(p=>p.id==="soes-block-c"&&p.coordinates===null));
+assert.deepEqual(campusPlaces.find(p=>p.id==="soes-block-c").coordinates,[6.99273618,5.38855293]);
+assert.equal(campusPlaces.find(p=>p.id==="soes-block-c").coordinateStatus,"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED");
 assert.ok(campusPlaces.some(p=>p.id==="sict-building"&&p.coordinates===null));
 assert.ok(campusPlaces.some(p=>p.id==="chemical-engineering-building"&&p.coordinates===null));
 assert.ok(campusPlaces.some(p=>p.id==="research-mavick-lodge"&&p.communityReferenceName==="Umuchima Community Area"));

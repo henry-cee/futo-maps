@@ -1,6 +1,6 @@
 # FUTO Maps — location research update (5 December 2026)
 
-> **Later reconciliation (8 December 2026):** The current catalogue verification expects 320 records, 173 plotted coordinate references and 147 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total. A separate PMF (750-Capacity Hall) name-only lead was added on December 8 from a publicly shared FUTO Chemical Engineering timetable; it does not change the plotted-coordinate count.
+> **Later reconciliation (8 December 2026):** The current catalogue verification expects 320 records, 174 plotted coordinate references and 146 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total. A separate PMF (750-Capacity Hall) name-only lead was added on December 8 from a publicly shared FUTO Chemical Engineering timetable. The SICT/ICTC Building was later added as a provisional Google Maps Plus Code reference (9XPV+RRG), bringing the current source-code count to 174 coordinate-bearing references and 146 searchable-but-unpinned records.
 
 ## Outcome
 
@@ -168,3 +168,10 @@ No field survey was performed as part of this desk-research update. Before promo
 - FUTO Updated Master Plan legend reproduced in African Development Bank ESIA, 2024: https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59
 - Google Maps listing: Access Bank Plc Ret Shop - Futo (017), with older Diamond Bank listing: https://www.google.com/maps/search/?api=1&query=Access+Bank+Plc+Ret+Shop+Futo+017
 - Google Maps listing: FUTO Microfinance Bank, Plus Code 9XJW+QM8: https://www.google.com/maps/search/?api=1&query=9XJW%2BQM8%2C+FUTO%2C+Owerri%2C+Imo%2C+Nigeria
+
+
+## SICT / ICTC Building — later verified public map reference
+
+FUTO’s official screening and registration notice for the 2023/2024 academic session assigns SAAT and SICT to the ICTC Building. The NACOS FUTO Computer Science contact page also identifies the SICT Building as the department location. A public Google Maps ICT Building result supplies Plus Code **9XPV+RRG**. Resolved relative to FUTO, the app plots its cell centre at **6.9945625° E, 5.3870625° N** and marks it `GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED`. This is a provisional location reference, not a surveyed entrance. It remains separate from the user-corrected `FUTO ICT Building` pin and from master-plan items 49 (`New ICT Block`) and 65 (`Old ICT Building`); the available sources do not prove these are the same building.
+
+Sources: [FUTO 2024 registration notice](https://resources.futo.edu.ng/news/screening-and-registration-of-freshmen-for-2023-2024-academic-session/); [NACOS FUTO Computer Science contact](https://www.nacosfuto.com.ng/contact); [Google Maps ICT Building 9XPV+RRG](https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+460115+Imo+Nigeria).

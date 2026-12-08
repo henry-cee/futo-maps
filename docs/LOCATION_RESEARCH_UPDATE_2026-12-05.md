@@ -170,11 +170,11 @@ No field survey was performed as part of this desk-research update. Before promo
 - Google Maps listing: FUTO Microfinance Bank, Plus Code 9XJW+QM8: https://www.google.com/maps/search/?api=1&query=9XJW%2BQM8%2C+FUTO%2C+Owerri%2C+Imo%2C+Nigeria
 
 
-## SICT / ICTC Building — later verified public map reference
+## ICTC Building / ICT Centre — later public map reference
 
 FUTO’s official screening and registration notice for the 2023/2024 academic session assigns SAAT and SICT to the ICTC Building. The NACOS FUTO Computer Science contact page also identifies the SICT Building as the department location. A public Google Maps ICT Building result supplies Plus Code **9XPV+RRG**. Resolved relative to FUTO, the app plots its cell centre at **6.9945625° E, 5.3870625° N** and marks it `GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED`. This is a provisional location reference, not a surveyed entrance. It remains separate from the user-corrected `FUTO ICT Building` pin and from master-plan items 49 (`New ICT Block`) and 65 (`Old ICT Building`); the available sources do not prove these are the same building.
 
-Sources: [FUTO 2024 registration notice](https://resources.futo.edu.ng/news/screening-and-registration-of-freshmen-for-2023-2024-academic-session/); [NACOS FUTO Computer Science contact](https://www.nacosfuto.com.ng/contact); [Google Maps ICT Building 9XPV+RRG](https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+460115+Imo+Nigeria).
+Sources: [FUTO 2024 registration notice](https://resources.futo.edu.ng/news/screening-and-registration-of-freshmen-for-2023-2024-academic-session/); [Google Maps ICT Building 9XPV+RRG](https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+460115+Imo+Nigeria).
 
 
 ## Human Physiology Departmental Building — later map reference

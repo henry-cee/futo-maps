@@ -110,6 +110,19 @@ export const researchPlaces = [
   plan(88,"plan-futo-quarters","FUTO Quarters","Residential"),
   plan(89,"plan-bukateria","Bukateria","Food",["Cafeteria"]),
   plan(90,"plan-nasu-building","NASU Building","Facility",["Elvis Buka NASU Building"]),
+  {
+    id:"research-pmf-750-capacity-hall",
+    name:"PMF — 750-Capacity Hall",
+    kind:"Lecture hall",
+    aliases:["PMF","750 Capacity Hall","750-Capacity Hall"],
+    description:"A publicly shared FUTO Chemical Engineering 2024/2025 timetable identifies PMF as the 750-Capacity Hall. The timetable supplies a venue name only, not a georeferenced position or public entrance. Keep this separate from the master-plan P.M. Lecture Theatre until FUTO signage or an authoritative campus record confirms whether they are the same place.",
+    status:"needs-verification",
+    coordinateStatus:"NAME_ONLY_RESEARCH_LEAD",
+    coordinates:null,
+    sourceReference:"FUTO_CHE_2024_2025_TIMETABLE",
+    researchSource:"FUTO Chemical Engineering 2024/2025 Rain Semester Lecture Timetable (publicly shared copy)",
+    researchSourceUrl:"https://www.scribd.com/document/900483194/CHE-RAIN-2024-2025-TIMETABLE-091554"
+  },
 
   ({
     ...articleHostel("hostel-a","Hostel A","Hostel",[],null),

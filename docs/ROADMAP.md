@@ -1,6 +1,6 @@
 # FUTO MAPS grouped delivery roadmap
 
-**Latest source audit (8 December 2026):** 320 catalogue records, 173 coordinate-bearing references and 147 searchable but unpinned records. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
+**Latest source audit (8 December 2026):** 320 catalogue records, 174 coordinate-bearing references and 146 searchable but unpinned records. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
 
 A checked item means the software or a research record exists; it does not mean a boundary, building entrance or route has been field-verified.
 
@@ -18,6 +18,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Add the FUTO-published ACE-FUELS campus schematic as a visual layout reference, clearly distinguished from legal boundaries and survey-grade GIS.
 - [x] Add the publicly documented, but unapproved, 2024 student GIS survey as a research-only source; do not ingest its coordinates without datum and accuracy confirmation.
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.
+- [x] Map the SICT/ICTC Building using FUTO's 2024 venue notice and the public 9XPV+RRG Plus Code; keep it distinct from the user-corrected FUTO ICT Building and the unresolved Old ICT Building / New ICT Block master-plan entries.
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
 - [ ] Continue source research for all 147 unpinned catalogue records; prioritize Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.
 - [ ] Verify full campus perimeter, gates, roads, footpaths, building footprints and public entrances.

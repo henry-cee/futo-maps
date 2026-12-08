@@ -1,5 +1,9 @@
 # Group 1 — Geography and place-research audit
 
+## Latest catalogue reconciliation — 8 December 2026
+
+The current source-code verification expects **319 catalogue records: 173 with coordinates and 146 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+
 **Audit date:** 5 December 2026 · **Scope:** FUTO and nearby communities Umuchima, Eziobodo and Ihiagwa
 
 ## Result

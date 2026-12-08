@@ -135,3 +135,10 @@
 
 .area-reference-marker .place-marker-dot{background:#3f84a7;border-style:dashed}
 .area-reference-marker .place-marker-text{border-style:dashed;color:#24536a}
+
+/* Desktop directions sidebar: keep a visible, easy-to-hit close control while scrolling. */
+.directions-header{position:sticky;top:0;z-index:14;margin:-14px -14px 13px;padding:12px 13px;border-bottom:1px solid #e5ece6;background:#fbfdfbf5;backdrop-filter:blur(12px)}
+.directions-close-button{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #dce7de;border-radius:50%;color:#415c49;background:#fff;box-shadow:0 2px 8px #1b352014;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.directions-close-button:hover{border-color:#aacbb5;color:#176a48;background:#edf7f0;transform:scale(1.04)}
+.directions-close-button:focus-visible{outline:3px solid #6ab485;outline-offset:2px}
+@media(max-width:760px){.directions-header{top:0}.directions-close-button{width:36px;height:36px;flex-basis:36px}}

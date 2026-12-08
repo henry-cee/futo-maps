@@ -25,7 +25,6 @@ assert.doesNotMatch(activeToggle,/stopLiveLocation\(\)/,"Turning map-follow off 
 assert.match(toggle,/futo-maps-last-location/,"A recent saved location should be reused immediately when available");
 assert.match(app,/gpsFixRef\.current/,"GPS fixes should be ordered to prevent stale readings from replacing newer positions");
 assert.match(app,/olderThanCurrent/,"Reject late-arriving older GPS fixes");
-assert.match(locateHandler,/futo-maps-last-location/,"Directions current-location should also display a recent saved fix immediately");
 assert.match(toggle,/getCurrentPosition\(position=>/,"The map GPS button should request a quick one-shot fix");
 assert.match(toggle,/enableHighAccuracy:false,timeout:1000,maximumAge:60000/,"The fast path should use cached/network location with a one-second timeout");
 assert.match(toggle,/watchPosition\(position=>/,"Continuous high-accuracy GPS should refine the quick fix");
@@ -52,6 +51,7 @@ const locateStart=app.indexOf("const locate=(forDirections=false)=>{");
 const locateEnd=app.indexOf("const openDirections=()=>",locateStart);
 assert.ok(locateStart>=0&&locateEnd>locateStart,"Current-location action must use its fast-first acquisition handler");
 const locateHandler=app.slice(locateStart,locateEnd);
+assert.match(locateHandler,/futo-maps-last-location/,"Directions current-location should also display a recent saved fix immediately");
 assert.match(locateHandler,/enableHighAccuracy:false,timeout:1000,maximumAge:60000/,"Try a recent cached/network position with a one-second fast-path bound");
 assert.match(locateHandler,/enableHighAccuracy:true,timeout:18000,maximumAge:15000/,"Continue with a precise GPS position in parallel");
 assert.match(locateHandler,/getCurrentPosition\(applyPosition,\(\)=>\{\},quickOptions\)/,"Fast first position must be applied immediately when available");

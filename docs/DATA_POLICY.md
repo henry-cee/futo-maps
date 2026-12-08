@@ -10,8 +10,8 @@
 
 ## Local browser data
 
-- Saved place IDs and the selected light/dark theme are stored in local storage on the current device/browser only. They are not synced to a user account or server.
-- Clearing site data or using another browser/device can remove or hide saved places and preferences.
+- Saved place IDs and a recent GPS fix are stored in local storage on the current device/browser only. A GPS fix is saved only after the user explicitly requests their location; it is used as a last-known position for up to five minutes on a later explicit location request, then replaced by newer readings.
+- The saved GPS fix is not uploaded, synced to an account, or shared with other users by FUTO MAPS. Clearing site data or using another browser/device removes access to the saved fix and saved places.
 - The online/offline display follows the browser's online/offline events and is not a guarantee that external map or route services are available.
 
 ## External map services

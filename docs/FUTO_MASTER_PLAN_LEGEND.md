@@ -48,7 +48,7 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 40 | Workshops 2 and 3 | Existing name-only record |
 | 41 | SCAN Unit | Existing name-only record |
 | 42 | Lecture Halls | Name-only record |
-| 43 | Unresolved / illegible in text extraction | Not guessed; original high-resolution plan required |
+| 43 | JU… ESTATE (partially legible in text extraction) | Searchable research lead only; exact name and physical location unresolved |
 | 44 | Food Cooperative Block | Existing name-only record |
 | 45 | Instrumentation Block | Name-only record |
 | 46 | School of Basic Medical Sciences | Existing name-only record |

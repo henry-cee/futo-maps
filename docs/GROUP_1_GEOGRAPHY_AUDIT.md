@@ -2,7 +2,7 @@
 
 ## Latest catalogue reconciliation — 8 December 2026
 
-The current source-code verification expects **320 catalogue records: 174 with coordinates and 146 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+The current source-code verification expects **320 catalogue records: 176 with coordinates and 144 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
 
 ### ICTC Building / ICT Centre map reference
 
@@ -12,9 +12,13 @@ FUTO’s official 2024 screening and registration notice names the ICTC Building
 
 FUTO's official Human Physiology department page confirms the department, and a public Google Maps listing gives Plus Code 9XPR+H4. The app resolves this short code relative to FUTO and adds the Plus Code cell centre as a provisional building-area reference. It is not a field-surveyed entrance.
 
+### PMF 750-Capacity Hall location association
+
+A public Google Maps listing for PMF (750 capacity) gives **FUTO Consult Ltd, Ihiagwa** as its address. The catalogue now associates that listing with the existing approximate FUTO Consult coordinate digitized from the grid-marked campus map. The marker is deliberately labelled `RESEARCH_REFERENCE_NOT_FIELD_VERIFIED`: it is a provisional co-location only, not a surveyed hall footprint or entrance. It is not merged with the separately named master-plan P.M. Lecture Theatre.
+
 ### Additional published venue leads
 
-- **PMF — 750-Capacity Hall:** A publicly shared FUTO Chemical Engineering 2024/2025 timetable defines PMF as the 750-Capacity Hall. This is a searchable name-only lead; its physical entrance is not geolocated. It remains separate from the master-plan P.M. Lecture Theatre pending confirmation.
+- **PMF — 750-Capacity Hall:** A publicly shared FUTO Chemical Engineering 2024/2025 timetable defines PMF as the 750-Capacity Hall. A public Google Maps listing associates PMF (750 capacity) with FUTO Consult Ltd; the app now uses the separate approximate published-map reference for FUTO Consult as a provisional co-location marker. This does not establish the hall's precise building entrance or prove it is inside the FUTO Consult structure. It remains separate from the master-plan P.M. Lecture Theatre pending confirmation.
 - **Prof. C.O.E. Onwuliri Conference Hall:** FUTO’s All Events page lists the venue for public lectures and conferences. Its map entrance remains unlocated, and it is not assumed to be the master-plan Chancellor’s Conference Centre.
 
 **Audit date:** 5 December 2026 · **Scope:** FUTO and nearby communities Umuchima, Eziobodo and Ihiagwa

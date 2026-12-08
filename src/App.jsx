@@ -176,9 +176,10 @@ export default function App() {
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
   const clearLiveLocationWatches=()=>{
     const active=liveLocationWatchRef.current;
-    if(!navigator.geolocation||active===null)return;
-    if(typeof active==="number")navigator.geolocation.clearWatch(active);
-    else if(active&&typeof active==="object")Object.values(active).forEach(id=>{if(Number.isInteger(id))navigator.geolocation.clearWatch(id);});
+    if(navigator.geolocation&&active!==null){
+      if(typeof active==="number")navigator.geolocation.clearWatch(active);
+      else if(active&&typeof active==="object")Object.values(active).forEach(id=>{if(Number.isInteger(id))navigator.geolocation.clearWatch(id);});
+    }
     liveLocationWatchRef.current=null;
   };
   const stopLiveLocation=()=>{
@@ -410,6 +411,13 @@ export default function App() {
     setRouteResult(null);
     setNotice("Start from FUTO Main Entrance, then search FUTO, Umuchima, Eziobodo or Ihiagwa—or pick a point on the regional map.");
   };
+  const closeDirectionsPanel=()=>{
+    setDirections(false);
+    setPanel(false);
+    setActiveRouteField("");
+    setMapPickMode("");
+    // Keep the selected places and route on the map; only dismiss the sidebar.
+  };
 
   const beginMapPick=(field)=>{
     setActiveRouteField("");
@@ -519,7 +527,7 @@ export default function App() {
           </section>
           {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><span className="eyebrow">{selected.kind.toUpperCase()}</span><h2>{selected.name}</h2>{selected.school&&<span className="school-tag">{selected.school}</span>}{selected.community&&<span className="school-tag">{selected.community}</span>}</div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><p>{selected.description}</p><div className="verification-line"><i className="verification-dot"/>{selected.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":selected.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"?"Google Maps listing · not field verified":Array.isArray(selected.coordinates)?"Mapped reference · not field verified":selected.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD"?"Research name only · no mapped pin":"Catalogue entry · position not verified"}</div>{selected.communityReferenceName&&<p className="place-public-address">Area reference: {selected.communityReferenceName}. The map points to the general community only, not this hostel/building entrance.</p>}{selected.publicAddress&&<p className="place-public-address">Public reference: {selected.publicAddress}. This text is not a verified map pin.</p>}{selected.researchSource&&<div className="place-source-line">Source: {selected.researchSource}{selected.researchSourceUrl&&<> · <a href={selected.researchSourceUrl} target="_blank" rel="noreferrer">View source</a></>}</div>}{selected.coordinateSource&&selected.coordinateSourceUrl&&<div className="place-source-line">Map source: {selected.coordinateSource} · <a href={selected.coordinateSourceUrl} target="_blank" rel="noreferrer">Open source map</a></div>}<div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button><span className="detail-muted"><Images size={14}/> Imagery not yet available</span></div></section>}
           {directions&&<section className="directions-card">
-            <div className="section-title-row"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="subtle-icon" onClick={()=>setDirections(false)} aria-label="Close directions"><X size={16}/></button></div>
+            <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Close directions sidebar" title="Close directions sidebar"><X size={19}/></button></div>
             <label className="field-label">START FROM</label>
             <div className="origin-shortcuts">
               <button className={originMode==="main-gate"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("main-gate");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("FUTO Main Entrance selected as the starting point.");}}><MapPin size={15}/> FUTO Main Entrance</button>

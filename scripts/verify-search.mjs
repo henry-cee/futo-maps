@@ -50,6 +50,8 @@ assert.ok(searchCampusPlaces("SEET Head Round About").some(p=>p.id==="landmark-s
 assert.ok(searchCampusPlaces("Macho Man Roundabout").some(p=>p.id==="macho-man-roundabout"));
 assert.ok(searchCampusPlaces("Macho Man roundabout after the bridge").some(p=>p.id==="macho-man-roundabout"));
 assert.ok(searchCampusPlaces("Convocation Ground").some(p=>p.id==="convocation-ground"));
+assert.ok(searchCampusPlaces("Lecture Hall 2").some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("9XHW+MQ6").some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Market Square behind Catholic Church").some(p=>p.id==="market-square-catholic-church"));
 assert.ok(searchCampusPlaces("commercial building behind old registry").some(p=>p.id==="commercial-building-behind-old-registry"));
 assert.ok(searchCampusPlaces("SOES GPS study reference").some(p=>p.id==="soes-study-reference"));

@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Download,Footprints,GraduationCap,Images,Layers3,LocateFixed,MapPin,Menu,Minus,Moon,Navigation,Plus,RefreshCw,Route,Search,Settings,ShieldCheck,Sparkles,Sun,WifiOff,X} from "lucide-react";
+import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Download,Footprints,GraduationCap,Images,Layers3,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
 import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces} from "./data/places.js";
 import {requestCampusRoute} from "./lib/routing.js";
@@ -31,10 +31,6 @@ export default function App() {
   const [mapDestination,setMapDestination]=useState(null);
   const [mode,setMode]=useState("walk");
   const [panel,setPanel]=useState(true);
-  const [settingsOpen,setSettingsOpen]=useState(false);
-  const [theme,setTheme]=useState(()=>{
-    try{return localStorage.getItem("futo-maps-theme")==="dark"?"dark":"light";}catch{return "light";}
-  });
   const mapActions=useRef(null);
   const locationRequestRef=useRef(0);
   const panelScrollRef=useRef(null);
@@ -51,9 +47,6 @@ export default function App() {
   const [liveLocationFollowing,setLiveLocationFollowing]=useState(false);
   const liveLocationWatchRef=useRef(null);
 
-  useEffect(()=>{
-    try{localStorage.setItem("futo-maps-theme",theme);}catch{}
-  },[theme]);
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
   useEffect(()=>{
     const updateOnline=()=>setIsOnline(navigator.onLine);
@@ -127,6 +120,15 @@ export default function App() {
 
   const onMapReady=useCallback((actions)=>{mapActions.current=actions;},[]);
   const toggleSaved=place=>setSavedPlaceIds(current=>{const next=new Set(current);if(next.has(place.id))next.delete(place.id);else next.add(place.id);return next;});
+  const persistGpsFix=(position)=>{
+    const latitude=position.coords.latitude;
+    const longitude=position.coords.longitude;
+    const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
+    const fix={latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()};
+    setGps(fix);
+    try{localStorage.setItem("futo-maps-last-location",JSON.stringify(fix));}catch{}
+    return {fix,inside:isWithinFutoMapArea([longitude,latitude])};
+  };
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
   const stopLiveLocation=()=>{
@@ -139,47 +141,42 @@ export default function App() {
     const routeTracking=navigation?.status==="active"||navigation?.status==="acquiring";
     if(routeTracking){stopNavigation();setNotice("Route GPS following stopped. Your last position remains on the map.");return;}
     if(liveLocationActive){
-      if(liveLocationFollowing){
-        setLiveLocationFollowing(false);
-        setNotice("Map follow paused. Your GPS marker will keep moving live.");
-      }else{
-        setLiveLocationFollowing(true);
-        setNotice("Map is now following your live position.");
-      }
+      if(liveLocationFollowing){setLiveLocationFollowing(false);setNotice("Map follow paused. Your GPS marker will keep moving live.");}
+      else{setLiveLocationFollowing(true);setNotice("Map is now following your live position.");}
       return;
     }
     if(!navigator.geolocation?.watchPosition){setLocationState("error");setNotice("This browser does not support continuous GPS updates.");return;}
-    setLiveLocationActive(true);
-    setLiveLocationFollowing(true);
-    setLocationState("loading");
-    setNotice("Starting GPS. Allow precise location access and keep this page open while moving.");
+    setLiveLocationActive(true);setLiveLocationFollowing(true);setLocationState("loading");
+    let hasRecentCachedFix=false;
     try{
+      const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
+      const age=Date.now()-Number(cached?.updatedAt);
+      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=5*60*1000;
+      if(valid){
+        const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
+        setGps(fix);
+        const inside=isWithinFutoMapArea([fix.longitude,fix.latitude]);
+        setLocationState(inside?"ready":"outside");
+        setNotice(inside?"Showing your recent position immediately while GPS refreshes…":"Your last known position is outside this map area. Refreshing GPS…");
+        hasRecentCachedFix=true;
+      }
+    }catch{}
+    if(!hasRecentCachedFix)setNotice("Getting a fast location fix…");
+    try{
+      navigator.geolocation.getCurrentPosition(position=>{
+        const {fix,inside}=persistGpsFix(position);
+        setLocationState(inside?"ready":"outside");
+        setNotice(inside?(fix.accuracy>100?"Approximate location shown; more accurate GPS is updating…":"Your current location is shown."):"Your GPS position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
+      },()=>{}, {enableHighAccuracy:false,timeout:1000,maximumAge:60000});
       liveLocationWatchRef.current=navigator.geolocation.watchPosition(position=>{
-        const latitude=position.coords.latitude;
-        const longitude=position.coords.longitude;
-        const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
-        setGps({latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()});
-        if(isWithinFutoMapArea([longitude,latitude])){
-          setLocationState("tracking");
-          setNotice("");
-        }else{
-          setLocationState("outside");
-          setNotice("GPS is updating, but your position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
-        }
+        const {fix,inside}=persistGpsFix(position);
+        if(inside){setLocationState("tracking");setNotice(fix.accuracy>100?"GPS is updating; improving location accuracy…":"");}
+        else{setLocationState("outside");setNotice("GPS is updating, but your position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");}
       },error=>{
-        if(error.code===1){
-          stopLiveLocation();
-          setLocationState("error");
-          setNotice("Location permission was denied. Allow precise location access to use GPS tracking.");
-        }else{
-          setNotice("GPS signal is temporarily unavailable. Keep location enabled and wait for another reading.");
-        }
-      },{enableHighAccuracy:true,timeout:30000,maximumAge:1000});
-    }catch(error){
-      stopLiveLocation();
-      setLocationState("error");
-      setNotice("GPS tracking could not start in this browser. Check location permission and try again.");
-    }
+        if(error.code===1){stopLiveLocation();setLocationState("error");setNotice("Location permission was denied. Allow precise location access to use GPS tracking.");}
+        else{setNotice(hasRecentCachedFix?"Your recent position is shown. Waiting for a fresh GPS reading…":"GPS signal is still being acquired. Keep location enabled and try an open outdoor area.");}
+      },{enableHighAccuracy:true,timeout:15000,maximumAge:15000});
+    }catch(error){stopLiveLocation();setLocationState("error");setNotice("GPS tracking could not start in this browser. Check location permission and try again.");}
   };
   const startNavigation=()=>{
     if(!routeResult?.geometry?.coordinates?.length){setNavigation({status:"error",message:"Find a route before starting GPS progress."});return;}
@@ -246,12 +243,10 @@ export default function App() {
     const applyPosition=(position)=>{
       if(requestId!==locationRequestRef.current)return;
       hasLocation=true;
-      const latitude=position.coords.latitude;
-      const longitude=position.coords.longitude;
+      const {fix,inside}=persistGpsFix(position);
+      const {latitude,longitude,accuracy}=fix;
       const coordinates=[longitude,latitude];
-      const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
-      setGps({latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()});
-      if(!isWithinFutoMapArea(coordinates)){
+      if(!inside){
         setLocationState("outside");
         if(forDirections){
           setOriginMode("current");
@@ -383,7 +378,7 @@ export default function App() {
   const followingCurrentLocation=liveLocationFollowing||navigation?.status==="active"||navigation?.status==="acquiring";
 
   return (
-    <main className="app-shell" data-theme={theme}>
+    <main className="app-shell" data-theme="light">
       {splashVisible&&<div className="splash-screen" role="status" aria-label="FUTO MAPS loading">
         <div className="splash-brand">
           <div className="splash-mark"><Compass size={31} strokeWidth={1.7}/></div>
@@ -393,14 +388,14 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive} followUserLocation={followingCurrentLocation} selectedPlace={selected} theme={theme} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive} followUserLocation={followingCurrentLocation} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
-        <div className="mobile-actions"><button className="icon-button" onClick={()=>setSettingsOpen(true)} aria-label="Appearance settings"><Settings size={18}/></button><button className={followingCurrentLocation?"icon-button live-location-active":"icon-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button></div>
+        <div className="mobile-actions"><button className={followingCurrentLocation?"icon-button live-location-active":"icon-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button></div>
       </header>
       <aside className={"explore-panel " + (panel?"panel-open":"panel-collapsed")}>
-        <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span><button className="settings-trigger" onClick={()=>setSettingsOpen(true)} aria-label="Appearance settings" title="Appearance settings"><Settings size={17}/></button></div></div>
+        <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span></div></div>
         <div className="panel-scroll" ref={panelScrollRef}>
           <div className="pull-refresh-indicator" style={{height:pullDistance,opacity:pullDistance>4?1:0}}><RefreshCw size={15} className={isRefreshing?"refresh-spinning":""}/><span>{isRefreshing?"Refreshing FUTO MAPS…":pullDistance>=68?"Release to refresh":"Pull down to refresh"}</span></div>
           <section className="welcome-block"><p className="eyebrow">YOUR CAMPUS, MAPPED</p><h1>Find your way<br/><span>around FUTO and nearby villages.</span></h1><p className="welcome-copy">Search FUTO schools, buildings, facilities, hostels and nearby villages in one place.</p></section>
@@ -461,24 +456,6 @@ export default function App() {
       <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-view-switch"><button className="view-active"><Layers3 size={15}/> Map</button><button disabled title="Satellite imagery requires a separately licensed source"><Images size={15}/> Satellite</button></div></div>
       <div className="map-bottom-note"><span><ShieldCheck size={14}/> Buildings, roads & POIs labelled</span><span>FUTO features awaiting survey</span></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
-      {settingsOpen&&<div className="settings-backdrop" onClick={()=>setSettingsOpen(false)}>
-        <section className="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" onClick={(event)=>event.stopPropagation()}>
-          <div className="settings-header">
-            <div className="settings-heading-icon"><Settings size={19}/></div>
-            <div><p className="eyebrow">PERSONALISE YOUR MAP</p><h2 id="settings-title">Appearance</h2></div>
-            <button className="subtle-icon settings-close" onClick={()=>setSettingsOpen(false)} aria-label="Close appearance settings"><X size={19}/></button>
-          </div>
-          <p className="settings-description">Choose how FUTO MAPS looks on this device. Your choice is saved automatically.</p>
-          <div className="settings-section">
-            <div className="settings-label-row"><strong>Theme</strong><span>Original FUTO green styling is maintained</span></div>
-            <div className="settings-theme-options">
-              <button className={theme==="light"?"settings-theme-choice chosen":"settings-theme-choice"} onClick={()=>setTheme("light")}><Sun size={18}/><span>Light</span>{theme==="light"&&<Check size={15}/>}</button>
-              <button className={theme==="dark"?"settings-theme-choice chosen":"settings-theme-choice"} onClick={()=>setTheme("dark")}><Moon size={18}/><span>Dark</span>{theme==="dark"&&<Check size={15}/>}</button>
-            </div>
-          </div>
-          <p className="settings-footnote"><ShieldCheck size={14}/> Saved only in this browser on this device.</p>
-        </section>
-      </div>}
       {notice&&<div className="notice-toast" role="status"><span>{notice}</span><button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
     </main>
   );

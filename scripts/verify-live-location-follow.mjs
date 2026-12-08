@@ -23,6 +23,9 @@ assert.match(activeToggle,/setLiveLocationFollowing\(true\)/);
 assert.doesNotMatch(activeToggle,/stopLiveLocation\(\)/,"Turning map-follow off must not stop the live GPS watch");
 
 assert.match(toggle,/futo-maps-last-location/,"A recent saved location should be reused immediately when available");
+assert.match(app,/gpsFixRef\.current/,"GPS fixes should be ordered to prevent stale readings from replacing newer positions");
+assert.match(app,/olderThanCurrent/,"Reject late-arriving older GPS fixes");
+assert.match(locateHandler,/futo-maps-last-location/,"Directions current-location should also display a recent saved fix immediately");
 assert.match(toggle,/getCurrentPosition\(position=>/,"The map GPS button should request a quick one-shot fix");
 assert.match(toggle,/enableHighAccuracy:false,timeout:1000,maximumAge:60000/,"The fast path should use cached/network location with a one-second timeout");
 assert.match(toggle,/watchPosition\(position=>/,"Continuous high-accuracy GPS should refine the quick fix");

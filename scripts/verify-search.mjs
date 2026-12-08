@@ -141,4 +141,6 @@ assert.ok(searchCampusPlaces("Student Union Building").some(p=>p.id==="guild-bui
 assert.ok(searchCampusPlaces("SUG Resources Center").some(p=>p.id==="sug-resources-center"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("University Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("PMF").some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinates===null));
+assert.ok(searchCampusPlaces("750 Capacity Hall").some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinates===null));
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

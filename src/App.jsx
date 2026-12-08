@@ -36,6 +36,7 @@ export default function App() {
     try{return localStorage.getItem("futo-maps-theme")==="dark"?"dark":"light";}catch{return "light";}
   });
   const mapActions=useRef(null);
+  const locationRequestRef=useRef(0);
   const panelScrollRef=useRef(null);
   const pullStartRef=useRef(null);
   const pullDistanceRef=useRef(0);
@@ -237,40 +238,59 @@ export default function App() {
 
   const locate=(forDirections=false)=>{
     if(!("geolocation" in navigator)){setNotice("This browser does not provide GPS.");return;}
+    const requestId=++locationRequestRef.current;
+    let hasLocation=false;
     setLocationState("loading");
-    navigator.geolocation.getCurrentPosition(
-      (position)=>{
-        const coordinates=[position.coords.longitude,position.coords.latitude];
-        if(!isWithinFutoMapArea(coordinates)){
-          setGps(null);
-          setLocationState("outside");
-          if(forDirections){
-            setOriginMode("current");
-            setOriginPlace(null);
-            setMapOrigin(null);
-            setRouteResult(null);
-            setRouteMessage("Your GPS position is outside the FUTO and nearby-community regional map area.");
-          }
-          setNotice("Your GPS position is outside the FUTO and nearby-community regional map area.");
-          return;
-        }
-        setGps({latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy:position.coords.accuracy});
-        setLocationState("ready");
+    setNotice("Finding your location…");
+
+    const applyPosition=(position)=>{
+      if(requestId!==locationRequestRef.current)return;
+      hasLocation=true;
+      const latitude=position.coords.latitude;
+      const longitude=position.coords.longitude;
+      const coordinates=[longitude,latitude];
+      const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
+      setGps({latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()});
+      if(!isWithinFutoMapArea(coordinates)){
+        setLocationState("outside");
         if(forDirections){
           setOriginMode("current");
           setOriginPlace(null);
           setMapOrigin(null);
           setRouteResult(null);
-          setRouteMessage("Your current GPS position is selected as the starting point.");
+          setRouteMessage("Your GPS position is outside the FUTO and nearby-community regional map area.");
         }
-        setNotice("Your GPS marker stays on this device. When you calculate a route, the selected coordinates are sent to the public routing service.");
-      },
-      (error)=>{
-        setLocationState("error");
-        setNotice(error.code===1?"Location permission was not granted.":"Could not get a GPS fix. Try again outdoors.");
-      },
-      {enableHighAccuracy:true,timeout:15000,maximumAge:10000}
-    );
+        setNotice("Your GPS position is outside the FUTO and nearby-community regional map area.");
+        return;
+      }
+      setLocationState("ready");
+      if(forDirections){
+        setOriginMode("current");
+        setOriginPlace(null);
+        setMapOrigin(null);
+        setRouteResult(null);
+        setRouteMessage("Your current GPS position is selected as the starting point.");
+      }
+      setNotice(accuracy>100
+        ?"Approximate location shown immediately. A more accurate GPS reading may update it shortly."
+        :"Your current location is shown. When you calculate a route, the selected coordinates are sent to the public routing service.");
+    };
+
+    const handleAccurateError=(error)=>{
+      if(requestId!==locationRequestRef.current||hasLocation)return;
+      setLocationState("error");
+      setNotice(error.code===1
+        ?"Location permission was not granted. Allow location access and try again."
+        :"Could not get a GPS fix yet. Keep location enabled and try again outdoors.");
+    };
+
+    // First use a recent browser/device location cache or quick network-based position.
+    // A 1-second timeout bounds this fast attempt; it does not cancel the precise request.
+    const quickOptions={enableHighAccuracy:false,timeout:1000,maximumAge:60000};
+    // In parallel, ask the device for a fresher, more accurate GPS reading.
+    const accurateOptions={enableHighAccuracy:true,timeout:18000,maximumAge:15000};
+    navigator.geolocation.getCurrentPosition(applyPosition,()=>{},quickOptions);
+    navigator.geolocation.getCurrentPosition(applyPosition,handleAccurateError,accurateOptions);
   };
 
   const openDirections=()=>{

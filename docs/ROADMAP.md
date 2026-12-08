@@ -1,6 +1,6 @@
 # FUTO MAPS grouped delivery roadmap
 
-**Latest source audit (8 December 2026):** 319 catalogue records, 173 coordinate-bearing references and 146 searchable but unpinned records. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
+**Latest source audit (8 December 2026):** 320 catalogue records, 173 coordinate-bearing references and 147 searchable but unpinned records. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
 
 A checked item means the software or a research record exists; it does not mean a boundary, building entrance or route has been field-verified.
 
@@ -19,7 +19,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Add the publicly documented, but unapproved, 2024 student GIS survey as a research-only source; do not ingest its coordinates without datum and accuracy confirmation.
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
-- [ ] Continue source research for all 146 unpinned catalogue records; prioritize Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.
+- [ ] Continue source research for all 147 unpinned catalogue records; prioritize Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.
 - [ ] Verify full campus perimeter, gates, roads, footpaths, building footprints and public entrances.
 - [ ] Survey departments, offices, labs, lecture venues, annexes and facilities with coordinate, method, accuracy, date, surveyor and reviewer.
 - [ ] Verify the building/entrance for College of Medicine and CE-sPESS; current UAO entries establish academic units/programmes, not physical building coordinates.

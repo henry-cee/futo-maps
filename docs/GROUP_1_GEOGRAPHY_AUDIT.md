@@ -2,7 +2,12 @@
 
 ## Latest catalogue reconciliation — 8 December 2026
 
-The current source-code verification expects **319 catalogue records: 173 with coordinates and 146 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+The current source-code verification expects **320 catalogue records: 173 with coordinates and 147 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+
+### Additional published venue leads
+
+- **PMF — 750-Capacity Hall:** A publicly shared FUTO Chemical Engineering 2024/2025 timetable defines PMF as the 750-Capacity Hall. This is a searchable name-only lead; its physical entrance is not geolocated. It remains separate from the master-plan P.M. Lecture Theatre pending confirmation.
+- **Prof. C.O.E. Onwuliri Conference Hall:** FUTO’s All Events page lists the venue for public lectures and conferences. Its map entrance remains unlocated, and it is not assumed to be the master-plan Chancellor’s Conference Centre.
 
 **Audit date:** 5 December 2026 · **Scope:** FUTO and nearby communities Umuchima, Eziobodo and Ihiagwa
 

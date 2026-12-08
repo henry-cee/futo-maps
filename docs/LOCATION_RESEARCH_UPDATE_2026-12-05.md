@@ -1,6 +1,6 @@
 # FUTO Maps — location research update (5 December 2026)
 
-> **Later reconciliation (8 December 2026):** The current catalogue verification expects 320 records, 175 plotted coordinate references and 146 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total. A separate PMF (750-Capacity Hall) name-only lead was added on December 8 from a publicly shared FUTO Chemical Engineering timetable. The SICT/ICTC Building was added as a provisional Google Maps Plus Code reference (9XPV+RRG), and the Human Physiology Departmental Building was added using Plus Code 9XPR+H4. The current source-code count is 175 coordinate-bearing references and 145 searchable-but-unpinned records.
+> **Later reconciliation (8 December 2026):** The current catalogue verification expects 320 records, 176 plotted coordinate references and 144 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total. The PMF (750-Capacity Hall) lead was added on December 8 from a publicly shared FUTO Chemical Engineering timetable and later given a provisional co-location reference using its public FUTO Consult Ltd address. The SICT/ICTC Building was added as a provisional Google Maps Plus Code reference (9XPV+RRG), and the Human Physiology Departmental Building was added using Plus Code 9XPR+H4. The current source-code count is 176 coordinate-bearing references and 144 searchable-but-unpinned records.
 
 ## Outcome
 
@@ -154,7 +154,7 @@ The names and aliases were attached to the existing FWT Auditorium and SMAT Audi
 
 ## Remaining work
 
-The remaining 173 unpinned records still need more source research or an on-campus check. Highest-value targets include Access Bank, Ecobank, Chancellor's Conference Centre, Pharmacy Building, Old/New ICT blocks, remaining lecture theatres, labs, repeated master-plan labels, department buildings and accommodation entrances.
+As of the latest source-code reconciliation on 8 December 2026, 144 records remain searchable but unpinned and still need more source research or an on-campus check. Highest-value targets include Access Bank, Ecobank, Chancellor's Conference Centre, Pharmacy Building, Old/New ICT blocks, remaining lecture theatres, labs, repeated master-plan labels, department buildings and accommodation entrances.
 
 No field survey was performed as part of this desk-research update. Before promoting any coordinate to `FIELD_VERIFIED`, record the building identity, GPS method/device, horizontal accuracy, date, entrance or footprint, surveyor and reviewer.
 
@@ -182,3 +182,8 @@ Sources: [FUTO 2024 registration notice](https://resources.futo.edu.ng/news/scre
 FUTO's official Human Physiology department page confirms the department. A public Google Maps listing gives the short Plus Code **9XPR+H4**. Resolved relative to FUTO, its cell-centre reference is **6.9903125° E, 5.3864375° N**. This has been added to the catalogue as `GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED`, not as a surveyed entrance.
 
 Sources: [FUTO Human Physiology department page](https://futo.edu.ng/department/hph); [Google Maps Human Physiology listing](https://www.google.com/maps/search/?api=1&query=9XPR%2BH4%2C+Ihiagwa+460113+Imo+Nigeria).
+
+
+## PMF 750-Capacity Hall — provisional co-location follow-up
+
+A public Google Maps listing for PMF (750 capacity) gives **FUTO Consult Ltd, Ihiagwa** as its address. The catalogue associates it with the existing approximate FUTO Consult coordinate digitized from the grid-marked campus map: **6.99370° E, 5.38798° N**. This is a provisional co-location reference and not a separately surveyed hall position, building footprint, or entrance. It is deliberately kept distinct from the master-plan P.M. Lecture Theatre. Sources: [FUTO Chemical Engineering 2024/2025 timetable](https://www.scribd.com/document/900483194/CHE-RAIN-2024-2025-TIMETABLE-091554); [Google Maps PMF 750 capacity listing](https://www.google.com/maps/search/?api=1&query=PMF+750+capacity+FUTO+Consult+Ltd+Ihiagwa+Nigeria); [FUTO Consult Ltd listing](https://www.google.com/maps/search/?api=1&query=FUTO+Consult+Ltd+Ihiagwa+Imo+Nigeria); [published grid-map reference](https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2).

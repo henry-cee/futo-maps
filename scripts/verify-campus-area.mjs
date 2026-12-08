@@ -343,4 +343,4 @@ const bufferPoint=[MAP_PAN_BOUNDS[0][0]+0.001,MAP_PAN_BOUNDS[0][1]+0.001];
 assert.ok(isWithinMapPanBounds(bufferPoint));
 assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
-console.log("Regional map verification passed: 175 plotted campus and community locations, including user-corrected labels, GIS-derived buildings and Plus Code hostels; mapped pins remain searchable.");
+console.log("Regional map verification passed: 173 plotted campus and community locations, including user-corrected labels, GIS-derived buildings and Plus Code hostels; mapped pins remain searchable.");

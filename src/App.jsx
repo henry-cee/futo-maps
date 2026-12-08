@@ -63,6 +63,39 @@ export default function App() {
     return()=>window.clearTimeout(splashTimer);
   },[]);
 
+  // Warm the browser's location provider after permission has already been granted.
+  // This primes both network/coarse and GPS/high-accuracy caches before the user taps Locate.
+  useEffect(()=>{
+    let warming=false;
+    let warmedAt=0;
+    let cancelled=false;
+    const warmLocationProvider=async()=>{
+      if(cancelled||document.visibilityState==="hidden"||!navigator.geolocation||!navigator.permissions?.query)return;
+      if(warming||Date.now()-warmedAt<120000)return;
+      try{
+        const permission=await navigator.permissions.query({name:"geolocation"});
+        if(cancelled||permission.state!=="granted")return;
+        warming=true;
+        warmedAt=Date.now();
+        let pending=2;
+        const finish=()=>{pending-=1;if(pending<=0)warming=false;};
+        navigator.geolocation.getCurrentPosition(finish,finish,{enableHighAccuracy:false,timeout:5000,maximumAge:120000});
+        navigator.geolocation.getCurrentPosition(finish,finish,{enableHighAccuracy:true,timeout:9000,maximumAge:120000});
+      }catch{
+        warming=false;
+      }
+    };
+    const onVisible=()=>{if(document.visibilityState==="visible")warmLocationProvider();};
+    warmLocationProvider();
+    document.addEventListener("visibilitychange",onVisible);
+    window.addEventListener("pageshow",onVisible);
+    return()=>{
+      cancelled=true;
+      document.removeEventListener("visibilitychange",onVisible);
+      window.removeEventListener("pageshow",onVisible);
+    };
+  },[]);
+
   useEffect(()=>{
     const node=panelScrollRef.current;
     if(!node)return;
@@ -127,9 +160,11 @@ export default function App() {
     const accuracy=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:999;
     const fix={latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()};
     const previous=gpsFixRef.current;
-    const olderThanCurrent=previous&&Number.isFinite(previous.updatedAt)&&fix.updatedAt<previous.updatedAt;
+    const olderThanCurrent=previous&&Number.isFinite(previous.updatedAt)&&fix.updatedAt<previous.updatedAt-2000;
+    const previousIsFresh=previous&&Date.now()-previous.updatedAt<=45000;
+    const majorAccuracyRegression=previousIsFresh&&fix.accuracy>Math.max(previous.accuracy*2,previous.accuracy+45);
     const lessAccurateAtSameTime=previous&&fix.updatedAt===previous.updatedAt&&fix.accuracy>previous.accuracy;
-    if(olderThanCurrent||lessAccurateAtSameTime){
+    if(olderThanCurrent||majorAccuracyRegression||lessAccurateAtSameTime){
       return {fix:previous,inside:isWithinFutoMapArea([previous.longitude,previous.latitude]),ignored:true};
     }
     gpsFixRef.current=fix;
@@ -139,9 +174,15 @@ export default function App() {
   };
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
-  const stopLiveLocation=()=>{
-    if(liveLocationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(liveLocationWatchRef.current);
+  const clearLiveLocationWatches=()=>{
+    const active=liveLocationWatchRef.current;
+    if(!navigator.geolocation||active===null)return;
+    if(typeof active==="number")navigator.geolocation.clearWatch(active);
+    else if(active&&typeof active==="object")Object.values(active).forEach(id=>{if(Number.isInteger(id))navigator.geolocation.clearWatch(id);});
     liveLocationWatchRef.current=null;
+  };
+  const stopLiveLocation=()=>{
+    clearLiveLocationWatches();
     setLiveLocationActive(false);
     setLiveLocationFollowing(false);
   };
@@ -170,21 +211,59 @@ export default function App() {
         hasRecentCachedFix=true;
       }
     }catch{}
-    if(!hasRecentCachedFix)setNotice("Getting a fast location fix…");
+    if(!hasRecentCachedFix)setNotice("Starting fast network location and GPS together…");
     try{
       navigator.geolocation.getCurrentPosition(position=>{
-        const {fix,inside}=persistGpsFix(position);
+        const {fix,inside,ignored}=persistGpsFix(position);
+        if(ignored)return;
         setLocationState(inside?"ready":"outside");
-        setNotice(inside?(fix.accuracy>100?"Approximate location shown; more accurate GPS is updating…":"Your current location is shown."):"Your GPS position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
-      },()=>{}, {enableHighAccuracy:false,timeout:1000,maximumAge:60000});
-      liveLocationWatchRef.current=navigator.geolocation.watchPosition(position=>{
-        const {fix,inside}=persistGpsFix(position);
-        if(inside){setLocationState("tracking");setNotice(fix.accuracy>100?"GPS is updating; improving location accuracy…":"");}
-        else{setLocationState("outside");setNotice("GPS is updating, but your position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");}
-      },error=>{
-        if(error.code===1){stopLiveLocation();setLocationState("error");setNotice("Location permission was denied. Allow precise location access to use GPS tracking.");}
-        else{setNotice(hasRecentCachedFix?"Your recent position is shown. Waiting for a fresh GPS reading…":"GPS signal is still being acquired. Keep location enabled and try an open outdoor area.");}
-      },{enableHighAccuracy:true,timeout:15000,maximumAge:15000});
+        setNotice(inside
+          ?fix.accuracy>100?"Quick location found; GPS precision is still improving…":fix.accuracy>50?"Location found; refining GPS accuracy…":"Your current location is shown."
+          :"Your GPS position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
+      },()=>{}, {enableHighAccuracy:false,timeout:4500,maximumAge:120000});
+
+      const watches={quick:null,precise:null};
+      liveLocationWatchRef.current=watches;
+      const onFix=(position,source)=>{
+        const {fix,inside,ignored}=persistGpsFix(position);
+        if(ignored)return;
+        if(source==="precise"&&fix.accuracy<=35&&watches.quick!==null){
+          navigator.geolocation.clearWatch(watches.quick);
+          watches.quick=null;
+        }
+        if(inside){
+          setLocationState("tracking");
+          setNotice(fix.accuracy>100
+            ?"Quick location found; the phone is still improving GPS precision. Move outdoors for a stronger satellite fix."
+            :fix.accuracy>50
+              ?"Location found; refining accuracy while GPS settles…"
+              :fix.accuracy>25
+                ?"GPS location is accurate to about "+Math.round(fix.accuracy)+" metres."
+                :"");
+        }else{
+          setLocationState("outside");
+          setNotice("Your device location is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
+        }
+      };
+      const onError=(error,source)=>{
+        if(error.code===1){
+          stopLiveLocation();setLocationState("error");setNotice("Location permission was denied. Allow precise location access to use GPS tracking.");
+        }else if(source==="precise"&&!hasRecentCachedFix){
+          setNotice("The phone is still searching for GPS. Keep Location enabled; a clear outdoor view usually improves the fix.");
+        }
+      };
+      // Coarse/network positioning returns a useful first fix without waiting for satellites.
+      watches.quick=navigator.geolocation.watchPosition(
+        position=>onFix(position,"quick"),
+        error=>onError(error,"quick"),
+        {enableHighAccuracy:false,timeout:12000,maximumAge:120000}
+      );
+      // High accuracy starts at the same time and replaces the quick estimate as soon as it improves.
+      watches.precise=navigator.geolocation.watchPosition(
+        position=>onFix(position,"precise"),
+        error=>onError(error,"precise"),
+        {enableHighAccuracy:true,timeout:20000,maximumAge:30000}
+      );
     }catch(error){stopLiveLocation();setLocationState("error");setNotice("GPS tracking could not start in this browser. Check location permission and try again.");}
   };
   const startNavigation=()=>{
@@ -222,11 +301,15 @@ export default function App() {
           ?{...current,message:"Waiting for the next fresh GPS reading. Keep location enabled and try an open outdoor area."}
           :{status:"acquiring",message:"Waiting for a fresh GPS reading. Keep location enabled and try an open outdoor area."});
       }
-    },{enableHighAccuracy:true,timeout:30000,maximumAge:0});
+    },{enableHighAccuracy:true,timeout:18000,maximumAge:10000});
   };
   useEffect(()=>()=>{
     if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);
-    if(liveLocationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(liveLocationWatchRef.current);
+    const active=liveLocationWatchRef.current;
+    if(navigator.geolocation&&active!==null){
+      if(typeof active==="number")navigator.geolocation.clearWatch(active);
+      else if(active&&typeof active==="object")Object.values(active).forEach(id=>{if(Number.isInteger(id))navigator.geolocation.clearWatch(id);});
+    }
   },[]);
   const onMapStatus=useCallback((value)=>setMapStatus(value),[]);
 
@@ -309,9 +392,10 @@ export default function App() {
 
     // First use a recent browser/device location cache or quick network-based position.
     // A 1-second timeout bounds this fast attempt; it does not cancel the precise request.
-    const quickOptions={enableHighAccuracy:false,timeout:1000,maximumAge:60000};
-    // In parallel, ask the device for a fresher, more accurate GPS reading.
-    const accurateOptions={enableHighAccuracy:true,timeout:18000,maximumAge:15000};
+    const quickOptions={enableHighAccuracy:false,timeout:3500,maximumAge:120000};
+    // The page-load warm-up primes this high-accuracy cache when permission is already granted.
+    // A recent same-mode fix may be returned immediately while the watch/provider refreshes it.
+    const accurateOptions={enableHighAccuracy:true,timeout:15000,maximumAge:30000};
     navigator.geolocation.getCurrentPosition(applyPosition,()=>{},quickOptions);
     navigator.geolocation.getCurrentPosition(applyPosition,handleAccurateError,accurateOptions);
   };

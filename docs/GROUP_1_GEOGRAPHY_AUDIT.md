@@ -2,7 +2,11 @@
 
 ## Latest catalogue reconciliation — 8 December 2026
 
-The current source-code verification expects **320 catalogue records: 173 with coordinates and 147 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+The current source-code verification expects **320 catalogue records: 174 with coordinates and 146 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+
+### SICT / ICTC Building map reference
+
+FUTO’s official 2024 screening and registration notice assigns SAAT and SICT to the ICTC Building; the Computer Science contact page independently names the SICT Building. A public Google Maps result identifies an ICT Building at Plus Code 9XPV+RRG. It is now plotted as a provisional cell-centre reference. This is distinct from the user-corrected FUTO ICT Building point and from master-plan entries 49 (New ICT Block) and 65 (Old ICT Building), whose identities and exact positions remain unresolved.
 
 ### Additional published venue leads
 

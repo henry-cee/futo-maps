@@ -53,6 +53,13 @@ assert.doesNotMatch(app,/LIVE LOCATION|live-location-pill|Start live location|St
 assert.doesNotMatch(css,/live-location-pill/,"The old LIVE LOCATION pill styling must be removed");
 
 
+assert.match(app,/className="section-title-row directions-header"/,"Directions panel needs a dedicated sticky header");
+assert.match(app,/className="directions-close-button" onClick=\{closeDirectionsPanel\}/,"Directions header needs an obvious close action");
+assert.match(app,/const closeDirectionsPanel=\(\)=>\{[\\s\\S]*?setDirections\(false\);[\\s\\S]*?setPanel\(false\)/,"Close action must dismiss the entire sidebar on desktop");
+assert.match(app,/Keep the selected places and route on the map/,"Closing the directions sidebar should preserve the chosen route");
+assert.match(css,/\.directions-header\{position:sticky/,"Close control should remain visible while the directions panel scrolls");
+assert.match(css,/\.directions-close-button\{display:grid[\\s\\S]*?width:38px/,"Desktop close control should have a sufficiently large hit area");
+
 const locateStart=app.indexOf("const locate=(forDirections=false)=>{");
 const locateEnd=app.indexOf("const openDirections=()=>",locateStart);
 assert.ok(locateStart>=0&&locateEnd>locateStart,"Current-location action must use its fast-first acquisition handler");

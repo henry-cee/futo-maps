@@ -22,6 +22,16 @@ assert.match(activeToggle,/setNotice\("Map follow paused\. Your GPS marker will 
 assert.match(activeToggle,/setLiveLocationFollowing\(true\)/);
 assert.doesNotMatch(activeToggle,/stopLiveLocation\(\)/,"Turning map-follow off must not stop the live GPS watch");
 
+assert.match(toggle,/futo-maps-last-location/,"A recent saved location should be reused immediately when available");
+assert.match(toggle,/getCurrentPosition\(position=>/,"The map GPS button should request a quick one-shot fix");
+assert.match(toggle,/enableHighAccuracy:false,timeout:1000,maximumAge:60000/,"The fast path should use cached/network location with a one-second timeout");
+assert.match(toggle,/watchPosition\(position=>/,"Continuous high-accuracy GPS should refine the quick fix");
+assert.match(toggle,/timeout:15000,maximumAge:15000/,"The high-accuracy watch should accept a recent cached fix");
+assert.match(app,/data-theme="light"/,"The application should remain in light appearance");
+assert.doesNotMatch(app,/settingsOpen|setTheme|settings-trigger|settings-dialog|Appearance settings/,"Appearance controls should be removed");
+assert.doesNotMatch(map,/DARK_STYLE|themeRef|lastTheme/,"The map should not expose dynamic dark styling");
+assert.doesNotMatch(css, /\.settings-|\.app-shell\[data-theme="dark"\]/,"Unused appearance-picker and dark-mode styles should be removed");
+
 const gpsEffectStart=map.indexOf("const showLiveGps=liveLocationActive||followUserLocation;");
 assert.ok(gpsEffectStart>=0,"GPS marker must keep its live styling independently of map following");
 const gpsEffectEnd=map.indexOf("},[userLocation,liveLocationActive,followUserLocation]);",gpsEffectStart);

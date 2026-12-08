@@ -215,8 +215,8 @@ export const researchPlaces = [
     coordinateSourceUrl:"https://www.google.com/maps/search/?api=1&query=92R2%2BWM8%2C+Onyia+Street+Ihiagwa+Imo"
   }),
   ({
-    ...articleHostel("lecture-hall-2","Lecture Hall 2","Lecture hall",["Old Lecture Hall 2"],null),
-    description:"Google Maps lists Lecture Hall 2 at Plus Code 9XHW+MQ6 in the FUTO/Eziobodo campus area. The short code is recovered relative to the FUTO map grid and plotted at its exact cell centre. Its relationship to the two separate Short Lecture Theatre entries in the master plan has not been established.",
+    ...articleHostel("lecture-hall-2","Lecture Hall 2","Lecture hall",["Old Lecture Hall 2","9XHW+MQ6"],null),
+    description:"Google Maps lists Lecture Hall 2 at Plus Code 9XHW+MQ6 in the FUTO/Eziobodo campus area. The short code is recovered relative to the FUTO map grid and plotted at its exact cell centre. Its relationship to the two separate Short Lecture Theatre entries in the master plan has not been established. The Plus Code is included as a Smart Search alias so users can find the same existing map pin by its Google Maps code.",
     status:"google-maps-mapped",
     coordinates:[6.996890625,5.3791625],
     coordinateStatus:"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED",

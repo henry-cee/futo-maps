@@ -27,7 +27,7 @@ The Live Location control warms the coarse and high-accuracy device location pro
 
 ## Coordinate confidence
 
-There are **175 plotted coordinate references** across the current 320-record catalogue, with **145 searchable records still unpinned**. This is the latest checked source-code total (December 8, 2026); older reports in the repository describe the earlier 99-pin research snapshot. **Zero coordinates are field-verified by this project. The ICTC Building / ICT Centre and Human Physiology Departmental Building have been added as separate provisional Plus Code references; neither is presented as a field-surveyed entrance. The ICTC pin is not assumed to be the SICT departmental building.** Mapped coordinates are source-backed references, including Plus Code cell centres, OpenStreetMap features, published-map digitizations and GIS/user-observed research leads; they are not surveyed building entrances. Accommodation records that have only a village-area reference do not represent individual hostel entrances. See the [geographical audit](docs/GROUP_1_GEOGRAPHY_AUDIT.md) and the [December 2026 location research report](docs/LOCATION_RESEARCH_UPDATE_2026-12-05.md).
+There are **176 plotted coordinate references** across the current 320-record catalogue, with **144 searchable records still unpinned**. This is the latest checked source-code total (December 8, 2026); older reports in the repository describe the earlier 99-pin research snapshot. **Zero coordinates are field-verified by this project. The ICTC Building / ICT Centre and Human Physiology Departmental Building have been added as separate provisional Plus Code references; neither is presented as a field-surveyed entrance. The ICTC pin is not assumed to be the SICT departmental building. The PMF 750-Capacity Hall now has a provisional co-location reference at FUTO Consult, based on a public Maps listing that gives FUTO Consult Ltd as its address; that reference is not the hall entrance.** Mapped coordinates are source-backed references, including Plus Code cell centres, OpenStreetMap features, published-map digitizations and GIS/user-observed research leads; they are not surveyed building entrances. Accommodation records that have only a village-area reference do not represent individual hostel entrances. See the [geographical audit](docs/GROUP_1_GEOGRAPHY_AUDIT.md) and the [December 2026 location research report](docs/LOCATION_RESEARCH_UPDATE_2026-12-05.md).
 
 ## Checks
 
@@ -38,7 +38,7 @@ npm run build
 ```
 
 
-The current source audit expects 320 catalogue records: 175 coordinate-bearing references and 145 searchable but unpinned records. None is field-verified.
+The current source audit expects 320 catalogue records: 176 coordinate-bearing references and 144 searchable but unpinned records. None is field-verified.
 
 
 The regional coverage and unblurred pan-navigation area are included in the verified build pipeline.

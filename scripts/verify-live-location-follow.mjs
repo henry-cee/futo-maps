@@ -34,4 +34,15 @@ assert.doesNotMatch(gpsEffect,/map\.flyTo/,"GPS updates must not automatically m
 assert.doesNotMatch(app,/LIVE LOCATION|live-location-pill|Start live location|Stop live location/,"The LIVE LOCATION text pill and wording must be removed");
 assert.doesNotMatch(css,/live-location-pill/,"The old LIVE LOCATION pill styling must be removed");
 
+
+const locateStart=app.indexOf("const locate=(forDirections=false)=>{");
+const locateEnd=app.indexOf("const openDirections=()=>",locateStart);
+assert.ok(locateStart>=0&&locateEnd>locateStart,"Current-location action must use its fast-first acquisition handler");
+const locateHandler=app.slice(locateStart,locateEnd);
+assert.match(locateHandler,/enableHighAccuracy:false,timeout:1000,maximumAge:60000/,"Try a recent cached/network position with a one-second fast-path bound");
+assert.match(locateHandler,/enableHighAccuracy:true,timeout:18000,maximumAge:15000/,"Continue with a precise GPS position in parallel");
+assert.match(locateHandler,/getCurrentPosition\(applyPosition,\(\)=>\{\},quickOptions\)/,"Fast first position must be applied immediately when available");
+assert.match(locateHandler,/getCurrentPosition\(applyPosition,handleAccurateError,accurateOptions\)/,"Accurate GPS position must refine the quick location");
+assert.match(locateHandler,/locationRequestRef\.current/,"Older location requests must not overwrite the latest request");
+
 console.log("Live GPS verification passed: marker updates continuously, camera follows only when requested, and no LIVE LOCATION pill remains.");

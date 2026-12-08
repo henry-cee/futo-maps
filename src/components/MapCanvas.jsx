@@ -8,7 +8,6 @@ setWorkerUrl(workerUrl);
 
 const START={center:[7.0195,5.3925],zoom:12.65};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
-const DARK_STYLE="https://tiles.openfreemap.org/styles/dark";
 
 function setPaint(map,layerId,property,value){
  try{if(map.getLayer(layerId))map.setPaintProperty(layerId,property,value);}catch(error){console.warn("FUTO map style:",layerId,property,error);}
@@ -16,9 +15,9 @@ function setPaint(map,layerId,property,value){
 function setLayout(map,layerId,property,value){
  try{if(map.getLayer(layerId))map.setLayoutProperty(layerId,property,value);}catch(error){console.warn("FUTO map layout:",layerId,property,error);}
 }
-function applyFutoCartography(map,theme){
+function applyFutoCartography(map){
  if(!map.isStyleLoaded())return;
- const dark=theme==="dark";
+ const dark=false;
  const layers=map.getStyle()?.layers||[];
  // Keep all building geometry in the exact Light-theme palette, even in Dark mode.
  // Include layers that identify buildings by source-layer rather than the id "building".
@@ -327,14 +326,13 @@ map.addLayer({
 });
 }
 
-export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,theme="light",pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),lastTheme=useRef(theme),themeRef=useRef(theme);
- useEffect(()=>{themeRef.current=theme;},[theme]);
+export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
   const map=new MapLibreMap({
    container:node.current,
-   style:theme==="dark"?DARK_STYLE:LIGHT_STYLE,
+   style:LIGHT_STYLE,
    center:START.center,
    zoom:START.zoom,
    minZoom:9.8,
@@ -350,9 +348,9 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   mapRef.current=map;
   map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
   map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
-  map.on("style.load",()=>applyFutoCartography(map,themeRef.current));
+  map.on("style.load",()=>applyFutoCartography(map));
   map.once("load",()=>{
-   applyFutoCartography(map,themeRef.current);
+   applyFutoCartography(map);
    onStatus?.("ready");
    onReady?.({
     zoomIn:()=>map.zoomIn({duration:250}),
@@ -381,12 +379,6 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   mapRef.current.on("click",handleMapClick);
   return()=>{mapRef.current?.off("click",handleMapClick);};
  },[pickMode,onMapPick]);
- useEffect(()=>{
-  const map=mapRef.current;
-  if(!map||lastTheme.current===theme)return;
-  lastTheme.current=theme;
-  map.setStyle(theme==="dark"?DARK_STYLE:LIGHT_STYLE,{diff:false});
- },[theme]);
  useEffect(()=>{
   const canvas=mapRef.current?.getCanvas();
   if(canvas)canvas.classList.toggle("map-picking",Boolean(pickMode));

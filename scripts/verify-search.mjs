@@ -15,6 +15,8 @@ assert.ok(searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-block-c"&&Arra
 assert.ok(searchCampusPlaces("Hospital A").some(p=>p.name==="Hospital A"));
 assert.ok(searchCampusPlaces("Short Lecture Theatre").length>=2);
 assert.ok(searchCampusPlaces("SICT Building").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Physiology Departmental Building").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("ICTC Building").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("ICT Centre").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Chemical Engineering Building").some(p=>p.id==="chemical-engineering-building"));

@@ -23,7 +23,7 @@ Search official names, abbreviations, buildings, roundabouts, aliases, villages 
 
 ## Live location
 
-The Live Location control uses continuous high-accuracy browser GPS updates, moves the blue position marker as the device moves and recentres the map while following. It works without planning a route; route-follow mode also continues to show live GPS progress. Location access is requested only when the user starts it.
+The Live Location control first reuses a recent on-device position (up to five minutes old) when available, requests a quick cached/network position with a one-second timeout, and continues high-accuracy GPS updates in the background. The blue marker is refreshed as new fixes arrive and the map recentres only while following. The first fresh fix can still take longer on a cold start, weak GPS signal or a device without a cached/network position. Location access is requested only after the user starts it; the recent fix is stored locally on that device and is not shared with a FUTO MAPS server.
 
 ## Coordinate confidence
 

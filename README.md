@@ -16,7 +16,7 @@ Continue the existing FUTO MAPS application. This is not a rebuild. Preserve wor
 The following foundations are already present:
 
 - Interactive MapLibre map using the OpenFreeMap vector basemap, covering FUTO and surrounding areas including Umuchima, Eziobodo, and Ihiagwa.
-- Searchable catalogue with 320 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
+- Searchable catalogue with 321 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
 - School and department directory structure, including Medicine and Surgery under the College of Medicine and CE-sPESS representation.
 - Index of 90 numbered entries from the FUTO Updated Master Plan legend.
 - Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
@@ -33,22 +33,34 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 ## Current data baseline and accuracy rules
 
-Current repository data baseline: **12 December 2026**, commit `e8a8f89132f48ec28604f5fc08b59b4bb12b720b`. This includes the corrected Surveying and Geoinformatics / SOES Block C record and a separate DGS Administration GIS survey reference.
+Current repository data baseline: **12 December 2026**, including the five screenshot-led location actions recorded below.
 
-- 320 catalogue records.
-- 176 plotted coordinate references.
-- 144 searchable but unpinned records. These include programmes, units, and non-physical records; **they are not all places that should receive map pins**.
-- 0 field-verified coordinates. The 176 plotted points remain sourced research, OSM, public listings, Plus Code cell centres, digitised references, or user-observed references; none should be presented as a surveyed entrance. The 13 GIS-survey-derived points remain unverified because the December 2024 report does not identify its geodetic datum.
+- 321 catalogue records.
+- 178 plotted coordinate references.
+- 143 searchable but unpinned records. These include programmes, units, and non-physical records; **they are not all places that should receive map pins**.
+- 0 field-verified coordinates. The 178 plotted points remain sourced research, OSM, public listings, Plus Code cell centres, digitised references, or user-observed references; none should be presented as a surveyed entrance. The 13 GIS-survey-derived points remain unverified because the December 2024 report does not identify its geodetic datum.
 - 11 school/college entries, 58 conventional departments, 90 master-plan legend labels, and 3 nearby community area references.
 
 Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, and verification status. Respect licensing, attribution, privacy, and publication permissions before using external data, photos, or tiles.
+
+## Latest location corrections — 12 December 2026
+
+The five image-led location actions have been applied to the map data:
+
+- **College of Medicine / Medicine and Surgery:** both catalogue records now resolve to the same user-marked location at approximately [6.99465, 5.38041]. They share one visible map symbol to avoid duplicate overlapping pins.
+- **Geology:** moved to the arrow-indicated blue-marker position at approximately [6.99426, 5.38072].
+- **FUTO JUPEB Lecture Hall III:** moved to the building footprint indicated by the arrow at approximately [6.99509, 5.37930].
+- **Postgraduate School:** moved from the former Registry-area reference to the newly marked point at approximately [6.99685, 5.38588].
+- **FUTO Cafe:** added as a separate food-service location at the arrow tip, approximately [6.99645, 5.38578]. It remains distinct from Bukateria and Elvis Bukateria / NASU Building.
+
+The positions were digitized from the supplied screenshots by aligning visible map features with existing coordinate references. The images do not expose raw GPS coordinates, so every affected record is classified as `USER_OBSERVED_NOT_FIELD_VERIFIED`. The 0 field-verified count is unchanged. Confirm building identity and exact entrances during the field survey before treating these positions as verified navigation destinations.
 
 ## Remaining work
 
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 176 plotted references and investigate all 144 unpinned records individually. Classify every record as a mappable physical destination, catalogue-only/non-mappable item, duplicate/alias, uncertain, or retired. Do not automatically pin every unpinned record.
+- Audit all 178 plotted references and investigate all 143 unpinned records individually. Classify every record as a mappable physical destination, catalogue-only/non-mappable item, duplicate/alias, uncertain, or retired. Do not automatically pin every unpinned record.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.
@@ -65,6 +77,10 @@ Never describe an estimated, remotely researched, geocoded, Plus Code-centre, us
 - **Hostel C:** public listing and a female-hostel sample disagree; verify the identity and location on site.
 - **Senate Building:** resolve the pin conflict with the SOES Faculty point through field confirmation.
 - **Old SEET Head:** confirm the actual building entrance.
+- **College of Medicine / Medicine and Surgery:** both catalogue entries share the user-marked point at approximately [6.99465, 5.38041], with one visible map symbol. The point is screenshot-derived and not a surveyed building entrance.
+- **Geology and FUTO JUPEB Lecture Hall III:** their pins were moved to user-indicated positions at approximately [6.99426, 5.38072] and [6.99509, 5.37930], respectively. Both require field confirmation.
+- **Postgraduate School:** the former Registry-area placeholder was replaced with the user's marked point at approximately [6.99685, 5.38588]. Confirm the building identity and entrance.
+- **FUTO Cafe:** added as a separate food-service record at approximately [6.99645, 5.38578]. Keep it distinct from Bukateria and Elvis Bukateria / NASU Building until signage and identity are checked.
 - **SOES Block C / Surveying and Geoinformatics:** the catalogue now uses one corrected record at the research coordinate reported for “Administration & Lecture Hall SVG Dept”; the report does not state its UTM datum, so its entrance and coordinate remain unverified.
 - **Computer Science:** resolve conflicting public listings before adding or promoting a location.
 - **Banks:** research the current Access Bank / Diamond Bank naming ambiguity and verify Ecobank.
@@ -147,8 +163,8 @@ Never describe an estimated, remotely researched, geocoded, Plus Code-centre, us
 
 ### 10. Complete final quality assurance and release
 
-- Audit all 176 plotted references and record whether each is confirmed, approximate, outdated, duplicate, or still needs investigation.
-- Review all 144 unpinned records and document why each should remain unpinned or what evidence is needed before adding it.
+- Audit all 178 plotted references and record whether each is confirmed, approximate, outdated, duplicate, or still needs investigation.
+- Review all 143 unpinned records and document why each should remain unpinned or what evidence is needed before adding it.
 - Test every accepted place name, alias, category, search result, filter, detail panel, and map label.
 - Test supported walking and vehicle routes, off-route detection, rerouting, turn guidance, route alternatives, GPS loss/recovery, and arrival behaviour.
 - Test map coverage, satellite/hybrid imagery, place photos, offline downloads, weak-network use, and app updates.
@@ -158,7 +174,6 @@ Never describe an estimated, remotely researched, geocoded, Plus Code-centre, us
 
 ### 11. Repository documentation that still needs correction
 
-- Update `docs/ROADMAP.md`: it contains outdated figures (147 unpinned and 173 pins). Align it with the latest 144-unpinned/176-plotted baseline and state the audit date (12 December 2026).
 - Update `docs/CAMPUS_MAP_AREA.md`: remove or correct its old claim that the area outside the map buffer is blurred/tinted; the current map implementation has no blur or tint.
 - Refresh `docs/PLACE_LABEL_SOURCES.md`; its current source snapshot is old and contains only 33 references.
 - Keep `docs/LOCATION_RESEARCH_UPDATE_2026-12-05.md` as a historical snapshot, but clearly label its historical 99-pin/173-unpinned counts so they cannot be mistaken for the current baseline.

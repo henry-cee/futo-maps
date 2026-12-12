@@ -116,8 +116,10 @@ function applyFutoCartography(map){
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
   const mappedStatuses=new Set(["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED","USER_OBSERVED_NOT_FIELD_VERIFIED","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED"]);
+  // A school/college may share one physical point with its programme record.
+  // Keep the alias selectable/searchable, but render the shared map symbol only once.
   const mappedPlaces=campusPlaces.filter(place=>
-   Array.isArray(place.coordinates)&&mappedStatuses.has(place.coordinateStatus)&&isWithinFutoMapArea(place.coordinates)
+   !place.mapPinAliasOf&&Array.isArray(place.coordinates)&&mappedStatuses.has(place.coordinateStatus)&&isWithinFutoMapArea(place.coordinates)
   );
   const mappedFeatures={
    type:"FeatureCollection",

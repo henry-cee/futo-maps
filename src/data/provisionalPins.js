@@ -571,7 +571,7 @@ export const provisionalPins = {
     ],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": User-supplied circled screenshot \"the circle is where chemical engineering building is in.jpg\", dated 12 December 2026. The circle centre was digitised against visible FUTO Guest House, FUTO ICT Building, Biomedical Engineering and SEET Complex map anchors; it marks the enclosed building footprint, not a surveyed entrance.,
+    "coordinateSource": "User-supplied circled screenshot file: the circle is where chemical engineering building is in.jpg (12 December 2026). The circle centre was digitised against visible FUTO Guest House, FUTO ICT Building, Biomedical Engineering and SEET Complex map anchors; it marks the enclosed building footprint, not a surveyed entrance.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Repositioned from the previous blue-dot estimate to the centre of the user's red circle. This screenshot-calibrated building-footprint reference is not a direct GPS export or surveyed entrance; retain USER_OBSERVED_NOT_FIELD_VERIFIED status.",
   },

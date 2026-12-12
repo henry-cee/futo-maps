@@ -1,6 +1,6 @@
 # FUTO MAPS grouped delivery roadmap
 
-**Latest source audit (12 December 2026):** 321 catalogue records, 178 coordinate-bearing references and 143 searchable but unpinned records. Five screenshot-led location actions have been applied; all newly digitized or corrected positions remain user-observed and unverified. Zero coordinates are field-verified. The source-code verification is the current count authority; earlier research snapshots must not be presented as live totals.
+**Latest source audit (12 December 2026):** 321 catalogue records, all 321 with coordinate references, and 0 coordinate-less records. The map renders 320 visible markers because College of Medicine and Medicine and Surgery intentionally share one marker. A total of 134 records still use provisional area references; 8 are user-observed; 0 are field-verified. Five screenshot-led location actions have been applied and remain user-observed, not surveyed.
 
 A checked item means the software or a research record exists; it does not mean a boundary, building entrance or route has been field-verified.
 
@@ -23,7 +23,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Apply the 12 December screenshot corrections for the shared College of Medicine / Medicine and Surgery location, Geology, FUTO JUPEB Lecture Hall III, and Postgraduate School; add FUTO Cafe as a separate place. Preserve user-observed, not-field-verified provenance.
 - [x] Add the PMF 750-Capacity Hall as a provisional co-location reference using its public FUTO Consult Ltd address and the existing approximate FUTO Consult map reference; do not treat it as a surveyed entrance.
 - [ ] Obtain approved FUTO GIS/CAD/cadastral boundary and reuse permission from Physical Planning and Development.
-- [ ] Continue source research for all 143 unpinned catalogue records; prioritize Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.
+- [ ] Continue source research and field review across all 321 coordinate-bearing catalogue records; prioritize the 134 provisional area references, Old/New ICT, Pharmacy, lecture theatres, laboratories, duplicate master-plan entries, and exact entrances for hostels in Umuchima, Eziobodo and Ihiagwa.
 - [ ] Verify full campus perimeter, gates, roads, footpaths, building footprints and public entrances.
 - [ ] Survey departments, offices, labs, lecture venues, annexes and facilities with coordinate, method, accuracy, date, surveyor and reviewer.
 - [ ] Field-verify the screenshot-derived shared College of Medicine / Medicine and Surgery point and the CE-sPESS / Gender Building entrance; the College point is user-observed, not a surveyed building entrance.
@@ -68,7 +68,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] GitHub Actions validates campus scope, search, route progress and routing.
 - [x] Build runs before GitHub Pages deployment.
 - [ ] Test on real Android/iOS and desktop browsers.
-- [ ] Field-check all 178 plotted references and every route; promote a point to FIELD_VERIFIED only when its required evidence is complete.
+- [ ] Field-check all 321 coordinate-bearing catalogue records and every route; promote a point to FIELD_VERIFIED only when its required evidence is complete.
 - [ ] Test offline behaviour, GPS permission errors and weak connectivity.
 - [ ] Complete accessibility, security and performance reviews.
 

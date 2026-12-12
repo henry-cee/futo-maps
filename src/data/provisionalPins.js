@@ -475,6 +475,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: General lecture hall cluster; not confirmed exact P.M. Lecture Theatre or plural hall set. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "teaching-hostels": {
+    "mapPinAliasOf": "research-hostel-a",
     "coordinates": [
       7.000265625,
       5.3854625
@@ -486,15 +487,16 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: Hostel A used as on-campus hostel-zone reference, not every teaching-hostel block. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "ndic-hostel": {
+    "mapPinAliasOf": "research-nddc-hostel",
     "coordinates": [
       7.007828125,
       5.3867375
     ],
     "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
     "status": "provisional-map-reference",
-    "coordinateSource": "Cybo hostel directory; distinct from master-plan NDIC wording. Anchor: NDDC Hostel PC 92P5+M4W. Nearby hostel-area reference. NDDC and master-plan NDIC remain distinct pending identity check.",
+    "coordinateSource": "Cybo hostel directory and 2023 FUTO campus-map cross-reference. This legacy catalogue record shares the NDDC Hostel location and is not a separate pin.",
     "coordinateSourceUrl": "https://bedrijvengids.cybo.com/NG/owerri/hostels?p=3",
-    "provisionalPinNote": "Provisional map placement: Nearby hostel-area reference. NDDC and master-plan NDIC remain distinct pending identity check. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "provisionalPinNote": "Current place name is NDDC Hostel. This overlapping legacy catalogue record aliases the research-backed NDDC Hostel marker; it is retained for search/catalogue continuity only.",
   },
   "eziobodo-entrance": {
     "coordinates": [
@@ -564,14 +566,14 @@ export const provisionalPins = {
   },
   "chemical-engineering-building": {
     "coordinates": [
-      6.999234375,
-      5.3840125
+      7.0058,
+      5.3807
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SEET Complex PC 9XMX+JM5. SEET parent engineering area reference; exact Chemical Engineering Building entrance not independently located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMX%2BJM5%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SEET parent engineering area reference; exact Chemical Engineering Building entrance not independently located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied screenshot named \"my current location in this image is chemical engineering.jpg\", dated 12 December 2026. The blue current-location marker was digitised against the existing Petroleum Engineering marker and nearby building/road features; approximate screenshot placement, not a direct GPS export.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved from the broad SEET Complex area reference to the blue location marker identified by the user as Chemical Engineering. This screenshot-derived point is approximate and must remain USER_OBSERVED_NOT_FIELD_VERIFIED until the building entrance is checked on site.",
   },
   "short-deans-building": {
     "coordinates": [
@@ -1506,5 +1508,15 @@ export const provisionalPins = {
     "coordinateSource": "Google Maps Plus Code cell centre. Anchor: Optometry Building PC 9XQW+F6P. Reuses mapped Optometry Department Building listing as an area reference, not an entrance survey.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XQW%2BF6P%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Reuses mapped Optometry Department Building listing as an area reference, not an entrance survey. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  }
+  }  "futo-staff-school": {
+    "coordinates": [
+      7.00575,
+      5.38655
+    ],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied screenshot named \"where the arrow is pointing is FUTO primary school.jpg\", dated 12 December 2026. The arrow tip was digitised against the road, Staff Quarters and nearby Petroleum Engineering map references; approximate screenshot placement, not a direct GPS export.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved FUTO Primary School / FUTO Staff School to the building indicated by the user's arrow. This is an approximate screenshot-derived position, not a surveyed building footprint or entrance; retain USER_OBSERVED_NOT_FIELD_VERIFIED status."
+  },
 };

@@ -36,9 +36,9 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 Current repository data baseline: **12 December 2026**, including the five screenshot-led location actions recorded below.
 
 - 321 catalogue records.
-- 178 plotted coordinate references.
-- 143 searchable but unpinned records. These include programmes, units, and non-physical records; **they are not all places that should receive map pins**.
-- 0 field-verified coordinates. The 178 plotted points remain sourced research, OSM, public listings, Plus Code cell centres, digitised references, or user-observed references; none should be presented as a surveyed entrance. The 13 GIS-survey-derived points remain unverified because the December 2024 report does not identify its geodetic datum.
+- 321 coordinate-bearing catalogue records; 320 visible map markers because College of Medicine and Medicine and Surgery intentionally share one marker.
+- 0 coordinate-less catalogue records. This does **not** mean every point is an exact building entrance: school/department records may share area anchors, and 134 records still use provisional area references.
+- 8 user-observed coordinates, including the latest image corrections; 15 GIS-survey-derived references; 0 field-verified coordinates. Every mapped source, screenshot-derived point, Plus Code cell centre and area anchor must remain clearly distinguished from a surveyed entrance.
 - 11 school/college entries, 58 conventional departments, 90 master-plan legend labels, and 3 nearby community area references.
 
 Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, and verification status. Respect licensing, attribution, privacy, and publication permissions before using external data, photos, or tiles.
@@ -60,7 +60,7 @@ The positions were digitized from the supplied screenshots by aligning visible m
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 178 plotted references and investigate all 143 unpinned records individually. Classify every record as a mappable physical destination, catalogue-only/non-mappable item, duplicate/alias, uncertain, or retired. Do not automatically pin every unpinned record.
+- Audit all 321 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 134 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.
@@ -163,8 +163,8 @@ The positions were digitized from the supplied screenshots by aligning visible m
 
 ### 10. Complete final quality assurance and release
 
-- Audit all 178 plotted references and record whether each is confirmed, approximate, outdated, duplicate, or still needs investigation.
-- Review all 143 unpinned records and document why each should remain unpinned or what evidence is needed before adding it.
+- Audit all 321 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
+- Review catalogue-only, shared-anchor, and uncertain records; document what evidence is required to refine or replace their current map references.
 - Test every accepted place name, alias, category, search result, filter, detail panel, and map label.
 - Test supported walking and vehicle routes, off-route detection, rerouting, turn guidance, route alternatives, GPS loss/recovery, and arrival behaviour.
 - Test map coverage, satellite/hybrid imagery, place photos, offline downloads, weak-network use, and app updates.

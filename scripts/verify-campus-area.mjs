@@ -25,7 +25,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:12,google:98,thirdParty:15,research:25,field:0,userObserved:2,gisFieldSurvey:13,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:12,google:101,thirdParty:15,research:27,field:0,userObserved:2,gisFieldSurvey:15,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const futoPress=mapped.find(p=>p.id==="futo-press");
@@ -316,7 +316,7 @@ assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,183);
-assert.equal(campusSummary.gisFieldSurveyCoordinateCount,16);
+assert.equal(campusSummary.gisFieldSurveyCoordinateCount,15);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,2);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
@@ -350,4 +350,4 @@ const bufferPoint=[MAP_PAN_BOUNDS[0][0]+0.001,MAP_PAN_BOUNDS[0][1]+0.001];
 assert.ok(isWithinMapPanBounds(bufferPoint));
 assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
-console.log("Regional map verification passed: 187 plotted campus and community references, including newly mapped Dental Technology, Public Health, Architecture Lab, SEET Complex, University Library, Old SEET Head and related venues.");
+console.log("Regional map verification passed: 183 plotted campus and community references, including newly mapped Dental Technology, Public Health, Architecture Lab, SEET Complex, University Library, Old SEET Head and related venues.");

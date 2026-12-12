@@ -1103,17 +1103,6 @@ export const provisionalPins = {
   },
   "school-com": {
     "coordinates": [
-      6.998734375,
-      5.3798875
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SBMS Building PC 9XHX+XF5. Nearby medical-sciences area reference only; does not locate a College of Medicine building or clinic.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XHX%2BXF5%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Nearby medical-sciences area reference only; does not locate a College of Medicine building or clinic. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
-  "school-com": {
-    "coordinates": [
       6.99465,
       5.38041
     ],

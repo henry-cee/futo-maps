@@ -19,6 +19,11 @@ function applyFutoCartography(map){
  if(!map.isStyleLoaded())return;
  const dark=false;
  const layers=map.getStyle()?.layers||[];
+ const smatRoadNameValues=["smart complex road","smart complex rd"];
+ const smatRoadNameFields=["name:en","name_en","name:latin","name"];
+ const smatRoadFeatureFilter=["any",...smatRoadNameFields.map(field=>[
+  "in",["downcase",["to-string",["get",field]]],["literal",smatRoadNameValues]
+ ])];
  // Keep all building geometry in the exact Light-theme palette, even in Dark mode.
  // Include layers that identify buildings by source-layer rather than the id "building".
  for(const layer of layers){
@@ -43,13 +48,12 @@ function applyFutoCartography(map){
    if(sourceLayer==="water_name"||sourceLayer==="waterway"){color=dark?"#a9d5e1":"#3e7180";halo=dark?"#10282e":"#ffffff";}
    else if(sourceLayer==="transportation_name"){
     color=dark?"#f1f4ef":"#48594e";halo=dark?"#111812":"#ffffff";
-    // The live basemap currently supplies a misspelled SMART Complex Road label.
-    // Correct the rendered label only; do not modify third-party basemap data.
     const originalRoadText=layer.layout?.["text-field"];
-    if(originalRoadText!==undefined){
-     const roadName=["downcase",["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["get","name"]]];
-     setLayout(map,layer.id,"text-field",["case",["==",roadName,"smart complex road"],"SMAT Complex Road",originalRoadText]);
-    }
+    if(originalRoadText!==undefined)setLayout(map,layer.id,"text-field",["case",smatRoadFeatureFilter,"SMAT Complex Road",originalRoadText]);
+    // Remove the source misspelling from the standard road-name layer; a
+    // dedicated label is added to this same road feature below.
+    const existingFilter=layer.filter;
+    map.setFilter(layer.id,["all",...(existingFilter?[existingFilter]:[]),["!",smatRoadFeatureFilter]]);
    }
    else if(sourceLayer==="place"){color=dark?"#edf2ed":"#34493b";halo=dark?"#111812":"#ffffff";}
    else if(sourceLayer==="poi"){color=dark?"#fff0cf":"#3b4d40";halo=dark?"#19170f":"#ffffff";}
@@ -120,7 +124,7 @@ function applyFutoCartography(map){
 
   // Dedicated FUTO overlay: display named FUTO campus places with attributable map coordinates.
   // OSM and Google Maps pins are mapped references, not field-survey verified entrances.
-  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels","futo-seet-complex-label"].forEach(id=>{
+  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels","futo-seet-complex-label","futo-smat-complex-label","futo-smat-complex-halo","futo-smat-complex-marker","futo-smat-complex-road-label"].forEach(id=>{
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
@@ -164,6 +168,7 @@ function applyFutoCartography(map){
    filter:["all",
      ["!=",["get","id"],"landmark-seet-head-roundabout"],
      ["!=",["get","id"],"seet-complex"],
+     ["!=",["get","id"],"smat-complex"],
      ["!=",["get","coordinateStatus"],"USER_OBSERVED_NOT_FIELD_VERIFIED"]
     ],
    layout:{
@@ -215,6 +220,38 @@ function applyFutoCartography(map){
   },firstSymbol);
  }
 
+ // Render the corrected name on the existing road feature (same line geometry).
+ // This is the road tagged "SMART Complex Road" leading toward SMAT Auditorium.
+ if(map.getSource("openmaptiles")){
+  map.addLayer({
+   id:"futo-smat-complex-road-label",
+   type:"symbol",
+   source:"openmaptiles",
+   "source-layer":"transportation_name",
+   minzoom:10.7,
+   filter:smatRoadFeatureFilter,
+   layout:{
+    "symbol-placement":"line",
+    "text-field":"SMAT Complex Road",
+    "text-font":["Noto Sans Regular"],
+    "text-size":["interpolate",["linear"],["zoom"],10.7,9.5,12,10.5,15,12,18,14],
+    "text-max-width":12,
+    "text-padding":2,
+    "symbol-spacing":520,
+    "text-max-angle":30,
+    "text-allow-overlap":true,
+    "text-ignore-placement":true,
+    "symbol-sort-key":-90
+   },
+   paint:{
+    "text-color":dark?"#f3f7f2":"#36493b",
+    "text-halo-color":dark?"#111812":"#ffffff",
+    "text-halo-width":2.5,
+    "text-halo-blur":0.2
+   }
+  });
+ }
+ 
  // Keep a subtle guide to the FUTO-and-nearby-communities working window.
  // This is a display/search extent, not a legal land boundary. No blur, tint,
  // or masking is applied outside it; the basemap remains normally visible.
@@ -239,7 +276,7 @@ function applyFutoCartography(map){
 
  // Keep the app's named places and building labels above building fills and basemap labels.
  // Anchoring names at the bottom positions text above each mapped building/point.
- ["futo-osm-circles","futo-building-labels","futo-osm-labels","futo-poi-labels"].forEach(id=>{
+ ["futo-osm-circles","futo-building-labels","futo-osm-labels","futo-poi-labels","futo-smat-complex-road-label"].forEach(id=>{
   if(map.getLayer(id))map.moveLayer(id);
  });
 
@@ -357,6 +394,62 @@ map.addLayer({
   "text-color":dark?"#f5f8f5":"#1f3b2a",
   "text-halo-color":dark?"#17241b":"#ffffff",
   "text-halo-width":dark?2.8:2.4,
+  "text-halo-blur":0.25
+ }
+});
+
+// SMAT Complex must be visible on the map without requiring a search.
+const smatComplexFilter=["==",["get","id"],"smat-complex"];
+map.addLayer({
+ id:"futo-smat-complex-halo",
+ type:"circle",
+ source:"futo-osm-campus",
+ minzoom:0,
+ filter:smatComplexFilter,
+ paint:{
+  "circle-radius":["interpolate",["linear"],["zoom"],9.8,10,12,13,16,17,20,22],
+  "circle-color":"#168653",
+  "circle-opacity":0.2,
+  "circle-stroke-width":0
+ }
+});
+map.addLayer({
+ id:"futo-smat-complex-marker",
+ type:"circle",
+ source:"futo-osm-campus",
+ minzoom:0,
+ filter:smatComplexFilter,
+ paint:{
+  "circle-radius":["interpolate",["linear"],["zoom"],9.8,5.5,12,7.5,16,9.5,20,11],
+  "circle-color":"#087747",
+  "circle-stroke-color":"#ffffff",
+  "circle-stroke-width":2.2,
+  "circle-opacity":1
+ }
+});
+map.addLayer({
+ id:"futo-smat-complex-label",
+ type:"symbol",
+ source:"futo-osm-campus",
+ minzoom:0,
+ filter:smatComplexFilter,
+ layout:{
+  "symbol-placement":"point",
+  "text-field":"SMAT COMPLEX",
+  "text-font":["Noto Sans Regular"],
+  "text-size":["interpolate",["linear"],["zoom"],9.8,10,12,11,16,13,19,15],
+  "text-max-width":12,
+  "text-padding":2,
+  "text-offset":[0,-1.3],
+  "text-anchor":"bottom",
+  "text-allow-overlap":true,
+  "text-ignore-placement":true,
+  "symbol-sort-key":-98
+ },
+ paint:{
+  "text-color":dark?"#f5f8f5":"#164c31",
+  "text-halo-color":dark?"#17241b":"#ffffff",
+  "text-halo-width":3,
   "text-halo-blur":0.25
  }
 });

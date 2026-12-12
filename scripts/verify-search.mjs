@@ -37,7 +37,7 @@ assert.ok(searchCampusPlaces("computer sci").some(p=>p.name.includes("Computer S
 assert.equal(searchCampusPlaces("zzzxqv123").length,0);
 assert.equal(searchCampusPlaces(" ","All").length,0);
 assert.ok(searchCampusPlaces("senate building").some(p=>p.name==="Senate Building"));
-assert.ok(campusPlaces.some(p=>p.id==="chancellors-conference-centre"&&p.coordinates===null));
+assert.ok(campusPlaces.some(p=>p.id==="chancellors-conference-centre"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED"));
 assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
 

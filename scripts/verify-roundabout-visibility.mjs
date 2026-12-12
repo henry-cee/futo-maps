@@ -21,4 +21,10 @@ assert.match(source,/"text-field":"SEET COMPLEX"/,"SEET Complex label must be ex
 assert.match(source,/\["==",\["get","id"\],"seet-complex"\]/,"Dedicated label must attach to the SEET Complex point");
 assert.match(source,/smart complex road/,"Road correction must match SMART Complex Road case-insensitively");
 assert.match(source,/SMAT Complex Road/,"Road label must display as SMAT Complex Road");
+assert.match(source,/id:"futo-smat-complex-marker"/,"SMAT Complex must have a dedicated visible marker");
+assert.match(source,/id:"futo-smat-complex-label"/,"SMAT Complex must have a dedicated label");
+assert.match(source,/"text-field":"SMAT COMPLEX"/,"SMAT Complex label must be explicit and collision-resistant");
+assert.match(source,/id:"futo-smat-complex-road-label"/,"The SMAT road must be relabelled on its actual basemap road feature");
+assert.match(source,/"text-field":"SMAT Complex Road"/,"The road leading to SMAT Auditorium must display the corrected exact name");
+assert.match(source,/smatRoadFeatureFilter/,"The road label must target the named SMART Complex Road feature, not an unrelated map position");
 console.log("Old SEET Roundabout verification passed: marker, halo and label persist at every map zoom level.");

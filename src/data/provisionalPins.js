@@ -1,6 +1,6 @@
-// First-pass research placements for the 137 FUTO Maps catalogue records without coordinates on 12 Dec 2026.
-// All new coordinates are provisional area references; none is FIELD_VERIFIED.
-// Department entries intentionally share their parent-school area point where a separate location was not published.
+// Provisional map placements and user-observed screenshot corrections for FUTO Maps.
+// Screenshot-derived points are approximate map digitizations, not direct GPS exports.
+// No coordinate in this file is FIELD_VERIFIED; department and school records may share one physical location.
 export const provisionalPins = {
   "chancellors-conference-centre": {
     "coordinates": [
@@ -444,14 +444,13 @@ export const provisionalPins = {
   },
   "postgraduate-school": {
     "coordinates": [
-      6.997546875,
-      5.3788625
+      6.99685,
+      5.38588
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: FUTO Registry PC 9XHX+G2V. Registry/administrative area reference only; postgraduate school entrance not separately located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XHX%2BG2V%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Registry/administrative area reference only; postgraduate school entrance not separately located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied annotated FUTO Maps screenshot dated 12 December 2026. The marked blue location was digitized against the existing University Library, All Saints Chapel and Centre for Continuing Education map references; approximate screen-to-map placement, not a direct GPS export.",
+    "provisionalPinNote": "Moved to the position marked by the user in the 12 December 2026 screenshot. Treat this as an approximate user-observed map reference only; confirm the building and public entrance on site before using it for precise navigation."
   },
   "pm-lecture-theatre": {
     "coordinates": [
@@ -1113,16 +1112,26 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XHX%2BXF5%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Nearby medical-sciences area reference only; does not locate a College of Medicine building or clinic. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
+  "school-com": {
+    "coordinates": [
+      6.99465,
+      5.38041
+    ],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied screenshot named for the College of Medicine and Medicine and Surgery, dated 12 December 2026. The blue location marker was digitized against the existing Old SEET Roundabout and Old SEET Head Building map references; approximate screen-to-map placement, not a direct GPS export.",
+    "mapPinAliasOf": "dept-medicine-and-surgery",
+    "provisionalPinNote": "College of Medicine shares the same user-marked physical location as its Medicine and Surgery programme entry. It is intentionally treated as one map pin to avoid duplicate overlapping symbols. User-observed and not field-verified."
+  },
   "dept-medicine-and-surgery": {
     "coordinates": [
-      6.998734375,
-      5.3798875
+      6.99465,
+      5.38041
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SBMS Building PC 9XHX+XF5. Nearby medical-sciences area reference only; does not locate a College of Medicine building or clinic.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XHX%2BXF5%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Nearby medical-sciences area reference only; does not locate a College of Medicine building or clinic. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied screenshot named for the College of Medicine and Medicine and Surgery, dated 12 December 2026. The blue location marker was digitized against the existing Old SEET Roundabout and Old SEET Head Building map references; approximate screen-to-map placement, not a direct GPS export.",
+    "provisionalPinNote": "Moved from the former broad medical-sciences area reference to the location marked by the user. This is the shared College of Medicine / Medicine and Surgery point; the exact building entrance still needs field confirmation."
   },
   "dept-agribusiness": {
     "coordinates": [

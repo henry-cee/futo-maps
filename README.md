@@ -33,27 +33,39 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 ## Current data baseline and accuracy rules
 
-Current repository data baseline: **12 December 2026**, including the five screenshot-led location actions recorded below.
+Current repository data baseline: **12 December 2026**, including eight screenshot-led location corrections recorded below.
 
 - 321 catalogue records.
-- 321 coordinate-bearing catalogue records; 320 visible map markers because College of Medicine and Medicine and Surgery intentionally share one marker.
-- 0 coordinate-less catalogue records. This does **not** mean every point is an exact building entrance: school/department records may share area anchors, and 134 records still use provisional area references.
-- 8 user-observed coordinates, including the latest image corrections; 15 GIS-survey-derived references; 0 field-verified coordinates. Every mapped source, screenshot-derived point, Plus Code cell centre and area anchor must remain clearly distinguished from a surveyed entrance.
+- 321 coordinate-bearing catalogue records; 318 visible map markers after suppressing three duplicate catalogue pins: College of Medicine / Medicine and Surgery, the duplicate Hostel A record, and the duplicate NDDC Hostel record.
+- 0 coordinate-less catalogue records. This does **not** mean every point is an exact building entrance: school/department records may share area anchors, and 133 records still use provisional area references.
+- 11 user-observed coordinates, including the latest image corrections; 15 GIS-survey-derived references; 0 field-verified coordinates. Every mapped source, screenshot-derived point, Plus Code cell centre and area anchor must remain clearly distinguished from a surveyed entrance.
 - 11 school/college entries, 58 conventional departments, 90 master-plan legend labels, and 3 nearby community area references.
 
 Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, and verification status. Respect licensing, attribution, privacy, and publication permissions before using external data, photos, or tiles.
 
 ## Latest location corrections — 12 December 2026
 
-The five image-led location actions have been applied to the map data:
+All eight screenshot-led location corrections from the supplied image folder are recorded in the map data:
 
-- **College of Medicine / Medicine and Surgery:** both catalogue records now resolve to the same user-marked location at approximately [6.99465, 5.38041]. They share one visible map symbol to avoid duplicate overlapping pins.
-- **Geology:** moved to the arrow-indicated blue-marker position at approximately [6.99426, 5.38072].
-- **FUTO JUPEB Lecture Hall III:** moved to the building footprint indicated by the arrow at approximately [6.99509, 5.37930].
-- **Postgraduate School:** moved from the former Registry-area reference to the newly marked point at approximately [6.99685, 5.38588].
-- **FUTO Cafe:** added as a separate food-service location at the arrow tip, approximately [6.99645, 5.38578]. It remains distinct from Bukateria and Elvis Bukateria / NASU Building.
+- **College of Medicine / Medicine and Surgery:** both catalogue records share the marked location at approximately [6.99465, 5.38041] and one visible map symbol.
+- **Geology:** moved to the arrow-indicated point near the Forestry and Wildlife Technology Hall at approximately [6.99430, 5.38111].
+- **FUTO JUPEB Lecture Hall III:** moved from the previous label-area point to the building footprint indicated by the arrow at approximately [6.99700, 5.37820].
+- **Postgraduate School:** retained at the newly marked point, approximately [6.99685, 5.38588], replacing the former Registry-area reference.
+- **FUTO Cafe:** retained as a separate food-service location at the marked arrow tip, approximately [6.99645, 5.38578].
+- **Chemical Engineering Building:** moved from the broad SEET area reference to the blue location marker at approximately [7.00580, 5.38070].
+- **Petroleum Engineering:** moved to the building indicated by the arrow at approximately [7.00490, 5.38070].
+- **FUTO Primary School / FUTO Staff School:** updated to the arrow-indicated building at approximately [7.00575, 5.38655]; the previous FUTO Staff School name remains a searchable alias.
 
-The positions were digitized from the supplied screenshots by aligning visible map features with existing coordinate references. The images do not expose raw GPS coordinates, so every affected record is classified as `USER_OBSERVED_NOT_FIELD_VERIFIED`. The 0 field-verified count is unchanged. Confirm building identity and exact entrances during the field survey before treating these positions as verified navigation destinations.
+These are screenshot-digitised estimates aligned against visible map features, not GPS coordinates extracted from the images. All affected records remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count is now 133, the user-observed coordinate count is 11, and the field-verified count remains 0.
+
+## Naming and map-label corrections — 12 December 2026
+
+- **NDDC Hostel** is the current display name. The overlapping older NDIC-labelled catalogue entry now resolves to the same NDDC Hostel pin and is not drawn as a second marker.
+- **Hostel A** replaces the incorrect “Teaching Hostels” display name. Its duplicate catalogue entry resolves to the existing Hostel A marker; there is no separate Teaching Hostel location.
+- **SMAT Complex Road** is the corrected road-label text. The basemap label is corrected at render time; the underlying third-party basemap data is not edited.
+- **SEET Complex** now has a dedicated, collision-resistant label so its name remains visible over the existing mapped complex point.
+
+The catalogue remains at 321 coordinate-bearing records. Three overlapping catalogue aliases are suppressed from drawing, leaving 318 map markers. All estimated and screenshot-derived locations still require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 

@@ -157,7 +157,8 @@ const extras = [
   {id:"pprc",name:"Public Procurement Research Centre",kind:"Research centre",aliases:["PPRC"],description:"Research centre. Exact facility location requires verification.",status:"catalogue-only",coordinates:null},
   {id:"gender-building",name:"Gender Building",kind:"Building",aliases:["Institute of Women Gender and Development Studies Building","CE-sPESS Building"],description:"CE-sPESS's official contact page identifies Gender Building as its location. A short Plus Code shown on that page is associated with a separately linked institution, so it is not used as this building's coordinate. The exact public entrance remains unverified.",status:"needs-verification",sourceReference:"CESPESS_OFFICIAL_CONTACT",researchSource:"CE-sPESS official Contact page",researchSourceUrl:"https://cespess.org.ng/contact-us/",coordinates:null},
   {id:"sict-building",name:"SICT Building",kind:"Academic building",aliases:["School of Information and Communication Technology Building"],description:"The Computer Science department contact page identifies its location as the SICT Building at FUTO Permanent Site. The public entrance has not been independently surveyed.",status:"needs-verification",sourceReference:"NACOS_FUTO_COMPUTER_SCIENCE_CONTACT",researchSource:"NACOS FUTO Department of Computer Science contact page",researchSourceUrl:"https://www.nacosfuto.com.ng/contact",coordinates:null},
-  {id:"chemical-engineering-building",name:"Chemical Engineering Building",kind:"Academic building",aliases:["Department of Chemical Engineering Building"],description:"An FUTO research group identifies its facilities as being in the Chemical Engineering Building. The public entrance and building pin remain unverified.",status:"needs-verification",sourceReference:"FUTO_ECORG_CONTACT",researchSource:"FUTO Environmental, Composite & Optimization Research Group contact page",researchSourceUrl:"https://ecorg-futo.org/contact/",coordinates:null}
+  {id:"chemical-engineering-building",name:"Chemical Engineering Building",kind:"Academic building",aliases:["Department of Chemical Engineering Building"],description:"An FUTO research group identifies its facilities as being in the Chemical Engineering Building. The public entrance and building pin remain unverified.",status:"needs-verification",sourceReference:"FUTO_ECORG_CONTACT",researchSource:"FUTO Environmental, Composite & Optimization Research Group contact page",researchSourceUrl:"https://ecorg-futo.org/contact/",coordinates:null},
+  {id:"futo-cafe",name:"FUTO Cafe",kind:"Food",aliases:["FUTO Café","Cafe FUTO","Café FUTO"],description:"New food-service location added at the arrow tip in the user's 12 December 2026 annotated FUTO Maps screenshot. The point was digitized against the existing University Library and All Saints Chapel map references. Keep this place distinct from Bukateria and Elvis Bukateria/NASU Building; the image-derived point is not a surveyed entrance.",status:"user-reported-reference",coordinates:[6.99645,5.38578],coordinateStatus:"USER_OBSERVED_NOT_FIELD_VERIFIED",coordinateSource:"User-supplied annotated FUTO Maps screenshot, 12 December 2026; arrow-tip position georeferenced against University Library and All Saints Chapel map references."}
 ];
 
 const googleMapReference = (id,name,kind,plusCode,coordinates,aliases=[],extra={}) => ({
@@ -244,7 +245,13 @@ const mappedCampusPlaces = [
   googleMapReference("sosc-extension-building","SOSC Extension Building","Academic building","9XMW+F34",[6.995203125,5.3836375],["SOSC Extension Ground Floor","SOSC Extension"]),
   googleMapReference("futo-bus-service-unit","FUTO Bus Service Unit","Transport service","9XMW+23W",[6.995203125,5.3826125],["University Bus Service Unit"]),
   googleMapReference("futo-health-centre","FUTO Health Centre","Health facility","9XQW+C65",[6.995609374999999,5.3885125],["FUTO Medicals"]),
-  googleMapReference("futo-jupeb-lecture-hall-iii","FUTO JUPEB Lecture Hall III","Lecture hall","9XJW+7PC",[6.996765625,5.3806875000000005],["JUPEB Lecture Hall 3","Lecture Hall III"]),
+  googleMapReference("futo-jupeb-lecture-hall-iii","FUTO JUPEB Lecture Hall III","Lecture hall","9XJW+7PC",[6.9950867,5.3793021],["JUPEB Lecture Hall 3","Lecture Hall III"],{
+    status:"user-reported-reference",
+    coordinateStatus:"USER_OBSERVED_NOT_FIELD_VERIFIED",
+    description:"Moved to the building footprint indicated by the arrow in the user's 12 December 2026 screenshot. Its position was digitized against the Geology and former JUPEB label positions visible on the same map; it is an approximate map-derived building location, not a direct GPS export or field-surveyed entrance.",
+    coordinateSource:"User-supplied annotated FUTO Maps screenshot, 12 December 2026; arrow-tip position georeferenced using the existing Geology and JUPEB map references.",
+    coordinateSourceUrl:null
+  }),
   googleMapReference("school-of-science-lecture-theatre","School of Science Lecture Theatre","Lecture hall","9XJW+45P",[6.995453125,5.3803375],["School of Science Lecture Theater"]),
   googleMapReference("workshop-2","Workshop 2","Workshop","9XJW+FQQ",[6.996984374999999,5.3812125],["Engineering Workshop 2"]),
   googleMapReference("saat-extension","SAAT Extension","Academic building","9XMV+3C4",[6.993578125000001,5.3826374999999995],["Agricultural Extension SAAT location"]),
@@ -287,7 +294,14 @@ const mappedCampusPlaces = [
   googleMapReference("school-registry","School Registry","Office","9XMW+JG8",[6.996328125,5.3840375],["Registry School Office"],{description:"Google Maps has a separate “School Registry” listing at 9XMW+JG8, close to but not identical with the separate Registry listing and the mapped Old Registry reference. Keep the three names distinct until signage and their exact office functions are checked on site."}),
   googleMapReference("dept-statistics","Statistics","Department","9XMW+M42",[6.995265625,5.3841375],["Statistics Department","Department of Statistics"],{school:"SOPS"}),
   googleMapReference("dept-biology","Biology","Department","9XMW+J29",[6.992609375,5.3840375],["Biology Department","Department of Biology","Biological Science"],{school:"SOBS"}),
-  googleMapReference("dept-geology","Geology","Department","9XJW+JM6",[6.996640625,5.3815375],["Geology Department","Department of Geology"],{school:"SOPS"}),
+  googleMapReference("dept-geology","Geology","Department","9XJW+JM6",[6.9942617,5.3807177],["Geology Department","Department of Geology"],{
+    school:"SOPS",
+    status:"user-reported-reference",
+    coordinateStatus:"USER_OBSERVED_NOT_FIELD_VERIFIED",
+    description:"Moved to the location indicated by the arrow and blue current-location marker in the user's 12 December 2026 screenshot. The point was digitized against the existing Geology label and Old SEET Roundabout map references; it is an approximate screen-to-map placement, not a direct GPS export or surveyed department entrance.",
+    coordinateSource:"User-supplied annotated FUTO Maps screenshot, 12 December 2026; arrow-directed blue marker georeferenced against existing Geology and Old SEET Roundabout references.",
+    coordinateSourceUrl:null
+  }),
 
   googleMapReference("fwt-auditorium","FWT Auditorium","Auditorium","9XJV+CPV",[6.994296875,5.3811125],["FWT Theatre","FWT Auditorium FUTO"]),
   googleMapReference("smat-auditorium","SMAT Auditorium","Auditorium","9XJP+HVP",[6.987203125,5.3814625],["SMAT Auditorium II","SLIT Auditorium","SMAT Hall"]),

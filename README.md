@@ -1,56 +1,183 @@
+**RULE 1 — REMOVE COMPLETED TASKS: The moment any task in this README is fully completed and verified, remove that task from this README immediately. Do not leave it checked, strike it through, or keep it in the active task list. This README must contain only unfinished tasks.**
+
 # FUTO MAPS
 
 **Explore Every Corner.** A mobile-first campus discovery and navigation project for FUTO, with nearby villages included in the regional map.
 
-Live app: https://henry-cee.github.io/futo-maps/
+Live app: https://henry-cee.github.io/futo-maps/  
+Repository: https://github.com/henry-cee/futo-maps
 
-## Map coverage
+## Project direction
 
-The map covers FUTO and **Umuchima, Eziobodo and Ihiagwa**. Its regional search/routing window is 6.9740°–7.0650° E and 5.3650°–5.4200° N. A small outer pan margin extends 0.015° longitude and 0.01° latitude beyond it. The basemap remains fully visible and unblurred throughout the allowed map area. These are display extents, not legal property boundaries.
+Continue the existing FUTO MAPS application. This is not a rebuild. Preserve working features and improve the real gaps listed below. Before starting any task, inspect the latest `main` branch, the live app, and the relevant tests so that completed work is not repeated.
 
-## Catalogue
+## Existing implementation — do not rebuild unnecessarily
 
-- 11 school/college entries and 58 conventional departmental entries.
-- College of Medicine — Medicine & Surgery.
-- CE-sPESS Centre — three programmes.
-- 90 FUTO master-plan labels indexed as research leads.
-- FUTO facilities, landmarks, lecture venues and building references.
-- Regional village references and published accommodation names.
+The following foundations are already present:
 
-## Smart Search
+- Interactive MapLibre map using the OpenFreeMap vector basemap, covering FUTO and surrounding areas including Umuchima, Eziobodo, and Ihiagwa.
+- Searchable catalogue with 320 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
+- School and department directory structure, including Medicine and Surgery under the College of Medicine and CE-sPESS representation.
+- Index of 90 numbered entries from the FUTO Updated Master Plan legend.
+- Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
+- Current GPS location, quick-first location path, provider warming, coarse and precise position acquisition, and live location following.
+- Walking and road/vehicle routing through public FOSSGIS OSRM with Valhalla fallback, route geometry, distance/time estimates, and instruction list.
+- Manual map-picked start/destination, GPS origin, and Main Entrance origin options.
+- GPS route progress and off-route distance detection. **Automatic rerouting is not yet implemented.**
+- PWA manifest, service worker, app-shell/same-origin asset caching, offline indicator, and responsive mobile/desktop interface. **This is not yet full offline maps or offline routing.**
+- Desktop directions sidebar close X; closing it preserves map and route state.
+- Automated checks for campus area, search, route progress, routing, roundabout label visibility, and live location following.
+- GitHub Pages CI deployment workflow.
 
-Search official names, abbreviations, buildings, roundabouts, aliases, villages and accommodation leads. Smart Search supports partial multiword queries and common typing mistakes. Filters include schools, colleges, departments, programmes, centres, hostels, residential facilities, communities, accommodation areas, general places and unpinned records. When a chosen category has no match, strong cross-category results remain visible.
+Do not recreate these features unless a reproducible defect is found. Fix defects with regression tests.
 
-## Live location
+## Current data baseline and accuracy rules
 
-The Live Location control warms the coarse and high-accuracy device location providers after permission has already been granted, then starts network/coarse and precise GPS watches concurrently. A recent on-device position (up to five minutes old) is reused immediately when available. The phone and browser still control cold-start GPS acquisition; the app cannot guarantee a fresh satellite fix within one second. The blue marker is refreshed as new fixes arrive and the map recentres only while following. The first fresh fix can still take longer on a cold start, weak GPS signal or a device without a cached/network position. Location access is requested only after the user starts it; the recent fix is stored locally on that device and is not shared with a FUTO MAPS server.
+Last audited repository baseline: **8 December 2026**, commit `89a98f1228e14a8b910d114b83f410edc13aa245`. Recheck the live repository before relying on these numbers.
 
-## Coordinate confidence
+- 320 catalogue records.
+- 176 plotted coordinate references.
+- 144 searchable but unpinned records. These include programmes, units, and non-physical records; **they are not all places that should receive map pins**.
+- 0 field-verified coordinates in the audited baseline.
+- 11 school/college entries, 58 conventional departments, 90 master-plan legend labels, and 3 nearby community area references.
 
-There are **176 plotted coordinate references** across the current 320-record catalogue, with **144 searchable records still unpinned**. This is the latest checked source-code total (December 8, 2026); older reports in the repository describe the earlier 99-pin research snapshot. **Zero coordinates are field-verified by this project. The ICTC Building / ICT Centre and Human Physiology Departmental Building have been added as separate provisional Plus Code references; neither is presented as a field-surveyed entrance. The ICTC pin is not assumed to be the SICT departmental building. The PMF 750-Capacity Hall now has a provisional co-location reference at FUTO Consult, based on a public Maps listing that gives FUTO Consult Ltd as its address; that reference is not the hall entrance.** Mapped coordinates are source-backed references, including Plus Code cell centres, OpenStreetMap features, published-map digitizations and GIS/user-observed research leads; they are not surveyed building entrances. Accommodation records that have only a village-area reference do not represent individual hostel entrances. See the [geographical audit](docs/GROUP_1_GEOGRAPHY_AUDIT.md) and the [December 2026 location research report](docs/LOCATION_RESEARCH_UPDATE_2026-12-05.md).
+Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, and verification status. Respect licensing, attribution, privacy, and publication permissions before using external data, photos, or tiles.
 
-## Checks
+## Remaining work
 
-```bash
-npm install
-npm test
-npm run build
-```
+### 1. Complete geographical research and field verification
 
+- Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
+- Audit all 176 plotted references and investigate all 144 unpinned records individually. Classify every record as a mappable physical destination, catalogue-only/non-mappable item, duplicate/alias, uncertain, or retired. Do not automatically pin every unpinned record.
+- Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
+- Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
+- Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.
+- Maintain a consistent field record for every verified place: official name, aliases, type, coordinates, entrance point, coordinate accuracy, evidence/source, date, surveyor, reviewer, access notes, and permitted photo reference.
+- Establish a repeatable review process that preserves evidence and explicitly marks unresolved records instead of silently promoting guesses to confirmed locations.
 
-The current source audit expects 320 catalogue records: 176 coordinate-bearing references and 144 searchable but unpinned records. None is field-verified.
+**Specific unresolved records and cautions to resolve:**
 
+- **FUTO ICT Building:** preserve the user-corrected point at `[6.99813, 5.38332]` and its persistent label. Its status is `USER_OBSERVED_NOT_FIELD_VERIFIED`. Keep it distinct from SICT/ICTC, Old ICT, and New ICT.
+- **ICTC Building / ICT Centre:** provisional Plus Code `9XPV+RRG`; verify its identity and entrance. Do not assume it is the SICT departmental office building.
+- **Human Physiology Departmental Building:** provisional Plus Code `9XPR+H4`; verify its identity and entrance.
+- **PMF 750-Capacity Hall:** the provisional association with FUTO Consult comes from a public address listing. It does not establish the hall's actual entrance.
+- **Hostel C:** public listing and a female-hostel sample disagree; verify the identity and location on site.
+- **Senate Building:** resolve the pin conflict with the SOES Faculty point through field confirmation.
+- **Old SEET Head:** confirm the actual building entrance.
+- **Computer Science:** resolve conflicting public listings before adding or promoting a location.
+- **Banks:** research the current Access Bank / Diamond Bank naming ambiguity and verify Ecobank.
+- **Master-plan legend:** interpret the separate numbered entries 9/10 (Short Lecture Theatre), 24/32 (SLT Departmental Building), and 55/56 (Guest House); keep Hospital A–F distinct. Entry 43 is unreadable and must not be guessed.
+- **Community anchors:** do not present the three approximate community-area references as individual lodge entrances.
+- **External survey material:** the FUTO ACE-FUELS schematic is not a complete official cadastral GIS. The publicly available December 2024 student GIS survey lacks sufficient datum/control, per-point accuracy, and approval metadata for direct import. Obtain original files and metadata and independently verify before use.
 
-The regional coverage and unblurred pan-navigation area are included in the verified build pipeline.
+### 2. Complete and clarify map coverage
 
+- Replace approximate campus coverage with authorised, validated FUTO boundary geometry when obtained.
+- Add complete, verified building footprints, building names, entrances, campus roads, pedestrian walkways, gates, and important outdoor spaces.
+- Add accurately sourced roads, landmarks, water features, and useful points of interest in surrounding communities.
+- Improve label placement and readability at every relevant zoom level; prevent collisions, duplicate labels, and labels disappearing unexpectedly.
+- Create a clear map legend for place categories, verification status, route types, access restrictions, and map symbols.
+- Make coordinate confidence understandable to users, distinguishing field-verified, official GIS, authoritative public source, cross-checked research, approximate, and unverified locations.
 
-Repeated master-plan labels are preserved as separate searchable destinations where the source legend numbers them separately.
+### 3. Complete search and directory accuracy
 
+- Preserve the existing fuzzy/partial search, aliases, typo handling, filters, suggestions, and nearby suggestions; do not replace them without a demonstrated problem.
+- Validate current place names, school/department relationships, aliases, and public directory information against current authoritative FUTO sources.
+- Review user-submitted corrections using a source/evidence-based approval process before accepting them.
+- Resolve duplicate names, conflicting listings, historic names, and ambiguous buildings without merging distinct facilities.
+- Add verified corrections and new records with regression tests for search, filters, aliases, categories, and map display.
 
-Smart Search now combines village, category and name fields when matching multi-part queries.
+### 4. Complete verified navigation
 
+- Verify the Main Entrance reference and every important route endpoint against actual entrances and permitted access points.
+- Validate pedestrian and vehicle routing against real roads, paths, gates, restrictions, and access rules. Do not treat a road route as a verified walking path.
+- Correct the underlying road/path network and replace approximate coverage geometry with the authorised campus boundary when available.
+- Implement automatic rerouting when a user leaves the route.
+- Implement active turn-by-turn navigation and clear next-turn guidance.
+- Provide sensible alternative routes where supported.
+- Add optional voice navigation and user controls for spoken instructions.
+- Improve ETA reliability using validated route geometry and realistic travel assumptions.
+- Field-test routes, turns, arrival detection, off-route detection, rerouting, GPS interruption, and GPS recovery on actual devices.
 
-Accommodation search aliases now include village-specific student-lodge and hostel phrases.
+### 5. Add licensed imagery and visual exploration
 
+- Research and select legally usable satellite and hybrid map layers; the existing satellite option is not a completed imagery implementation.
+- Add suitable high-resolution aerial imagery where licensing, coverage, and cost permit.
+- Capture or obtain original, permitted, correctly geotagged building and entrance photos.
+- Add geotagged 360-degree panoramas where permission and practical coverage allow.
+- Explore a Street-View-like experience using properly licensed imagery.
+- Connect every image to the correct place record and distinguish a building photo from an entrance photo. Record image source and permissions.
 
-The map has no blur or exterior tint effects. It remains draggable within the small outer pan margin, while search and routing use the FUTO-and-villages coverage window.
+### 6. Expand place profiles
+
+- Expand the existing basic detail panel with verified photos, entrance coordinates, building/facility descriptions, school and department associations, and useful public-facility information.
+- Show opening hours, accessibility, public-access constraints, and service information only when supported by reliable sources or direct verification.
+- Create individual profiles for confirmed lodges and community services; never treat an approximate community anchor as a property entrance.
+- Show source and verification status in every profile and make stale or disputed information easy to identify.
+
+### 7. Deliver genuine offline capability and mobile quality
+
+- Add downloadable, properly licensed map/vector tiles and relevant place data for selected campus and community areas.
+- Support offline place search and directory access.
+- Evaluate and implement a reliable offline-routing solution for downloaded areas if technically feasible.
+- Provide storage estimates, download progress, update handling, deletion controls, and clear coverage/expiry information.
+- Test on real Android and iOS devices, including low-memory phones, weak networks, GPS interruptions, battery use, and slow startup.
+- Make map, search, GPS, route, and offline states clear and accessible on mobile and desktop.
+
+### 8. Add sharing and community services safely
+
+- Add shareable links for ordinary place records so users can send locations to others.
+- Design opt-in, revocable, time-limited live-location sharing with explicit consent, clear recipients, expiry, and safe defaults.
+- Add consent-based transport updates only after defining who may submit them, how reports are verified, and how stale reports expire.
+- Add road/path closure and obstruction reports with location, time, evidence, moderation, and an expiry/review process.
+- Build contribution moderation and abuse reporting before exposing public submissions broadly.
+- These features require new backend work. The current app does not have a backend, user accounts, public live-location sharing, transport tracking, or a public user-report system.
+
+### 9. Build production infrastructure and operations
+
+- Select production map, routing, image, and data services based on licensing, geographic coverage, reliability, latency, and cost.
+- Introduce a secure backend only for features that need shared data, identity, moderation, live sharing, or community updates.
+- Add authentication and permission controls where required. Never put private API secrets in browser code or the public repository.
+- Add rate limits, abuse prevention, input validation, backup/restore, monitoring, error reporting, and service-failure handling.
+- Review data retention, live-location privacy, user consent, deletion, and security before launching accounts or location sharing.
+- Estimate map-tile usage, routing requests, image storage, bandwidth, database size, and hosting cost at realistic user loads.
+- Run performance and load tests. Document operational ownership, maintenance, incident handling, and recovery.
+
+### 10. Complete final quality assurance and release
+
+- Audit all 176 plotted references and record whether each is confirmed, approximate, outdated, duplicate, or still needs investigation.
+- Review all 144 unpinned records and document why each should remain unpinned or what evidence is needed before adding it.
+- Test every accepted place name, alias, category, search result, filter, detail panel, and map label.
+- Test supported walking and vehicle routes, off-route detection, rerouting, turn guidance, route alternatives, GPS loss/recovery, and arrival behaviour.
+- Test map coverage, satellite/hybrid imagery, place photos, offline downloads, weak-network use, and app updates.
+- Test privacy, security, and moderation for every new account, report, transport, or live-sharing feature.
+- Test current Android, iOS, and desktop browsers, accessibility, performance, and responsive layouts.
+- Publish only after geographic accuracy, legal/data rights, security, and release checks pass. Update documentation and test baselines to match the shipped implementation.
+
+### 11. Repository documentation that still needs correction
+
+- Update `docs/ROADMAP.md`: it contains outdated figures (147 unpinned and 173 pins). Align it with the latest audited 144-unpinned/176-plotted baseline and state the audit date.
+- Update `docs/CAMPUS_MAP_AREA.md`: remove or correct its old claim that the area outside the map buffer is blurred/tinted; the current map implementation has no blur or tint.
+- Refresh `docs/PLACE_LABEL_SOURCES.md`; its current source snapshot is old and contains only 33 references.
+- Keep `docs/LOCATION_RESEARCH_UPDATE_2026-12-05.md` as a historical snapshot, but clearly label its historical 99-pin/173-unpinned counts so they cannot be mistaken for the current baseline.
+- Keep provenance, field-survey, data-policy, and master-plan legend documentation accurate as the dataset changes.
+
+## Recommended implementation order
+
+1. Obtain authoritative GIS/master-plan/boundary data and permissions; standardise the place register and coordinate provenance.
+2. Classify current pins and unpinned records; resolve source conflicts; carry out systematic field verification.
+3. Complete boundary, buildings, entrances, roads, paths, labels, and legend using verified evidence.
+4. Validate routes against the corrected network; then add rerouting, active guidance, alternatives, and voice.
+5. Add licensed imagery and richer place profiles; then implement downloadable offline maps and mobile QA.
+6. Design and build backend-dependent sharing/community features with security and moderation.
+7. Complete cross-device QA, performance/security checks, documentation updates, and release.
+
+## Rules for every future developer or AI working on FUTO MAPS
+
+- Start by checking the latest `main` branch, current live app, existing tests, and recent commits.
+- Do not rebuild any feature listed above as already implemented unless a reproducible defect is demonstrated and fixed with a regression test.
+- Never invent locations or silently convert approximate points into confirmed entrances.
+- For every external source, retain the source, date, method, and confidence. Distinguish official, user-observed, public-listing, researched, approximate, and field-verified data.
+- Work in small, testable batches. Run relevant automated checks and inspect the actual map/app after each meaningful change.
+- Keep the app usable on phones. Preserve responsive layouts, GPS-follow behaviour, and the working desktop directions close button.
+- Do not claim a phase is complete without evidence: changed files, updated data counts, test results, source/provenance records, and remaining uncertainties.

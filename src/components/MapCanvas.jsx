@@ -41,7 +41,16 @@ function applyFutoCartography(map){
    let color=dark?"#e7eee9":"#35483b";
    let halo=dark?"#111b14":"#ffffff";
    if(sourceLayer==="water_name"||sourceLayer==="waterway"){color=dark?"#a9d5e1":"#3e7180";halo=dark?"#10282e":"#ffffff";}
-   else if(sourceLayer==="transportation_name"){color=dark?"#f1f4ef":"#48594e";halo=dark?"#111812":"#ffffff";}
+   else if(sourceLayer==="transportation_name"){
+    color=dark?"#f1f4ef":"#48594e";halo=dark?"#111812":"#ffffff";
+    // The live basemap currently supplies a misspelled SMART Complex Road label.
+    // Correct the rendered label only; do not modify third-party basemap data.
+    const originalRoadText=layer.layout?.["text-field"];
+    if(originalRoadText!==undefined){
+     const roadName=["downcase",["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["get","name"]]];
+     setLayout(map,layer.id,"text-field",["case",["==",roadName,"smart complex road"],"SMAT Complex Road",originalRoadText]);
+    }
+   }
    else if(sourceLayer==="place"){color=dark?"#edf2ed":"#34493b";halo=dark?"#111812":"#ffffff";}
    else if(sourceLayer==="poi"){color=dark?"#fff0cf":"#3b4d40";halo=dark?"#19170f":"#ffffff";}
    setPaint(map,layer.id,"text-color",color);
@@ -111,7 +120,7 @@ function applyFutoCartography(map){
 
   // Dedicated FUTO overlay: display named FUTO campus places with attributable map coordinates.
   // OSM and Google Maps pins are mapped references, not field-survey verified entrances.
-  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels"].forEach(id=>{
+  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels","futo-seet-complex-label"].forEach(id=>{
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
@@ -154,6 +163,7 @@ function applyFutoCartography(map){
    // Exclude it here to prevent the smaller green duplicate label.
    filter:["all",
      ["!=",["get","id"],"landmark-seet-head-roundabout"],
+     ["!=",["get","id"],"seet-complex"],
      ["!=",["get","coordinateStatus"],"USER_OBSERVED_NOT_FIELD_VERIFIED"]
     ],
    layout:{
@@ -314,6 +324,34 @@ map.addLayer({
   "text-allow-overlap":true,
   "text-ignore-placement":true,
   "symbol-sort-key":-101
+ },
+ paint:{
+  "text-color":dark?"#f5f8f5":"#1f3b2a",
+  "text-halo-color":dark?"#17241b":"#ffffff",
+  "text-halo-width":dark?2.8:2.4,
+  "text-halo-blur":0.25
+ }
+});
+
+// Dedicated permanent label for the existing SEET Complex point.
+map.addLayer({
+ id:"futo-seet-complex-label",
+ type:"symbol",
+ source:"futo-osm-campus",
+ minzoom:10.7,
+ filter:["==",["get","id"],"seet-complex"],
+ layout:{
+  "symbol-placement":"point",
+  "text-field":"SEET COMPLEX",
+  "text-font":["Noto Sans Regular"],
+  "text-size":["interpolate",["linear"],["zoom"],10.7,9,12,10,13.5,11,16,12.5,19,14],
+  "text-max-width":12,
+  "text-padding":2,
+  "text-offset":[0,-1.15],
+  "text-anchor":"bottom",
+  "text-allow-overlap":true,
+  "text-ignore-placement":true,
+  "symbol-sort-key":-99
  },
  paint:{
   "text-color":dark?"#f5f8f5":"#1f3b2a",

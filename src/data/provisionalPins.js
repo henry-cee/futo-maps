@@ -1508,7 +1508,8 @@ export const provisionalPins = {
     "coordinateSource": "Google Maps Plus Code cell centre. Anchor: Optometry Building PC 9XQW+F6P. Reuses mapped Optometry Department Building listing as an area reference, not an entrance survey.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XQW%2BF6P%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Reuses mapped Optometry Department Building listing as an area reference, not an entrance survey. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  }  "futo-staff-school": {
+  },
+  "futo-staff-school": {
     "coordinates": [
       7.00575,
       5.38655

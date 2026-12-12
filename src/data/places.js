@@ -444,7 +444,9 @@ const preserveSeparateMasterPlanLabels = new Set([
  "plan-slt-departmental-building-24","plan-slt-departmental-building-32",
  "plan-futo-guest-house-55","plan-futo-guest-house-56",
  "plan-hospital-a","plan-hospital-b","plan-hospital-c",
- "plan-hospital-d","plan-hospital-e","plan-hospital-f"
+ "plan-hospital-d","plan-hospital-e","plan-hospital-f",
+ // Keep the source-backed canonical NDDC record while the legacy catalogue alias shares its label.
+ "research-nddc-hostel"
 ]);
 const curatedResearchPlaces = researchPlaces
  .filter(candidate=>preserveSeparateMasterPlanLabels.has(candidate.id)||!existingCatalogueEntries.some(existing=>

@@ -91,6 +91,8 @@ assert.ok(searchCampusPlaces("APDU").some(p=>p.id==="academic-planning-developme
 assert.ok(searchCampusPlaces("Directorate of General Studies").some(p=>p.id==="gst-building"&&p.name==="Directorate of General Studies (DGS)"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Directorate of General Studies (DGS)").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("DGS Administration").some(p=>p.id==="dgs-administration-gis-reference"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Directorate of General Studies Administration").some(p=>p.id==="dgs-administration-gis-reference"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-surveying-department"&&p.name==="SOES Block C — Surveying and Geoinformatics"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SVG Department").some(p=>p.id==="soes-surveying-department"&&Array.isArray(p.coordinates)));
 assert.ok(!searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-block-c"));

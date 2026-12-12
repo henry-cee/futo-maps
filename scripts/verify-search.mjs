@@ -88,8 +88,11 @@ assert.ok(searchCampusPlaces("Public Procurement Research Centre").some(p=>p.id=
 assert.ok(searchCampusPlaces("Environmental Management").some(p=>p.id==="dept-environmental-management"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Academic Planning and Development Unit").some(p=>p.id==="academic-planning-development-unit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("APDU").some(p=>p.id==="academic-planning-development-unit"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("Directorate of General Studies").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Directorate of General Studies").some(p=>p.id==="gst-building"&&p.name==="Directorate of General Studies (DGS)"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Directorate of General Studies (DGS)").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("GST Building").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("General Studies Building").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("NASU Building").some(p=>p.id==="nasu-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Elvis Buka NASU Building").some(p=>p.id==="nasu-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Health Technology Lecture Hall").some(p=>p.id==="soht-lecture-hall"&&Array.isArray(p.coordinates)));

@@ -16,4 +16,9 @@ assert.match(source,/"text-allow-overlap":true/,"Corrected point labels must not
 assert.match(source,/"text-allow-overlap":true/,"Primary landmark label must not disappear due to label collisions");
 assert.match(source,/"text-ignore-placement":true/,"Primary landmark label must ignore ordinary symbol placement");
 assert.match(source,/\["==",\["get","id"\],"landmark-seet-head-roundabout"\]/);
+assert.match(source,/id:"futo-seet-complex-label"/,"SEET Complex must have a dedicated label layer");
+assert.match(source,/"text-field":"SEET COMPLEX"/,"SEET Complex label must be explicit");
+assert.match(source,/\["==",\["get","id"\],"seet-complex"\]/,"Dedicated label must attach to the SEET Complex point");
+assert.match(source,/smart complex road/,"Road correction must match SMART Complex Road case-insensitively");
+assert.match(source,/SMAT Complex Road/,"Road label must display as SMAT Complex Road");
 console.log("Old SEET Roundabout verification passed: marker, halo and label persist at every map zoom level.");

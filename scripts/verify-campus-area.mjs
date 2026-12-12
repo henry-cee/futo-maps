@@ -11,7 +11,7 @@ assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Pl
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,320,"All 183 prior references and 137 first-pass provisional references must be plotted.");
+assert.equal(mapped.length,321,"All 321 current catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -26,8 +26,20 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:12,google:100,thirdParty:15,research:28,field:0,provisional:137,userObserved:2,gisFieldSurvey:15,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:12,google:98,thirdParty:15,research:28,field:0,provisional:134,userObserved:8,gisFieldSurvey:15,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
+const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
+const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
+assert.ok(collegeOfMedicine&&medicineAndSurgery,"College of Medicine and Medicine and Surgery must both be mapped.");
+assert.deepEqual(collegeOfMedicine.coordinates,[6.99465,5.38041]);
+assert.deepEqual(medicineAndSurgery.coordinates,[6.99465,5.38041]);
+assert.equal(collegeOfMedicine.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.equal(medicineAndSurgery.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.equal(collegeOfMedicine.mapPinAliasOf,"dept-medicine-and-surgery","The College must share one visible marker with its programme.");
+assert.ok(mapped.some(p=>p.id==="postgraduate-school"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99685,5.38588])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Postgraduate School must use the newly marked point.");
+assert.ok(mapped.some(p=>p.id==="futo-cafe"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99645,5.38578])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"FUTO Cafe must be added at the marked point.");
+assert.ok(searchCampusPlaces("FUTO Cafe").some(p=>p.id==="futo-cafe"),"FUTO Cafe must be searchable.");
+assert.ok(mapCanvasSource.includes("!place.mapPinAliasOf"),"The shared College location must not create a duplicate visible marker.");
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
 const futoPress=mapped.find(p=>p.id==="futo-press");
 assert.ok(futoPress,"FUTO Press should be mapped from its former Micro-Finance Bank building reference");
@@ -111,7 +123,7 @@ const expected=[
   ["sosc-extension-building",[6.995203125,5.3836375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-bus-service-unit",[6.995203125,5.3826125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-health-centre",[6.995609374999999,5.3885125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["futo-jupeb-lecture-hall-iii",[6.996765625,5.3806875000000005],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["futo-jupeb-lecture-hall-iii",[6.9950867,5.3793021],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["school-of-science-lecture-theatre",[6.995453125,5.3803375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["workshop-2",[6.996984374999999,5.3812125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["saat-extension",[6.993578125000001,5.3826374999999995],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -150,7 +162,7 @@ const expected=[
   ["school-registry",[6.996328125,5.3840375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["dept-statistics",[6.995265625,5.3841375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["dept-biology",[6.992609375,5.3840375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["dept-geology",[6.996640625,5.3815375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["dept-geology",[6.9942617,5.3807177],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["fwt-auditorium",[6.994296875,5.3811125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["smat-auditorium",[6.987203125,5.3814625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
 ];
@@ -316,17 +328,17 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,320);
-assert.equal(campusSummary.provisionalPinCount,137);
+assert.equal(campusSummary.mappedCoordinateCount,321);
+assert.equal(campusSummary.provisionalPinCount,134);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,15);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
-assert.equal(campusSummary.userObservedCoordinateCount,2);
+assert.equal(campusSummary.userObservedCoordinateCount,8);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
 assert.equal(campusSummary.unpinnedPlaceCount,0);
-assert.equal(campusPlaces.length,320);
+assert.equal(campusPlaces.length,321);
 assert.equal(campusSummary.residentialFacilityCount,6);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);
@@ -354,4 +366,4 @@ assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
 assert.ok(mapped.filter(p=>p.coordinateStatus==="PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED").every(p=>p.provisionalPinNote&&p.coordinateSourceUrl));
 assert.equal(mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length,0);
-console.log("Regional map verification passed: 320 plotted references, including 137 first-pass provisional research placements; 0 are field-verified.");
+console.log("Regional map verification passed: 321 plotted catalogue references, including 134 first-pass provisional references and 8 user-observed points; 0 are field-verified.");

@@ -1,4 +1,5 @@
 import {researchPlaces} from "./researchPlaces.js";
+import {provisionalPins} from "./provisionalPins.js";
 
 const groups = [
   { name:"School of Agriculture and Agricultural Technology", code:"SAAT", departments:["Agribusiness","Agricultural Economics","Agricultural Extension","Animal Science and Technology","Crop Science and Technology","Soil Science and Technology","Fisheries and Aquaculture Technology","Forestry and Wildlife Technology"] },
@@ -446,7 +447,7 @@ const uniqueMappedCampusPlaces = [...new Map(mappedCampusPlaces.map((place) => [
 const osmMappedById = new Map(uniqueMappedCampusPlaces.map((place) => [place.id, place]));
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
-  return mapped ? {...place, ...mapped} : place;
+  return mapped ? {...place, ...mapped} : provisionalPins[place.id] ? {...place, ...provisionalPins[place.id]} : place;
 }).concat(uniqueMappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)));
 export const campusSummary = {
   schoolCount:schools.length,
@@ -455,13 +456,14 @@ export const campusSummary = {
   centreCount:campusPlaces.filter((place) => place.kind === "Centre").length,
   centreProgrammeCount:campusPlaces.filter((place) => place.kind === "Programme" && place.school === "CE-sPESS").length,
   totalUndergraduateProgrammes:departments.length + campusPlaces.filter((place) => place.kind === "Programme" && place.school === "CE-sPESS").length,
-  mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED","USER_OBSERVED_NOT_FIELD_VERIFIED","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
+  mappedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && ["OSM_MAPPED_NOT_FIELD_VERIFIED","THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED","GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED","USER_OBSERVED_NOT_FIELD_VERIFIED","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED"].includes(place.coordinateStatus)).length,
   userObservedCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "USER_OBSERVED_NOT_FIELD_VERIFIED").length,
   gisFieldSurveyCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length,
   directoryPlusCodeCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length,
   googleMapsCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED").length,
   thirdPartyCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED").length,
   researchReferenceCoordinateCount:campusPlaces.filter((place) => Array.isArray(place.coordinates) && place.coordinateStatus === "RESEARCH_REFERENCE_NOT_FIELD_VERIFIED").length,
+  provisionalPinCount:campusPlaces.filter((place) => place.coordinateStatus === "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED").length,
   verifiedCoordinateCount:campusPlaces.filter((place) => place.coordinateStatus === "FIELD_VERIFIED").length,
   researchLeadCount:campusPlaces.filter((place) => place.coordinateStatus === "NAME_ONLY_RESEARCH_LEAD").length,
   residentialFacilityCount:campusPlaces.filter((place) => place.kind === "Residential").length,

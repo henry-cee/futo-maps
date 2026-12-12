@@ -50,19 +50,20 @@ All eight screenshot-led location corrections from the supplied image folder are
 - **College of Medicine / Medicine and Surgery:** both catalogue records share the marked location at approximately [6.99465, 5.38041] and one visible map symbol.
 - **Geology:** moved to the arrow-indicated point near the Forestry and Wildlife Technology Hall at approximately [6.99430, 5.38111].
 - **FUTO JUPEB Lecture Hall III:** moved from the previous label-area point to the building footprint indicated by the arrow at approximately [6.99700, 5.37820].
-- **Postgraduate School:** retained at the newly marked point, approximately [6.99685, 5.38588], replacing the former Registry-area reference.
+- **Postgraduate School:** repositioned to the building enclosed by the new red circle at approximately [6.996750, 5.385164]. The circle-based screenshot supersedes the earlier arrow-based estimate.
 - **FUTO Cafe:** retained as a separate food-service location at the marked arrow tip, approximately [6.99645, 5.38578].
-- **Chemical Engineering Building:** moved from the broad SEET area reference to the blue location marker at approximately [7.00580, 5.38070].
-- **Petroleum Engineering:** moved to the building indicated by the arrow at approximately [7.00490, 5.38070].
-- **FUTO Primary School / FUTO Staff School:** updated to the arrow-indicated building at approximately [7.00575, 5.38655]; the previous FUTO Staff School name remains a searchable alias.
+- **Chemical Engineering Building:** repositioned to the building enclosed by the red circle at approximately [7.000916, 5.383459]. The new circle supersedes the earlier blue-dot estimate.
+- **Petroleum Engineering:** repositioned to the building enclosed by the red circle at approximately [7.001911, 5.382955]. The new circle supersedes the earlier arrow-based estimate.
+- **FUTO Primary School / FUTO Staff School:** repositioned to the building enclosed by the red circle at approximately [7.005257, 5.383544]; FUTO Staff School remains a searchable alternative name. The new circle supersedes the earlier arrow-based estimate.
 
-These are screenshot-digitised estimates aligned against visible map features, not GPS coordinates extracted from the images. All affected records remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count is now 133, the user-observed coordinate count is 11, and the field-verified count remains 0.
+The four new circle-centre coordinates were recalibrated against named FUTO map anchors visible in the same screenshots. They are map-digitised estimates, not GPS coordinates extracted from the images or surveyed building entrances. All affected records remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count remains 133, the user-observed coordinate count remains 11, and the field-verified count remains 0.
 
 ## Naming and map-label corrections — 12 December 2026
 
 - **NDDC Hostel** is the current display name. The overlapping older NDIC-labelled catalogue entry now resolves to the same NDDC Hostel pin and is not drawn as a second marker.
 - **Hostel A** replaces the incorrect “Teaching Hostels” display name. Its duplicate catalogue entry resolves to the existing Hostel A marker; there is no separate Teaching Hostel location.
-- **SMAT Complex Road** is the corrected road-label text. The basemap label is corrected at render time; the underlying third-party basemap data is not edited.
+- **SMAT Complex** has a dedicated prominent map marker and permanent label, so it is visible without searching.
+- **SMAT Complex Road** is displayed with the corrected spelling on the existing named road feature leading directly toward SMAT Auditorium. The basemap geometry and third-party source data are not changed.
 - **SEET Complex** now has a dedicated, collision-resistant label so its name remains visible over the existing mapped complex point.
 
 The catalogue remains at 321 coordinate-bearing records. Three overlapping catalogue aliases are suppressed from drawing, leaving 318 map markers. All estimated and screenshot-derived locations still require field confirmation before being treated as exact building entrances or navigation destinations.

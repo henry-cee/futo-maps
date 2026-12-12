@@ -444,13 +444,13 @@ export const provisionalPins = {
   },
   "postgraduate-school": {
     "coordinates": [
-      6.99685,
-      5.38588
+      6.996750,
+      5.385164
     ],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied annotated FUTO Maps screenshot dated 12 December 2026. The marked blue location was digitized against the existing University Library, All Saints Chapel and Centre for Continuing Education map references; approximate screen-to-map placement, not a direct GPS export.",
-    "provisionalPinNote": "Moved to the position marked by the user in the 12 December 2026 screenshot. Treat this as an approximate user-observed map reference only; confirm the building and public entrance on site before using it for precise navigation."
+    "coordinateSource": "User-supplied circled screenshot \"the circle is where postgraduate school is in.jpg\", dated 12 December 2026. The circle centre was digitised against School Registry, Old SEET Head Building, FUTO Cafe, All Saints Chapel and Anglican Chapel of Light map anchors; it marks the building enclosed by the circle.",
+    "provisionalPinNote": "Repositioned from the earlier incorrect arrow-based point to the centre of the new red circle. This is a screenshot-calibrated building-footprint reference, not a direct GPS export or surveyed entrance; retain USER_OBSERVED_NOT_FIELD_VERIFIED status."
   },
   "pm-lecture-theatre": {
     "coordinates": [
@@ -566,14 +566,14 @@ export const provisionalPins = {
   },
   "chemical-engineering-building": {
     "coordinates": [
-      7.0058,
-      5.3807
+      7.000916,
+      5.383459
     ],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied screenshot named \"my current location in this image is chemical engineering.jpg\", dated 12 December 2026. The blue current-location marker was digitised against the existing Petroleum Engineering marker and nearby building/road features; approximate screenshot placement, not a direct GPS export.",
+    "coordinateSource": User-supplied circled screenshot \"the circle is where chemical engineering building is in.jpg\", dated 12 December 2026. The circle centre was digitised against visible FUTO Guest House, FUTO ICT Building, Biomedical Engineering and SEET Complex map anchors; it marks the enclosed building footprint, not a surveyed entrance.,
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved from the broad SEET Complex area reference to the blue location marker identified by the user as Chemical Engineering. This screenshot-derived point is approximate and must remain USER_OBSERVED_NOT_FIELD_VERIFIED until the building entrance is checked on site.",
+    "provisionalPinNote": "Repositioned from the previous blue-dot estimate to the centre of the user's red circle. This screenshot-calibrated building-footprint reference is not a direct GPS export or surveyed entrance; retain USER_OBSERVED_NOT_FIELD_VERIFIED status.",
   },
   "short-deans-building": {
     "coordinates": [

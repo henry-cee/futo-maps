@@ -154,8 +154,7 @@ function applyFutoCartography(map){
    // Exclude it here to prevent the smaller green duplicate label.
    filter:["all",
      ["!=",["get","id"],"landmark-seet-head-roundabout"],
-     ["!=",["get","id"],"futo-ict-building"],
-     ["!=",["get","id"],"convocation-ground"]
+     ["!=",["get","coordinateStatus"],"USER_OBSERVED_NOT_FIELD_VERIFIED"]
     ],
    layout:{
     "symbol-placement":"point",
@@ -295,17 +294,14 @@ function applyFutoCartography(map){
   }
  });
 
-// Keep the two user-corrected locations labelled like other campus points even
-// where nearby POI/building labels would normally suppress them through collision rules.
+// Keep every user-observed location labelled even where nearby POI/building
+// labels would normally suppress it through collision rules.
 map.addLayer({
  id:"futo-user-observed-labels",
  type:"symbol",
  source:"futo-osm-campus",
  minzoom:10.7,
- filter:["any",
-  ["==",["get","id"],"futo-ict-building"],
-  ["==",["get","id"],"convocation-ground"]
- ],
+ filter:["==",["get","coordinateStatus"],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  layout:{
   "symbol-placement":"point",
   "text-field":["get","name"],

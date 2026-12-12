@@ -36,7 +36,7 @@ assert.deepEqual(medicineAndSurgery.coordinates,[6.99465,5.38041]);
 assert.equal(collegeOfMedicine.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
 assert.equal(medicineAndSurgery.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
 assert.equal(collegeOfMedicine.mapPinAliasOf,"dept-medicine-and-surgery","The College must share one visible marker with its programme.");
-assert.ok(mapped.some(p=>p.id==="postgraduate-school"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99685,5.38588])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Postgraduate School must use the newly marked point.");
+assert.ok(mapped.some(p=>p.id==="postgraduate-school"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99675,5.385164])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Postgraduate School must use the centre of the new circle.");
 assert.ok(mapped.some(p=>p.id==="futo-cafe"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99645,5.38578])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"FUTO Cafe must be added at the marked point.");
 assert.ok(searchCampusPlaces("FUTO Cafe").some(p=>p.id==="futo-cafe"),"FUTO Cafe must be searchable.");
 assert.ok(mapCanvasSource.includes("!place.mapPinAliasOf"),"The shared College location must not create a duplicate visible marker.");
@@ -142,7 +142,7 @@ const expected=[
   ["plan-futo-guest-house-55",[7.003578125,5.3833625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-secondary-school",[7.00367,5.38548],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["futo-back-gate",[7.00756,5.39262],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
-  ["dept-petroleum-engineering",[7.0049,5.3807],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+  ["dept-petroleum-engineering",[7.001911,5.382955],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["all-saints-chapel",[6.998140625,5.3855375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["dept-computer-science",[6.986140625,5.3926875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["access-bank",[6.98472,5.39156],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -284,7 +284,7 @@ for (const [id,coords] of [
   ["research-campus-pilot-park",[6.999421875,5.3767625]],
   ["research-three-trees-a-castle",[6.999140625,5.3795625]],
   ["research-dominion-city-extension",[7.001796875,5.3762625]],
-  ["futo-staff-school",[7.00575,5.38655]],
+  ["futo-staff-school",[7.005257,5.383544]],
   ["sug-resources-center",[7.000890625,5.3880375]],
   ["research-hostel-d",[6.999015625,5.3885875]],
   ["research-stan-villa",[6.998671875,5.3769875]],
@@ -355,12 +355,14 @@ assert.deepEqual(dgsSurveyReference.coordinates,[6.99273618,5.38855293]);
 assert.equal(dgsSurveyReference.coordinateStatus,"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED");
 assert.deepEqual(dgsSurveyReference.entranceRoadReferenceCoordinates,[[6.99214339,5.38768874],[6.99203482,5.38767239]]);
 assert.ok(campusPlaces.some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
-assert.ok(campusPlaces.some(p=>p.id==="chemical-engineering-building"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.0058,5.3807])));
-assert.ok(campusPlaces.some(p=>p.id==="dept-petroleum-engineering"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.0049,5.3807])));
-assert.ok(campusPlaces.some(p=>p.id==="futo-staff-school"&&p.name==="FUTO Primary School"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
+assert.ok(campusPlaces.some(p=>p.id==="chemical-engineering-building"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.000916,5.383459])));
+assert.ok(campusPlaces.some(p=>p.id==="dept-petroleum-engineering"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.001911,5.382955])));
+assert.ok(campusPlaces.some(p=>p.id==="futo-staff-school"&&p.name==="FUTO Primary School"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.005257,5.383544])));
 assert.ok(campusPlaces.some(p=>p.id==="teaching-hostels"&&p.name==="Hostel A"&&p.mapPinAliasOf==="research-hostel-a"));
 assert.ok(campusPlaces.some(p=>p.id==="ndic-hostel"&&p.name==="NDDC Hostel"&&p.mapPinAliasOf==="research-nddc-hostel"));
 assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,318,"Three overlapping catalogue aliases must not create duplicate map markers.");
+assert.ok(mapped.some(p=>p.id==="smat-complex"&&p.name==="SMAT Complex"&&JSON.stringify(p.coordinates)===JSON.stringify([6.991640625,5.3866625])),"SMAT Complex must retain its actual map coordinate.");
+assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&Array.isArray(p.coordinates)),"SMAT Complex must remain searchable and coordinate-bearing.");
 assert.ok(!mapped.some(p=>p.name==="Teaching Hostels"||p.name==="NDIC Hostel"),"Outdated hostel names must not appear as plotted map labels.");
 assert.ok(campusPlaces.some(p=>p.id==="research-mavick-lodge"&&p.communityReferenceName==="Umuchima Community Area"));
 assert.ok(Math.abs((FUTO_MAP_WINDOW.west-MAP_PAN_BOUNDS[0][0])-0.015)<1e-10);

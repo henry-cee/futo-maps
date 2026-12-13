@@ -62,8 +62,8 @@ The four new circle-centre coordinates were recalibrated against named FUTO map 
 
 - **NDDC Hostel** is the current display name. The overlapping older NDIC-labelled catalogue entry now resolves to the same NDDC Hostel pin and is not drawn as a second marker.
 - **Hostel A** replaces the incorrect “Teaching Hostels” display name. Its duplicate catalogue entry resolves to the existing Hostel A marker; there is no separate Teaching Hostel location.
-- **SMAT Complex** has a dedicated prominent map marker and permanent label, so it is visible without searching.
-- **SMAT Complex Road** is displayed with the corrected spelling on the existing named road feature leading directly toward SMAT Auditorium. The basemap geometry and third-party source data are not changed.
+- **SMAT Complex** keeps its permanent text label and searchable catalogue location, but its separate green marker/halo is hidden.
+- **SMAT Complex Road** is displayed on the existing road feature identified in the user’s red-box screenshot. The basemap source spells the road “SMART COPMLEX ROAD”; the app displays the corrected name “SMAT Complex Road”. The road geometry and third-party source data are not changed.
 - **SEET Complex** now has a dedicated, collision-resistant label so its name remains visible over the existing mapped complex point.
 
 The catalogue remains at 321 coordinate-bearing records. Three overlapping catalogue aliases are suppressed from drawing, leaving 318 map markers. All estimated and screenshot-derived locations still require field confirmation before being treated as exact building entrances or navigation destinations.

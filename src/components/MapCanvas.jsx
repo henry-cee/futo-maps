@@ -19,7 +19,7 @@ function applyFutoCartography(map){
  if(!map.isStyleLoaded())return;
  const dark=false;
  const layers=map.getStyle()?.layers||[];
- const smatRoadNameValues=["smart complex road","smart complex rd"];
+ const smatRoadNameValues=["smart complex road","smart complex rd","smart copmlex road","smart copmlex rd"];
  const smatRoadNameFields=["name:en","name_en","name:latin","name"];
  const smatRoadFeatureFilter=["any",...smatRoadNameFields.map(field=>[
   "in",["downcase",["to-string",["get",field]]],["literal",smatRoadNameValues]
@@ -150,6 +150,8 @@ function applyFutoCartography(map){
    type:"circle",
    source:"futo-osm-campus",
    minzoom:10.9,
+   // SMAT Complex remains named, but its separate green point marker is intentionally hidden.
+   filter:["!=",["get","id"],"smat-complex"],
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],10.9,3.5,13,4.2,16,5.2,19,6.2],
     "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"],
@@ -398,35 +400,8 @@ map.addLayer({
  }
 });
 
-// SMAT Complex must be visible on the map without requiring a search.
+// Keep SMAT Complex named on the map without the green marker or halo.
 const smatComplexFilter=["==",["get","id"],"smat-complex"];
-map.addLayer({
- id:"futo-smat-complex-halo",
- type:"circle",
- source:"futo-osm-campus",
- minzoom:0,
- filter:smatComplexFilter,
- paint:{
-  "circle-radius":["interpolate",["linear"],["zoom"],9.8,10,12,13,16,17,20,22],
-  "circle-color":"#168653",
-  "circle-opacity":0.2,
-  "circle-stroke-width":0
- }
-});
-map.addLayer({
- id:"futo-smat-complex-marker",
- type:"circle",
- source:"futo-osm-campus",
- minzoom:0,
- filter:smatComplexFilter,
- paint:{
-  "circle-radius":["interpolate",["linear"],["zoom"],9.8,5.5,12,7.5,16,9.5,20,11],
-  "circle-color":"#087747",
-  "circle-stroke-color":"#ffffff",
-  "circle-stroke-width":2.2,
-  "circle-opacity":1
- }
-});
 map.addLayer({
  id:"futo-smat-complex-label",
  type:"symbol",

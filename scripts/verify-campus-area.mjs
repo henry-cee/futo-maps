@@ -40,7 +40,7 @@ assert.ok(mapped.some(p=>p.id==="postgraduate-school"&&JSON.stringify(p.coordina
 assert.ok(mapped.some(p=>p.id==="futo-cafe"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99645,5.38578])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"FUTO Cafe must be added at the marked point.");
 const picnicGround=mapped.find(p=>p.id==="picnic-ground");
 assert.ok(picnicGround&&picnicGround.name==="Picnic Ground","Picnic Ground must be a named campus place.");
-assert.deepEqual(picnicGround.coordinates,[6.99093,5.38577]);
+assert.deepEqual(picnicGround.coordinates,[6.99096,5.38393]);
 assert.equal(picnicGround.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
 assert.ok(searchCampusPlaces("FUTO Picnic Ground").some(p=>p.id==="picnic-ground"),"Picnic Ground must be searchable by its FUTO name.");
 assert.ok(searchCampusPlaces("FUTO Cafe").some(p=>p.id==="futo-cafe"),"FUTO Cafe must be searchable.");

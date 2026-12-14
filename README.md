@@ -55,9 +55,9 @@ The 12 December screenshot-led corrections remain recorded, and the latest Picni
 - **Chemical Engineering Building:** repositioned to the building enclosed by the red circle at approximately [7.000916, 5.383459]. The new circle supersedes the earlier blue-dot estimate.
 - **Petroleum Engineering:** repositioned to the building enclosed by the red circle at approximately [7.001911, 5.382955]. The new circle supersedes the earlier arrow-based estimate.
 - **FUTO Primary School / FUTO Staff School:** repositioned to the building enclosed by the red circle at approximately [7.005257, 5.383544]; FUTO Staff School remains a searchable alternative name. The new circle supersedes the earlier arrow-based estimate.
-- **Picnic Ground:** moved to approximately [6.99093, 5.38577], the red-circled area south of the bend in FUTO Road in the user’s follow-up 14 December screenshot. The earlier blue-dot point is superseded. The venue name is corroborated by an IDC-FUTO community picnic event listing; this is a screen-digitised estimate, not a GPS export or field-verified entrance.
+- **Picnic Ground:** moved to approximately [6.99096, 5.38393], the red-circled area south of the bend in FUTO Road in the user’s follow-up 14 December screenshot. This replaces the previous north-side pin. The coordinate is estimated from the red-circle pixel offset at the map’s selected-place zoom and is not a GPS export or field-verified entrance.
 
-The four circle-centre coordinates were recalibrated against named FUTO map anchors visible in the 12 December screenshots. They are map-digitised estimates, not GPS coordinates extracted from the images or surveyed building entrances. The 14 December **Picnic Ground** point is approximately [6.99093, 5.38577], digitised from the red-circled area south of the FUTO Road bend; the earlier blue-dot position was superseded, and the phone GPS reading itself was not embedded in the screenshot. All screenshot-derived points remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count remains 133, the user-observed coordinate count is now 12, and the field-verified count remains 0.
+The four circle-centre coordinates were recalibrated against named FUTO map anchors visible in the 12 December screenshots. They are map-digitised estimates, not GPS coordinates extracted from the images or surveyed building entrances. The 14 December **Picnic Ground** point is approximately [6.99096, 5.38393], recalculated from the red-circle centre’s pixel offset relative to the prior selected marker at zoom 18; the earlier north-side position was too far north. The screenshot does not contain raw GPS coordinates, so field verification is still required. All screenshot-derived points remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count remains 133, the user-observed coordinate count is now 12, and the field-verified count remains 0.
 
 ## Naming and map-label corrections — 12 December 2026
 
@@ -74,7 +74,7 @@ The catalogue now contains 322 coordinate-bearing records. Three overlapping cat
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 321 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 134 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
+- Audit all 322 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 134 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.
@@ -177,7 +177,7 @@ The catalogue now contains 322 coordinate-bearing records. Three overlapping cat
 
 ### 10. Complete final quality assurance and release
 
-- Audit all 321 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
+- Audit all 322 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
 - Review catalogue-only, shared-anchor, and uncertain records; document what evidence is required to refine or replace their current map references.
 - Test every accepted place name, alias, category, search result, filter, detail panel, and map label.
 - Test supported walking and vehicle routes, off-route detection, rerouting, turn guidance, route alternatives, GPS loss/recovery, and arrival behaviour.

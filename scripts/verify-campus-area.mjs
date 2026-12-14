@@ -11,7 +11,7 @@ assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Pl
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,321,"All 321 current catalogue location records must retain map coordinates.");
+assert.equal(mapped.length,322,"All 322 current catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -26,7 +26,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:12,google:97,thirdParty:15,research:27,field:0,provisional:133,userObserved:11,gisFieldSurvey:15,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:12,google:97,thirdParty:15,research:27,field:0,provisional:133,userObserved:12,gisFieldSurvey:15,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -38,6 +38,11 @@ assert.equal(medicineAndSurgery.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFI
 assert.equal(collegeOfMedicine.mapPinAliasOf,"dept-medicine-and-surgery","The College must share one visible marker with its programme.");
 assert.ok(mapped.some(p=>p.id==="postgraduate-school"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99675,5.385164])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Postgraduate School must use the centre of the new circle.");
 assert.ok(mapped.some(p=>p.id==="futo-cafe"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99645,5.38578])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"FUTO Cafe must be added at the marked point.");
+const picnicGround=mapped.find(p=>p.id==="picnic-ground");
+assert.ok(picnicGround&&picnicGround.name==="Picnic Ground","Picnic Ground must be a named campus place.");
+assert.deepEqual(picnicGround.coordinates,[6.99090,5.38678]);
+assert.equal(picnicGround.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.ok(searchCampusPlaces("FUTO Picnic Ground").some(p=>p.id==="picnic-ground"),"Picnic Ground must be searchable by its FUTO name.");
 assert.ok(searchCampusPlaces("FUTO Cafe").some(p=>p.id==="futo-cafe"),"FUTO Cafe must be searchable.");
 assert.ok(mapCanvasSource.includes("!place.mapPinAliasOf"),"The shared College location must not create a duplicate visible marker.");
 assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
@@ -360,7 +365,7 @@ assert.ok(campusPlaces.some(p=>p.id==="dept-petroleum-engineering"&&p.coordinate
 assert.ok(campusPlaces.some(p=>p.id==="futo-staff-school"&&p.name==="FUTO Primary School"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.005257,5.383544])));
 assert.ok(campusPlaces.some(p=>p.id==="teaching-hostels"&&p.name==="Hostel A"&&p.mapPinAliasOf==="research-hostel-a"));
 assert.ok(campusPlaces.some(p=>p.id==="ndic-hostel"&&p.name==="NDDC Hostel"&&p.mapPinAliasOf==="research-nddc-hostel"));
-assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,318,"Three overlapping catalogue aliases must not create duplicate map markers.");
+assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,319,"Three overlapping catalogue aliases must not create duplicate map markers.");
 assert.ok(mapped.some(p=>p.id==="smat-complex"&&p.name==="SMAT Complex"&&JSON.stringify(p.coordinates)===JSON.stringify([6.991640625,5.3866625])),"SMAT Complex must retain its actual map coordinate.");
 assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&Array.isArray(p.coordinates)),"SMAT Complex must remain searchable and coordinate-bearing.");
 assert.ok(!mapped.some(p=>p.name==="Teaching Hostels"||p.name==="NDIC Hostel"),"Outdated hostel names must not appear as plotted map labels.");
@@ -375,4 +380,4 @@ assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
 assert.ok(mapped.filter(p=>p.coordinateStatus==="PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED").every(p=>p.provisionalPinNote&&p.coordinateSourceUrl));
 assert.equal(mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length,0);
-console.log("Regional map verification passed: 321 plotted catalogue references, including 133 first-pass provisional references and 11 user-observed points; 0 are field-verified.");
+console.log("Regional map verification passed: 322 plotted catalogue references, including 133 first-pass provisional references and 12 user-observed points; 0 are field-verified.");

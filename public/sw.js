@@ -1,4 +1,56 @@
-const CACHE="futo-maps-shell-v4",SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(u.origin!==self.location.origin||r.method!=="GET")return;if(r.mode==="navigate"){e.respondWith(fetch(r).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put("./index.html",copy));return res;}).catch(()=>caches.match("./index.html")));return;}e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(r,copy));}return res;})));});
+const CACHE="futo-maps-shell-v5";
+const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
+
+self.addEventListener("install",event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await cache.addAll(SHELL);
+  await self.skipWaiting();
+ })());
+});
+
+self.addEventListener("activate",event=>{
+ event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(key=>key.startsWith("futo-maps-shell-")&&key!==CACHE).map(key=>caches.delete(key)));
+  await self.clients.claim();
+ })());
+});
+
+self.addEventListener("fetch",event=>{
+ const request=event.request;
+ const url=new URL(request.url);
+ if(url.origin!==self.location.origin||request.method!=="GET")return;
+
+ const isAppShell=request.mode==="navigate"||
+  request.destination==="script"||
+  request.destination==="style"||
+  url.pathname.endsWith(".webmanifest");
+
+ if(isAppShell){
+  event.respondWith((async()=>{
+   try{
+    const response=await fetch(request,{cache:"no-store"});
+    if(response.ok){
+     const cache=await caches.open(CACHE);
+     await cache.put(request,response.clone());
+    }
+    return response;
+   }catch(error){
+    return await caches.match(request)||await caches.match("./index.html")||Response.error();
+   }
+  })());
+  return;
+ }
+
+ event.respondWith((async()=>{
+  const cached=await caches.match(request);
+  if(cached)return cached;
+  const response=await fetch(request);
+  if(response.ok){
+   const cache=await caches.open(CACHE);
+   await cache.put(request,response.clone());
+  }
+  return response;
+ })());
+});

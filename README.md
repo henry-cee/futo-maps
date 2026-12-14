@@ -33,19 +33,19 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 ## Current data baseline and accuracy rules
 
-Current repository data baseline: **12 December 2026**, including eight screenshot-led location corrections recorded below.
+Current repository data baseline: **14 December 2026**, including the latest screenshot-led Picnic Ground correction.
 
-- 321 catalogue records.
-- 321 coordinate-bearing catalogue records; 318 visible map markers after suppressing three duplicate catalogue pins: College of Medicine / Medicine and Surgery, the duplicate Hostel A record, and the duplicate NDDC Hostel record.
+- 322 catalogue records.
+- 322 coordinate-bearing catalogue records; 319 visible map markers after suppressing three duplicate catalogue pins: College of Medicine / Medicine and Surgery, the duplicate Hostel A record, and the duplicate NDDC Hostel record.
 - 0 coordinate-less catalogue records. This does **not** mean every point is an exact building entrance: school/department records may share area anchors, and 133 records still use provisional area references.
-- 11 user-observed coordinates, including the latest image corrections; 15 GIS-survey-derived references; 0 field-verified coordinates. Every mapped source, screenshot-derived point, Plus Code cell centre and area anchor must remain clearly distinguished from a surveyed entrance.
+- 12 user-observed coordinates, including the latest image corrections; 15 GIS-survey-derived references; 0 field-verified coordinates. Every mapped source, screenshot-derived point, Plus Code cell centre and area anchor must remain clearly distinguished from a surveyed entrance.
 - 11 school/college entries, 58 conventional departments, 90 master-plan legend labels, and 3 nearby community area references.
 
 Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, and verification status. Respect licensing, attribution, privacy, and publication permissions before using external data, photos, or tiles.
 
-## Latest location corrections — 12 December 2026
+## Latest location corrections — 14 December 2026
 
-All eight screenshot-led location corrections from the supplied image folder are recorded in the map data:
+The 12 December screenshot-led corrections remain recorded, and the latest Picnic Ground point was added on 14 December:
 
 - **College of Medicine / Medicine and Surgery:** both catalogue records share the marked location at approximately [6.99465, 5.38041] and one visible map symbol.
 - **Geology:** moved to the arrow-indicated point near the Forestry and Wildlife Technology Hall at approximately [6.99430, 5.38111].
@@ -55,8 +55,9 @@ All eight screenshot-led location corrections from the supplied image folder are
 - **Chemical Engineering Building:** repositioned to the building enclosed by the red circle at approximately [7.000916, 5.383459]. The new circle supersedes the earlier blue-dot estimate.
 - **Petroleum Engineering:** repositioned to the building enclosed by the red circle at approximately [7.001911, 5.382955]. The new circle supersedes the earlier arrow-based estimate.
 - **FUTO Primary School / FUTO Staff School:** repositioned to the building enclosed by the red circle at approximately [7.005257, 5.383544]; FUTO Staff School remains a searchable alternative name. The new circle supersedes the earlier arrow-based estimate.
+- **Picnic Ground:** added at approximately [6.99090, 5.38678], using the blue current-location dot in the user’s 14 December screenshot. The venue name is corroborated by an IDC-FUTO community picnic event listing; the coordinate is a screen-digitised estimate, not a GPS export or field-verified entrance.
 
-The four new circle-centre coordinates were recalibrated against named FUTO map anchors visible in the same screenshots. They are map-digitised estimates, not GPS coordinates extracted from the images or surveyed building entrances. All affected records remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count remains 133, the user-observed coordinate count remains 11, and the field-verified count remains 0.
+The four circle-centre coordinates were recalibrated against named FUTO map anchors visible in the 12 December screenshots. They are map-digitised estimates, not GPS coordinates extracted from the images or surveyed building entrances. The 14 December **Picnic Ground** point is approximately [6.99090, 5.38678], digitised from the blue current-location dot and nearby FUTO Road/Public Health map anchors; the phone GPS reading itself was not embedded in the screenshot. All screenshot-derived points remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count remains 133, the user-observed coordinate count is now 12, and the field-verified count remains 0.
 
 ## Naming and map-label corrections — 12 December 2026
 
@@ -66,7 +67,7 @@ The four new circle-centre coordinates were recalibrated against named FUTO map 
 - **SMAT Complex Road** is displayed on the existing road feature identified in the user’s red-box screenshot. The basemap source spells the road “SMART COPMLEX ROAD”; the app displays the corrected name “SMAT Complex Road”. The road geometry and third-party source data are not changed.
 - **SEET Complex** now has a dedicated, collision-resistant label so its name remains visible over the existing mapped complex point.
 
-The catalogue remains at 321 coordinate-bearing records. Three overlapping catalogue aliases are suppressed from drawing, leaving 318 map markers. All estimated and screenshot-derived locations still require field confirmation before being treated as exact building entrances or navigation destinations.
+The catalogue now contains 322 coordinate-bearing records. Three overlapping catalogue aliases are suppressed from drawing, leaving 319 map markers. All estimated and screenshot-derived locations still require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 

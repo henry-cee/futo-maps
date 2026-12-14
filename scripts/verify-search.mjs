@@ -108,6 +108,7 @@ assert.ok(searchCampusPlaces("School of Logistics and Innovation Technology").so
 assert.ok(searchCampusPlaces("School of Management Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SMAT").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Picnic Ground").some(p=>p.id==="picnic-ground"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SLIT Auditorium").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Agriculture and Agricultural Technology").some(p=>p.id==="school-saat"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Electrical Systems and Engineering Technology").some(p=>p.id==="school-seset"&&Array.isArray(p.coordinates)));

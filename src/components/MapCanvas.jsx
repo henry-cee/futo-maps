@@ -101,7 +101,7 @@ function applyFutoCartography(map){
    type:"symbol",
    source:"openmaptiles",
    "source-layer":"building",
-   minzoom:14.6,
+   minzoom:13.1,
    filter:["any",["has","name"],["has","name:en"],["has","name_en"]],
    layout:{
     "symbol-placement":"point",
@@ -143,56 +143,17 @@ function applyFutoCartography(map){
     properties:{id:place.id,name:place.name,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED"}
    }))
   };
-  map.addSource("futo-osm-campus",{
-   type:"geojson",
-   data:mappedFeatures,
-   cluster:true,
-   clusterRadius:48,
-   clusterMaxZoom:14
-  });
+  map.addSource("futo-osm-campus",{type:"geojson",data:mappedFeatures});
   const futoSymbolBefore=(map.getStyle()?.layers||[]).find(layer=>layer.type==="symbol")?.id;
-  map.addLayer({
-   id:"futo-osm-clusters",
-   type:"circle",
-   source:"futo-osm-campus",
-   minzoom:11.2,
-   filter:["has","point_count"],
-   paint:{
-    "circle-color":["step",["get","point_count"],"#3b8658",8,"#287447",24,"#195c38"],
-    "circle-radius":["step",["get","point_count"],13,8,17,24,22,60,27],
-    "circle-opacity":0.94,
-    "circle-stroke-color":"#ffffff",
-    "circle-stroke-width":2
-   }
-  },futoSymbolBefore);
-  map.addLayer({
-   id:"futo-osm-cluster-counts",
-   type:"symbol",
-   source:"futo-osm-campus",
-   minzoom:11.2,
-   filter:["has","point_count"],
-   layout:{
-    "text-field":["get","point_count_abbreviated"],
-    "text-font":["Noto Sans Regular"],
-    "text-size":11,
-    "text-allow-overlap":true,
-    "text-ignore-placement":true
-   },
-   paint:{
-    "text-color":"#ffffff",
-    "text-halo-color":"#195c38",
-    "text-halo-width":0.5
-   }
-  },futoSymbolBefore);
   map.addLayer({
    id:"futo-osm-circles",
    type:"circle",
    source:"futo-osm-campus",
-   minzoom:14.1,
+   minzoom:13.2,
    // SMAT Complex remains named, but its separate green point marker is intentionally hidden.
-   filter:["all",["!",["has","point_count"]],["!=",["get","id"],"smat-complex"]],
+   filter:["!=",["get","id"],"smat-complex"],
    paint:{
-    "circle-radius":["interpolate",["linear"],["zoom"],10.9,3.5,13,4.2,16,5.2,19,6.2],
+    "circle-radius":["interpolate",["linear"],["zoom"],13.2,2.8,14.5,3.7,16,5,19,6.2],
     "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"],
     "circle-stroke-color":dark?"#f8faf7":"#ffffff",
     "circle-stroke-width":1.6,
@@ -203,11 +164,10 @@ function applyFutoCartography(map){
    id:"futo-osm-labels",
    type:"symbol",
    source:"futo-osm-campus",
-   minzoom:15.1,
+   minzoom:13.6,
    // Old SEET Roundabout has a larger dedicated orange label below.
    // Exclude it here to prevent the smaller green duplicate label.
    filter:["all",
-     ["!",["has","point_count"]],
      ["!=",["get","id"],"landmark-seet-head-roundabout"],
      ["!=",["get","id"],"seet-complex"],
      ["!=",["get","id"],"smat-complex"]
@@ -216,7 +176,7 @@ function applyFutoCartography(map){
     "symbol-placement":"point",
     "text-field":["get","name"],
     "text-font":["Noto Sans Regular"],
-    "text-size":["interpolate",["linear"],["zoom"],15.1,9,16,11.5,19,14],
+    "text-size":["interpolate",["linear"],["zoom"],13.6,8.5,15,10.5,18,13.5],
     "text-max-width":12,
     "text-padding":3,
     "text-offset":[0,0],
@@ -238,13 +198,13 @@ function applyFutoCartography(map){
    type:"symbol",
    source:"openmaptiles",
    "source-layer":"poi",
-   minzoom:14.1,
+   minzoom:13,
    filter:["any",["has","name"],["has","name:en"],["has","name_en"]],
    layout:{
     "symbol-placement":"point",
     "text-field":["coalesce",["get","name:en"],["get","name_en"],["get","name"]],
     "text-font":["Noto Sans Regular"],
-    "text-size":["interpolate",["linear"],["zoom"],14.1,8.5,16,11,19,13],
+    "text-size":["interpolate",["linear"],["zoom"],13,8,15,10,19,13],
     "text-max-width":10,
     "text-padding":4,
     "text-offset":[0,0],
@@ -269,13 +229,13 @@ function applyFutoCartography(map){
    type:"symbol",
    source:"openmaptiles",
    "source-layer":"transportation_name",
-   minzoom:14.4,
+   minzoom:13.5,
    filter:smatRoadFeatureFilter,
    layout:{
     "symbol-placement":"line",
     "text-field":"SMAT Complex Road",
     "text-font":["Noto Sans Regular"],
-    "text-size":["interpolate",["linear"],["zoom"],14.4,9.5,15,10.5,18,14],
+    "text-size":["interpolate",["linear"],["zoom"],13.5,9,15,10.5,18,14],
     "text-max-width":12,
     "text-padding":2,
     "symbol-spacing":520,
@@ -327,7 +287,7 @@ function applyFutoCartography(map){
  ["futo-seet-roundabout-halo","futo-seet-roundabout-marker","futo-seet-roundabout-label"].forEach(id=>{
   if(map.getLayer(id))map.removeLayer(id);
  });
- const oldSeetRoundaboutFilter=["all",["==",["get","id"],"landmark-seet-head-roundabout"],["!",["has","point_count"]]];
+ const oldSeetRoundaboutFilter=["==",["get","id"],"landmark-seet-head-roundabout"];
  map.addLayer({
   id:"futo-seet-roundabout-halo",
   type:"circle",
@@ -387,7 +347,7 @@ map.addLayer({
  id:"futo-seet-complex-label",
  type:"symbol",
  source:"futo-osm-campus",
- minzoom:14.1,
+ minzoom:13.4,
  filter:["==",["get","id"],"seet-complex"],
  layout:{
   "symbol-placement":"point",
@@ -416,7 +376,7 @@ map.addLayer({
  id:"futo-smat-complex-label",
  type:"symbol",
  source:"futo-osm-campus",
- minzoom:14.3,
+ minzoom:13.6,
  filter:smatComplexFilter,
  layout:{
   "symbol-placement":"point",
@@ -465,18 +425,6 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   map.on("style.load",()=>applyFutoCartography(map));
   map.once("load",()=>{
    applyFutoCartography(map);
-   map.on("click","futo-osm-clusters",event=>{
-    const feature=map.queryRenderedFeatures(event.point,{layers:["futo-osm-clusters"]})[0];
-    const clusterId=feature?.properties?.cluster_id;
-    const source=map.getSource("futo-osm-campus");
-    if(!feature||!Number.isFinite(Number(clusterId))||!source?.getClusterExpansionZoom)return;
-    source.getClusterExpansionZoom(Number(clusterId)).then(zoom=>{
-     if(!Number.isFinite(zoom))return;
-     map.easeTo({center:feature.geometry.coordinates,zoom:Math.min(zoom+0.25,map.getMaxZoom()),duration:380});
-    }).catch(error=>console.warn("FUTO cluster expansion:",error));
-   });
-   map.on("mouseenter","futo-osm-clusters",()=>{map.getCanvas().style.cursor="pointer";});
-   map.on("mouseleave","futo-osm-clusters",()=>{map.getCanvas().style.cursor="";});
    onStatus?.("ready");
    onReady?.({
     zoomIn:()=>map.zoomIn({duration:250}),
@@ -578,16 +526,16 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   if(!map)return;
   placeMarker.current?.remove();
   placeMarker.current=null;
-  const hasPlacePin=Array.isArray(selectedPlace?.coordinates)&&isWithinFutoMapArea(selectedPlace.coordinates);
-   const mapDestination=selectedPlace?.mapDestinationCoordinates;
-   const hasMapDestination=!hasPlacePin&&Array.isArray(mapDestination)&&isWithinFutoMapArea(mapDestination);
+  const mapDestination=selectedPlace?.mapDestinationCoordinates;
+   const hasMapDestination=Array.isArray(mapDestination)&&isWithinFutoMapArea(mapDestination);
+   const hasPlacePin=!hasMapDestination&&Array.isArray(selectedPlace?.coordinates)&&isWithinFutoMapArea(selectedPlace.coordinates);
    const areaCoordinates=selectedPlace?.communityReferenceCoordinates;
    const hasAreaReference=!hasPlacePin&&!hasMapDestination&&Array.isArray(areaCoordinates)&&isWithinFutoMapArea(areaCoordinates);
    if(!hasPlacePin&&!hasMapDestination&&!hasAreaReference){
     map.flyTo({...START,duration:650});
     return;
    }
-   const markerCoordinates=hasPlacePin?selectedPlace.coordinates:hasMapDestination?mapDestination:areaCoordinates;
+   const markerCoordinates=hasMapDestination?mapDestination:hasPlacePin?selectedPlace.coordinates:areaCoordinates;
    const el=document.createElement("div");
    el.className=hasAreaReference||hasMapDestination?"place-marker-label area-reference-marker":"place-marker-label";
    const dot=document.createElement("span");

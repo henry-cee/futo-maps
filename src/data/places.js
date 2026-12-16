@@ -547,7 +547,7 @@ export function searchCampusPlaces(rawQuery,filter="All"){
   return {...place,score:Math.max(individualScore,combinedScore)};
  })
  .filter(place=>place.score>=43)
- .sort((a,b)=>b.score-a.score||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
+ .sort((a,b)=>b.score-a.score||Number(b.school==="SESET")-Number(a.school==="SESET")||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
  if(query==="seset"){
   const sesetMatches=ranked.filter(place=>String(place.shortName||"").toUpperCase()==="SESET"||String(place.school||"").toUpperCase()==="SESET");
   const sesetFiltered=sesetMatches.filter(place=>placeMatchesFilter(place,filter));
@@ -564,7 +564,7 @@ export function searchCampusPlaces(rawQuery,filter="All"){
  */
 export function resolveMapDestination(place){
  if(!place||typeof place!=="object")return place;
- if(String(place.school||"").toUpperCase()!=="SESET"||Array.isArray(place.coordinates))return place;
+ if(String(place.school||"").toUpperCase()!=="SESET"||!["Department","Programme"].includes(place.kind))return place;
  const sesetSchool=campusPlaces.find(candidate=>candidate.id==="school-seset");
  if(!Array.isArray(sesetSchool?.coordinates))return place;
  return {

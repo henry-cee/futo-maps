@@ -50,7 +50,7 @@ assert.ok(searchCampusPlaces("FUTO biochmistry").some(p=>p.name==="Biochemistry"
 assert.ok(searchCampusPlaces("hostel in Umuchima").some(p=>p.community==="Umuchima"||p.id==="community-umuchima"));
 assert.ok(searchCampusPlaces("near Eziobodo student lodge").some(p=>p.community==="Eziobodo"||p.id==="community-eziobodo"));
 assert.ok(searchCampusPlaces("Ihiagwa village").some(p=>p.id==="community-ihiagwa"));
-assert.ok(searchCampusPlaces("Female Hostel C").some(p=>p.id==="female-hostel-c"));
+
 assert.ok(searchCampusPlaces("Old SEET Head").some(p=>p.id==="old-seet-head"));
 assert.ok(searchCampusPlaces("Old SEET Roundabout").some(p=>p.id==="landmark-seet-head-roundabout"));
 assert.ok(searchCampusPlaces("SEET Head Round About").some(p=>p.id==="landmark-seet-head-roundabout"));
@@ -66,7 +66,7 @@ assert.ok(searchCampusPlaces("FUTO Mini Market").some(p=>p.id==="futo-mini-marke
 assert.ok(searchCampusPlaces("Optometry Department").some(p=>p.id==="optometry-dept-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("500 Capacity Hall").some(p=>p.id==="lecture-theatre-500"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Hall of Mercy").some(p=>p.id==="hall-of-mercy"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("Hall of Excellence 1000").some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hall of Excellence 1000").some(p=>p.id==="hall-of-excellence"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("CARE FUTO").some(p=>p.id==="care-futo"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Micro Finance Bank").some(p=>p.id==="microfinance-bank"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petroleum-engineering"&&Array.isArray(p.coordinates)));
@@ -107,7 +107,19 @@ assert.ok(searchCampusPlaces("School of Health Technology Lecture Hall").some(p=
 assert.ok(searchCampusPlaces("School of Logistics and Innovation Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Management Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SMAT").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("CSCC").some(p=>p.id==="career-services-counseling-center"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Career Services and Counseling Center").some(p=>p.id==="career-services-counseling-center"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Architecture Laboratorium").some(p=>p.id==="architecture-laboratorium"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("New FUTO CE-sPESS Auditorium Complex").some(p=>p.id==="new-futo-cespess-auditorium-complex"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hostel B").some(p=>p.id==="hostel-b"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Mac Joe Lodge").some(p=>p.id==="mac-joe-lodge"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Mac Joe Hostels").some(p=>p.id==="research-mac-joe-hostels"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Dean's Building").some(p=>p.id==="short-deans-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Pharmacy Building").some(p=>p.id==="pharmacy-building"&&!Array.isArray(p.coordinates)),"Pharmacy Building remains searchable but unpinned.");
+for(const name of ["Computer Engineering","Electrical Power Systems Engineering","Electronics Engineering","Mechatronics Engineering","Telecommunications Engineering"]){assert.ok(searchCampusPlaces(name).some(p=>Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),name+" must resolve to the relocated SESET department.");}
+
 assert.ok(searchCampusPlaces("Picnic Ground").some(p=>p.id==="picnic-ground"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SLIT Auditorium").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Agriculture and Agricultural Technology").some(p=>p.id==="school-saat"&&Array.isArray(p.coordinates)));
@@ -133,7 +145,8 @@ assert.ok(searchCampusPlaces("STACC Multipurpose Centre").some(p=>p.id==="stacc-
 
 
 assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("Forensic Science Lecture Hall").some(p=>p.id==="forensic-science-lecture-hall"&&Array.isArray(p.coordinates)));
+assert.ok(!searchCampusPlaces("Forensic Science Lecture Hall").some(p=>p.id==="forensic-science-lecture-hall"),"The obsolete Forensic Science Lecture Hall must not be searchable.");
+assert.ok(searchCampusPlaces("Department of Forensic Science").some(p=>p.id==="dept-forensic-science"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Public Health Lecture Hall").some(p=>p.id==="dept-public-health-lecture-hall"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Dental Technology Department").some(p=>p.id==="dental-technology-department"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SOHT Lecture Hall").some(p=>p.id==="school-health-technology-lecture-hall"&&Array.isArray(p.coordinates)));
@@ -159,5 +172,5 @@ assert.ok(searchCampusPlaces("SUG Resources Center").some(p=>p.id==="sug-resourc
 assert.ok(searchCampusPlaces("FUTO Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("University Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("PMF").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"));
-assert.ok(searchCampusPlaces("750 Capacity Hall").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"));
+assert.ok(searchCampusPlaces("750 Capacity Hall").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");

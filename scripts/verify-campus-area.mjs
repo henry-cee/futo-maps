@@ -11,7 +11,7 @@ assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Pl
 assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
 assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,322,"All 322 current catalogue location records must retain map coordinates.");
+assert.equal(mapped.length,324,"All 324 current catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -26,7 +26,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:12,google:97,thirdParty:15,research:27,field:0,provisional:133,userObserved:12,gisFieldSurvey:15,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:92,thirdParty:15,research:23,field:0,provisional:121,userObserved:42,gisFieldSurvey:10,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -70,7 +70,6 @@ const expected=[
  ["senate-building",[6.986203125,5.3927125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["convocation-ground",[6.98460,5.39135],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["research-lecture-hall-2",[6.996890625,5.3791625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
- ["female-hostel-c",[6.99713,5.37874],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["old-seet-head",[6.996328125,5.3843125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["commercial-building-behind-old-registry",[6.99623,5.37924],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["soes-study-reference",[6.99955,5.38924],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -81,11 +80,11 @@ const expected=[
  ["community-eziobodo",[7.0266667,5.3800000],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["community-ihiagwa",[7.0287963,5.4031481],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["futo-mini-market",[6.998390625,5.3892875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["optometry-dept-building",[6.995578125,5.3887125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["optometry-dept-building",[6.99,5.38655],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["lecture-theatre-500",[6.992890625,5.3874125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["hall-of-mercy",[6.993015625,5.3877625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["hall-of-excellence",[6.991015625,5.3886625],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
-  ["smat-complex",[6.991640625,5.3866625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["hall-of-excellence",[6.9913215,5.38848135],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+  ["smat-complex",[6.98845,5.3806],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["agricultural-extension",[6.9929531250000005,5.381787500000001],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["microfinance-bank",[6.996703125,5.3819125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["sbms-building",[6.998734375,5.3798875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -94,25 +93,24 @@ const expected=[
  ["physiology-building",[6.9903125,5.3864375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["school-seet",[6.999171875,5.383487499999999],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["school-soht",[6.991328125,5.3870375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["dept-public-health-technology",[6.991203125,5.3872125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["dept-prosthetics-and-orthotics",[6.990921875,5.3874625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["dept-public-health-technology",[6.99135,5.38775],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+  ["dept-prosthetics-and-orthotics",[6.991,5.38755],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["dept-environmental-health-science",[6.9903281250000004,5.3863125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["university-library",[6.995421875,5.3862875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["care-futo",[6.992453125,5.3882625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-ict-building",[6.99813,5.38332],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["soes-surveying-department",[6.99412529,5.38958174],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["dept-urban-and-regional-planning",[6.99495926,5.39016404],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
- ["soes-lecture-theatre",[6.9950098,5.39122208],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
- ["gst-building",[6.99177,5.38587],"OSM_MAPPED_NOT_FIELD_VERIFIED"],
- ["forensic-science-lecture-hall",[6.9913215,5.38848135],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["soes-lecture-theatre",[6.99086,5.38208],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+ ["gst-building",[6.9929,5.38575],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["dept-public-health-lecture-hall",[6.99013339,5.38938268],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
- ["dental-technology-department",[6.98750237,5.38574105],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["dental-technology-department",[6.98988,5.38644],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["school-health-technology-lecture-hall",[6.98771284,5.38393887],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
- ["architecture-administration-building",[6.99241319,5.38551086],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["architecture-administration-building",[6.99241319,5.38551086],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["soes-auditorium",[6.99370037,5.38544128],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["architecture-studio-building",[6.9930809,5.38606812],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
  ["soes-staff-office",[6.99468385,5.38596707],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
- ["optometry-dept-hall-administration",[6.9884109,5.38577563],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["optometry-dept-hall-administration",[6.99,5.38655],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["research-hostel-a",[7.000265625,5.3854625],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
  ["research-st-judes-hostel",[7.005453125,5.4023375],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
  ["research-koko-mansion-hostel",[7.003359375,5.3944375],"PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED"],
@@ -139,7 +137,7 @@ const expected=[
   ["cep-international-conference-centre",[6.98348,5.39167],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["tetfund-1000-capacity-lecture-hall",[6.99222,5.38929],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["futo-consult",[6.99370,5.38798],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
-  ["asiabakas-square",[6.99881,5.38839],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
+  ["asiabakas-square",[7,5.38782],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["pilot-library",[6.99204,5.38119],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["bike-stand",[7.00741,5.38685],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["workshop-iii",[6.99670,5.38012],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -309,7 +307,7 @@ for (const [id,coords] of [
  ["soht-lecture-hall",[6.98888125,5.3856375]],
  ["school-slit",[6.987484375,5.3813375]],
  ["school-saat",[6.993859375,5.3832875]],
- ["school-seset",[6.998578125,5.3837625]],
+ ["school-seset",[6.992453125,5.3882625]],
  ["school-sict",[6.989359375,5.3813125]],
  ["school-soes",[6.992046875,5.3839625]],
  ["dept-human-physiology",[6.9904375,5.3863125]]
@@ -317,12 +315,22 @@ for (const [id,coords] of [
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing additional researched location "+id);
  assert.deepEqual(place.coordinates,coords);
- const expectedStatus = id==="futo-staff-school" ? "USER_OBSERVED_NOT_FIELD_VERIFIED" : id==="research-hostel-a" ? "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED" : "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
+ const expectedStatus = ["futo-staff-school","school-seset"].includes(id) ? "USER_OBSERVED_NOT_FIELD_VERIFIED" : id==="research-hostel-a" ? "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED" : "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
   assert.equal(place.coordinateStatus,expectedStatus,id+" has unexpected coordinate source "+place.coordinateStatus);
 }
 assert.ok(campusPlaces.some(p=>p.id==="plan-futo-guest-house-55"&&p.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.deepEqual(campusPlaces.find(p=>p.id==="plan-futo-guest-house-55").coordinates,[7.003578125,5.3833625]);
 assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
+assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([6.9913215,5.38848135])));
+assert.ok(!campusPlaces.some(p=>p.id==="female-hostel-c"||p.name==="Female Hostel C"),"Female Hostel C must be removed completely.");
+assert.ok(!campusPlaces.some(p=>p.id==="forensic-science-lecture-hall"),"The incorrect Forensic Science Lecture Hall record must be removed.");
+assert.ok(campusPlaces.some(p=>p.id==="pharmacy-building"&&!Array.isArray(p.coordinates)),"Pharmacy Building must remain searchable but must not have a map pin.");
+assert.ok(campusPlaces.some(p=>p.id==="school-seset"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992453125,5.3882625])));
+for(const id of ["dept-computer-engineering","dept-electrical-power-systems-engineering","dept-electronics-engineering","dept-mechatronics-engineering","dept-telecommunications-engineering"]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992453125,5.3882625]),id+" must move with SESET.");}
+for(const [id,coords] of [["career-services-counseling-center",[6.99031,5.38195]],["architecture-laboratorium",[6.991,5.385]],["new-futo-cespess-auditorium-complex",[6.99275,5.38895]],["hostel-b",[7.00006,5.38621]],["mac-joe-lodge",[6.99854,5.39066]]]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify(coords),id+" must be plotted at its screenshot location.");}
+assert.ok(campusPlaces.some(p=>p.id==="dept-forensic-science"&&Array.isArray(p.coordinates)),"Department of Forensic Science must remain searchable as its own department.");
+assert.ok(campusPlaces.some(p=>p.id==="short-deans-building"&&p.name==="Dean's Building"&&Array.isArray(p.coordinates)));
+
 assert.equal(campusPlaces.filter(p=>p.id==="plan-short-lecture-theatre-9"||p.id==="plan-short-lecture-theatre-10").length,2);
 assert.equal(campusPlaces.filter(p=>p.id==="plan-slt-departmental-building-24"||p.id==="plan-slt-departmental-building-32").length,2);
 assert.equal(campusPlaces.filter(p=>p.id==="plan-futo-guest-house-55"||p.id==="plan-futo-guest-house-56").length,2);
@@ -334,23 +342,23 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,322);
-assert.equal(campusSummary.provisionalPinCount,133);
-assert.equal(campusSummary.gisFieldSurveyCoordinateCount,15);
+assert.equal(campusSummary.mappedCoordinateCount,324);
+assert.equal(campusSummary.provisionalPinCount,121);
+assert.equal(campusSummary.gisFieldSurveyCoordinateCount,10);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
-assert.equal(campusSummary.userObservedCoordinateCount,12);
+assert.equal(campusSummary.userObservedCoordinateCount,42);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
-assert.equal(campusSummary.unpinnedPlaceCount,0);
-assert.equal(campusPlaces.length,322);
-assert.equal(campusSummary.residentialFacilityCount,6);
+assert.equal(campusSummary.unpinnedPlaceCount,1);
+assert.equal(campusPlaces.length,325);
+assert.equal(campusSummary.residentialFacilityCount,5);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);
 assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,90);
 assert.ok(researchPlaces.some(p=>p.name==="Mavick Lodge"));
-assert.ok(researchPlaces.some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
+assert.ok(campusPlaces.some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.ok(researchPlaces.some(p=>p.name==="Stan Lodge"));
 assert.ok(campusPlaces.some(p=>p.id==="gender-building"&&Array.isArray(p.coordinates)));
 assert.ok(!campusPlaces.some(p=>p.id==="soes-block-c"),"The mislabeled SOES Block C duplicate must not remain in the catalogue.");
@@ -365,8 +373,8 @@ assert.ok(campusPlaces.some(p=>p.id==="dept-petroleum-engineering"&&p.coordinate
 assert.ok(campusPlaces.some(p=>p.id==="futo-staff-school"&&p.name==="FUTO Primary School"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([7.005257,5.383544])));
 assert.ok(campusPlaces.some(p=>p.id==="teaching-hostels"&&p.name==="Hostel A"&&p.mapPinAliasOf==="research-hostel-a"));
 assert.ok(campusPlaces.some(p=>p.id==="ndic-hostel"&&p.name==="NDDC Hostel"&&p.mapPinAliasOf==="research-nddc-hostel"));
-assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,319,"Three overlapping catalogue aliases must not create duplicate map markers.");
-assert.ok(mapped.some(p=>p.id==="smat-complex"&&p.name==="SMAT Complex"&&JSON.stringify(p.coordinates)===JSON.stringify([6.991640625,5.3866625])),"SMAT Complex must retain its actual map coordinate.");
+assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,317,"Seven overlapping catalogue aliases must not create duplicate map markers.");
+assert.ok(mapped.some(p=>p.id==="smat-complex"&&p.name==="SMAT Complex"&&JSON.stringify(p.coordinates)===JSON.stringify([6.98845,5.3806])),"SMAT Complex must use the user-marked SLAT-side complex position.");
 assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&Array.isArray(p.coordinates)),"SMAT Complex must remain searchable and coordinate-bearing.");
 assert.ok(!mapped.some(p=>p.name==="Teaching Hostels"||p.name==="NDIC Hostel"),"Outdated hostel names must not appear as plotted map labels.");
 assert.ok(campusPlaces.some(p=>p.id==="research-mavick-lodge"&&p.communityReferenceName==="Umuchima Community Area"));

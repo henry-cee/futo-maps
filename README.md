@@ -81,7 +81,7 @@ All of the new points above are screenshot-digitised, user-observed references, 
 
 ## Naming and map-label corrections — 16 December 2026
 
-- **Female Hostel C** has been removed entirely from the catalogue. The ordinary **Hostel C** listing remains; do not reintroduce a separate Female Hostel C record.
+- **Hostel C** remains as one canonical searchable hostel listing; no additional Hostel C variant is retained.
 - **Pharmacy Building** remains searchable as a name-only catalogue item but has no map coordinate or marker at the location the user rejected.
 - **Hall of Excellence / 1,000-Capacity Lecture Hall** share one place identity and position. The erroneous **Forensic Science Lecture Hall** record at that same position has been removed; **Department of Forensic Science** remains a separate department and map location.
 - **Department of Architecture Administration**, **Old GST Building**, and **Directorate of General Studies (DGS)** remain separate. Administrative Building resolves to the Architecture Administration location; Old GST Building retains its own record; DGS uses the newly marked location. Do not merge the three.
@@ -114,7 +114,7 @@ The catalogue now contains **324 records**, including **323 coordinate-bearing r
 - **ICTC Building / ICT Centre:** provisional Plus Code `9XPV+RRG`; verify its identity and entrance. Do not assume it is the SICT departmental office building.
 - **Human Physiology Departmental Building:** provisional Plus Code `9XPR+H4`; verify its identity and entrance.
 - **PMF 750-Capacity Hall:** moved to the user-indicated arrow position at approximately `[6.99170, 5.38847]`. This screenshot-derived position is not a field-verified entrance; keep it distinct from Hall of Excellence / the 1,000-Capacity Lecture Hall and the 500-Capacity Lecture Theatre.
-- **Hostel C:** keep the single ordinary Hostel C public listing and verify its exact block and entrance on site. No separate Female Hostel C record is retained.
+- **Hostel C:** keep the single canonical Hostel C public listing and verify its exact block and entrance on site.
 - **Senate Building:** resolve the pin conflict with the SOES Faculty point through field confirmation.
 - **Old SEET Head:** confirm the actual building entrance.
 - **College of Medicine / Medicine and Surgery:** both catalogue entries share the user-marked point at approximately [6.99465, 5.38041], with one visible map symbol. The point is screenshot-derived and not a surveyed building entrance.

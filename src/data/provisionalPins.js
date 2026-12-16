@@ -1581,4 +1581,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Moved to the user-marked Dental Technology Department building; retain as a searchable alias of the canonical department record.",
     "mapPinAliasOf": "dept-dental-technology"
   },
+  "architecture-laboratory": {
+    "coordinates": [6.991, 5.385],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Corrected the existing Architecture Laboratorium record to the arrow-indicated building south of Architecture Administration.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Existing Architecture Laboratorium record moved to the arrow-indicated building south of Architecture Administration."
+  },
 };

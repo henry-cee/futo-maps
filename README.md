@@ -16,7 +16,7 @@ Continue the existing FUTO MAPS application. This is not a rebuild. Preserve wor
 The following foundations are already present:
 
 - Interactive MapLibre map using the OpenFreeMap vector basemap, covering FUTO and surrounding areas including Umuchima, Eziobodo, and Ihiagwa.
-- Searchable catalogue with 321 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
+- Searchable catalogue with 324 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
 - School and department directory structure, including Medicine and Surgery under the College of Medicine and CE-sPESS representation.
 - Index of 90 numbered entries from the FUTO Updated Master Plan legend.
 - Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
@@ -33,48 +33,74 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 ## Current data baseline and accuracy rules
 
-Current repository data baseline: **14 December 2026**, including the latest screenshot-led Picnic Ground correction.
+Current repository data baseline: **16 December 2026**, after the latest screenshot-led campus-location corrections.
 
-- 322 catalogue records.
-- 322 coordinate-bearing catalogue records; 319 visible map markers after suppressing three duplicate catalogue pins: College of Medicine / Medicine and Surgery, the duplicate Hostel A record, and the duplicate NDDC Hostel record.
-- 0 coordinate-less catalogue records. This does **not** mean every point is an exact building entrance: school/department records may share area anchors, and 133 records still use provisional area references.
-- 12 user-observed coordinates, including the latest image corrections; 15 GIS-survey-derived references; 0 field-verified coordinates. Every mapped source, screenshot-derived point, Plus Code cell centre and area anchor must remain clearly distinguished from a surveyed entrance.
-- 11 school/college entries, 58 conventional departments, 90 master-plan legend labels, and 3 nearby community area references.
+- **324 catalogue records**.
+- **323 coordinate-bearing records** and **316 visible map markers** after suppressing seven shared/alias records: College of Medicine / Medicine and Surgery; the duplicate Hostel A and NDDC Hostel entries; Architecture Administration / Administrative Building; the two additional Optometry catalogue aliases; and the Dental Technology alias.
+- **One searchable but unpinned record:** Pharmacy Building. The user reports that the former marked location is not the Pharmacy Building; its incorrect coordinate has been removed.
+- **42 user-observed coordinates**, **9 GIS-survey-derived references**, **121 provisional area references**, and **0 field-verified coordinates**.
+- **11 school/college entries**, **58 conventional departments**, **90 master-plan legend labels**, and **3 nearby community-area references**.
 
-Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, and verification status. Respect licensing, attribution, privacy, and publication permissions before using external data, photos, or tiles.
+A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.
 
-## Latest location corrections — 14 December 2026
+Never describe an estimated, remotely researched, geocoded, Plus Code-centre, user-observed, or digitised point as field-verified. Do not invent buildings, entrances, lodge names, roads, labels, coordinates, hours, or access permissions. Keep similar but distinct facilities separate. Retain each coordinate's source, method, confidence/accuracy, capture date, surveyor, reviewer, verification status, and licensing/attribution details.
 
-The 12 December screenshot-led corrections remain recorded, and the latest Picnic Ground point was added on 14 December:
+## Location corrections — 12 to 16 December 2026
 
-- **College of Medicine / Medicine and Surgery:** both catalogue records share the marked location at approximately [6.99465, 5.38041] and one visible map symbol.
-- **Geology:** moved to the arrow-indicated point near the Forestry and Wildlife Technology Hall at approximately [6.99430, 5.38111].
-- **FUTO JUPEB Lecture Hall III:** moved from the previous label-area point to the building footprint indicated by the arrow at approximately [6.99700, 5.37820].
-- **Postgraduate School:** repositioned to the building enclosed by the new red circle at approximately [6.996750, 5.385164]. The circle-based screenshot supersedes the earlier arrow-based estimate.
-- **FUTO Cafe:** retained as a separate food-service location at the marked arrow tip, approximately [6.99645, 5.38578].
-- **Chemical Engineering Building:** repositioned to the building enclosed by the red circle at approximately [7.000916, 5.383459]. The new circle supersedes the earlier blue-dot estimate.
-- **Petroleum Engineering:** repositioned to the building enclosed by the red circle at approximately [7.001911, 5.382955]. The new circle supersedes the earlier arrow-based estimate.
-- **FUTO Primary School / FUTO Staff School:** repositioned to the building enclosed by the red circle at approximately [7.005257, 5.383544]; FUTO Staff School remains a searchable alternative name. The new circle supersedes the earlier arrow-based estimate.
-- **Picnic Ground:** moved to approximately [6.99068, 5.38158], the centre of the red circle in the user’s latest 14 December screenshot. The previous pin was still too far north. The coordinate is estimated from the marker-to-circle pixel offset at zoom 18 and is not a GPS export or field-verified entrance.
+The earlier screenshot-led corrections remain in the catalogue:
 
-The four circle-centre coordinates were recalibrated against named FUTO map anchors visible in the 12 December screenshots. They are map-digitised estimates, not GPS coordinates extracted from the images or surveyed building entrances. The 14 December **Picnic Ground** point is approximately [6.99068, 5.38158], recalculated from the latest screenshot’s red-circle centre relative to the prior marker at zoom 18. The screenshot does not contain raw GPS coordinates, so field verification is still required. All screenshot-derived points remain `USER_OBSERVED_NOT_FIELD_VERIFIED`; none is promoted to field-verified status. The provisional-area-reference count remains 133, the user-observed coordinate count is now 12, and the field-verified count remains 0.
+- **College of Medicine / Medicine and Surgery:** both records share the user-marked position at approximately [6.99465, 5.38041] and one visible map symbol.
+- **Geology:** moved to the arrow-indicated position near the Forestry and Wildlife Technology Hall at approximately [6.99430, 5.38111].
+- **FUTO JUPEB Lecture Hall III:** moved to the indicated building at approximately [6.99700, 5.37820].
+- **Postgraduate School:** repositioned to the centre of the red circle at approximately [6.996750, 5.385164].
+- **FUTO Cafe:** retained as a separate food-service location at approximately [6.99645, 5.38578].
+- **Chemical Engineering Building:** repositioned to the red-circle centre at approximately [7.000916, 5.383459].
+- **Petroleum Engineering:** repositioned to the red-circle centre at approximately [7.001911, 5.382955].
+- **FUTO Primary School / FUTO Staff School:** repositioned to approximately [7.005257, 5.383544]; FUTO Staff School remains a searchable alias.
+- **Picnic Ground:** the red-circle correction is retained at approximately [6.99068, 5.38158], replacing the earlier north-side pin.
 
-## Naming and map-label corrections — 12 December 2026
+The new 16 December correction batch includes:
 
-- **NDDC Hostel** is the current display name. The overlapping older NDIC-labelled catalogue entry now resolves to the same NDDC Hostel pin and is not drawn as a second marker.
-- **Hostel A** replaces the incorrect “Teaching Hostels” display name. Its duplicate catalogue entry resolves to the existing Hostel A marker; there is no separate Teaching Hostel location.
-- **SMAT Complex** keeps its permanent text label and searchable catalogue location, but its separate green marker/halo is hidden.
-- **SMAT Complex Road** is displayed on the existing road feature identified in the user’s red-box screenshot. The basemap source spells the road “SMART COPMLEX ROAD”; the app displays the corrected name “SMAT Complex Road”. The road geometry and third-party source data are not changed.
-- **SEET Complex** now has a dedicated, collision-resistant label so its name remains visible over the existing mapped complex point.
+- **Public Health Technology**, **Prosthetics and Orthotics**, and the new **Dean's Building**: moved to the upper, middle, and lower arrow positions respectively in the three-arrow screenshot. Their screenshot-derived references are approximately [6.99135, 5.38775], [6.99100, 5.38755], and [6.99112, 5.38720].
+- **SESET and all five departments**—Computer Engineering, Electrical (Power Systems) Engineering, Electronics Engineering, Mechatronics Engineering, and Telecommunications Engineering—moved from the old SEET-side references to the user-marked SESET area beside CARE FUTO, approximately [6.992453125, 5.3882625]. These records share a campus-area reference; they are not five independently surveyed office entrances.
+- **Career Services and Counseling Center (CSCC)** added as a searchable destination at the arrow-indicated building, approximately [6.99031, 5.38195].
+- **Computer Science Laboratory** moved to the building indicated by the blue location marker, approximately [6.99430, 5.38215].
+- **SOES Lecture Theatre** moved to the arrow-indicated building by the access-road / Picnic Ground area, approximately [6.99086, 5.38208].
+- **Architecture Laboratorium** uses its existing canonical catalogue record, moved to the arrow-indicated building south of Architecture Administration, approximately [6.99100, 5.38500]. No duplicate Architecture Laboratorium record is retained.
+- **Department of Forensic Science** moved to its separate arrow-indicated building, approximately [6.99222, 5.38612].
+- **Hall of Excellence / 1,000-Capacity Lecture Hall** are treated as the same place at approximately [6.9913215, 5.38848135]. This is not the Forensic Science Lecture Hall.
+- **New FUTO CE-sPESS Auditorium Complex** added as a separate searchable destination, distinct from Gender Building and the CE-sPESS centre entry, approximately [6.99275, 5.38895].
+- **PMF 750-Capacity Hall** moved to the arrow-indicated location, approximately [6.99170, 5.38847].
+- **Asiabaka's Square** moved to the road position indicated by the arrow, approximately [7.00000, 5.38782].
+- **Optometry** and **Dental Technology Department** moved to their respective user-marked positions beside the Physiology Departmental Building, approximately [6.99000, 5.38655] and [6.98988, 5.38644].
+- **SMAT Complex** moved to the SLAT Departmental Building cluster near Otamiri River, approximately [6.98845, 5.38060]. Keep the SMAT Complex name and search result; do not restore the removed green marker/halo.
+- **Hostel B** added as a separate residential destination at the red-circled position between Hostel C and Hostel A, approximately [7.00006, 5.38621].
+- **Mac Joe Lodge** added as a separate destination from the existing **Mac Joe Hostels** listing, approximately [6.99854, 5.39066].
 
-The catalogue now contains 322 coordinate-bearing records. Three overlapping catalogue aliases are suppressed from drawing, leaving 319 map markers. All estimated and screenshot-derived locations still require field confirmation before being treated as exact building entrances or navigation destinations.
+All of the new points above are screenshot-digitised, user-observed references, not direct GPS exports or surveyed entrances. Their status remains `USER_OBSERVED_NOT_FIELD_VERIFIED`; field verification is still required before precise navigation or entrance-level claims.
+
+## Naming and map-label corrections — 16 December 2026
+
+- **Female Hostel C** has been removed entirely from the catalogue. The ordinary **Hostel C** listing remains; do not reintroduce a separate Female Hostel C record.
+- **Pharmacy Building** remains searchable as a name-only catalogue item but has no map coordinate or marker at the location the user rejected.
+- **Hall of Excellence / 1,000-Capacity Lecture Hall** share one place identity and position. The erroneous **Forensic Science Lecture Hall** record at that same position has been removed; **Department of Forensic Science** remains a separate department and map location.
+- **Department of Architecture Administration**, **Old GST Building**, and **Directorate of General Studies (DGS)** remain separate. Administrative Building resolves to the Architecture Administration location; Old GST Building retains its own record; DGS uses the newly marked location. Do not merge the three.
+- **Architecture Laboratorium** is one canonical searchable record, not duplicate entries.
+- **Mac Joe Lodge** and **Mac Joe Hostels** remain separate searchable places.
+- **NDDC Hostel** is the current display name; the legacy NDIC-labelled entry resolves to the same pin.
+- **Hostel A** replaces the incorrect “Teaching Hostels” display name; its duplicate catalogue entry resolves to the existing Hostel A pin.
+- **SMAT Complex** keeps its permanent text label and searchable entry without the separate green marker/halo.
+- **SMAT Complex Road** uses the corrected displayed name on the existing road feature whose basemap spelling is “SMART COPMLEX ROAD”; the road geometry is not changed.
+- **SEET Complex** retains its dedicated collision-resistant map label.
+
+The catalogue now contains **324 records**, including **323 coordinate-bearing records**. Seven overlapping/shared catalogue entries are suppressed from marker drawing, leaving **316 visible map markers**. One item (Pharmacy Building) remains searchable without a pin. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 322 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 134 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
+- Audit all 323 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 121 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.
@@ -83,12 +109,12 @@ The catalogue now contains 322 coordinate-bearing records. Three overlapping cat
 
 **Specific unresolved records and cautions to resolve:**
 
-- **GST Building / Directorate of General Studies (DGS):** the searchable catalogue now uses the full name `Directorate of General Studies (DGS)` with GST Building and DGS aliases. Preserve the existing OSM building reference at `[6.99177, 5.38587]`. A second, separate `DGS Administration — 2024 GIS Survey Reference` pin was added at `[6.99273618, 5.38855293]` from building feature 7 in the 2024 student GIS report. Its UTM datum is not stated. The DGS public Plus Code `9XPR+5VJ`, conflicting GST listing `9XVP+3FC`, and two GIS road points labelled Entrance Road to General Studies remain distinct references pending field reconciliation.
+- **DGS / Old GST / Architecture Administration:** keep all three separate. DGS was moved to the user-marked building at approximately `[6.9929, 5.38575]`; Old GST Building remains separately referenced at `[6.99147, 5.38443]`; Department of Architecture Administration is at approximately `[6.99241319, 5.38551086]`. All three screenshot/user-observed references still require on-site verification. Keep the older public Plus Code and 2024 GIS references available for reconciliation, not as a reason to merge these places.
 - **FUTO ICT Building:** preserve the user-corrected point at `[6.99813, 5.38332]` and its persistent label. Its status is `USER_OBSERVED_NOT_FIELD_VERIFIED`. Keep it distinct from SICT/ICTC, Old ICT, and New ICT.
 - **ICTC Building / ICT Centre:** provisional Plus Code `9XPV+RRG`; verify its identity and entrance. Do not assume it is the SICT departmental office building.
 - **Human Physiology Departmental Building:** provisional Plus Code `9XPR+H4`; verify its identity and entrance.
-- **PMF 750-Capacity Hall:** the provisional association with FUTO Consult comes from a public address listing. It does not establish the hall's actual entrance.
-- **Hostel C:** public listing and a female-hostel sample disagree; verify the identity and location on site.
+- **PMF 750-Capacity Hall:** moved to the user-indicated arrow position at approximately `[6.99170, 5.38847]`. This screenshot-derived position is not a field-verified entrance; keep it distinct from Hall of Excellence / the 1,000-Capacity Lecture Hall and the 500-Capacity Lecture Theatre.
+- **Hostel C:** keep the single ordinary Hostel C public listing and verify its exact block and entrance on site. No separate Female Hostel C record is retained.
 - **Senate Building:** resolve the pin conflict with the SOES Faculty point through field confirmation.
 - **Old SEET Head:** confirm the actual building entrance.
 - **College of Medicine / Medicine and Surgery:** both catalogue entries share the user-marked point at approximately [6.99465, 5.38041], with one visible map symbol. The point is screenshot-derived and not a surveyed building entrance.
@@ -96,7 +122,7 @@ The catalogue now contains 322 coordinate-bearing records. Three overlapping cat
 - **Postgraduate School:** the former Registry-area placeholder was replaced with the user's marked point at approximately [6.99685, 5.38588]. Confirm the building identity and entrance.
 - **FUTO Cafe:** added as a separate food-service record at approximately [6.99645, 5.38578]. Keep it distinct from Bukateria and Elvis Bukateria / NASU Building until signage and identity are checked.
 - **SOES Block C / Surveying and Geoinformatics:** the catalogue now uses one corrected record at the research coordinate reported for “Administration & Lecture Hall SVG Dept”; the report does not state its UTM datum, so its entrance and coordinate remain unverified.
-- **Computer Science:** resolve conflicting public listings before adding or promoting a location.
+- **Computer Science Laboratory:** moved to the user-marked building at approximately `[6.99430, 5.38215]`; verify its footprint and entrance on site. Keep it distinct from the Computer Science department entry.
 - **Banks:** research the current Access Bank / Diamond Bank naming ambiguity and verify Ecobank.
 - **Master-plan legend:** interpret the separate numbered entries 9/10 (Short Lecture Theatre), 24/32 (SLT Departmental Building), and 55/56 (Guest House); keep Hospital A–F distinct. Entry 43 is unreadable and must not be guessed.
 - **Community anchors:** do not present the three approximate community-area references as individual lodge entrances.
@@ -177,7 +203,7 @@ The catalogue now contains 322 coordinate-bearing records. Three overlapping cat
 
 ### 10. Complete final quality assurance and release
 
-- Audit all 322 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
+- Audit all 323 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
 - Review catalogue-only, shared-anchor, and uncertain records; document what evidence is required to refine or replace their current map references.
 - Test every accepted place name, alias, category, search result, filter, detail panel, and map label.
 - Test supported walking and vehicle routes, off-route detection, rerouting, turn guidance, route alternatives, GPS loss/recovery, and arrival behaviour.

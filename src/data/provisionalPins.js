@@ -1439,7 +1439,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SOES parent-school reference; Surveying office text preserved separately; other department entrances unlocated. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "dept-dental-technology": {
-    "coordinates": [6.9903125, 5.3864375],
+    "coordinates": [6.98988, 5.38644],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the blue-dot building identified as Dental Technology Department, beside the Physiology Departmental Building.",
@@ -1490,7 +1490,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Middle arrow in the user's three-arrow screenshot identifies this as the new Prosthetics and Orthotics position."
   },
   "gst-building": {
-    "coordinates": [6.99205, 5.38607],
+    "coordinates": [6.9929, 5.38575],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the separate east-side building indicated by the blue current-location marker and arrow in the user's DGS correction screenshot.",
@@ -1515,7 +1515,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Department of Architecture Administration building identified in the user's location-reswap screenshot."
   },
   "soes-lecture-theatre": {
-    "coordinates": [6.9911, 5.3831],
+    "coordinates": [6.99086, 5.38208],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the SOES Lecture Hall building marked by the arrow beside the access road and Picnic Ground label.",
@@ -1539,7 +1539,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Moved to the SLAT Departmental Building cluster indicated by the arrow near Otamiri River. Preserve the SMAT Complex text label; do not restore a green marker."
   },
   "research-pmf-750-capacity-hall": {
-    "coordinates": [6.9925, 5.38808],
+    "coordinates": [6.9917, 5.38847],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the 750-capacity hall arrow target south-east of the CARE FUTO / PMF area.",
@@ -1547,7 +1547,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Moved to the 750-capacity hall arrow target south-east of the CARE FUTO / PMF area."
   },
   "asiabakas-square": {
-    "coordinates": [6.99881, 5.38765],
+    "coordinates": [7.0, 5.38782],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved from the upper square building to the road position indicated by the user's Asiabaka's Square arrow.",
@@ -1573,7 +1573,7 @@ export const provisionalPins = {
     "mapPinAliasOf": "dept-optometry"
   },
   "dental-technology-department": {
-    "coordinates": [6.9903125, 5.3864375],
+    "coordinates": [6.98988, 5.38644],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the user-marked Dental Technology Department building; retain as a searchable alias of the canonical department record.",

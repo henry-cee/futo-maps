@@ -135,6 +135,9 @@ for(const [name,id] of sesetSearchCases){
  assert.equal(result.mapPinAliasOf,"school-seset",name+" must remain searchable without creating a duplicate map point.");
  const mapDestination=resolveMapDestination(result);
  assert.deepEqual(mapDestination.coordinates,[6.992453125,5.3882625],name+" must navigate to the corrected shared SESET school-area point.");
+ const departmentPrefixed=searchCampusPlaces("Department of "+name)[0];
+ assert.equal(departmentPrefixed?.id,id,"Department-prefixed search must place the matching SESET department first, not an older nearby map listing.");
+ assert.deepEqual(resolveMapDestination(departmentPrefixed)?.mapDestinationCoordinates,[6.992453125,5.3882625],name+" prefixed search must also navigate to the corrected SESET area.");
 }
 
 assert.ok(searchCampusPlaces("Picnic Ground").some(p=>p.id==="picnic-ground"&&Array.isArray(p.coordinates)));

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {campusPlaces,searchCampusPlaces} from "../src/data/places.js";
+import {campusPlaces,searchCampusPlaces,resolveMapDestination} from "../src/data/places.js";
 assert.ok(searchCampusPlaces("biochmistry").some(p=>p.name==="Biochemistry"));
 assert.ok(searchCampusPlaces("biochemsitry").some(p=>p.name==="Biochemistry"));
 assert.ok(searchCampusPlaces("biology").some(p=>p.name==="Biology"));
@@ -118,6 +118,9 @@ assert.ok(searchCampusPlaces("Mac Joe Hostels").some(p=>p.id==="research-mac-joe
 assert.ok(searchCampusPlaces("Dean's Building").some(p=>p.id==="short-deans-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Pharmacy Building").some(p=>p.id==="pharmacy-building"&&!Array.isArray(p.coordinates)),"Pharmacy Building remains searchable but unpinned.");
+const exactSesetResults=searchCampusPlaces("SESET");
+assert.equal(exactSesetResults.length,6,"Exact SESET search must return the school plus its five departments.");
+assert.ok(exactSesetResults.every(p=>p.id==="school-seset"||p.school==="SESET"),"SESET search must not return SEET records or unrelated places.");
 const sesetSearchCases=[
  ["Computer Engineering","dept-computer-engineering"],
  ["Electrical Power Systems Engineering","dept-electrical-power-systems-engineering"],
@@ -129,7 +132,9 @@ for(const [name,id] of sesetSearchCases){
  const result=searchCampusPlaces(name).find(p=>p.id===id);
  assert.ok(result,name+" must resolve to its own SESET department record.");
  assert.deepEqual(result.coordinates,[6.992453125,5.3882625],name+" search must navigate to the new SESET location, never the old SEET-side coordinate.");
- assert.equal(result.mapPinAliasOf,"school-seset",name+" must remain searchable without displaying a permanent overlapping department label.");
+ assert.equal(result.mapPinAliasOf,"school-seset",name+" must remain searchable without creating a duplicate map point.");
+ const mapDestination=resolveMapDestination(result);
+ assert.deepEqual(mapDestination.coordinates,[6.992453125,5.3882625],name+" must navigate to the corrected shared SESET school-area point.");
 }
 
 assert.ok(searchCampusPlaces("Picnic Ground").some(p=>p.id==="picnic-ground"&&Array.isArray(p.coordinates)));

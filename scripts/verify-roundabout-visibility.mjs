@@ -6,10 +6,11 @@ const source=readFileSync(new URL("../src/components/MapCanvas.jsx",import.meta.
 // FUTO Maps should behave like a normal map: no numbered cluster bubbles.
 // Points and names appear progressively, while the map engine manages collisions.
 assert.doesNotMatch(source,/cluster:true|clusterRadius|clusterMaxZoom|futo-osm-clusters|futo-osm-cluster-counts|getClusterExpansionZoom|point_count/,"No numbered clustering should be used.");
-assert.match(source,/id:"futo-faculty-circles"[\s\S]*?minzoom:12\.3[\s\S]*?filter:\["==",\["get","overviewFaculty"\],true\]/,"Mapped faculty points must be visible at the opening campus-wide zoom.");
-assert.match(source,/id:"futo-faculty-overview-labels"[\s\S]*?minzoom:12\.45[\s\S]*?maxzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Faculty overview labels must use short codes and normal collision placement.");
+assert.doesNotMatch(source,/id:"futo-faculty-circles"/,"The added green faculty dots must be removed.");
+assert.match(source,/id:"futo-campus-overview-labels"[\s\S]*?minzoom:12\.3[\s\S]*?maxzoom:13\.6[\s\S]*?filter:\["==",\["get","overviewPlace"\],true\][\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"More mapped campus places must be named at the opening zoom with normal collision placement.");
+assert.match(source,/overviewPlace:true/,"The overview layer should include the mapped campus place catalogue.");
 assert.match(source,/const START=\{center:\[[^\]]+\],zoom:12\.65\}/,"The faculty overview layer must cover the initial zoom.");
-assert.match(source,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2[\s\S]*?filter:\["all",\["!=",\["get","id"\],"smat-complex"\],\["!=",\["get","overviewFaculty"\],true\]\]/,"Ordinary points remain progressive and do not duplicate faculty markers.");
+assert.match(source,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2[\s\S]*?filter:\["!=",\["get","id"\],"smat-complex"\]/,"Ordinary individual markers remain progressive at closer zoom levels.");
 assert.match(source,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Place labels must appear progressively and follow normal collision placement.");
 assert.match(source,/id:"futo-building-labels"[\s\S]*?minzoom:13\.1/);
 assert.match(source,/id:"futo-poi-labels"[\s\S]*?minzoom:13/);

@@ -4,12 +4,12 @@ import {campusPlaces,campusSummary,searchCampusPlaces} from "../src/data/places.
 import {FUTO_MAP_WINDOW,MAP_PAN_BOUNDS,isWithinFutoMapArea,isWithinMapPanBounds} from "../src/data/campusBoundary.js";
 import {researchPlaces} from "../src/data/researchPlaces.js";
 const mapCanvasSource=await readFile(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
-assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must be included in the campus map overlay");
-assert.match(mapCanvasSource,/id:"futo-user-observed-labels"/,"The two user-corrected places must have a dedicated permanent label layer");
-assert.match(mapCanvasSource,/GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED/,"GIS survey-derived references must enter the always-visible campus overlay");
-assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Plus Code hostel references must enter the campus map overlay");
-assert.match(mapCanvasSource,/"text-allow-overlap":true/,"Corrected labels must not disappear behind nearby labels");
-assert.match(mapCanvasSource,/"text-ignore-placement":true/,"Corrected labels must ignore placement collisions");
+assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed corrections must remain included in the campus map data.");
+assert.doesNotMatch(mapCanvasSource,/id:"futo-user-observed-labels"/,"User-observed labels must not be forced visible at every zoom.");
+assert.match(mapCanvasSource,/GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED/,"GIS survey-derived references must enter the campus overlay.");
+assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Plus Code hostel references must enter the campus overlay.");
+assert.match(mapCanvasSource,/cluster:true[\s\S]*?clusterRadius:48[\s\S]*?clusterMaxZoom:14/,"Mapped places must cluster at overview zoom.");
+assert.match(mapCanvasSource,/id:"futo-osm-labels"[\s\S]*?minzoom:15\.1[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Campus labels must appear progressively with normal collision management.");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
 assert.equal(mapped.length,323,"All 323 current catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");

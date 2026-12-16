@@ -110,7 +110,7 @@ assert.ok(searchCampusPlaces("SMAT").some(p=>p.id==="school-slit"&&Array.isArray
 assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("CSCC").some(p=>p.id==="career-services-counseling-center"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Career Services and Counseling Center").some(p=>p.id==="career-services-counseling-center"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("Architecture Laboratorium").some(p=>p.id==="architecture-laboratorium"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Architecture Laboratorium").some(p=>p.id==="architecture-laboratory"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("New FUTO CE-sPESS Auditorium Complex").some(p=>p.id==="new-futo-cespess-auditorium-complex"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Hostel B").some(p=>p.id==="hostel-b"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Mac Joe Lodge").some(p=>p.id==="mac-joe-lodge"&&Array.isArray(p.coordinates)));

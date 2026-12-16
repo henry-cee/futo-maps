@@ -36,7 +36,7 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 Current repository data baseline: **16 December 2026**, after the latest screenshot-led campus-location corrections.
 
 - **324 catalogue records**.
-- **323 coordinate-bearing records** and **316 visible map markers** after suppressing seven shared/alias records: College of Medicine / Medicine and Surgery; the duplicate Hostel A and NDDC Hostel entries; Architecture Administration / Administrative Building; the two additional Optometry catalogue aliases; and the Dental Technology alias.
+- **323 coordinate-bearing records** and **311 visible map markers** after suppressing twelve shared/alias records. This includes seven existing shared/alias records plus the five SESET departments, which remain searchable but share the single SESET school marker until a department is searched and selected.
 - **One searchable but unpinned record:** Pharmacy Building. The user reports that the former marked location is not the Pharmacy Building; its incorrect coordinate has been removed.
 - **42 user-observed coordinates**, **9 GIS-survey-derived references**, **121 provisional area references**, and **0 field-verified coordinates**.
 - **11 school/college entries**, **58 conventional departments**, **90 master-plan legend labels**, and **3 nearby community-area references**.
@@ -62,7 +62,7 @@ The earlier screenshot-led corrections remain in the catalogue:
 The new 16 December correction batch includes:
 
 - **Public Health Technology**, **Prosthetics and Orthotics**, and the new **Dean's Building**: moved to the upper, middle, and lower arrow positions respectively in the three-arrow screenshot. Their screenshot-derived references are approximately [6.99135, 5.38775], [6.99100, 5.38755], and [6.99112, 5.38720].
-- **SESET and all five departments**—Computer Engineering, Electrical (Power Systems) Engineering, Electronics Engineering, Mechatronics Engineering, and Telecommunications Engineering—moved from the old SEET-side references to the user-marked SESET area beside CARE FUTO, approximately [6.992453125, 5.3882625]. These records share a campus-area reference; they are not five independently surveyed office entrances.
+- **SESET and all five departments**—Computer Engineering, Electrical (Power Systems) Engineering, Electronics Engineering, Mechatronics Engineering, and Telecommunications Engineering—are moved from the old SEET-side reference to the user-marked SESET area beside CARE FUTO, approximately [6.992453125, 5.3882625]. The normal map shows only the full school name, **School of Electrical Systems and Engineering Technology (SESET)**. Department names do not create separate map labels or dots; each remains searchable, and selecting any department takes the map to this same new SESET location. These are shared school-area coordinates, not five independently surveyed office entrances.
 - **Career Services and Counseling Center (CSCC)** added as a searchable destination at the arrow-indicated building, approximately [6.99031, 5.38195].
 - **Computer Science Laboratory** moved to the building indicated by the blue location marker, approximately [6.99430, 5.38215].
 - **SOES Lecture Theatre** moved to the arrow-indicated building by the access-road / Picnic Ground area, approximately [6.99086, 5.38208].
@@ -76,6 +76,8 @@ The new 16 December correction batch includes:
 - **SMAT Complex** moved to the SLAT Departmental Building cluster near Otamiri River, approximately [6.98845, 5.38060]. Keep the SMAT Complex name and search result; do not restore the removed green marker/halo.
 - **Hostel B** added as a separate residential destination at the red-circled position between Hostel C and Hostel A, approximately [7.00006, 5.38621].
 - **Mac Joe Lodge** added as a separate destination from the existing **Mac Joe Hostels** listing, approximately [6.99854, 5.39066].
+
+The SESET department entries share the parent school coordinate for search navigation; they are suppressed from the always-visible map layer with `mapPinAliasOf: "school-seset"`. The chosen department name is shown only in the selected-place marker after that department is searched and selected.
 
 All of the new points above are screenshot-digitised, user-observed references, not direct GPS exports or surveyed entrances. Their status remains `USER_OBSERVED_NOT_FIELD_VERIFIED`; field verification is still required before precise navigation or entrance-level claims.
 

@@ -325,8 +325,19 @@ assert.ok(campusPlaces.some(p=>p.id==="hall-of-excellence"&&p.coordinateStatus==
 assert.ok(!campusPlaces.some(p=>p.id==="female-hostel-c"||p.name==="Female Hostel C"),"Female Hostel C must be removed completely.");
 assert.ok(!campusPlaces.some(p=>p.id==="forensic-science-lecture-hall"),"The incorrect Forensic Science Lecture Hall record must be removed.");
 assert.ok(campusPlaces.some(p=>p.id==="pharmacy-building"&&!Array.isArray(p.coordinates)),"Pharmacy Building must remain searchable but must not have a map pin.");
-assert.ok(campusPlaces.some(p=>p.id==="school-seset"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992453125,5.3882625])));
-for(const id of ["dept-computer-engineering","dept-electrical-power-systems-engineering","dept-electronics-engineering","dept-mechatronics-engineering","dept-telecommunications-engineering"]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992453125,5.3882625]),id+" must move with SESET.");}
+const sesetSchool=campusPlaces.find(p=>p.id==="school-seset");
+assert.ok(sesetSchool&&sesetSchool.name==="School of Electrical Systems and Engineering Technology (SESET)","SESET must have one full-name school record.");
+assert.deepEqual(sesetSchool.coordinates,[6.992453125,5.3882625],"SESET school record must use the new CARE FUTO-side location, not the old SEET-side Plus Code.");
+const sesetDepartmentIds=["dept-computer-engineering","dept-electrical-power-systems-engineering","dept-electronics-engineering","dept-mechatronics-engineering","dept-telecommunications-engineering"];
+for(const id of sesetDepartmentIds){
+ const p=campusPlaces.find(x=>x.id===id);
+ assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED",id+" must remain mapped as a user-observed search destination.");
+ assert.deepEqual(p.coordinates,sesetSchool.coordinates,id+" search destination must use the new SESET location.");
+ assert.equal(p.mapPinAliasOf,"school-seset",id+" must not create a separate always-visible map marker or overlapping label.");
+}
+assert.equal(campusPlaces.filter(p=>p.mapPinAliasOf==="school-seset").length,5,"All five SESET departments remain searchable as children of the single school map point.");
+assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,311,"Only one SESET marker should remain visible; the five department markers are suppressed.");
+assert.equal(mapped.filter(p=>p.id==="school-seset"&&!p.mapPinAliasOf).length,1,"The single full-name SESET school marker must remain visible.");
 for(const [id,coords] of [["career-services-counseling-center",[6.99031,5.38195]],["architecture-laboratory",[6.991,5.385]],["new-futo-cespess-auditorium-complex",[6.99275,5.38895]],["hostel-b",[7.00006,5.38621]],["mac-joe-lodge",[6.99854,5.39066]]]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify(coords),id+" must be plotted at its screenshot location.");}
 assert.ok(campusPlaces.some(p=>p.id==="dept-forensic-science"&&Array.isArray(p.coordinates)),"Department of Forensic Science must remain searchable as its own department.");
 assert.ok(campusPlaces.some(p=>p.id==="short-deans-building"&&p.name==="Dean's Building"&&Array.isArray(p.coordinates)));

@@ -470,10 +470,10 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
     const clusterId=feature?.properties?.cluster_id;
     const source=map.getSource("futo-osm-campus");
     if(!feature||!Number.isFinite(Number(clusterId))||!source?.getClusterExpansionZoom)return;
-    source.getClusterExpansionZoom(Number(clusterId),(error,zoom)=>{
-     if(error||!Number.isFinite(zoom))return;
+    source.getClusterExpansionZoom(Number(clusterId)).then(zoom=>{
+     if(!Number.isFinite(zoom))return;
      map.easeTo({center:feature.geometry.coordinates,zoom:Math.min(zoom+0.25,map.getMaxZoom()),duration:380});
-    });
+    }).catch(error=>console.warn("FUTO cluster expansion:",error));
    });
    map.on("mouseenter","futo-osm-clusters",()=>{map.getCanvas().style.cursor="pointer";});
    map.on("mouseleave","futo-osm-clusters",()=>{map.getCanvas().style.cursor="";});

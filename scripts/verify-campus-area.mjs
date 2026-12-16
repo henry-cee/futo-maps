@@ -388,4 +388,4 @@ assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
 assert.ok(mapped.filter(p=>p.coordinateStatus==="PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED").every(p=>p.provisionalPinNote&&p.coordinateSourceUrl));
 assert.equal(mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length,0);
-console.log("Regional map verification passed: 322 plotted catalogue references, including 133 first-pass provisional references and 12 user-observed points; 0 are field-verified.");
+console.log("Regional map verification passed: 323 plotted catalogue references, including 121 provisional references and 42 user-observed points; 0 are field-verified.");

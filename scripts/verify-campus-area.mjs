@@ -344,7 +344,7 @@ assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,323);
 assert.equal(campusSummary.provisionalPinCount,121);
-assert.equal(campusSummary.gisFieldSurveyCoordinateCount,12);
+assert.equal(campusSummary.gisFieldSurveyCoordinateCount,9);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,42);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");

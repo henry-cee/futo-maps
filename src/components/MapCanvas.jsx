@@ -124,7 +124,7 @@ function applyFutoCartography(map){
 
   // Dedicated FUTO overlay: display named FUTO campus places with attributable map coordinates.
   // OSM and Google Maps pins are mapped references, not field-survey verified entrances.
-  ["futo-osm-labels","futo-osm-circles","futo-osm-clusters","futo-osm-cluster-counts","futo-user-observed-labels","futo-seet-complex-label","futo-smat-complex-label","futo-smat-complex-halo","futo-smat-complex-marker","futo-smat-complex-road-label"].forEach(id=>{
+  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels","futo-seet-complex-label","futo-smat-complex-label","futo-smat-complex-halo","futo-smat-complex-marker","futo-smat-complex-road-label"].forEach(id=>{
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
@@ -277,7 +277,7 @@ function applyFutoCartography(map){
 
  // Keep the app's named places and building labels above building fills and basemap labels.
  // Anchoring names at the bottom positions text above each mapped building/point.
- ["futo-osm-clusters","futo-osm-cluster-counts","futo-osm-circles","futo-building-labels","futo-osm-labels","futo-poi-labels","futo-smat-complex-road-label"].forEach(id=>{
+ ["futo-osm-circles","futo-building-labels","futo-osm-labels","futo-poi-labels","futo-smat-complex-road-label"].forEach(id=>{
   if(map.getLayer(id))map.moveLayer(id);
  });
 

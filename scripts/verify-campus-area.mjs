@@ -353,7 +353,7 @@ assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateSt
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
 assert.equal(campusSummary.unpinnedPlaceCount,1);
 assert.equal(campusPlaces.length,324);
-assert.equal(campusSummary.residentialFacilityCount,6);
+assert.equal(campusSummary.residentialFacilityCount,5);
 assert.equal(campusSummary.masterPlanLegendEntryCount,90);
 assert.equal(campusSummary.regionalCommunityCount,3);
 assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,90);

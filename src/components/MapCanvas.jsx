@@ -124,7 +124,7 @@ function applyFutoCartography(map){
 
   // Dedicated FUTO overlay: display named FUTO campus places with attributable map coordinates.
   // OSM and Google Maps pins are mapped references, not field-survey verified entrances.
-  ["futo-osm-labels","futo-osm-circles","futo-user-observed-labels","futo-seet-complex-label","futo-smat-complex-label","futo-smat-complex-halo","futo-smat-complex-marker","futo-smat-complex-road-label"].forEach(id=>{
+  ["futo-osm-labels","futo-osm-circles","futo-faculty-circles","futo-campus-overview-labels","futo-user-observed-labels","futo-seet-complex-label","futo-smat-complex-label","futo-smat-complex-halo","futo-smat-complex-marker","futo-smat-complex-road-label"].forEach(id=>{
    if(map.getLayer(id))map.removeLayer(id);
   });
   if(map.getSource("futo-osm-campus"))map.removeSource("futo-osm-campus");
@@ -140,52 +140,38 @@ function applyFutoCartography(map){
     type:"Feature",
     id:place.id,
     geometry:{type:"Point",coordinates:place.coordinates},
-    properties:{id:place.id,name:place.name,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED",overviewFaculty:["School","College"].includes(place.kind),overviewLabel:place.id.startsWith("school-")?place.id.slice(7).toUpperCase():place.name}
+    properties:{id:place.id,name:place.name,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED",overviewPlace:true,overviewLabel:place.id.startsWith("school-")?place.id.slice(7).toUpperCase():place.name}
    }))
   };
   map.addSource("futo-osm-campus",{type:"geojson",data:mappedFeatures});
   const futoSymbolBefore=(map.getStyle()?.layers||[]).find(layer=>layer.type==="symbol")?.id;
-  // At the opening campus-wide zoom, show only school/faculty reference points.
-  // These are individual small dots (never clusters); their short codes use the
-  // map's normal collision engine so the overview stays readable.
+  // At the opening campus-wide zoom, show names for mapped campus places.
+  // Text-only labels use normal collision placement: no separate overview dots
+  // or numbered clusters, and crowded names appear as the user zooms in.
   map.addLayer({
-   id:"futo-faculty-circles",
-   type:"circle",
-   source:"futo-osm-campus",
-   minzoom:12.3,
-   filter:["==",["get","overviewFaculty"],true],
-   paint:{
-    "circle-radius":["interpolate",["linear"],["zoom"],12.3,4.1,14.5,4.8,19,5.5],
-    "circle-color":dark?"#a9d9b8":"#176a48",
-    "circle-stroke-color":dark?"#f8faf7":"#ffffff",
-    "circle-stroke-width":1.8,
-    "circle-opacity":1
-   }
-  },futoSymbolBefore);
-  map.addLayer({
-   id:"futo-faculty-overview-labels",
+   id:"futo-campus-overview-labels",
    type:"symbol",
    source:"futo-osm-campus",
-   minzoom:12.45,
+   minzoom:12.3,
    maxzoom:13.6,
-   filter:["==",["get","overviewFaculty"],true],
+   filter:["==",["get","overviewPlace"],true],
    layout:{
     "symbol-placement":"point",
     "text-field":["get","overviewLabel"],
     "text-font":["Noto Sans Regular"],
-    "text-size":9.5,
-    "text-max-width":5,
-    "text-padding":2,
-    "text-offset":[0,-0.65],
+    "text-size":["interpolate",["linear"],["zoom"],12.3,8,13.6,9.2],
+    "text-max-width":9,
+    "text-padding":1.5,
+    "text-offset":[0,-0.45],
     "text-anchor":"bottom",
     "text-allow-overlap":false,
     "text-ignore-placement":false,
-    "symbol-sort-key":-100
+    "symbol-sort-key":["match",["get","kind"],"School",0,"College",0,"Landmark",1,"Academic building",2,"Academic complex",2,"Auditorium complex",2,"Building",2,"Centre",3,"Institute",3,"Research centre",3,"Research facility",3,"Lecture hall",4,"Auditorium",4,"Library",4,"Facility",5,"Health facility",5,"Transport",5,"Service",6,"Student service",6,"Hostel",7,"Residential",7,"Community",8,9]
    },
    paint:{
-    "text-color":dark?"#f5f8f5":"#164c31",
+    "text-color":dark?"#f5f8f5":"#1f3b2a",
     "text-halo-color":dark?"#17241b":"#ffffff",
-    "text-halo-width":2.4,
+    "text-halo-width":2.2,
     "text-halo-blur":0.2
    }
   },futoSymbolBefore);
@@ -195,7 +181,7 @@ function applyFutoCartography(map){
    source:"futo-osm-campus",
    minzoom:13.2,
    // SMAT Complex remains named, but its separate green point marker is intentionally hidden.
-   filter:["all",["!=",["get","id"],"smat-complex"],["!=",["get","overviewFaculty"],true]],
+   filter:["!=",["get","id"],"smat-complex"],
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],13.2,2.8,14.5,3.7,16,5,19,6.2],
     "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"],
@@ -321,7 +307,7 @@ function applyFutoCartography(map){
 
  // Keep the app's named places and building labels above building fills and basemap labels.
  // Anchoring names at the bottom positions text above each mapped building/point.
- ["futo-osm-circles","futo-faculty-circles","futo-building-labels","futo-osm-labels","futo-faculty-overview-labels","futo-poi-labels","futo-smat-complex-road-label"].forEach(id=>{
+ ["futo-osm-circles","futo-building-labels","futo-osm-labels","futo-campus-overview-labels","futo-poi-labels","futo-smat-complex-road-label"].forEach(id=>{
   if(map.getLayer(id))map.moveLayer(id);
  });
 

@@ -468,7 +468,7 @@ const osmMappedById = new Map(uniqueMappedCampusPlaces.map((place) => [place.id,
 export const campusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
   return mapped ? {...place, ...mapped, ...(provisionalPins[place.id]||{})} : provisionalPins[place.id] ? {...place, ...provisionalPins[place.id]} : place;
-}).concat(uniqueMappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)));
+}).concat(uniqueMappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)).map((place) => provisionalPins[place.id] ? {...place, ...provisionalPins[place.id]} : place));
 export const campusSummary = {
   schoolCount:schools.length,
   departmentCount:departments.filter((place) => place.school !== "COM").length,

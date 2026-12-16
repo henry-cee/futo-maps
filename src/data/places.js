@@ -539,11 +539,12 @@ function placeMatchesFilter(place,filter){if(filter==="All")return true;if(filte
 export function searchCampusPlaces(rawQuery,filter="All"){
  const query=normalise(rawQuery);
  if(!query)return [];
+ const scoreQuery=query.split(" ").filter(token=>!SEARCH_FILLER_WORDS.has(token)).join(" ")||query;
  const ranked=campusPlaces.map(place=>{
   const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])].filter(Boolean);
-  const individualScore=Math.max(0,...fields.map((value,index)=>scoreText(value,query)*(index===0?1.12:1)));
+  const individualScore=Math.max(0,...fields.map((value,index)=>scoreText(value,scoreQuery)*(index===0?1.12:1)));
   // Combine fields too: "hostel in Umuchima" matches its lodge name and community field.
-  const combinedScore=scoreText(fields.join(" "),query)*0.94;
+  const combinedScore=scoreText(fields.join(" "),scoreQuery)*0.94;
   return {...place,score:Math.max(individualScore,combinedScore)};
  })
  .filter(place=>place.score>=43)

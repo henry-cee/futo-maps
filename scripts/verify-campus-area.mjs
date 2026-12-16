@@ -8,8 +8,9 @@ assert.match(mapCanvasSource,/USER_OBSERVED_NOT_FIELD_VERIFIED/,"User-observed c
 assert.doesNotMatch(mapCanvasSource,/id:"futo-user-observed-labels"/,"User-observed labels must not be forced visible at every zoom.");
 assert.match(mapCanvasSource,/GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED/,"GIS survey-derived references must enter the campus overlay.");
 assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Plus Code hostel references must enter the campus overlay.");
-assert.match(mapCanvasSource,/cluster:true[\s\S]*?clusterRadius:48[\s\S]*?clusterMaxZoom:14/,"Mapped places must cluster at overview zoom.");
-assert.match(mapCanvasSource,/id:"futo-osm-labels"[\s\S]*?minzoom:15\.1[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Campus labels must appear progressively with normal collision management.");
+assert.doesNotMatch(mapCanvasSource,/cluster:true|clusterRadius|clusterMaxZoom|futo-osm-clusters|futo-osm-cluster-counts|getClusterExpansionZoom|point_count/,"Numbered clusters must not be used.");
+assert.match(mapCanvasSource,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2/,"Individual place dots must appear at closer zoom levels.");
+assert.match(mapCanvasSource,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Campus labels must use normal collision management.");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
 assert.equal(mapped.length,323,"All 323 current catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");

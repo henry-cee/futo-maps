@@ -1272,7 +1272,8 @@ export const provisionalPins = {
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Computer Engineering is in the user-marked SESET faculty area, not near SEET.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "SESET department relocation: Computer Engineering is in the user-marked SESET faculty area, not near SEET."
+    "provisionalPinNote": "SESET department relocation: Computer Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "mapPinAliasOf": "school-seset"
   },
   "dept-electrical-power-systems-engineering": {
     "coordinates": [6.992453125, 5.3882625],
@@ -1280,7 +1281,8 @@ export const provisionalPins = {
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Electrical (Power Systems) Engineering is in the user-marked SESET faculty area, not near SEET.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "SESET department relocation: Electrical (Power Systems) Engineering is in the user-marked SESET faculty area, not near SEET."
+    "provisionalPinNote": "SESET department relocation: Electrical (Power Systems) Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "mapPinAliasOf": "school-seset"
   },
   "dept-electronics-engineering": {
     "coordinates": [6.992453125, 5.3882625],
@@ -1288,7 +1290,8 @@ export const provisionalPins = {
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Electronics Engineering is in the user-marked SESET faculty area, not near SEET.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "SESET department relocation: Electronics Engineering is in the user-marked SESET faculty area, not near SEET."
+    "provisionalPinNote": "SESET department relocation: Electronics Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "mapPinAliasOf": "school-seset"
   },
   "dept-mechatronics-engineering": {
     "coordinates": [6.992453125, 5.3882625],
@@ -1296,7 +1299,8 @@ export const provisionalPins = {
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Mechatronics Engineering is in the user-marked SESET faculty area, not near SEET.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "SESET department relocation: Mechatronics Engineering is in the user-marked SESET faculty area, not near SEET."
+    "provisionalPinNote": "SESET department relocation: Mechatronics Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "mapPinAliasOf": "school-seset"
   },
   "dept-telecommunications-engineering": {
     "coordinates": [6.992453125, 5.3882625],
@@ -1304,7 +1308,8 @@ export const provisionalPins = {
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Telecommunications Engineering is in the user-marked SESET faculty area, not near SEET.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "SESET department relocation: Telecommunications Engineering is in the user-marked SESET faculty area, not near SEET."
+    "provisionalPinNote": "SESET department relocation: Telecommunications Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "mapPinAliasOf": "school-seset"
   },
   "dept-cybersecurity": {
     "coordinates": [

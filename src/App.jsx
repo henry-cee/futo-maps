@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Download,Footprints,GraduationCap,Images,Layers3,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
-import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces} from "./data/places.js";
+import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces,resolveMapDestination} from "./data/places.js";
 import {requestCampusRoute} from "./lib/routing.js";
 import {isWithinFutoMapArea} from "./data/campusBoundary.js";
 import {haversineDistanceKm} from "./lib/geo.js";
@@ -315,14 +315,17 @@ export default function App() {
   const onMapStatus=useCallback((value)=>setMapStatus(value),[]);
 
   const choose=(place)=>{
-    setSelected(place);
+    const resolvedPlace=resolveMapDestination(place);
+    setSelected(resolvedPlace);
     setQuery(place.name);
     setDirections(false);
-    setNotice(place.name + (Array.isArray(place.coordinates)
-       ? ": a source-mapped position is shown, but it has not been field-verified."
-       : place.communityReferenceName
-         ? ": exact hostel/building position is not mapped. The map will show the " + place.communityReferenceName + " area only."
-         : ": this place is searchable, but its exact position has not been mapped yet."));
+    setNotice(Array.isArray(resolvedPlace?.mapDestinationCoordinates)
+       ? place.name + ": showing the corrected SESET school-area location. This is not a verified entrance for the individual department."
+       : Array.isArray(place.coordinates)
+         ? place.name + ": a source-mapped position is shown, but it has not been field-verified."
+         : place.communityReferenceName
+           ? ": exact hostel/building position is not mapped. The map will show the " + place.communityReferenceName + " area only."
+           : place.name + ": this place is searchable, but its exact position has not been mapped yet. The map will return to the FUTO overview.");
     if(window.innerWidth<760)setPanel(false);
   };
 
@@ -429,22 +432,25 @@ export default function App() {
   };
 
   const selectRoutePlace=(field,place)=>{
+    const resolvedPlace=resolveMapDestination(place);
     if(field==="origin"){
       setOriginMode("place");
-      setOriginPlace(place);
+      setOriginPlace(resolvedPlace);
       setOriginQuery(place.name);
       setMapOrigin(null);
     }else{
-      setDestinationPlace(place);
+      setDestinationPlace(resolvedPlace);
       setDestinationQuery(place.name);
       setMapDestination(null);
     }
     setActiveRouteField("");
     setMapPickMode("");
     setRouteResult(null);
-    setRouteMessage(place.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"
-      ? place.name+" selected. This is a reference point; confirm the exact entrance before relying on arrival guidance."
-      : place.name+" selected. Its exact position may still need field verification.");
+    setRouteMessage(Array.isArray(resolvedPlace?.mapDestinationCoordinates)
+      ? place.name+" selected. Navigation uses the corrected SESET school-area reference, not an exact department entrance."
+      : place.coordinateStatus==="RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"
+        ? place.name+" selected. This is a reference point; confirm the exact entrance before relying on arrival guidance."
+        : place.name+" selected. Its exact position may still need field verification.");
   };
 
   const checkRoute=async({destinationPoint=null,reopenPanel=false}={})=>{
@@ -452,8 +458,8 @@ export default function App() {
     if(originMode==="current"&&!gps){setRouteMessage(locationState==="outside"?"Your GPS position is outside the expanded FUTO and nearby-community map area. Move into this region and update your location.":"Your GPS position is not ready. Tap Current location and allow location access.");if(reopenPanel)setPanel(true);return;}
     if(originMode==="map"&&!mapOrigin){setRouteMessage("Choose a starting point on the map.");if(reopenPanel)setPanel(true);return;}
     if(!destinationPoint&&!destinationPlace&&!mapDestination){setRouteMessage("Search for a destination or use Pick on map to choose its exact position.");if(reopenPanel)setPanel(true);return;}
-    const originCoordinates=originMode==="current"&&gps?[gps.longitude,gps.latitude]:originMode==="map"&&mapOrigin?[mapOrigin.longitude,mapOrigin.latitude]:originMode==="main-gate"?mainGate?.coordinates:originMode==="roundabout"?roundabout?.coordinates:originPlace?.coordinates;
-    const destinationCoordinates=destinationPoint?[destinationPoint.longitude,destinationPoint.latitude]:mapDestination?[mapDestination.longitude,mapDestination.latitude]:destinationPlace?.coordinates;
+    const originCoordinates=originMode==="current"&&gps?[gps.longitude,gps.latitude]:originMode==="map"&&mapOrigin?[mapOrigin.longitude,mapOrigin.latitude]:originMode==="main-gate"?mainGate?.coordinates:originMode==="roundabout"?roundabout?.coordinates:originPlace?.mapDestinationCoordinates||originPlace?.coordinates;
+    const destinationCoordinates=destinationPoint?[destinationPoint.longitude,destinationPoint.latitude]:mapDestination?[mapDestination.longitude,mapDestination.latitude]:destinationPlace?.mapDestinationCoordinates||destinationPlace?.coordinates;
     if(!originCoordinates){setRouteMessage("This starting place has no mapped pin. Choose FUTO Main Entrance, use GPS, or pick a point on the map.");if(reopenPanel)setPanel(true);return;}
     if(!destinationCoordinates){setRouteMessage("This place has no mapped pin yet. Use Pick on map and tap the campus building or facility location.");if(reopenPanel)setPanel(true);return;}
     if(!isWithinFutoMapArea(originCoordinates)||!isWithinFutoMapArea(destinationCoordinates)){setRouteMessage("Both route endpoints must be inside the FUTO and nearby-community regional map area.");if(reopenPanel)setPanel(true);return;}
@@ -525,7 +531,7 @@ export default function App() {
             <div className="filter-row">{["All","School","College","Department","Programme","Centre","Hostel","Residential","Community","Accommodation area","Place","Unpinned"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
             {query.trim()&&<div className="search-results"><div className="results-heading"><span>SEARCH RESULTS</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong><small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
           </section>
-          {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><span className="eyebrow">{selected.kind.toUpperCase()}</span><h2>{selected.name}</h2>{selected.school&&<span className="school-tag">{selected.school}</span>}{selected.community&&<span className="school-tag">{selected.community}</span>}</div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><p>{selected.description}</p><div className="verification-line"><i className="verification-dot"/>{selected.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":selected.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"?"Google Maps listing · not field verified":Array.isArray(selected.coordinates)?"Mapped reference · not field verified":selected.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD"?"Research name only · no mapped pin":"Catalogue entry · position not verified"}</div>{selected.communityReferenceName&&<p className="place-public-address">Area reference: {selected.communityReferenceName}. The map points to the general community only, not this hostel/building entrance.</p>}{selected.publicAddress&&<p className="place-public-address">Public reference: {selected.publicAddress}. This text is not a verified map pin.</p>}{selected.researchSource&&<div className="place-source-line">Source: {selected.researchSource}{selected.researchSourceUrl&&<> · <a href={selected.researchSourceUrl} target="_blank" rel="noreferrer">View source</a></>}</div>}{selected.coordinateSource&&selected.coordinateSourceUrl&&<div className="place-source-line">Map source: {selected.coordinateSource} · <a href={selected.coordinateSourceUrl} target="_blank" rel="noreferrer">Open source map</a></div>}<div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button><span className="detail-muted"><Images size={14}/> Imagery not yet available</span></div></section>}
+          {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><span className="eyebrow">{selected.kind.toUpperCase()}</span><h2>{selected.name}</h2>{selected.school&&<span className="school-tag">{selected.school}</span>}{selected.community&&<span className="school-tag">{selected.community}</span>}</div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><p>{selected.description}</p>{selected.mapDestinationNote&&<p className="place-public-address">{selected.mapDestinationNote}</p>}<div className="verification-line"><i className="verification-dot"/>{selected.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":selected.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"?"Google Maps listing · not field verified":Array.isArray(selected.coordinates)?"Mapped reference · not field verified":selected.coordinateStatus==="NAME_ONLY_RESEARCH_LEAD"?"Research name only · no mapped pin":"Catalogue entry · position not verified"}</div>{selected.communityReferenceName&&<p className="place-public-address">Area reference: {selected.communityReferenceName}. The map points to the general community only, not this hostel/building entrance.</p>}{selected.publicAddress&&<p className="place-public-address">Public reference: {selected.publicAddress}. This text is not a verified map pin.</p>}{selected.researchSource&&<div className="place-source-line">Source: {selected.researchSource}{selected.researchSourceUrl&&<> · <a href={selected.researchSourceUrl} target="_blank" rel="noreferrer">View source</a></>}</div>}{selected.coordinateSource&&selected.coordinateSourceUrl&&<div className="place-source-line">Map source: {selected.coordinateSource} · <a href={selected.coordinateSourceUrl} target="_blank" rel="noreferrer">Open source map</a></div>}<div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button><span className="detail-muted"><Images size={14}/> Imagery not yet available</span></div></section>}
           {directions&&<section className="directions-card">
             <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Close directions sidebar" title="Close directions sidebar"><X size={19}/></button></div>
             <label className="field-label">START FROM</label>

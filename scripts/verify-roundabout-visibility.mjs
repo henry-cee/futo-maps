@@ -3,31 +3,26 @@ import {readFileSync} from "node:fs";
 
 const source=readFileSync(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
 
-// The wide view groups nearby places; tapping a group expands it.
-assert.match(source,/cluster:true[\s\S]*?clusterRadius:48[\s\S]*?clusterMaxZoom:14/);
-assert.match(source,/id:"futo-osm-clusters"[\s\S]*?minzoom:11\.2[\s\S]*?filter:\["has","point_count"\]/);
-assert.match(source,/id:"futo-osm-cluster-counts"[\s\S]*?minzoom:11\.2[\s\S]*?filter:\["has","point_count"\]/);
-assert.match(source,/getClusterExpansionZoom\(Number\(clusterId\)\)\.then/);
-
-// Individual points and names appear only at closer zoom levels.
-assert.match(source,/id:"futo-osm-circles"[\s\S]*?minzoom:14\.1[\s\S]*?filter:\["all",\["!",\["has","point_count"\]\]/);
-assert.match(source,/id:"futo-osm-labels"[\s\S]*?minzoom:15\.1[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/);
-assert.match(source,/id:"futo-building-labels"[\s\S]*?minzoom:14\.6/);
-assert.match(source,/id:"futo-poi-labels"[\s\S]*?minzoom:14\.1/);
-assert.doesNotMatch(source,/id:"futo-user-observed-labels"/);
+// FUTO Maps should behave like a normal map: no numbered cluster bubbles.
+// Points and names appear progressively, while the map engine manages collisions.
+assert.doesNotMatch(source,/cluster:true|clusterRadius|clusterMaxZoom|futo-osm-clusters|futo-osm-cluster-counts|getClusterExpansionZoom|point_count/,"No numbered clustering should be used.");
+assert.match(source,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2[\s\S]*?filter:\["!=",\["get","id"\],"smat-complex"\]/,"Ordinary individual dots must appear from a closer zoom level.");
+assert.match(source,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Place labels must appear progressively and follow normal collision placement.");
+assert.match(source,/id:"futo-building-labels"[\s\S]*?minzoom:13\.1/);
+assert.match(source,/id:"futo-poi-labels"[\s\S]*?minzoom:13/);
+assert.doesNotMatch(source,/id:"futo-user-observed-labels"/,"User-observed labels must not be forced to appear together.");
 assert.match(source,/const mappedStatuses=new Set\([\s\S]*?"USER_OBSERVED_NOT_FIELD_VERIFIED"/);
 assert.match(source,/!place\.mapPinAliasOf/);
 
-// Old SEET Roundabout remains a special campus orientation feature, but is not
-// forced on-screen at the farthest zoom and follows normal label placement.
-assert.match(source,/const oldSeetRoundaboutFilter=\["all",\["==",\["get","id"\],"landmark-seet-head-roundabout"\],\["!",\["has","point_count"\]\]\]/);
+// Orientation labels are still present, but obey normal zoom and collision rules.
+assert.match(source,/const oldSeetRoundaboutFilter=\["==",\["get","id"\],"landmark-seet-head-roundabout"\]/);
 assert.match(source,/id:"futo-seet-roundabout-halo"[\s\S]*?minzoom:12\.5[\s\S]*?filter:oldSeetRoundaboutFilter/);
 assert.match(source,/id:"futo-seet-roundabout-marker"[\s\S]*?minzoom:12\.5[\s\S]*?filter:oldSeetRoundaboutFilter/);
 assert.match(source,/id:"futo-seet-roundabout-label"[\s\S]*?minzoom:12\.6[\s\S]*?filter:oldSeetRoundaboutFilter[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/);
 assert.match(source,/"text-field":"OLD SEET ROUNDABOUT"/);
-assert.match(source,/id:"futo-seet-complex-label"[\s\S]*?minzoom:14\.1[\s\S]*?"text-field":"SEET COMPLEX"[\s\S]*?"text-allow-overlap":false/);
-assert.match(source,/id:"futo-smat-complex-label"[\s\S]*?minzoom:14\.3[\s\S]*?"text-field":"SMAT COMPLEX"[\s\S]*?"text-allow-overlap":false/);
+assert.match(source,/id:"futo-seet-complex-label"[\s\S]*?minzoom:13\.4[\s\S]*?"text-field":"SEET COMPLEX"[\s\S]*?"text-allow-overlap":false/);
+assert.match(source,/id:"futo-smat-complex-label"[\s\S]*?minzoom:13\.6[\s\S]*?"text-field":"SMAT COMPLEX"[\s\S]*?"text-allow-overlap":false/);
 assert.match(source,/smart copmlex road/);
-assert.match(source,/id:"futo-smat-complex-road-label"[\s\S]*?minzoom:14\.4[\s\S]*?"text-field":"SMAT Complex Road"[\s\S]*?"text-allow-overlap":false/);
+assert.match(source,/id:"futo-smat-complex-road-label"[\s\S]*?minzoom:13\.5[\s\S]*?"text-field":"SMAT Complex Road"[\s\S]*?"text-allow-overlap":false/);
 assert.doesNotMatch(source,/map\.addLayer\(\{\s*id:"futo-smat-complex-(?:halo|marker)"/);
-console.log("Progressive map visibility, cluster interaction and normal label collision verification passed.");
+console.log("Simple progressive map visibility and normal label-collision verification passed.");

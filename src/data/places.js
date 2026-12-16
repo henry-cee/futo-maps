@@ -548,9 +548,33 @@ export function searchCampusPlaces(rawQuery,filter="All"){
  })
  .filter(place=>place.score>=43)
  .sort((a,b)=>b.score-a.score||Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates))||a.name.localeCompare(b.name));
+ if(query==="seset"){
+  const sesetMatches=ranked.filter(place=>String(place.shortName||"").toUpperCase()==="SESET"||String(place.school||"").toUpperCase()==="SESET");
+  const sesetFiltered=sesetMatches.filter(place=>placeMatchesFilter(place,filter));
+  return (sesetFiltered.length?sesetFiltered:sesetMatches).slice(0,40);
+ }
  const filtered=ranked.filter(place=>placeMatchesFilter(place,filter));
  // Preserve cross-category matches when the selected filter has no result.
  return (filtered.length?filtered:ranked).slice(0,40);
+}
+
+/**
+ * SESET departments have no verified individual building pins.
+ * Their search destination is the corrected shared SESET school-area reference.
+ */
+export function resolveMapDestination(place){
+ if(!place||typeof place!=="object")return place;
+ if(String(place.school||"").toUpperCase()!=="SESET"||Array.isArray(place.coordinates))return place;
+ const sesetSchool=campusPlaces.find(candidate=>candidate.id==="school-seset");
+ if(!Array.isArray(sesetSchool?.coordinates))return place;
+ return {
+  ...place,
+  mapDestinationCoordinates:sesetSchool.coordinates,
+  mapDestinationName:"School of Electrical Systems and Engineering Technology (SESET)",
+  mapDestinationStatus:sesetSchool.coordinateStatus,
+  mapDestinationSource:sesetSchool.coordinateSource,
+  mapDestinationNote:"This is the shared SESET school-area reference, not a field-verified entrance for this individual department."
+ };
 }
 
 export const featuredDestinations = [

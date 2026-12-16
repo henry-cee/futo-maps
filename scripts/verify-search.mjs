@@ -118,7 +118,19 @@ assert.ok(searchCampusPlaces("Mac Joe Hostels").some(p=>p.id==="research-mac-joe
 assert.ok(searchCampusPlaces("Dean's Building").some(p=>p.id==="short-deans-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Pharmacy Building").some(p=>p.id==="pharmacy-building"&&!Array.isArray(p.coordinates)),"Pharmacy Building remains searchable but unpinned.");
-for(const name of ["Computer Engineering","Electrical Power Systems Engineering","Electronics Engineering","Mechatronics Engineering","Telecommunications Engineering"]){assert.ok(searchCampusPlaces(name).some(p=>Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),name+" must resolve to the relocated SESET department.");}
+const sesetSearchCases=[
+ ["Computer Engineering","dept-computer-engineering"],
+ ["Electrical Power Systems Engineering","dept-electrical-power-systems-engineering"],
+ ["Electronics Engineering","dept-electronics-engineering"],
+ ["Mechatronics Engineering","dept-mechatronics-engineering"],
+ ["Telecommunications Engineering","dept-telecommunications-engineering"]
+];
+for(const [name,id] of sesetSearchCases){
+ const result=searchCampusPlaces(name).find(p=>p.id===id);
+ assert.ok(result,name+" must resolve to its own SESET department record.");
+ assert.deepEqual(result.coordinates,[6.992453125,5.3882625],name+" search must navigate to the new SESET location, never the old SEET-side coordinate.");
+ assert.equal(result.mapPinAliasOf,"school-seset",name+" must remain searchable without displaying a permanent overlapping department label.");
+}
 
 assert.ok(searchCampusPlaces("Picnic Ground").some(p=>p.id==="picnic-ground"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SLIT Auditorium").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));

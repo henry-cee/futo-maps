@@ -57,27 +57,13 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJW%2B45P%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Approximate teaching-area reference; exact building identity is unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "pharmacy-building": {
-    "coordinates": [
-      6.991328125,
-      5.3870375
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: School of Health Technology PC 9XPR+RG8. School of Health Technology area reference only; Pharmacy Building entrance not independently located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPR%2BRG8%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: School of Health Technology area reference only; Pharmacy Building entrance not independently located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "gst-old-building": {
-    "coordinates": [
-      6.99147,
-      5.38443
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197261872. Anchor: Administrative Building. DGS/administrative cluster reference; does not assert Old GST and current DGS are the same structure.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197261872",
-    "provisionalPinNote": "Provisional map placement: DGS/administrative cluster reference; does not assert Old GST and current DGS are the same structure. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.99147, 5.38443],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Kept at the separately identified Old GST Building footprint after separating it from Architecture Administration.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Kept at the separately identified Old GST Building footprint after separating it from Architecture Administration."
   },
   "instrumentation-building": {
     "coordinates": [
@@ -576,15 +562,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Repositioned from the previous blue-dot estimate to the centre of the user's red circle. This screenshot-calibrated building-footprint reference is not a direct GPS export or surveyed entrance; retain USER_OBSERVED_NOT_FIELD_VERIFIED status.",
   },
   "short-deans-building": {
-    "coordinates": [
-      6.996140625,
-      5.3830375
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Directory listing cross-referenced with FUTO notices. Anchor: Old SEET Roundabout PC 9XMW+6F6. Campus-core reference only. Master-plan #43 remains unresolved and is not expanded or identified.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMW%2B6F6%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Campus-core reference only. Master-plan #43 remains unresolved and is not expanded or identified. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.99112, 5.3872],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Lower arrow in the user's three-arrow screenshot identifies this new Dean's Building position.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Lower arrow in the user's three-arrow screenshot identifies this new Dean's Building position."
   },
   "short-departmental-building": {
     "coordinates": [
@@ -642,15 +625,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SMAT academic-area orientation point; exact SLAT facilities not located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "computer-science-laboratory": {
-    "coordinates": [
-      6.989359375,
-      5.3813125
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SICT School PC 9XJQ+GP8. SICT area reference only; individual lab/auditorium entrance not identified.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJQ%2BGP8%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SICT area reference only; individual lab/auditorium entrance not identified. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.9943, 5.38215],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the building under the user's blue current-location dot, north of the Forestry and Wildlife / Geology Hall cluster.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the building under the user's blue current-location dot, north of the Forestry and Wildlife / Geology Hall cluster."
   },
   "cyb-auditorium": {
     "coordinates": [
@@ -1038,15 +1018,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SOBS area reference from Biology listing; no individual departmental entrances claimed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "dept-forensic-science": {
-    "coordinates": [
-      6.992609375,
-      5.3840375
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing used as SOBS area anchor. Anchor: Biology Department PC 9XMW+J29. SOBS area reference from Biology listing; no individual departmental entrances claimed.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMW%2BJ29%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SOBS area reference from Biology listing; no individual departmental entrances claimed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.99222, 5.38612],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the new Department of Forensic Science building identified by the arrow in the user's screenshot, separate from Hall of Excellence.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the new Department of Forensic Science building identified by the arrow in the user's screenshot, separate from Hall of Excellence."
   },
   "dept-microbiology": {
     "coordinates": [
@@ -1290,59 +1267,44 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SEET parent-school area reference; individual departments/entrances not resolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "dept-computer-engineering": {
-    "coordinates": [
-      6.998578125,
-      5.3837625
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SESET School PC 9XMX+FCX. SESET school-area reference; individual department offices not located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMX%2BFCX%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SESET school-area reference; individual department offices not located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.992453125, 5.3882625],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Computer Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "SESET department relocation: Computer Engineering is in the user-marked SESET faculty area, not near SEET."
   },
   "dept-electrical-power-systems-engineering": {
-    "coordinates": [
-      6.998578125,
-      5.3837625
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SESET School PC 9XMX+FCX. SESET school-area reference; individual department offices not located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMX%2BFCX%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SESET school-area reference; individual department offices not located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.992453125, 5.3882625],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Electrical (Power Systems) Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "SESET department relocation: Electrical (Power Systems) Engineering is in the user-marked SESET faculty area, not near SEET."
   },
   "dept-electronics-engineering": {
-    "coordinates": [
-      6.998578125,
-      5.3837625
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SESET School PC 9XMX+FCX. SESET school-area reference; individual department offices not located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMX%2BFCX%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SESET school-area reference; individual department offices not located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.992453125, 5.3882625],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Electronics Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "SESET department relocation: Electronics Engineering is in the user-marked SESET faculty area, not near SEET."
   },
   "dept-mechatronics-engineering": {
-    "coordinates": [
-      6.998578125,
-      5.3837625
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SESET School PC 9XMX+FCX. SESET school-area reference; individual department offices not located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMX%2BFCX%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SESET school-area reference; individual department offices not located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.992453125, 5.3882625],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Mechatronics Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "SESET department relocation: Mechatronics Engineering is in the user-marked SESET faculty area, not near SEET."
   },
   "dept-telecommunications-engineering": {
-    "coordinates": [
-      6.998578125,
-      5.3837625
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SESET School PC 9XMX+FCX. SESET school-area reference; individual department offices not located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMX%2BFCX%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SESET school-area reference; individual department offices not located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.992453125, 5.3882625],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET department relocation: Telecommunications Engineering is in the user-marked SESET faculty area, not near SEET.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "SESET department relocation: Telecommunications Engineering is in the user-marked SESET faculty area, not near SEET."
   },
   "dept-cybersecurity": {
     "coordinates": [
@@ -1477,15 +1439,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SOES parent-school reference; Surveying office text preserved separately; other department entrances unlocated. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "dept-dental-technology": {
-    "coordinates": [
-      6.991328125,
-      5.3870375
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: School of Health Technology PC 9XPR+RG8. SOHT school-area reference; individual department buildings not separately located.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPR%2BRG8%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: SOHT school-area reference; individual department buildings not separately located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.9903125, 5.3864375],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the blue-dot building identified as Dental Technology Department, beside the Physiology Departmental Building.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the blue-dot building identified as Dental Technology Department, beside the Physiology Departmental Building."
   },
   "dept-radiography": {
     "coordinates": [
@@ -1499,14 +1458,127 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SOHT school-area reference; individual department buildings not separately located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "dept-optometry": {
-    "coordinates": [
-      6.995578125,
-      5.3887125
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: Optometry Building PC 9XQW+F6P. Reuses mapped Optometry Department Building listing as an area reference, not an entrance survey.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XQW%2BF6P%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Reuses mapped Optometry Department Building listing as an area reference, not an entrance survey. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinates": [6.99, 5.38655],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Department of Optometry position marked beside the Physiology Departmental Building.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Department of Optometry position marked beside the Physiology Departmental Building."
+  },
+  "school-seset": {
+    "coordinates": [6.992453125, 5.3882625],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET faculty and all its departments are located at the user-marked CARE FUTO area, not at the old SEET-side reference.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "SESET faculty and all its departments are located at the user-marked CARE FUTO area, not at the old SEET-side reference."
+  },
+  "dept-public-health-technology": {
+    "coordinates": [6.99135, 5.38775],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Upper arrow in the user's three-arrow screenshot identifies this as the new Public Health Technology position.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Upper arrow in the user's three-arrow screenshot identifies this as the new Public Health Technology position."
+  },
+  "dept-prosthetics-and-orthotics": {
+    "coordinates": [6.991, 5.38755],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Middle arrow in the user's three-arrow screenshot identifies this as the new Prosthetics and Orthotics position.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Middle arrow in the user's three-arrow screenshot identifies this as the new Prosthetics and Orthotics position."
+  },
+  "gst-building": {
+    "coordinates": [6.99205, 5.38607],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the separate east-side building indicated by the blue current-location marker and arrow in the user's DGS correction screenshot.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the separate east-side building indicated by the blue current-location marker and arrow in the user's DGS correction screenshot."
+  },
+  "administrative-building": {
+    "coordinates": [6.99241319, 5.38551086],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Corrected to the Department of Architecture Administration building, separate from Old GST Building.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Corrected to the Department of Architecture Administration building, separate from Old GST Building.",
+    "mapPinAliasOf": "architecture-administration-building"
+  },
+  "architecture-administration-building": {
+    "coordinates": [6.99241319, 5.38551086],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Department of Architecture Administration building identified in the user's location-reswap screenshot.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Department of Architecture Administration building identified in the user's location-reswap screenshot."
+  },
+  "soes-lecture-theatre": {
+    "coordinates": [6.9911, 5.3831],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the SOES Lecture Hall building marked by the arrow beside the access road and Picnic Ground label.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the SOES Lecture Hall building marked by the arrow beside the access road and Picnic Ground label."
+  },
+  "hall-of-excellence": {
+    "coordinates": [6.9913215, 5.38848135],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. User identifies this blue-dot site as Hall of Excellence / the 1000-capacity lecture hall, not the Forensic Science Lecture Hall.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "User identifies this blue-dot site as Hall of Excellence / the 1000-capacity lecture hall, not the Forensic Science Lecture Hall."
+  },
+  "smat-complex": {
+    "coordinates": [6.98845, 5.3806],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the SLAT Departmental Building cluster indicated by the arrow near Otamiri River. Preserve the SMAT Complex text label; do not restore a green marker.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the SLAT Departmental Building cluster indicated by the arrow near Otamiri River. Preserve the SMAT Complex text label; do not restore a green marker."
+  },
+  "research-pmf-750-capacity-hall": {
+    "coordinates": [6.9925, 5.38808],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the 750-capacity hall arrow target south-east of the CARE FUTO / PMF area.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the 750-capacity hall arrow target south-east of the CARE FUTO / PMF area."
+  },
+  "asiabakas-square": {
+    "coordinates": [6.99881, 5.38765],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved from the upper square building to the road position indicated by the user's Asiabaka's Square arrow.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved from the upper square building to the road position indicated by the user's Asiabaka's Square arrow."
+  },
+  "optometry-dept-building": {
+    "coordinates": [6.99, 5.38655],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the Department of Optometry position marked beside the Physiology Departmental Building.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the Department of Optometry position marked beside the Physiology Departmental Building.",
+    "mapPinAliasOf": "dept-optometry"
+  },
+  "optometry-dept-hall-administration": {
+    "coordinates": [6.99, 5.38655],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the user's corrected Optometry department site.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the user's corrected Optometry department site.",
+    "mapPinAliasOf": "dept-optometry"
+  },
+  "dental-technology-department": {
+    "coordinates": [6.9903125, 5.3864375],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the user-marked Dental Technology Department building; retain as a searchable alias of the canonical department record.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the user-marked Dental Technology Department building; retain as a searchable alias of the canonical department record.",
+    "mapPinAliasOf": "dept-dental-technology"
   },
 };

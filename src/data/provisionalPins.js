@@ -58,12 +58,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: Approximate teaching-area reference; exact building identity is unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "gst-old-building": {
-    "coordinates": [6.99147, 5.38443],
+    "coordinates": [6.991396, 5.38499],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Kept at the separately identified Old GST Building footprint after separating it from Architecture Administration.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshot, "the circle is where old GST building is located at so implement it perfectly.jpg". The red-circle target was digitised relative to the previously displayed Old GST marker; this is an image-derived building-area estimate, not a field-surveyed entrance.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Kept at the separately identified Old GST Building footprint after separating it from Architecture Administration."
+    "provisionalPinNote": "Moved to the building enclosed by the new red circle. Screenshot-derived estimate; confirm the entrance on site."
   },
   "instrumentation-building": {
     "coordinates": [
@@ -562,7 +562,7 @@ export const provisionalPins = {
     "provisionalPinNote": "Repositioned from the previous blue-dot estimate to the centre of the user's red circle. This screenshot-calibrated building-footprint reference is not a direct GPS export or surveyed entrance; retain USER_OBSERVED_NOT_FIELD_VERIFIED status.",
   },
   "short-deans-building": {
-    "coordinates": [6.99112, 5.3872],
+    "coordinates": [6.991, 5.38755],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Lower arrow in the user's three-arrow screenshot identifies this new Dean's Building position.",
@@ -1479,15 +1479,15 @@ export const provisionalPins = {
     "provisionalPinNote": "SESET faculty and all its departments are located at the user-marked CARE FUTO area, not at the old SEET-side reference."
   },
   "dept-public-health-technology": {
-    "coordinates": [6.99135, 5.38775],
+    "coordinates": [6.99152, 5.3875],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Upper arrow in the user's three-arrow screenshot identifies this as the new Public Health Technology position.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshot "the circle is public health technology so relocate it perfectly.jpg". The newer red-circle target supersedes the earlier three-arrow estimate; its centre was digitised relative to the School of Health Technology label. This is an image-derived building-area estimate, not a surveyed entrance.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Upper arrow in the user's three-arrow screenshot identifies this as the new Public Health Technology position."
+    "provisionalPinNote": "Moved from the older arrow position to the building inside the newer red circle; field confirmation remains outstanding."
   },
   "dept-prosthetics-and-orthotics": {
-    "coordinates": [6.991, 5.38755],
+    "coordinates": [6.99112, 5.3872],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Middle arrow in the user's three-arrow screenshot identifies this as the new Prosthetics and Orthotics position.",
@@ -1512,13 +1512,12 @@ export const provisionalPins = {
     "mapPinAliasOf": "architecture-administration-building"
   },
   "architecture-administration-building": {
-    "coordinates": [6.99241319, 5.38551086],
+    "coordinates": [6.9918, 5.3844],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Department of Architecture Administration building identified in the user's location-reswap screenshot.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshots, "these two architecture location bring them into that circle perfectly.jpg" and "ADMIN BLOCK ARCHITECTURE" arrow screenshot. The building-area point was digitised from the arrow target and remains an estimate, not a surveyed entrance.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Department of Architecture Administration building identified in the user's location-reswap screenshot."
-  },
+    "provisionalPinNote": "Moved to the separate Department of Architecture Administration / Admin Block Architecture building indicated by the correction arrows. Keep distinct from Old GST Building and Architecture Studio."
   "soes-lecture-theatre": {
     "coordinates": [6.99086, 5.38208],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
@@ -1585,6 +1584,14 @@ export const provisionalPins = {
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Moved to the user-marked Dental Technology Department building; retain as a searchable alias of the canonical department record.",
     "mapPinAliasOf": "dept-dental-technology"
+  },
+  "architecture-studio-building": {
+    "coordinates": [6.99156, 5.38463],
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied 17 December 2026 screenshot "these two architecture location bring them into that circle perfectly.jpg". The building-area point was digitised from the arrow targeting Department of Architecture Studio; it is an image-derived estimate, not a surveyed entrance.",
+    "coordinateSourceUrl": null,
+    "provisionalPinNote": "Moved to the separate Architecture Studio building indicated by the upper arrow in the screenshot. Keep distinct from Architecture Administration and Old GST Building."
   },
   "architecture-laboratory": {
     "coordinates": [6.991, 5.385],

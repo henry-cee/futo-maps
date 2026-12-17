@@ -76,7 +76,8 @@ assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petro
 assert.ok(searchCampusPlaces("FUTO Bus Park").some(p=>p.id==="futo-bus-park"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Secondary School").some(p=>p.id==="futo-secondary-school"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("All Saints Chapel").some(p=>p.id==="all-saints-chapel"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("Computer Science FUTO").some(p=>p.id==="dept-computer-science"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Computer Science FUTO").some(p=>p.id==="dept-computer-science"&&JSON.stringify(p.coordinates)===JSON.stringify([6.989222,5.380919])));
+assert.ok(searchCampusPlaces("Information Technology").some(p=>p.id==="dept-information-technology"&&JSON.stringify(p.coordinates)===JSON.stringify([6.988679,5.381084])));
 assert.ok(searchCampusPlaces("Access Bank").some(p=>p.id==="access-bank"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("University Computer Centre").some(p=>p.id==="futo-ict-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Maritime Building").some(p=>p.id==="maritime-building"&&Array.isArray(p.coordinates)));
@@ -96,7 +97,7 @@ assert.ok(searchCampusPlaces("Academic Planning and Development Unit").some(p=>p
 assert.ok(searchCampusPlaces("APDU").some(p=>p.id==="academic-planning-development-unit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Directorate of General Studies").some(p=>p.id==="gst-building"&&p.name==="Directorate of General Studies (DGS)"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Directorate of General Studies (DGS)").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992084,5.3855])));
 assert.ok(searchCampusPlaces("DGS Administration").some(p=>p.id==="dgs-administration-gis-reference"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Directorate of General Studies Administration").some(p=>p.id==="dgs-administration-gis-reference"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-surveying-department"&&p.name==="SOES Block C — Surveying and Geoinformatics"&&Array.isArray(p.coordinates)));
@@ -110,8 +111,8 @@ assert.ok(searchCampusPlaces("School of Health Technology Lecture Hall").some(p=
 assert.ok(searchCampusPlaces("School of Logistics and Innovation Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Management Technology").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SMAT").some(p=>p.id==="school-slit"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("CSCC").some(p=>p.id==="career-services-counseling-center"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("SMAT Complex").some(p=>p.id==="smat-complex"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify([6.986877,5.381998])));
+assert.ok(searchCampusPlaces("CSCC").some(p=>p.id==="career-services-counseling-center"&&JSON.stringify(p.coordinates)===JSON.stringify([6.99055,5.383721])));
 assert.ok(searchCampusPlaces("Career Services and Counseling Center").some(p=>p.id==="career-services-counseling-center"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Architecture Laboratorium").some(p=>p.id==="architecture-laboratory"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("New FUTO CE-sPESS Auditorium Complex").some(p=>p.id==="new-futo-cespess-auditorium-complex"&&Array.isArray(p.coordinates)));
@@ -120,8 +121,8 @@ assert.ok(searchCampusPlaces("Mac Joe Lodge").some(p=>p.id==="mac-joe-lodge"&&Ar
 assert.ok(searchCampusPlaces("Mac Joe Hostels").some(p=>p.id==="research-mac-joe-hostels"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Dean's Building").some(p=>p.id==="short-deans-building"&&JSON.stringify(p.coordinates)==JSON.stringify([6.991,5.38755])));
 assert.ok(searchCampusPlaces("Prosthetics and Orthotics").some(p=>p.id==="dept-prosthetics-and-orthotics"&&JSON.stringify(p.coordinates)==JSON.stringify([6.99112,5.3872])));
-assert.ok(searchCampusPlaces("Public Health Technology").some(p=>p.id==="dept-public-health-technology"&&JSON.stringify(p.coordinates)==JSON.stringify([6.99152,5.3875])));
-assert.ok(searchCampusPlaces("Old GST Building").some(p=>p.id==="gst-old-building"&&JSON.stringify(p.coordinates)==JSON.stringify([6.991396,5.38499])));
+assert.ok(searchCampusPlaces("Public Health Technology").some(p=>p.id==="dept-public-health-technology"&&JSON.stringify(p.coordinates)==JSON.stringify([6.991147,5.386389])));
+assert.ok(searchCampusPlaces("Old GST Building").some(p=>p.id==="gst-old-building"&&JSON.stringify(p.coordinates)==JSON.stringify([6.992123,5.385508])));
 assert.ok(searchCampusPlaces("Admin Block Architecture").some(p=>p.id==="architecture-administration-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("TETFUND 1000-Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"&&JSON.stringify(p.coordinates)==JSON.stringify([6.9913215,5.38848135])));
 assert.ok(searchCampusPlaces("1000 Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
@@ -150,7 +151,7 @@ for(const [name,id] of sesetSearchCases){
 }
 
 assert.ok(searchCampusPlaces("Picnic Ground").some(p=>p.id==="picnic-ground"&&JSON.stringify(p.coordinates)==JSON.stringify([6.989165,5.388277])));
-assert.ok(searchCampusPlaces("SOES Lecture Hall").some(p=>p.id==="soes-lecture-theatre"&&JSON.stringify(p.coordinates)==JSON.stringify([6.99086,5.38208])));
+assert.ok(searchCampusPlaces("SOES Lecture Hall").some(p=>p.id==="soes-lecture-theatre"&&JSON.stringify(p.coordinates)==JSON.stringify([6.990719,5.38405])));
 assert.ok(searchCampusPlaces("SLIT Auditorium").some(p=>p.id==="smat-auditorium"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Agriculture and Agricultural Technology").some(p=>p.id==="school-saat"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Electrical Systems and Engineering Technology").some(p=>p.id==="school-seset"&&Array.isArray(p.coordinates)));
@@ -176,7 +177,7 @@ assert.ok(searchCampusPlaces("STACC Multipurpose Centre").some(p=>p.id==="stacc-
 
 assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)));
 assert.ok(!searchCampusPlaces("Forensic Science Lecture Hall").some(p=>p.id==="forensic-science-lecture-hall"),"The obsolete Forensic Science Lecture Hall must not be searchable.");
-assert.ok(searchCampusPlaces("Department of Forensic Science").some(p=>p.id==="dept-forensic-science"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Department of Forensic Science").some(p=>p.id==="dept-forensic-science"&&JSON.stringify(p.coordinates)===JSON.stringify([6.991719,5.385979])));
 assert.ok(searchCampusPlaces("Public Health Lecture Hall").some(p=>p.id==="dept-public-health-lecture-hall"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Dental Technology Department").some(p=>p.id==="dental-technology-department"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SOHT Lecture Hall").some(p=>p.id==="school-health-technology-lecture-hall"&&Array.isArray(p.coordinates)));

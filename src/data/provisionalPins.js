@@ -61,7 +61,7 @@ export const provisionalPins = {
     "coordinates": [6.991396, 5.38499],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied 17 December 2026 screenshot, "the circle is where old GST building is located at so implement it perfectly.jpg". The red-circle target was digitised relative to the previously displayed Old GST marker; this is an image-derived building-area estimate, not a field-surveyed entrance.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshot file named the circle is where old GST building is located at so implement it perfectly.jpg. The red-circle target was digitised relative to the previously displayed Old GST marker; this is an image-derived building-area estimate, not a field-surveyed entrance.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Moved to the building enclosed by the new red circle. Screenshot-derived estimate; confirm the entrance on site."
   },
@@ -1515,7 +1515,7 @@ export const provisionalPins = {
     "coordinates": [6.9918, 5.3844],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied 17 December 2026 screenshots, "these two architecture location bring them into that circle perfectly.jpg" and "ADMIN BLOCK ARCHITECTURE" arrow screenshot. The building-area point was digitised from the arrow target and remains an estimate, not a surveyed entrance.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshots named these two architecture location bring them into that circle perfectly.jpg and ADMIN BLOCK ARCHITECTURE arrow screenshot. The building-area point was digitised from the arrow target and remains an estimate, not a surveyed entrance.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Moved to the separate Department of Architecture Administration / Admin Block Architecture building indicated by the correction arrows. Keep distinct from Old GST Building and Architecture Studio."
   "soes-lecture-theatre": {
@@ -1589,7 +1589,7 @@ export const provisionalPins = {
     "coordinates": [6.99156, 5.38463],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied 17 December 2026 screenshot "these two architecture location bring them into that circle perfectly.jpg". The building-area point was digitised from the arrow targeting Department of Architecture Studio; it is an image-derived estimate, not a surveyed entrance.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshot named these two architecture location bring them into that circle perfectly.jpg. The building-area point was digitised from the arrow targeting Department of Architecture Studio; it is an image-derived estimate, not a surveyed entrance.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Moved to the separate Architecture Studio building indicated by the upper arrow in the screenshot. Keep distinct from Architecture Administration and Old GST Building."
   },

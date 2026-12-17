@@ -58,12 +58,13 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: Approximate teaching-area reference; exact building identity is unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "gst-old-building": {
-    "coordinates": [6.991396, 5.38499],
+    "coordinates": [6.992123, 5.385508],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied 17 December 2026 screenshot file named the circle is where old GST building is located at so implement it perfectly.jpg. The red-circle target was digitised relative to the previously displayed Old GST marker; this is an image-derived building-area estimate, not a field-surveyed entrance.",
+    "description": "Old GST Building is moved to its newly supplied coordinate, kept as a separate record from DGS even though the two points are very close. User-supplied coordinate correction, 17 December 2026. The point is not an independently surveyed entrance.",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.385508, longitude 6.992123. Old GST Building is moved to its newly supplied coordinate, kept as a separate record from DGS even though the two points are very close. The coordinate is user-provided and not independently field-survey verified.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved to the building enclosed by the new red circle. Screenshot-derived estimate; confirm the entrance on site."
+    "provisionalPinNote": "Old GST Building is moved to its newly supplied coordinate, kept as a separate record from DGS even though the two points are very close. Field verification remains outstanding."
   },
   "instrumentation-building": {
     "coordinates": [
@@ -1018,12 +1019,13 @@ export const provisionalPins = {
     "provisionalPinNote": "Provisional map placement: SOBS area reference from Biology listing; no individual departmental entrances claimed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "dept-forensic-science": {
-    "coordinates": [6.99222, 5.38612],
+    "coordinates": [6.991719, 5.385979],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the new Department of Forensic Science building identified by the arrow in the user's screenshot, separate from Hall of Excellence.",
+    "description": "Department of Forensic Science is moved to its newly supplied department location, separate from the 1000 capacity lecture hall. User-supplied coordinate correction, 17 December 2026. The point is not an independently surveyed entrance.",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.385979, longitude 6.991719. Department of Forensic Science is moved to its newly supplied department location, separate from the 1000 capacity lecture hall. The coordinate is user-provided and not independently field-survey verified.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved to the new Department of Forensic Science building identified by the arrow in the user's screenshot, separate from Hall of Excellence."
+    "provisionalPinNote": "Department of Forensic Science is moved to its newly supplied department location, separate from the 1000 capacity lecture hall. Field verification remains outstanding."
   },
   "dept-microbiology": {
     "coordinates": [
@@ -1479,12 +1481,13 @@ export const provisionalPins = {
     "provisionalPinNote": "SESET faculty and all its departments are located at the user-marked CARE FUTO area, not at the old SEET-side reference."
   },
   "dept-public-health-technology": {
-    "coordinates": [6.99152, 5.3875],
+    "coordinates": [6.991147, 5.386389],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied 17 December 2026 screenshot file named the circle is public health technology so relocate it perfectly.jpg. The newer red-circle target supersedes the earlier three-arrow estimate; its centre was digitised relative to the School of Health Technology label. This is an image-derived building-area estimate, not a surveyed entrance.",
+    "description": "Public Health Technology is moved to the newly supplied department location. User-supplied coordinate correction, 17 December 2026. The point is not an independently surveyed entrance.",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.386389, longitude 6.991147. Public Health Technology is moved to the newly supplied department location. The coordinate is user-provided and not independently field-survey verified.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved from the older arrow position to the building inside the newer red circle; field confirmation remains outstanding."
+    "provisionalPinNote": "Public Health Technology is moved to the newly supplied department location. Field verification remains outstanding."
   },
   "dept-prosthetics-and-orthotics": {
     "coordinates": [6.99112, 5.3872],
@@ -1495,12 +1498,13 @@ export const provisionalPins = {
     "provisionalPinNote": "Middle arrow in the user's three-arrow screenshot identifies this as the new Prosthetics and Orthotics position."
   },
   "gst-building": {
-    "coordinates": [6.9929, 5.38575],
+    "coordinates": [6.992084, 5.3855],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the separate east-side building indicated by the blue current-location marker and arrow in the user's DGS correction screenshot.",
+    "description": "Directorate of General Studies (DGS) is moved to the newly supplied coordinate. Keep it separate from Old GST Building. User-supplied coordinate correction, 17 December 2026. The point is not an independently surveyed entrance.",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.385500, longitude 6.992084. Directorate of General Studies (DGS) is moved to the newly supplied coordinate. Keep it separate from Old GST Building. The coordinate is user-provided and not independently field-survey verified.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved to the separate east-side building indicated by the blue current-location marker and arrow in the user's DGS correction screenshot."
+    "provisionalPinNote": "Directorate of General Studies (DGS) is moved to the newly supplied coordinate. Keep it separate from Old GST Building. Field verification remains outstanding."
   },
   "administrative-building": {
     "coordinates": [6.9918, 5.3844],
@@ -1520,12 +1524,13 @@ export const provisionalPins = {
     "provisionalPinNote": "Moved to the separate Department of Architecture Administration / Admin Block Architecture building indicated by the correction arrows. Keep distinct from Old GST Building and Architecture Studio."
   },
   "soes-lecture-theatre": {
-    "coordinates": [6.99086, 5.38208],
+    "coordinates": [6.990719, 5.38405],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the SOES Lecture Hall building marked by the arrow beside the access road and Picnic Ground label.",
+    "description": "SOES Lecture Hall is moved to the newly supplied lecture-hall location. User-supplied coordinate correction, 17 December 2026. The point is not an independently surveyed entrance.",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.384050, longitude 6.990719. SOES Lecture Hall is moved to the newly supplied lecture-hall location. The coordinate is user-provided and not independently field-survey verified.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved to the SOES Lecture Hall building marked by the arrow beside the access road and Picnic Ground label."
+    "provisionalPinNote": "SOES Lecture Hall is moved to the newly supplied lecture-hall location. Field verification remains outstanding."
   },
   "hall-of-excellence": {
     "coordinates": [6.9913215, 5.38848135],
@@ -1536,12 +1541,13 @@ export const provisionalPins = {
     "provisionalPinNote": "User identifies this blue-dot site as Hall of Excellence / the 1000-capacity lecture hall, not the Forensic Science Lecture Hall."
   },
   "smat-complex": {
-    "coordinates": [6.98845, 5.3806],
+    "coordinates": [6.986877, 5.381998],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Moved to the SLAT Departmental Building cluster indicated by the arrow near Otamiri River. Preserve the SMAT Complex text label; do not restore a green marker.",
+    "description": "SMAT Complex is moved to the newly supplied location; preserve its permanent text label and do not add a separate green marker or halo. User-supplied coordinate correction, 17 December 2026. The point is not an independently surveyed entrance.",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.381998, longitude 6.986877. SMAT Complex is moved to the newly supplied location; preserve its permanent text label and do not add a separate green marker or halo. The coordinate is user-provided and not independently field-survey verified.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Moved to the SLAT Departmental Building cluster indicated by the arrow near Otamiri River. Preserve the SMAT Complex text label; do not restore a green marker."
+    "provisionalPinNote": "SMAT Complex is moved to the newly supplied location; preserve its permanent text label and do not add a separate green marker or halo. Field verification remains outstanding."
   },
   "research-pmf-750-capacity-hall": {
     "coordinates": [6.9917, 5.38847],

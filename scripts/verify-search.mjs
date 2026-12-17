@@ -22,12 +22,13 @@ assert.ok(!searchCampusPlaces("Administration & Lecture Hall SVG Dept").some(p=>
 assert.ok(searchCampusPlaces("Surveying and Geoinformatics").some(p=>p.id==="dept-surveying-and-geoinformatics"&&!Array.isArray(p.coordinates)),"The academic programme may remain searchable as an unpinned directory entry, not as the removed building pin.");
 assert.ok(searchCampusPlaces("Hospital A").some(p=>p.name==="Hospital A"));
 assert.ok(searchCampusPlaces("Short Lecture Theatre").length>=2);
-assert.ok(searchCampusPlaces("ICT Building").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("ICT Building").some(p=>p.id==="futo-ict-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.998056,5.383365])),"Generic ICT Building search must resolve to FUTO ICT Building.");
 assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Physiology Departmental Building").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("ICTC Building").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("ICT Centre").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("ICT").some(p=>p.id==="plan-old-ict-building"&&p.name==="ICT"),"The former Old ICT Building master-plan entry must display as ICT.");
+assert.ok(searchCampusPlaces("FUTO ICT Building").some(p=>p.id==="futo-ict-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.998056,5.383365])));
+assert.ok(searchCampusPlaces("Old ICT Building").some(p=>p.id==="plan-old-ict-building"&&p.name==="ICT"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"Old ICT Building alias must locate the ICT display pin at its supplied coordinate.");
+assert.ok(searchCampusPlaces("ICT").some(p=>p.id==="plan-old-ict-building"&&p.name==="ICT"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"The ICT display pin must use the corrected Old ICT Building coordinate.");
+for(const retiredICTQuery of ["New ICT Block","ICT Block","ICTC","ICTC Building","ICT Centre","ICT Center","FUTO ICTC Building","University Computer Centre","University Computer Center"]){assert.equal(searchCampusPlaces(retiredICTQuery).length,0,`${retiredICTQuery} must not return an active destination.`);}
 assert.ok(searchCampusPlaces("Chemical Engineering Building").some(p=>p.id==="chemical-engineering-building"));
 assert.ok(searchCampusPlaces("Sustainable Environmental Studies","Programme").some(p=>p.school==="CE-sPESS"));
 assert.ok(searchCampusPlaces("Umuchima").some(p=>p.id==="community-umuchima"));
@@ -85,7 +86,7 @@ assert.ok(searchCampusPlaces("All Saints Chapel").some(p=>p.id==="all-saints-cha
 assert.ok(searchCampusPlaces("Computer Science FUTO").some(p=>p.id==="dept-computer-science"&&JSON.stringify(p.coordinates)===JSON.stringify([6.989222,5.380919])));
 assert.ok(searchCampusPlaces("Information Technology").some(p=>p.id==="dept-information-technology"&&JSON.stringify(p.coordinates)===JSON.stringify([6.988679,5.381084])));
 assert.ok(searchCampusPlaces("Access Bank").some(p=>p.id==="access-bank"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("University Computer Centre").some(p=>p.id==="futo-ict-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Computer Centre").some(p=>p.id==="futo-ict-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Maritime Building").some(p=>p.id==="maritime-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Physics Department").some(p=>p.id==="dept-physics"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SOSC Building").some(p=>p.id==="sosc-building"&&Array.isArray(p.coordinates)));
@@ -215,4 +216,6 @@ console.log("Smart Search verification passed: names, aliases, villages, hostels
 
 assert.equal(searchCampusPlaces("Sports Building").length,0,"Sports Building must be fully removed from search.");
 assert.equal(searchCampusPlaces("Sports Extension").length,0,"Sports Extension must be fully removed from search.");
+assert.equal(searchCampusPlaces("FUTO Sports Building").length,0,"Sports Building must remain blocked inside longer queries.");
+assert.equal(searchCampusPlaces("Sports Extension FUTO").length,0,"Sports Extension must remain blocked inside longer queries.");
 assert.ok(!campusPlaces.some(p=>["sports-building","sports-extension","plan-sports-building","plan-sports-extension"].includes(p.id)),"Both sports building records must be absent from the active catalogue.");

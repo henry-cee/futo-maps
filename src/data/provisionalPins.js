@@ -24,17 +24,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XRP%2BQR4%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Conference-facility area reference only; exact named-building identity/entrance is not established. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "ecobank": {
-    "coordinates": [
-      6.98472,
-      5.39156
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "BusyBuddies FUTO branch map point. Anchor: Access Bank area. Master plan names Ecobank, but no FUTO branch point was independently established; nearby bank-services reference only.",
-    "coordinateSourceUrl": "https://busybuddiesng.com/business/access-bank-plc-ret-shop-futo-017-owerri",
-    "provisionalPinNote": "Provisional map placement: Master plan names Ecobank, but no FUTO branch point was independently established; nearby bank-services reference only. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "diamond-mini": {
     "coordinates": [
       6.998390625,
@@ -701,14 +690,15 @@ export const provisionalPins = {
   },
   "nuclear-energy-building": {
     "coordinates": [
-      6.984328125,
-      5.4009875
+      6.993126,
+      5.384055
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: ACE-FUELS Complex PC CX2M+9PW. Broad energy/research area near ACE-FUELS, not confirmed Nuclear Energy Building entrance.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=CX2M%2B9PW%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Broad energy/research area near ACE-FUELS, not confirmed Nuclear Energy Building entrance. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: latitude 5.384055, longitude 6.993126; stored as [longitude, latitude]. This user-provided location is not independently field-survey verified.",
+    "coordinateSourceUrl": null,
+    "description": "Moved to the coordinate supplied by the user on 17 December 2026. This user-provided position is not an independently field-surveyed entrance.",
+    "provisionalPinNote": "Moved to the user-supplied Nuclear Energy Building coordinate; field verification remains outstanding."
   },
   "sobs-building": {
     "coordinates": [

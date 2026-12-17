@@ -28,7 +28,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:22,field:0,provisional:115,userObserved:48,gisFieldSurvey:7,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:22,field:0,provisional:113,userObserved:48,gisFieldSurvey:7,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -362,7 +362,7 @@ assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,314);
-assert.equal(campusSummary.provisionalPinCount,115);
+assert.equal(campusSummary.provisionalPinCount,113);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,7);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,48);
@@ -424,7 +424,7 @@ assert.ok(!isWithinFutoMapArea(bufferPoint));
 assert.ok(!isWithinMapPanBounds([7.10,5.40]));
 assert.ok(mapped.filter(p=>p.coordinateStatus==="PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED").every(p=>p.provisionalPinNote&&p.coordinateSourceUrl));
 assert.equal(mapped.filter(p=>p.coordinateStatus==="FIELD_VERIFIED").length,0);
-console.log("Regional map verification passed: 314 plotted catalogue references, including 115 provisional references and 48 user-observed points; 0 are field-verified.");
+console.log("Regional map verification passed: 314 plotted catalogue references, including 113 provisional references and 48 user-observed points; 0 are field-verified.");
 
 assert.ok(!campusPlaces.some(p=>["sports-building","sports-extension","plan-sports-building","plan-sports-extension"].includes(p.id)),"Sports Building and Sports Extension must be completely absent from the active catalogue.");
 assert.equal(searchCampusPlaces("Sports Building").length,0);

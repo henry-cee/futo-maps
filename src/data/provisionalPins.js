@@ -1503,12 +1503,12 @@ export const provisionalPins = {
     "provisionalPinNote": "Moved to the separate east-side building indicated by the blue current-location marker and arrow in the user's DGS correction screenshot."
   },
   "administrative-building": {
-    "coordinates": [6.99241319, 5.38551086],
+    "coordinates": [6.9918, 5.3844],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. Corrected to the Department of Architecture Administration building, separate from Old GST Building.",
+    "coordinateSource": "Alias of the corrected Department of Architecture Administration / Admin Block Architecture position from the 17 December 2026 screenshot corrections.",
     "coordinateSourceUrl": null,
-    "provisionalPinNote": "Corrected to the Department of Architecture Administration building, separate from Old GST Building.",
+    "provisionalPinNote": "Keep this legacy Administrative Building search entry on the corrected Architecture Administration pin.",
     "mapPinAliasOf": "architecture-administration-building"
   },
   "architecture-administration-building": {
@@ -1518,6 +1518,7 @@ export const provisionalPins = {
     "coordinateSource": "User-supplied 17 December 2026 screenshots named these two architecture location bring them into that circle perfectly.jpg and ADMIN BLOCK ARCHITECTURE arrow screenshot. The building-area point was digitised from the arrow target and remains an estimate, not a surveyed entrance.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Moved to the separate Department of Architecture Administration / Admin Block Architecture building indicated by the correction arrows. Keep distinct from Old GST Building and Architecture Studio."
+  },
   "soes-lecture-theatre": {
     "coordinates": [6.99086, 5.38208],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",

@@ -386,7 +386,6 @@ const researchLabelEntries = [
   {id:"engineering-education-building",name:"Engineering Building Education",kind:"Academic building",aliases:["Engineering Education Building"],sourceReference:"FUTO_UPDATED_MASTER_PLAN"},
   {id:"soes-sos-departmental-building",name:"SOES/SOS Departmental Building",kind:"Building",aliases:[],sourceReference:"FUTO_UPDATED_MASTER_PLAN"},
   {id:"cep-international-conference-centre",name:"CEP International Conference Centre",kind:"Conference facility",aliases:["CEP Intl Conference Centre","CEP Conference Centre"],sourceReference:"EKE_EMELUE_2020_MAP"},
-  {id:"tetfund-1000-capacity-lecture-hall",name:"TETFUND 1000-Capacity Lecture Hall",kind:"Lecture hall",aliases:["TETFUND 1000 Cap. Lecture Hall","TETFUND 1000 Capacity Lecture Hall"],sourceReference:"EKE_EMELUE_2020_MAP"},
   {id:"futo-consult",name:"FUTO Consult",kind:"Service",aliases:["FUTO Consultancy"],sourceReference:"EKE_EMELUE_2020_MAP"},
   {id:"asiabakas-square",name:"Asiabaka's Square",kind:"Landmark",aliases:["Asiabaka Square","Asiaba's Square"],sourceReference:"EKE_EMELUE_2020_MAP"},
   {id:"futo-secondary-school",name:"FUTO Secondary School",kind:"School",aliases:["Federal Government Secondary School FUTO"],sourceReference:"DURUANYIM_2025_MAP"},

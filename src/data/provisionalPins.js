@@ -337,9 +337,9 @@ export const provisionalPins = {
     ],
     "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
     "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing and FUTO registration notice. Anchor: ICTC Building PC 9XPV+RRG. Academic/student-services orientation point near ICTC; no separate entrance confirmed.",
+    "coordinateSource": "Google Maps listing and FUTO registration notice. Anchor: Plus Code 9XPV+RRG. Provisional academic/student-services area reference; no separate entrance confirmed.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+Imo+Nigeria",
-    "provisionalPinNote": "Provisional map placement: Academic/student-services orientation point near ICTC; no separate entrance confirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "provisionalPinNote": "Provisional map placement: Academic/student-services area reference; no separate entrance confirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
   "futo-connect": {
     "coordinates": [
@@ -348,31 +348,18 @@ export const provisionalPins = {
     ],
     "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
     "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing and FUTO registration notice. Anchor: ICTC Building PC 9XPV+RRG. Academic/student-services orientation point near ICTC; no separate entrance confirmed.",
+    "coordinateSource": "Google Maps listing and FUTO registration notice. Anchor: Plus Code 9XPV+RRG. Provisional academic/student-services area reference; no separate entrance confirmed.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+Imo+Nigeria",
-    "provisionalPinNote": "Provisional map placement: Academic/student-services orientation point near ICTC; no separate entrance confirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "provisionalPinNote": "Provisional map placement: Academic/student-services area reference; no separate entrance confirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "new-ict-block": {
+  "plan-old-ict-building": {
     "coordinates": [
-      6.9945625,
-      5.3870625
+      6.994892,
+      5.387027
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing and FUTO registration notice. Anchor: ICTC Building PC 9XPV+RRG. ICTC is a broad ICT-area reference; New ICT Block is not proven to be the same structure.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+Imo+Nigeria",
-    "provisionalPinNote": "Provisional map placement: ICTC is a broad ICT-area reference; New ICT Block is not proven to be the same structure. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
-  "old-ict-building": {
-    "coordinates": [
-      6.99813,
-      5.38332
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "User annotated map and first-hand location correction. Anchor: FUTO ICT Building user-observed reference. User-observed FUTO ICT point used as nearby ICT-area anchor; Old ICT identity remains unresolved.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=FUTO+ICT+Building+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: User-observed FUTO ICT point used as nearby ICT-area anchor; Old ICT identity remains unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied coordinate correction, 17 December 2026: Old ICT Building at latitude 5.387027, longitude 6.994892; stored as [longitude, latitude]."
   },
   "staff-quarters": {
     "coordinates": [

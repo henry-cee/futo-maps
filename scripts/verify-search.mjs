@@ -67,7 +67,9 @@ assert.ok(searchCampusPlaces("Optometry Department").some(p=>p.id==="dept-optome
 assert.ok(searchCampusPlaces("Department of Optometry").some(p=>p.id==="dept-optometry"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("500 Capacity Hall").some(p=>p.id==="lecture-theatre-500"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Hall of Mercy").some(p=>p.id==="hall-of-mercy"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("Hall of Excellence 1000").some(p=>p.id==="hall-of-excellence"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hall of Excellence 1000").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Hall of Excellence").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"));
+assert.ok(searchCampusPlaces("1000 capacity lecture hall").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"));
 assert.ok(searchCampusPlaces("CARE FUTO").some(p=>p.id==="care-futo"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Micro Finance Bank").some(p=>p.id==="microfinance-bank"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petroleum-engineering"&&Array.isArray(p.coordinates)));
@@ -121,7 +123,7 @@ assert.ok(searchCampusPlaces("Prosthetics and Orthotics").some(p=>p.id==="dept-p
 assert.ok(searchCampusPlaces("Public Health Technology").some(p=>p.id==="dept-public-health-technology"&&JSON.stringify(p.coordinates)==JSON.stringify([6.99152,5.3875])));
 assert.ok(searchCampusPlaces("Old GST Building").some(p=>p.id==="gst-old-building"&&JSON.stringify(p.coordinates)==JSON.stringify([6.991396,5.38499])));
 assert.ok(searchCampusPlaces("Admin Block Architecture").some(p=>p.id==="architecture-administration-building"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("TETFUND 1000-Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&JSON.stringify(p.coordinates)==JSON.stringify([6.9913215,5.38848135])));
+assert.ok(searchCampusPlaces("TETFUND 1000-Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"&&JSON.stringify(p.coordinates)==JSON.stringify([6.9913215,5.38848135])));
 assert.ok(searchCampusPlaces("1000 Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
 assert.equal(searchCampusPlaces("Pharmacy Building").length,0,"Pharmacy Building must not appear in the search library.");

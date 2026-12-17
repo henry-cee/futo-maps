@@ -35,10 +35,10 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 Current repository data baseline: **17 December 2026**, after the uploaded screenshot-led location corrections and search clean-up.
 
-- **319 catalogue records**, all with map coordinates.
-- **307 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
-- **0 unpinned catalogue records**. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
-- **47 user-observed coordinates**, **7 GIS-survey-derived references**, **118 provisional area references**, and **0 field-verified coordinates**.
+- **319 catalogue records**, of which **318 have map coordinates** and one is an unpinned academic-directory entry.
+- **306 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
+- **1 unpinned academic-directory entry**: Surveying and Geoinformatics remains listed as a programme, but has no building pin or map destination. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
+- **47 user-observed coordinates**, **7 GIS-survey-derived references**, **117 provisional area references**, and **0 field-verified coordinates**.
 - **11 school/college entries**, **58 conventional departments**, **89 master-plan legend labels**, and **3 nearby community-area references**.
 
 A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.
@@ -137,14 +137,14 @@ The **SOES Block C — Surveying and Geoinformatics** building/location pin and 
 - **SMAT Complex Road** uses the corrected displayed name on the existing road feature whose basemap spelling is “SMART COPMLEX ROAD”; the road geometry is not changed.
 - **SEET Complex** retains its dedicated collision-resistant map label.
 
-The catalogue now contains **319 records**, all with map coordinates. Twelve shared/alias records are suppressed from marker drawing, leaving **307 visible map markers**. There are no unpinned catalogue entries. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
+The catalogue now contains **319 records**, with one unpinned academic-directory entry. Twelve shared/alias records are suppressed from marker drawing, leaving **306 visible map markers**. There are no unpinned catalogue entries. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 319 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 120 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
+- Audit all 318 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 120 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.
@@ -246,7 +246,7 @@ The catalogue now contains **319 records**, all with map coordinates. Twelve sha
 
 ### 10. Complete final quality assurance and release
 
-- Audit all 319 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
+- Audit all 318 coordinate-bearing catalogue records and record whether each is confirmed, approximate, outdated, shared, duplicate, or still needs investigation.
 - Review catalogue-only, shared-anchor, and uncertain records; document what evidence is required to refine or replace their current map references.
 - Test every accepted place name, alias, category, search result, filter, detail panel, and map label.
 - Test supported walking and vehicle routes, off-route detection, rerouting, turn guidance, route alternatives, GPS loss/recovery, and arrival behaviour.

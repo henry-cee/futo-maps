@@ -121,28 +121,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJW%2B45P%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Approximate science/SLT teaching-area reference; individual block entrances unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "sports-building": {
-    "coordinates": [
-      6.994296875,
-      5.3811125
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing; FUTO events mention FWT Hall. Anchor: FWT Auditorium PC 9XJV+CPV. Campus sports/facility-area reference; exact sports-building entrance not retrieved.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJV%2BCPV%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Campus sports/facility-area reference; exact sports-building entrance not retrieved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
-  "sports-extension": {
-    "coordinates": [
-      6.994296875,
-      5.3811125
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing; FUTO events mention FWT Hall. Anchor: FWT Auditorium PC 9XJV+CPV. Campus sports/facility-area reference; exact sports-building entrance not retrieved.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJV%2BCPV%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: Campus sports/facility-area reference; exact sports-building entrance not retrieved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "physics-central-lab": {
     "coordinates": [
       6.995390625,

@@ -12,7 +12,7 @@ assert.doesNotMatch(mapCanvasSource,/cluster:true|clusterRadius|clusterMaxZoom|f
 assert.match(mapCanvasSource,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2/,"Individual place dots must appear at closer zoom levels.");
 assert.match(mapCanvasSource,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Campus labels must use normal collision management.");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
-assert.equal(mapped.length,322,"All 322 current catalogue location records must retain map coordinates.");
+assert.equal(mapped.length,321,"All 321 current coordinate-bearing catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={

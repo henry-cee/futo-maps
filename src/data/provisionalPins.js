@@ -1424,17 +1424,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197264112",
     "provisionalPinNote": "Provisional map placement: SOES parent-school reference; Surveying office text preserved separately; other department entrances unlocated. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "dept-surveying-and-geoinformatics": {
-    "coordinates": [
-      6.99365,
-      5.38512
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197264112. Anchor: SOES Faculty Building. SOES parent-school reference; Surveying office text preserved separately; other department entrances unlocated.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197264112",
-    "provisionalPinNote": "Provisional map placement: SOES parent-school reference; Surveying office text preserved separately; other department entrances unlocated. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "dept-dental-technology": {
     "coordinates": [6.98988, 5.38644],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",

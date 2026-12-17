@@ -16,9 +16,9 @@ Continue the existing FUTO MAPS application. This is not a rebuild. Preserve wor
 The following foundations are already present:
 
 - Interactive MapLibre map using the OpenFreeMap vector basemap, covering FUTO and surrounding areas including Umuchima, Eziobodo, and Ihiagwa.
-- Searchable catalogue with 322 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
+- Searchable catalogue with 321 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
 - School and department directory structure, including Medicine and Surgery under the College of Medicine and CE-sPESS representation.
-- Index of 90 numbered entries from the FUTO Updated Master Plan legend.
+- Index of 89 numbered entries from the FUTO Updated Master Plan legend.
 - Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
 - Current GPS location, quick-first location path, provider warming, coarse and precise position acquisition, and live location following.
 - Walking and road/vehicle routing through public FOSSGIS OSRM with Valhalla fallback, route geometry, distance/time estimates, and instruction list.
@@ -117,7 +117,7 @@ The catalogue now contains **321 records**, all with map coordinates. Twelve sha
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 321 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 121 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
+- Audit all 321 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 120 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.

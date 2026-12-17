@@ -30,3 +30,12 @@ assert.match(source,/smart copmlex road/);
 assert.match(source,/id:"futo-smat-complex-road-label"[\s\S]*?minzoom:13\.5[\s\S]*?"text-field":"SMAT Complex Road"[\s\S]*?"text-allow-overlap":false/);
 assert.doesNotMatch(source,/map\.addLayer\(\{\s*id:"futo-smat-complex-(?:halo|marker)"/);
 console.log("Simple progressive map visibility and normal label-collision verification passed.");
+
+// Clearing a selected search removes only its marker; it must preserve the camera.
+const clearEffectStart=source.indexOf("// Clearing search selection removes only its highlight; preserve the current camera.");
+assert.notEqual(clearEffectStart,-1,"The selection effect must explicitly handle cleared search selection.");
+const clearEffectEnd=source.indexOf("},[selectedPlace]);",clearEffectStart);
+assert.ok(clearEffectEnd>clearEffectStart,"The selected-place effect must be present.");
+const clearEffect=source.slice(clearEffectStart,clearEffectEnd);
+assert.match(clearEffect,/if\(!selectedPlace\)return;/,"Clearing selection must remove the highlight and stop.");
+assert.doesNotMatch(clearEffect,/map\.flyTo\(\{\.\.\.START/,"Clearing search must not return to the initial camera.");

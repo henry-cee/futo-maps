@@ -326,7 +326,9 @@ assert.ok(!campusPlaces.some(p=>p.id==="female-hostel-c"||p.name==="Female Hoste
 assert.ok(!campusPlaces.some(p=>p.id==="forensic-science-lecture-hall"),"The incorrect Forensic Science Lecture Hall record must be removed.");
 assert.ok(!campusPlaces.some(p=>p.id==="pharmacy-building"),"Pharmacy Building must be removed from the catalogue entirely.");
 assert.ok(!campusPlaces.some(p=>p.id==="tetfund-1000-capacity-lecture-hall"),"TETFUND 1000-Capacity must be an alias of Hall of Excellence, not a second place.");
-assert.ok(campusPlaces.find(p=>p.id==="hall-of-excellence").aliases.includes("TETFUND 1000-Capacity Lecture Hall"),"Hall of Excellence must retain the TETFUND 1000-Capacity search alias.");
+assert.equal(campusPlaces.find(p=>p.id==="hall-of-excellence").name,"1000 capacity lecture hall (hall of excellence)","The shared 1,000-capacity hall must use the exact requested display name.");
+assert.ok(campusPlaces.find(p=>p.id==="hall-of-excellence").aliases.includes("Hall of Excellence"),"The former Hall of Excellence name must remain searchable.");
+assert.ok(campusPlaces.find(p=>p.id==="hall-of-excellence").aliases.includes("TETFUND 1000-Capacity Lecture Hall"),"The TETFUND 1000-Capacity search name must remain available.");
 const sesetSchool=campusPlaces.find(p=>p.id==="school-seset");
 assert.ok(sesetSchool&&sesetSchool.name==="School of Electrical Systems and Engineering Technology (SESET)","SESET must have one full-name school record.");
 assert.deepEqual(sesetSchool.coordinates,[6.992453125,5.3882625],"SESET school record must use the new CARE FUTO-side location, not the old SEET-side Plus Code.");

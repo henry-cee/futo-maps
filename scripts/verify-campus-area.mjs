@@ -367,9 +367,9 @@ assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordina
 assert.equal(campusSummary.unpinnedPlaceCount,0);
 assert.equal(campusPlaces.length,321);
 assert.equal(campusSummary.residentialFacilityCount,5);
-assert.equal(campusSummary.masterPlanLegendEntryCount,90);
+assert.equal(campusSummary.masterPlanLegendEntryCount,89);
 assert.equal(campusSummary.regionalCommunityCount,3);
-assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,90);
+assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,89);
 assert.ok(researchPlaces.some(p=>p.name==="Mavick Lodge"));
 assert.ok(campusPlaces.some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.ok(researchPlaces.some(p=>p.name==="Stan Lodge"));

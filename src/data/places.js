@@ -513,7 +513,7 @@ function scoreWord(queryWord,candidateWord){
  }
  return 0;
 }
-const SEARCH_FILLER_WORDS=new Set(["the","of","and","in","on","at","to","for","near","around","within","campus","university","futo","department","departments","dept"]);
+const SEARCH_FILLER_WORDS=new Set(["the","of","and","in","on","at","to","for","near","around","within","campus","university","futo","department","departments","dept","building","buildings"]);
 function scoreText(candidate,query){
  if(!candidate)return 0;
  const text=normalise(candidate);

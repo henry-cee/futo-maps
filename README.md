@@ -38,7 +38,7 @@ Current repository data baseline: **17 December 2026**, after the uploaded scree
 - **321 catalogue records**, all with map coordinates.
 - **309 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
 - **0 unpinned catalogue records**. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
-- **43 user-observed coordinates**, **8 GIS-survey-derived references**, **120 provisional area references**, and **0 field-verified coordinates**.
+- **45 user-observed coordinates**, **8 GIS-survey-derived references**, **120 provisional area references**, and **0 field-verified coordinates**.
 - **11 school/college entries**, **58 conventional departments**, **89 master-plan legend labels**, and **3 nearby community-area references**.
 
 A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.
@@ -61,19 +61,19 @@ The earlier screenshot-led corrections remain in the catalogue:
 
 The new 16 December correction batch includes:
 
-- **Public Health Technology**, **Prosthetics and Orthotics**, and **Dean's Building:** Public Health Technology was moved again to the newer red-circle target at approximately [6.99152, 5.38750]. The Dean's Building and Prosthetics and Orthotics coordinates were swapped according to the correction screenshots: Dean's Building is approximately [6.99100, 5.38755], while Prosthetics and Orthotics is approximately [6.99112, 5.38720].
+- **Public Health Technology**, **Prosthetics and Orthotics**, and **Dean's Building:** Public Health Technology was moved again to the newer red-circle target at approximately [6.991147, 5.386389]. The Dean's Building and Prosthetics and Orthotics coordinates were swapped according to the correction screenshots: Dean's Building is approximately [6.99100, 5.38755], while Prosthetics and Orthotics is approximately [6.99112, 5.38720].
 - **SESET and all five departments**—Computer Engineering, Electrical (Power Systems) Engineering, Electronics Engineering, Mechatronics Engineering, and Telecommunications Engineering—are moved from the old SEET-side reference to the user-marked SESET area beside CARE FUTO, approximately [6.992453125, 5.3882625]. The normal map shows only the full school name, **School of Electrical Systems and Engineering Technology (SESET)**. Department names do not create separate map labels or dots; each remains searchable, and selecting any department takes the map to this same new SESET location. These are shared school-area coordinates, not five independently surveyed office entrances.
-- **Career Services and Counseling Center (CSCC)** added as a searchable destination at the arrow-indicated building, approximately [6.99031, 5.38195].
+- **Career Services and Counseling Center (CSCC)** added as a searchable destination at the arrow-indicated building, approximately [6.990550, 5.383721].
 - **Computer Science Laboratory** moved to the building indicated by the blue location marker, approximately [6.99430, 5.38215].
-- **SOES Lecture Theatre** moved to the arrow-indicated building by the access-road / Picnic Ground area, approximately [6.99086, 5.38208].
+- **SOES Lecture Theatre** moved to the arrow-indicated building by the access-road / Picnic Ground area, approximately [6.990719, 5.384050].
 - **Architecture Laboratorium** uses its existing canonical catalogue record, moved to the arrow-indicated building south of Architecture Administration, approximately [6.99100, 5.38500]. No duplicate Architecture Laboratorium record is retained.
-- **Department of Forensic Science** moved to its separate arrow-indicated building, approximately [6.99222, 5.38612].
+- **Department of Forensic Science** moved to its separate arrow-indicated building, approximately [6.991719, 5.385979].
 - **Hall of Excellence / 1,000-Capacity Lecture Hall** are treated as the same place at approximately [6.9913215, 5.38848135]. This is not the Forensic Science Lecture Hall.
 - **New FUTO CE-sPESS Auditorium Complex** added as a separate searchable destination, distinct from Gender Building and the CE-sPESS centre entry, approximately [6.99275, 5.38895].
 - **PMF 750-Capacity Hall** moved to the arrow-indicated location, approximately [6.99170, 5.38847].
 - **Asiabaka's Square** moved to the road position indicated by the arrow, approximately [7.00000, 5.38782].
 - **Optometry** and **Dental Technology Department** moved to their respective user-marked positions beside the Physiology Departmental Building, approximately [6.99000, 5.38655] and [6.98988, 5.38644].
-- **SMAT Complex** moved to the SLAT Departmental Building cluster near Otamiri River, approximately [6.98845, 5.38060]. Keep the SMAT Complex name and search result; do not restore the removed green marker/halo.
+- **SMAT Complex** moved to the SLAT Departmental Building cluster near Otamiri River, approximately [6.986877, 5.381998]. Keep the SMAT Complex name and search result; do not restore the removed green marker/halo.
 - **Hostel B** added as a separate residential destination at the red-circled position between Hostel C and Hostel A, approximately [7.00006, 5.38621].
 - **Mac Joe Lodge** added as a separate destination from the existing **Mac Joe Hostels** listing, approximately [6.99854, 5.39066].
 
@@ -84,17 +84,31 @@ All of the new points above are screenshot-digitised, user-observed references, 
 ## Additional corrections from the uploaded ZIP — 17 December 2026
 
 - **1000 capacity lecture hall (hall of excellence):** one canonical place at [6.9913215, 5.38848135]. This is the exact displayed location name. Searching Hall of Excellence, 1,000 Capacity Lecture Hall, or TETFUND 1,000-Capacity Lecture Hall still resolves to this same record and one map point. It remains separate from **Department of Forensic Science**.
-- **Directorate of General Studies (DGS):** retained at the latest arrow/current-location building reference, approximately [6.9929, 5.38575]. The older December 2024 GIS survey reference remains separately identified and is not silently merged with DGS.
+- **Directorate of General Studies (DGS):** retained at the latest arrow/current-location building reference, approximately [6.992084, 5.385500]. The older December 2024 GIS survey reference remains separately identified and is not silently merged with DGS.
 - **Department of Optometry:** retained as its own searchable department at approximately [6.99000, 5.38655], beside the Physiology Departmental Building. Related Optometry building/hall entries resolve to the department-area point.
-- **Department of Forensic Science:** remains separately searchable and mapped at approximately [6.99222, 5.38612]; it is not Hall of Excellence.
-- **Old GST Building:** moved to the new red-circle target, approximately [6.991396, 5.38499]. This screenshot-derived position is separate from DGS and both Architecture locations.
+- **Department of Forensic Science:** remains separately searchable and mapped at approximately [6.991719, 5.385979]; it is not Hall of Excellence.
+- **Old GST Building:** moved to the new red-circle target, approximately [6.992123, 5.385508]. This screenshot-derived position is separate from DGS and both Architecture locations.
 - **Department of Architecture Administration / Admin Block Architecture** and **Department of Architecture Studio:** moved to their two separate arrow targets in the marked Architecture building cluster, approximately [6.99180, 5.38440] and [6.99156, 5.38463] respectively. These remain separate searchable records.
-- **SMAT Complex:** retained at the SLAT Departmental Building cluster near Otamiri River, approximately [6.98845, 5.38060]. Keep its permanent text label and searchable record; do not add a separate green marker or halo.
-- **SOES Lecture Hall:** retained at the arrow-indicated location, approximately [6.99086, 5.38208].
+- **SMAT Complex:** retained at the SLAT Departmental Building cluster near Otamiri River, approximately [6.986877, 5.381998]. Keep its permanent text label and searchable record; do not add a separate green marker or halo.
+- **SOES Lecture Hall:** retained at the arrow-indicated location, approximately [6.990719, 5.384050].
 - **Pharmacy Building:** removed from both the primary catalogue and master-plan search library. Searching for Pharmacy Building must return no result.
 - **Clearing a search:** pressing the search-field X now clears the query and selected-place highlight without flying back to the initial map view. The camera stays where the user was viewing.
 
 The new image-derived positions remain USER_OBSERVED_NOT_FIELD_VERIFIED. The Picnic Ground coordinate is the coordinate supplied directly by the user, but is also not independently surveyed by the project. None of these corrections should be represented as a field-verified entrance.
+
+## Latest user-supplied coordinate audit — 17 December 2026
+
+All nine coordinates below were supplied as latitude, longitude and are stored in the map as longitude, latitude. These are user-provided location references, not independently surveyed building entrances. They remain USER_OBSERVED_NOT_FIELD_VERIFIED.
+
+- **Directorate of General Studies (DGS):** [6.992084, 5.385500].
+- **Old GST Building:** [6.992123, 5.385508]. This remains a separate searchable record from DGS; the two supplied points are only about four metres apart, so confirm their distinct building identities during field verification.
+- **Public Health Technology:** [6.991147, 5.386389].
+- **SOES Lecture Hall:** [6.990719, 5.384050].
+- **Department of Forensic Science:** [6.991719, 5.385979]. It remains separate from the 1,000-capacity lecture hall.
+- **SMAT Complex:** [6.986877, 5.381998]. Preserve its permanent text label and do not add a separate green marker or halo.
+- **Career Services and Counseling Center (CSCC):** [6.990550, 5.383721].
+- **Information Technology:** [6.988679, 5.381084].
+- **Computer Science:** [6.989222, 5.380919]. This is the department search destination and remains separate from **Computer Science Laboratory**.
 
 ## Naming and map-label corrections — 17 December 2026
 
@@ -126,7 +140,7 @@ The catalogue now contains **321 records**, all with map coordinates. Twelve sha
 
 **Specific unresolved records and cautions to resolve:**
 
-- **DGS / Old GST / Architecture Administration:** keep all three separate. DGS is at the latest user-marked reference [6.9929, 5.38575]; Old GST Building moved to [6.991396, 5.38499]; Department of Architecture Administration moved to [6.9918, 5.3844]. Architecture Studio is a fourth distinct named place at [6.99156, 5.38463]. These screenshot/user-observed references still require on-site verification. Keep the older public Plus Code and 2024 GIS references available for reconciliation, not as a reason to merge these places.
+- **DGS / Old GST / Architecture Administration:** keep all three separate. DGS is at the latest user-marked reference [6.992084, 5.385500]; Old GST Building moved to [6.992123, 5.385508]; Department of Architecture Administration moved to [6.9918, 5.3844]. Architecture Studio is a fourth distinct named place at [6.99156, 5.38463]. These screenshot/user-observed references still require on-site verification. Keep the older public Plus Code and 2024 GIS references available for reconciliation, not as a reason to merge these places.
 - **FUTO ICT Building:** preserve the user-corrected point at `[6.99813, 5.38332]` and its persistent label. Its status is `USER_OBSERVED_NOT_FIELD_VERIFIED`. Keep it distinct from SICT/ICTC, Old ICT, and New ICT.
 - **ICTC Building / ICT Centre:** provisional Plus Code `9XPV+RRG`; verify its identity and entrance. Do not assume it is the SICT departmental office building.
 - **Human Physiology Departmental Building:** provisional Plus Code `9XPR+H4`; verify its identity and entrance.

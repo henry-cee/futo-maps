@@ -14,7 +14,12 @@ assert.ok(searchCampusPlaces("MBBS","Programme").some(p=>p.name==="Medicine and 
 assert.ok(searchCampusPlaces("College of Medicine","College").some(p=>p.id==="school-com"));
 assert.ok(searchCampusPlaces("CE-sPESS","Centre").some(p=>p.kind==="Centre"));
 assert.ok(searchCampusPlaces("Gender Building").some(p=>p.id==="gender-building"));
-assert.ok(searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-surveying-department"&&Array.isArray(p.coordinates)));
+assert.equal(searchCampusPlaces("Ecobank").length,0,"Ecobank must be removed from the active search catalogue.");
+assert.equal(searchCampusPlaces("Eco Bank").length,0,"The former Eco Bank alias must also be absent from search.");
+assert.equal(searchCampusPlaces("SOES Block C").length,0,"The withdrawn SOES Block C location must not appear in search.");
+assert.ok(!searchCampusPlaces("SVG Department").some(p=>p.id==="soes-surveying-department"),"The withdrawn SOES Block C / SVG building record must not appear in search.");
+assert.ok(!searchCampusPlaces("Administration & Lecture Hall SVG Dept").some(p=>p.id==="soes-surveying-department"),"The withdrawn GIS-derived SOES Block C building alias must not appear in search.");
+assert.ok(searchCampusPlaces("Surveying and Geoinformatics").some(p=>p.id==="dept-surveying-and-geoinformatics"&&!Array.isArray(p.coordinates)),"The academic programme may remain searchable as an unpinned directory entry, not as the removed building pin.");
 assert.ok(searchCampusPlaces("Hospital A").some(p=>p.name==="Hospital A"));
 assert.ok(searchCampusPlaces("Short Lecture Theatre").length>=2);
 assert.ok(searchCampusPlaces("ICT Building").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
@@ -100,8 +105,6 @@ assert.ok(searchCampusPlaces("Directorate of General Studies (DGS)").some(p=>p.i
 assert.ok(searchCampusPlaces("DGS").some(p=>p.id==="gst-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992084,5.3855])));
 assert.ok(searchCampusPlaces("DGS Administration").some(p=>p.id==="dgs-administration-gis-reference"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Directorate of General Studies Administration").some(p=>p.id==="dgs-administration-gis-reference"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-surveying-department"&&p.name==="SOES Block C — Surveying and Geoinformatics"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("SVG Department").some(p=>p.id==="soes-surveying-department"&&Array.isArray(p.coordinates)));
 assert.ok(!searchCampusPlaces("SOES Block C").some(p=>p.id==="soes-block-c"));
 assert.ok(searchCampusPlaces("GST Building").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("General Studies Building").some(p=>p.id==="gst-building"&&Array.isArray(p.coordinates)));
@@ -127,6 +130,9 @@ assert.ok(searchCampusPlaces("Admin Block Architecture").some(p=>p.id==="archite
 assert.ok(searchCampusPlaces("TETFUND 1000-Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"&&JSON.stringify(p.coordinates)==JSON.stringify([6.9913215,5.38848135])));
 assert.ok(searchCampusPlaces("1000 Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("FUTO Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.996334,5.383231])));
+assert.ok(searchCampusPlaces("University Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.996334,5.383231])));
+assert.ok(searchCampusPlaces("Nuclear Energy Building").some(p=>p.id==="nuclear-energy-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993126,5.384055])));
 assert.equal(searchCampusPlaces("Pharmacy Building").length,0,"Pharmacy Building must not appear in the search library.");
 const exactSesetResults=searchCampusPlaces("SESET");
 assert.equal(exactSesetResults.length,6,"Exact SESET search must return the school plus its five departments.");

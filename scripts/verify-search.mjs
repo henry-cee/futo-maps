@@ -27,6 +27,7 @@ assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="physiology-buil
 assert.ok(searchCampusPlaces("Physiology Departmental Building").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("ICTC Building").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("ICT Centre").some(p=>p.id==="sict-building"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("ICT").some(p=>p.id==="plan-old-ict-building"&&p.name==="ICT"),"The former Old ICT Building master-plan entry must display as ICT.");
 assert.ok(searchCampusPlaces("Chemical Engineering Building").some(p=>p.id==="chemical-engineering-building"));
 assert.ok(searchCampusPlaces("Sustainable Environmental Studies","Programme").some(p=>p.school==="CE-sPESS"));
 assert.ok(searchCampusPlaces("Umuchima").some(p=>p.id==="community-umuchima"));

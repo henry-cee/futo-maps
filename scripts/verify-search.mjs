@@ -212,3 +212,7 @@ assert.ok(searchCampusPlaces("University Press").some(p=>p.id==="futo-press"&&Ar
 assert.ok(searchCampusPlaces("PMF").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 assert.ok(searchCampusPlaces("750 Capacity Hall").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");
+
+assert.equal(searchCampusPlaces("Sports Building").length,0,"Sports Building must be fully removed from search.");
+assert.equal(searchCampusPlaces("Sports Extension").length,0,"Sports Extension must be fully removed from search.");
+assert.ok(!campusPlaces.some(p=>["sports-building","sports-extension","plan-sports-building","plan-sports-extension"].includes(p.id)),"Both sports building records must be absent from the active catalogue.");

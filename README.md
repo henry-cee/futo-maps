@@ -38,7 +38,7 @@ Current repository data baseline: **17 December 2026**, after the uploaded scree
 - **315 catalogue records**, of which **314 have map coordinates** and one is an unpinned academic-directory entry.
 - **304 visible map markers** after suppressing ten shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
 - **1 unpinned academic-directory entry**: Surveying and Geoinformatics remains listed as a programme, but has no building pin or map destination. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
-- **48 user-observed coordinates**, **7 GIS-survey-derived references**, **115 provisional area references**, and **0 field-verified coordinates**.
+- **48 user-observed coordinates**, **7 GIS-survey-derived references**, **113 provisional area references**, and **0 field-verified coordinates**.
 - **11 school/college entries**, **58 conventional departments**, **86 active master-plan legend labels**, and **3 nearby community-area references**.
 
 A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.

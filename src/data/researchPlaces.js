@@ -1,4 +1,4 @@
-// Complete 90-entry name inventory from the FUTO Updated Master Plan legend.
+// Active name-only research leads transcribed from the FUTO Updated Master Plan legend.
 // The plan is a schematic reference, not a georeferenced dataset.
 // All entries in this file are name-only: never assign coordinates without an independently
 // verified campus map source or on-site survey.
@@ -66,7 +66,6 @@ export const researchPlaces = [
   plan(46,"plan-school-basic-medical-sciences","School of Basic Medical Sciences","School building",["SBMS Building"]),
   plan(47,"plan-estate-and-works","Estate & Works","Office",["Estate and Works"]),
   plan(48,"plan-institute-foundation-studies","Institute of Foundation Studies","Academic unit",["IFS"]),
-  plan(49,"plan-new-ict-block","New ICT Block","Academic building"),
   plan(50,"plan-engineering-building-education","Engineering Building Education","Academic building",["Engineering Education Building"]),
   plan(51,"plan-seet-complex-jonathan-building","SEET Complex (Jonathan Building)","Academic complex",["Jonathan Building"]),
   plan(52,"plan-fst-building","FST Building","Academic building",["Food Science and Technology Building"]),

@@ -83,7 +83,7 @@ All of the new points above are screenshot-digitised, user-observed references, 
 
 ## Additional corrections from the uploaded ZIP — 17 December 2026
 
-- **Hall of Excellence / TETFUND 1,000-Capacity Lecture Hall:** one canonical place at [6.9913215, 5.38848135]. Searching either Hall of Excellence, 1,000 Capacity Lecture Hall, or TETFUND 1,000-Capacity Lecture Hall resolves to the same record and one map point. It remains separate from **Department of Forensic Science**.
+- **1000 capacity lecture hall (hall of excellence):** one canonical place at [6.9913215, 5.38848135]. This is the exact displayed location name. Searching Hall of Excellence, 1,000 Capacity Lecture Hall, or TETFUND 1,000-Capacity Lecture Hall still resolves to this same record and one map point. It remains separate from **Department of Forensic Science**.
 - **Directorate of General Studies (DGS):** retained at the latest arrow/current-location building reference, approximately [6.9929, 5.38575]. The older December 2024 GIS survey reference remains separately identified and is not silently merged with DGS.
 - **Department of Optometry:** retained as its own searchable department at approximately [6.99000, 5.38655], beside the Physiology Departmental Building. Related Optometry building/hall entries resolve to the department-area point.
 - **Department of Forensic Science:** remains separately searchable and mapped at approximately [6.99222, 5.38612]; it is not Hall of Excellence.

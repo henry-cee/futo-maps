@@ -529,9 +529,15 @@ function scoreText(candidate,query){
 }
 const ACADEMIC_FILTER_KINDS=new Set(["School","College","Department","Programme","Centre"]);
 function placeMatchesFilter(place,filter){if(filter==="All")return true;if(filter==="Unpinned")return !Array.isArray(place.coordinates);if(filter==="Place")return !ACADEMIC_FILTER_KINDS.has(place.kind);return place.kind===filter;}
+const RETIRED_SEARCH_QUERIES=new Set([
+ "ecobank","eco bank",
+ "soes block c","block c soes","soes block c surveying and geoinformatics",
+ "svg department","surveying and geoinformatics department building",
+ "svg department administration and lecture hall","administration lecture hall svg dept"
+]);
 export function searchCampusPlaces(rawQuery,filter="All"){
  const query=normalise(rawQuery);
- if(!query)return [];
+ if(!query||RETIRED_SEARCH_QUERIES.has(query))return [];
  const scoreQuery=query.split(" ").filter(token=>!SEARCH_FILLER_WORDS.has(token)).join(" ")||query;
  const ranked=campusPlaces.map(place=>{
   const fields=[place.name,place.shortName,place.school,place.kind,place.community,place.publicAddress,place.locationReference,...(place.aliases||[])].filter(Boolean);

@@ -109,8 +109,6 @@ All nine coordinates below were supplied as latitude, longitude and are stored i
 - **Career Services and Counseling Center (CSCC):** [6.990550, 5.383721].
 - **Information Technology:** [6.988679, 5.381084].
 - **Computer Science:** [6.989222, 5.380919]. This is the department search destination and remains separate from **Computer Science Laboratory**.
-- **FUTO Bus Service Unit:** [6.996334, 5.383231].
-- **Nuclear Energy Building:** [6.993126, 5.384055].
 
 ## Latest coordinate changes and search removals — 17 December 2026
 
@@ -137,14 +135,14 @@ The **SOES Block C — Surveying and Geoinformatics** building/location pin and 
 - **SMAT Complex Road** uses the corrected displayed name on the existing road feature whose basemap spelling is “SMART COPMLEX ROAD”; the road geometry is not changed.
 - **SEET Complex** retains its dedicated collision-resistant map label.
 
-The catalogue now contains **319 records**, with one unpinned academic-directory entry. Twelve shared/alias records are suppressed from marker drawing, leaving **306 visible map markers**. There are no unpinned catalogue entries. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
+The catalogue now contains **319 records**: 318 coordinate-bearing entries and one unpinned academic-directory entry. Twelve shared/alias records are suppressed from marker drawing, leaving **306 visible map markers**. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 318 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 120 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
+- Audit all 318 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 117 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.

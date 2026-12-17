@@ -1482,7 +1482,7 @@ export const provisionalPins = {
     "coordinates": [6.99152, 5.3875],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied 17 December 2026 screenshot "the circle is public health technology so relocate it perfectly.jpg". The newer red-circle target supersedes the earlier three-arrow estimate; its centre was digitised relative to the School of Health Technology label. This is an image-derived building-area estimate, not a surveyed entrance.",
+    "coordinateSource": "User-supplied 17 December 2026 screenshot file named the circle is public health technology so relocate it perfectly.jpg. The newer red-circle target supersedes the earlier three-arrow estimate; its centre was digitised relative to the School of Health Technology label. This is an image-derived building-area estimate, not a surveyed entrance.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "Moved from the older arrow position to the building inside the newer red circle; field confirmation remains outstanding."
   },

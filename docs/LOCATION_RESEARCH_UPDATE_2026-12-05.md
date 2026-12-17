@@ -1,5 +1,7 @@
 # FUTO Maps — location research update (5 December 2026)
 
+> **Later correction (17 December 2026):** The user supplied distinct coordinates for the two active ICT destinations. The map label **ICT** (master-plan item 65, searchable as Old ICT Building) is at latitude `5.387027`, longitude `6.994892` (stored `[6.994892, 5.387027]`). **FUTO ICT Building** is at latitude `5.383365`, longitude `6.998056` (stored `[6.998056, 5.383365]`). New ICT Block and the provisional ICTC Building / ICT Centre pin were removed from the active catalogue, map pins, labels and search. The historical sources below remain for provenance only.
+
 > **Later reconciliation (8 December 2026):** The current catalogue verification expects 320 records, 176 plotted coordinate references and 144 searchable-but-unpinned records. None is field-verified. The 99-pin total below is the historical outcome of the December 5 research pass, not the current project total. The PMF (750-Capacity Hall) lead was added on December 8 from a publicly shared FUTO Chemical Engineering timetable and later given a provisional co-location reference using its public FUTO Consult Ltd address. The SICT/ICTC Building was added as a provisional Google Maps Plus Code reference (9XPV+RRG), and the Human Physiology Departmental Building was added using Plus Code 9XPR+H4. The current source-code count is 176 coordinate-bearing references and 144 searchable-but-unpinned records.
 
 ## Outcome
@@ -46,7 +48,7 @@ All coordinates are longitude, latitude. All status values are `GOOGLE_MAPS_LIST
 | Environmental Health Science | 9XPR+G4G | 6.9903125 | 5.3863125 |
 | University Library | 9XPW+G57 | 6.9954375 | 5.3863125 |
 | CARE FUTO | 9XQR+8X4 | 6.9924375 | 5.3883125 |
-| FUTO ICT Building | 9XPV+RRG | 6.9945625 | 5.3870625 |
+| FUTO ICT Building | User-supplied coordinate | 6.998056 | 5.383365 |
 | FUTOWA Event Hall | 9XQV+R35 | 6.9926875 | 5.3895625 |
 | Gender Building | 9XQV+M9R | 6.9934375 | 5.3891875 |
 | SOSC Extension Building | 9XMW+F34 | 6.9951875 | 5.3836875 |
@@ -154,7 +156,7 @@ The names and aliases were attached to the existing FWT Auditorium and SMAT Audi
 
 ## Remaining work
 
-As of the latest source-code reconciliation on 8 December 2026, 144 records remain searchable but unpinned and still need more source research or an on-campus check. Highest-value targets include Access Bank, Ecobank, Chancellor's Conference Centre, Pharmacy Building, Old/New ICT blocks, remaining lecture theatres, labs, repeated master-plan labels, department buildings and accommodation entrances.
+As of the 8 December 2026 historical reconciliation, 144 records remained searchable but unpinned. That historical queue was superseded by later corrections; New ICT Block has since been retired, Old ICT has a user-supplied position, and the former ICTC pin is no longer active.
 
 No field survey was performed as part of this desk-research update. Before promoting any coordinate to `FIELD_VERIFIED`, record the building identity, GPS method/device, horizontal accuracy, date, entrance or footprint, surveyor and reviewer.
 
@@ -170,9 +172,11 @@ No field survey was performed as part of this desk-research update. Before promo
 - Google Maps listing: FUTO Microfinance Bank, Plus Code 9XJW+QM8: https://www.google.com/maps/search/?api=1&query=9XJW%2BQM8%2C+FUTO%2C+Owerri%2C+Imo%2C+Nigeria
 
 
-## ICTC Building / ICT Centre — later public map reference
+## ICTC Building / ICT Centre — retired historical reference
 
-FUTO’s official screening and registration notice for the 2023/2024 academic session assigns SAAT and SICT to the ICTC Building. The NACOS FUTO Computer Science contact page also identifies the SICT Building as the department location. A public Google Maps ICT Building result supplies Plus Code **9XPV+RRG**. Resolved relative to FUTO, the app plots its cell centre at **6.9945625° E, 5.3870625° N** and marks it `GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED`. This is a provisional location reference, not a surveyed entrance. It remains separate from the user-corrected `FUTO ICT Building` pin and from master-plan items 49 (`New ICT Block`) and 65 (`Old ICT Building`); the available sources do not prove these are the same building.
+This section records the source trail for a former provisional reference only. On 17 December 2026, the ICTC Building / ICT Centre destination and its pin were removed from the active catalogue, map and search. The old Plus Code `9XPV+RRG` must not be used as an active destination. The SICT Building directory record remains separate and unpinned. New ICT Block (master-plan item 49) was also removed from the active research catalogue.
+
+FUTO’s 2024 screening notice and public Google Maps listing previously associated an ICTC / ICT Centre venue with Plus Code **9XPV+RRG**. This older research reference is retained for audit history only; it is not the corrected FUTO ICT Building location and is not used for routing.
 
 Sources: [FUTO 2024 registration notice](https://resources.futo.edu.ng/news/screening-and-registration-of-freshmen-for-2023-2024-academic-session/); [Google Maps ICT Building 9XPV+RRG](https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+460115+Imo+Nigeria).
 

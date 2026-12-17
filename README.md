@@ -135,7 +135,7 @@ The **SOES Block C — Surveying and Geoinformatics** building/location pin and 
 - **SMAT Complex Road** uses the corrected displayed name on the existing road feature whose basemap spelling is “SMART COPMLEX ROAD”; the road geometry is not changed.
 - **SEET Complex** retains its dedicated collision-resistant map label.
 
-The catalogue now contains **319 records**: 318 coordinate-bearing entries and one unpinned academic-directory entry. Twelve shared/alias records are suppressed from marker drawing, leaving **306 visible map markers**. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
+The catalogue now contains **317 records**: 318 coordinate-bearing entries and one unpinned academic-directory entry. Twelve shared/alias records are suppressed from marker drawing, leaving **306 visible map markers**. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 
@@ -279,3 +279,7 @@ The catalogue now contains **319 records**: 318 coordinate-bearing entries and o
 - Work in small, testable batches. Run relevant automated checks and inspect the actual map/app after each meaningful change.
 - Keep the app usable on phones. Preserve responsive layouts, GPS-follow behaviour, and the working desktop directions close button.
 - Do not claim a phase is complete without evidence: changed files, updated data counts, test results, source/provenance records, and remaining uncertainties.
+
+
+### Removed campus locations
+- **Sports Building** and **Sports Extension** have been removed completely from the active map catalogue, provisional pins, master-plan research catalogue, and searchable destinations. Neither name is returned by campus search.

@@ -35,7 +35,6 @@ export const researchPlaces = [
   plan(13,"plan-short-departmental-building","Short Departmental Building","Building"),
   plan(14,"plan-short-lecture-hall","Short Lecture Hall","Lecture hall"),
   plan(15,"plan-public-health-department","Department of Public Health","Department building",["Public Health Department"]),
-  plan(16,"plan-pharmacy-building","Pharmacy Building","Building"),
   plan(17,"plan-gst-building","GST Building","Academic building",["General Studies Building"]),
   plan(18,"plan-department-architecture","Department of Architecture","Department building",["Dept. of Architecture"]),
   plan(19,"plan-sos-office","SOS Office","Office"),

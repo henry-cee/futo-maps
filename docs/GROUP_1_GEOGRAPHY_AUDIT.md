@@ -4,9 +4,11 @@
 
 The current source-code verification expects **320 catalogue records: 176 with coordinates and 144 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
 
-### ICTC Building / ICT Centre map reference
+### ICT destination correction and withdrawals (17 December 2026)
 
-FUTO’s official 2024 screening and registration notice names the ICTC Building as a venue for SICT candidates. A public Google Maps result identifies an ICT Building / ICT Centre at Plus Code 9XPV+RRG. It is plotted as a provisional cell-centre reference for the ICTC/ICT Centre only; the sources do not establish that the SICT department offices are housed there. It is distinct from the user-corrected FUTO ICT Building point and from master-plan entries 49 (New ICT Block) and 65 (Old ICT Building), whose identities and exact positions remain unresolved.
+The former ICTC Building / ICT Centre reference at Plus Code `9XPV+RRG` has been removed from the active catalogue, map pins, labels and search. New ICT Block (master-plan item 49) has also been withdrawn entirely. Earlier public listings and the registration notice remain only as historical research context, not active destinations.
+
+Master-plan item 65 is displayed as **ICT** (searchable as **Old ICT Building**) at latitude `5.387027`, longitude `6.994892` (stored map coordinate `[6.994892, 5.387027]`). **FUTO ICT Building** is a separate destination at latitude `5.383365`, longitude `6.998056` (stored map coordinate `[6.998056, 5.383365]`). Both points are user-supplied and not independently field-survey verified. **SICT Building** remains a separate name-only academic-directory entry with no coordinate; it is not an alias for ICTC.
 
 ### Human Physiology Departmental Building map reference
 

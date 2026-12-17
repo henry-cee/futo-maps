@@ -556,13 +556,14 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   if(!map)return;
   placeMarker.current?.remove();
   placeMarker.current=null;
-  const mapDestination=selectedPlace?.mapDestinationCoordinates;
+  // Clearing search selection removes only its highlight; preserve the current camera.
+  if(!selectedPlace)return;
+  const mapDestination=selectedPlace.mapDestinationCoordinates;
    const hasMapDestination=Array.isArray(mapDestination)&&isWithinFutoMapArea(mapDestination);
    const hasPlacePin=!hasMapDestination&&Array.isArray(selectedPlace?.coordinates)&&isWithinFutoMapArea(selectedPlace.coordinates);
    const areaCoordinates=selectedPlace?.communityReferenceCoordinates;
    const hasAreaReference=!hasPlacePin&&!hasMapDestination&&Array.isArray(areaCoordinates)&&isWithinFutoMapArea(areaCoordinates);
    if(!hasPlacePin&&!hasMapDestination&&!hasAreaReference){
-    map.flyTo({...START,duration:650});
     return;
    }
    const markerCoordinates=hasMapDestination?mapDestination:hasPlacePin?selectedPlace.coordinates:areaCoordinates;

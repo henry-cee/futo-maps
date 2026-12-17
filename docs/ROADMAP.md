@@ -18,7 +18,7 @@ A checked item means the software or a research record exists; it does not mean 
 - [x] Add the FUTO-published ACE-FUELS campus schematic as a visual layout reference, clearly distinguished from legal boundaries and survey-grade GIS.
 - [x] Add the publicly documented, but unapproved, 2024 student GIS survey as a research-only source; do not ingest its coordinates without datum and accuracy confirmation.
 - [x] Add official room-level references for Surveying and Geoinformatics (SOES Block C) and CE-sPESS (Gender Building), leaving both unpinned.
-- [x] Map the ICTC Building / ICT Centre using FUTO's 2024 venue notice and the public 9XPV+RRG Plus Code; keep it distinct from the user-corrected FUTO ICT Building and the unresolved SICT, Old ICT Building and New ICT Block building identities.
+- [x] Retire New ICT Block and ICTC Building / ICT Centre from active navigation, map pins, labels and search. Keep corrected `ICT` (Old ICT Building) and FUTO ICT Building as distinct destinations; SICT Building remains a separate unpinned academic-directory entry.
 - [x] Map the Human Physiology Departmental Building using FUTO's official department page and the public 9XPR+H4 Plus Code.
 - [x] Apply the 12 December screenshot corrections for the shared College of Medicine / Medicine and Surgery location, Geology, FUTO JUPEB Lecture Hall III, and Postgraduate School; add FUTO Cafe as a separate place. Preserve user-observed, not-field-verified provenance.
 - [x] Add the PMF 750-Capacity Hall as a provisional co-location reference using its public FUTO Consult Ltd address and the existing approximate FUTO Consult map reference; do not treat it as a surveyed entrance.

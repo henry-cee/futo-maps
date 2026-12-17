@@ -33,7 +33,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 25 | SLT Building | Name-only record |
 | 26 | SLAT Dean's Office | Name-only record |
 | 27 | SLAT Departmental Building | Name-only record |
-| 28 | Sports Building | Existing name-only record |
 | 29 | Computer Science Department | Name-only building lead |
 | 30 | FUTO Press | Existing name-only record |
 | 31 | Physics Central Laboratory | Existing name-only record |
@@ -64,7 +63,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 56 | FUTO Guest House | Second separately numbered listing; physical building unresolved |
 | 57 | Child Development Center | Existing name-only record |
 | 58 | Guild Building | Existing name-only record |
-| 59 | Sports Extension | Existing name-only record |
 | 60 | SOS Building | Matched to mapped SOS Building |
 | 61 | Old GST Building | Existing name-only record |
 | 62 | Staff Quarters | Existing residential record |

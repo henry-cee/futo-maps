@@ -17,7 +17,7 @@ const urbanPlanning=campusPlaces.find(place=>place.id==="dept-urban-and-regional
 assert.ok(urbanPlanning,"Urban and Regional Planning must remain in the searchable campus catalogue.");
 assert.deepEqual(urbanPlanning.coordinates,[6.993195,5.385165],"Urban and Regional Planning must use the latest user-supplied coordinate (longitude, latitude).");
 assert.equal(urbanPlanning.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED","User-supplied Urban and Regional Planning coordinates must not be described as field-verified.");
-assert.equal(mapped.length,314,"All 314 active coordinate-bearing catalogue location records must retain map coordinates.");
+assert.equal(mapped.length,313,"All 313 active coordinate-bearing catalogue location records must retain map coordinates.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -32,7 +32,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:20,field:0,provisional:110,userObserved:54,gisFieldSurvey:6,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:20,field:0,provisional:109,userObserved:54,gisFieldSurvey:6,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -391,6 +391,8 @@ assert.equal(campusPlaces.filter(p=>p.id==="plan-short-lecture-theatre-9"||p.id=
 assert.equal(campusPlaces.filter(p=>p.id==="plan-slt-departmental-building-24"||p.id==="plan-slt-departmental-building-32").length,2);
 assert.equal(campusPlaces.filter(p=>p.id==="plan-futo-guest-house-55"||p.id==="plan-futo-guest-house-56").length,2);
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
+assert.ok(!campusPlaces.some(p=>p.id==="futo-connect"||p.id==="plan-futo-connect"||p.name==="FUTO Connect"),"FUTO Connect must be completely absent from the active catalogue.");
+assert.ok(!Object.hasOwn(provisionalPins,"futo-connect"),"FUTO Connect must not retain a provisional map pin.");
 assert.equal(campusSummary.schoolCount,11);
 assert.equal(campusSummary.departmentCount,58);
 assert.equal(campusSummary.collegeProgrammeCount,1);
@@ -398,8 +400,8 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,314);
-assert.equal(campusSummary.provisionalPinCount,110);
+assert.equal(campusSummary.mappedCoordinateCount,313);
+assert.equal(campusSummary.provisionalPinCount,109);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,6);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,54);
@@ -408,11 +410,11 @@ assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
 assert.equal(campusSummary.unpinnedPlaceCount,2);
-assert.equal(campusPlaces.length,316);
+assert.equal(campusPlaces.length,315);
 assert.equal(campusSummary.residentialFacilityCount,5);
-assert.equal(campusSummary.masterPlanLegendEntryCount,86);
+assert.equal(campusSummary.masterPlanLegendEntryCount,85);
 assert.equal(campusSummary.regionalCommunityCount,3);
-assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,86);
+assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,85);
 assert.ok(researchPlaces.some(p=>p.name==="Mavick Lodge"));
 assert.ok(campusPlaces.some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.ok(researchPlaces.some(p=>p.name==="Stan Lodge"));

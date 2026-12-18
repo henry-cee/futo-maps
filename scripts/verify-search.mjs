@@ -298,7 +298,7 @@ assert.equal(searchCampusPlaces("IFS").length,0,"The retired IFS abbreviation mu
 assert.equal(searchCampusPlaces("Bukateria").length,0,"Bukateria must be completely removed from campus search.");
 assert.equal(searchCampusPlaces("Cafeteria").length,0,"The retired Cafeteria alias must not return fuzzy suggestions.");
 assert.equal(searchCampusPlaces("Elvis Bukateria").length,0,"The retired Elvis Bukateria name must not return fuzzy suggestions.");
-assert.ok(!campusPlaces.some(item=>item.id==="bukateria"||item.id==="plan-bukateria"||item.name==="Bukateria"||(item.aliases||[]).some(alias=>/\\bbukateria\\b/i.test(alias))),"Bukateria must not remain as an active catalogue record or alias.");
+assert.ok(!campusPlaces.some(item=>item.id==="bukateria"||item.id==="plan-bukateria"||item.name==="Bukateria"||(item.aliases||[]).some(alias=>String(alias).toLowerCase().includes("bukateria"))),"Bukateria must not remain as an active catalogue record or alias.");
 assert.ok(searchCampusPlaces("NASU Building").some(item=>item.id==="nasu-building"),"The separate NASU Building destination must remain searchable.");
 assert.ok(searchCampusPlaces("Elvis Buka NASU Building").some(item=>item.id==="nasu-building"),"The NASU Building's distinct Elvis Buka NASU Building name must remain searchable.");
 assert.ok(searchCampusPlaces("Food Cooperative Block").some(item=>item.id==="food-cooperative-block"&&JSON.stringify(item.coordinates)==="[6.999196,5.39004]"),"Food Cooperative Block must resolve to its latest user-supplied coordinate.");

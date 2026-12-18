@@ -408,7 +408,7 @@ assert.deepEqual(foodCooperativeBlock.coordinates,[6.999196,5.390040],"Food Coop
 assert.equal(foodCooperativeBlock.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED","The supplied Food Cooperative Block coordinate must remain marked user-observed, not field-verified.");
 assert.ok(searchCampusPlaces("Food Cooperative Block").some(p=>p.id==="food-cooperative-block"&&JSON.stringify(p.coordinates)==="[6.999196,5.39004]"),"Food Cooperative Block search must navigate to the user-supplied coordinate.");
 assert.ok(!Object.hasOwn(provisionalPins,"food-cooperative-block"),"Food Cooperative Block must not retain its old provisional coordinate override.");
-assert.ok(!campusPlaces.some(p=>p.id==="bukateria"||p.id==="plan-bukateria"||p.name==="Bukateria"||(p.aliases||[]).some(a=>/\\bbukateria\\b/i.test(a))),"Bukateria must be completely absent from the active catalogue and aliases.");
+assert.ok(!campusPlaces.some(p=>p.id==="bukateria"||p.id==="plan-bukateria"||p.name==="Bukateria"||(p.aliases||[]).some(a=>String(a).toLowerCase().includes("bukateria"))),"Bukateria must be completely absent from the active catalogue and aliases.");
 assert.ok(!Object.hasOwn(provisionalPins,"bukateria"),"Bukateria must not retain a provisional map pin.");
 assert.ok(!researchPlaces.some(p=>p.id==="plan-bukateria"||p.name==="Bukateria"),"Bukateria must be absent from master-plan research data.");
 

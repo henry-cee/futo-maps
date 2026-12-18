@@ -88,7 +88,6 @@ export const researchPlaces = [
   plan(70,"plan-hall-of-excellence","Hall of Excellence","Lecture hall"),
   plan(71,"plan-futo-water-building","FUTO Water Building","Facility"),
   plan(72,"plan-twins-building","Twins Building","Building"),
-  plan(73,"plan-futo-connect","FUTO Connect","Service"),
   plan(74,"plan-department-health-services","Department of Health Services","Health facility",["Health Services"]),
   plan(75,"plan-catholic-church","Catholic Church","Place of worship"),
   plan(76,"plan-anglican-church-outpost","Anglican Church Outpost","Place of worship"),

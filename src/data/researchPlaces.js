@@ -99,7 +99,7 @@ export const researchPlaces = [
   plan(81,"plan-hospital-d","Hospital D","Hospital facility"),
   plan(82,"plan-hospital-e","Hospital E","Hospital facility"),
   plan(83,"plan-hospital-f","Hospital F","Hospital facility"),
-  plan(84,"plan-fiso","FISO","Facility"),
+  plan(84,"plan-fiso","FUTO Secondary School","School",["FISO"]),
   plan(85,"plan-pwd","PWD","Facility"),
   plan(86,"plan-teaching-hostels","Hostel A","Residential",["FUTO Hostel A"]),
   plan(87,"plan-ndic-hostel","NDDC Hostel","Residential",["NDDC"]),

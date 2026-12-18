@@ -7,7 +7,7 @@ import {isWithinFutoMapArea} from "./data/campusBoundary.js";
 import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
 
-const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 
 export default function App() {
   const [splashVisible,setSplashVisible]=useState(true);
@@ -18,7 +18,8 @@ export default function App() {
   const [gps,setGps]=useState(null);
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
-  // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.\n  const setNotice=()=>{};
+  // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.
+  const setNotice=()=>{};
   const [directions,setDirections]=useState(false);
   const [originMode,setOriginMode]=useState("main-gate");
   const [originQuery,setOriginQuery]=useState("");
@@ -379,7 +380,7 @@ export default function App() {
   };
   const copyMapInspectionCoordinates=async()=>{
     if(!mapInspection)return;
-    const coordinates="Latitude: "+mapInspection.latitude.toFixed(6)+"\\nLongitude: "+mapInspection.longitude.toFixed(6);
+    const coordinates="Latitude: "+mapInspection.latitude.toFixed(6)+"\nLongitude: "+mapInspection.longitude.toFixed(6);
     try{
       if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(coordinates);

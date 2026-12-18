@@ -43,7 +43,6 @@ These labels remain as published because the research located for this update di
 
 | Label | Current treatment |
 |---|---|
-| SCAN Unit | Retained as “SCAN Unit”; expansion not verified |
 | P.M. Lecture Theatre | Retained; initials not verified |
 | SLAT Dean's Office / SLAT Departmental Building | Retained as source labels; exact historical expansion and relationship to the current School of Logistics and Innovation Technology (SLIT) not confirmed |
 | CEP International Conference Centre | Retained; CEP expansion not verified |
@@ -67,7 +66,7 @@ Do not infer that PMF means any particular department, or that SLAT is identical
 - FUTO Women Association / FUTOWA (22 September 2026): https://futo.edu.ng/news/futowa-holds-historic-fitness-walk-at-futo
 - Biographical source for Professor Celestine Onyemobi Elihe Onwuliri: https://globalpatriotnews.com/zoom-link-for-9th-prof-onwuliri-memorial-lecture-by-prof-b-e-b-nwoke-today-thursday-nov-4-2021-is-httpsbit-ly3ekttr7/
 - FUTO School of Sciences service listing: https://services.futo.edu.ng/faculties/10d5fa7c-f886-4b44-9aeb-838021a6e0d5
-- FUTO updated master-plan legend (source labels include SCAN, SLAT and P.M.; expansions are not given in the legend): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59
+- FUTO updated master-plan legend (source labels include SLAT and P.M.; expansions are not given in the legend): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59
 
 ## Accuracy rule
 

@@ -1,14 +1,21 @@
 # Group 1 — Geography and place-research audit
 
-## Latest catalogue reconciliation — 8 December 2026
+## Latest catalogue reconciliation — 18 December 2026
 
-The current source-code verification expects **320 catalogue records: 176 with coordinates and 144 searchable but unpinned**. The current field-verified-coordinate count is **zero**. This supersedes the earlier 99-plotted/173-unpinned snapshot in the December 5 research report. Coordinate-bearing records remain provisional, including Plus Code cell centres, user/GIS research leads and published-map digitizations; they do not establish exact building entrances. The assertions in `scripts/verify-campus-area.mjs` are the count authority until the next reconciliation.
+The current source-code verification expects **317 catalogue records: 315 with coordinates and two searchable but unpinned**. The field-verified-coordinate count remains **zero**. Coordinate-bearing records include user-supplied positions, Plus Code cell centres, user/GIS research leads and published-map digitizations; none should be represented as a surveyed entrance unless it has been independently field-verified. The assertions in `scripts/verify-campus-area.mjs` are the count authority for the active catalogue.
 
-### ICT destination correction and withdrawals (17 December 2026)
+### ICT destination correction and withdrawals (18 December 2026)
 
 The former ICTC Building / ICT Centre reference at Plus Code `9XPV+RRG` has been removed from the active catalogue, map pins, labels and search. New ICT Block (master-plan item 49) has also been withdrawn entirely. Earlier public listings and the registration notice remain only as historical research context, not active destinations.
 
-Master-plan item 65 is displayed as **ICT** (searchable as **Old ICT Building**) at latitude `5.387027`, longitude `6.994892` (stored map coordinate `[6.994892, 5.387027]`). **FUTO ICT Building** is a separate destination at latitude `5.383365`, longitude `6.998056` (stored map coordinate `[6.998056, 5.383365]`). Both points are user-supplied and not independently field-survey verified. **SICT Building** remains a separate name-only academic-directory entry with no coordinate; it is not an alias for ICTC.
+Master-plan item 65 is displayed exactly as **OLD ICT BUILDING** (searchable as `OLD ICT BUILDING`, `Old ICT Building` and `ICT`) at latitude `5.387027`, longitude `6.994892` (stored map coordinate `[6.994892, 5.387027]`). **FUTO ICT Building** is a separate destination at latitude `5.383365`, longitude `6.998056` (stored map coordinate `[6.998056, 5.383365]`). Both points are user-supplied and not independently field-survey verified. **SICT Building** remains a separate name-only academic-directory entry with no coordinate; it is not an alias for ICTC.
+
+### Latest user-supplied campus pins (18 December 2026)
+
+- **Student Affairs Unit:** latitude `5.378913`, longitude `6.997594` (stored map coordinate `[6.997594, 5.378913]`). This replaces the old broad administrative-area reference.
+- **CNG Station FUTO:** latitude `5.379584`, longitude `6.997188` (stored map coordinate `[6.997188, 5.379584]`). It is a separate searchable fuel-station destination.
+
+Both new positions are recorded as `USER_OBSERVED_NOT_FIELD_VERIFIED` until independently checked on site.
 
 ### Human Physiology Departmental Building map reference
 

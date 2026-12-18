@@ -28,7 +28,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:21,field:0,provisional:110,userObserved:52,gisFieldSurvey:7,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:20,field:0,provisional:110,userObserved:53,gisFieldSurvey:7,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -170,12 +170,23 @@ const expected=[
   ["school-registry",[6.996328125,5.3840375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["dept-statistics",[6.995265625,5.3841375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["dept-biology",[6.992609375,5.3840375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+  ["sobs-hall",[6.992609,5.384037],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["dept-geology",[6.994296875,5.3811125],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["fwt-auditorium",[6.994296875,5.3811125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["smat-auditorium",[6.987203125,5.3814625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
 ];
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
 
+const sobsHall=mapped.find(p=>p.id==="sobs-hall");
+assert.ok(sobsHall,"SOBS Hall must have its own mapped catalogue record.");
+assert.equal(sobsHall.name,"SOBS Hall");
+assert.equal(sobsHall.kind,"Lecture hall");
+assert.deepEqual(sobsHall.coordinates,[6.992609,5.384037],"SOBS Hall must use latitude 5.384037, longitude 6.992609 (stored longitude first).");
+assert.equal(sobsHall.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.equal(sobsHall.status,"user-reported-reference");
+assert.ok(searchCampusPlaces("SOBS Hall").some(p=>p.id==="sobs-hall"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992609,5.384037])),"SOBS Hall search must resolve to its corrected map point.");
+assert.equal(mapped.filter(p=>p.id==="sobs-hall").length,1,"SOBS Hall must have one canonical mapped record.");
+assert.equal(mapped.find(p=>p.id==="old-seet-head")?.aliases.includes("SOBS Hall"),false,"SOBS Hall must not redirect to the old SEET Head Building.");
 const futoSecondarySchool=mapped.find(p=>p.id==="futo-secondary-school");
 assert.ok(futoSecondarySchool,"FUTO Secondary School must remain mapped after FISO is merged.");
 assert.equal(futoSecondarySchool.name,"FUTO Secondary School");

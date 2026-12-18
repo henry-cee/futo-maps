@@ -7,6 +7,9 @@ const inventory = buildPlaceImageInventory(campusPlaces);
 const liveIds = new Set(campusPlaces.map(place => place.id));
 const inventoryIds = new Set(inventory.map(row => row.id));
 assert.equal(inventory.length, campusPlaces.length, "Every current catalogue record must receive an image-inventory row.");
+const appSource = await readFile(new URL("../src/App.jsx", import.meta.url), "utf8");
+assert.doesNotMatch(appSource, /<a href=\{selectedPhoto\.sourcePage\}/, "Place details must not expose clickable source-page links.");
+
 assert.equal(inventoryIds.size, campusPlaces.length, "The image inventory must not duplicate a location ID.");
 for (const id of liveIds) assert.ok(inventoryIds.has(id), "Missing image inventory row for " + id);
 for (const id of Object.keys(APPROVED_PLACE_IMAGES)) {

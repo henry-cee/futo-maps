@@ -2,20 +2,16 @@
 // Candidate photographs are deliberately not displayed until identity and reuse permission are confirmed.
 
 export const APPROVED_PLACE_IMAGES = Object.freeze({
-  "senate-building": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/The_Senate_Building.jpg/1280px-The_Senate_Building.jpg",
-    alt: "Historic exterior view of the Senate Building at FUTO, photographed 18 February 2012.",
-    credit: "Can4cool",
-    sourcePage: "https://commons.wikimedia.org/wiki/File:The_Senate_Building.jpg",
-    licenseName: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    caption: "Archive photograph · 18 February 2012",
-    status: "approved",
-    rightsStatus: "approved"
-  }
+  // No photograph is displayed until its exact building match and reuse permission are confirmed.
 });
 
 export const PLACE_IMAGE_CANDIDATES = Object.freeze({
+  "senate-building": {
+    sourcePage: "https://www.linkedin.com/company/federal-university-technology-owerri",
+    credit: "Federal University of Technology Owerri official LinkedIn page",
+    rightsStatus: "permission-pending",
+    note: "The official university company-page cover photograph visually appears to show the actual FUTO Senate Building. It replaces the previous mismatched Wikimedia photograph as a research candidate only. Reuse permission has not been confirmed, so it must not be displayed yet."
+  },
   "saat-building": {
     imageUrl: "https://cms.futo.edu.ng/uploads/saat_building_2_Akachi_Ikwuakolam_a0ce31b657.jpg",
     sourcePage: "https://futo.edu.ng/school/saat",
@@ -44,7 +40,7 @@ export function getPlaceImageProgress(place) {
   const candidate = PLACE_IMAGE_CANDIDATES[place.id];
   if (candidate) return {
     status:"permission-pending",
-    message:"A candidate photograph has been found in an official FUTO gallery. Its exact building match and permission to reuse it still need confirmation."
+    message:"A candidate photograph has been identified for this location. Its exact building match and permission to reuse it still need confirmation."
   };
   if (!Array.isArray(place.coordinates)) return {
     status:"location-pending",

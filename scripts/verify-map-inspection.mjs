@@ -20,6 +20,8 @@ assert.match(map,/map\.unproject\(/,"The pressed screen point must be converted 
 assert.match(map,/inspectionMarker\.current=new Marker/,"The inspected point must be visibly marked on the map");
 assert.match(map,/if\(!map\|\|pickMode\|\|!onMapLongPress\)return/,"Long press must not interfere with route endpoint pick mode");
 
+assert.match(app,/const \[activeMapStyle,setActiveMapStyle\]=useState\("map"\)/,"The map layer selector must define its state before rendering Map and Satellite options");
+assert.match(app,/basemapMode=\{activeMapStyle\}/,"The chosen basemap must be passed to MapCanvas");
 assert.match(app,/onMapLongPress=\{inspectMapPoint\}/,"App must receive map inspection points");
 assert.match(app,/haversineDistanceKm\(pressedPoint/,"The nearest catalogue place must be calculated by geographic distance");
 assert.match(app,/const featureName=mapFeature\?\.fullName\|\|mapFeature\?\.name\|\|null/,"The inspector must prefer the expanded full place name, then fall back to the basemap label");

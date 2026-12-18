@@ -15,6 +15,7 @@ export default function App() {
   const [selected,setSelected]=useState(null);
   const [mapInspection,setMapInspection]=useState(null);
   const [mapStyleMenuOpen,setMapStyleMenuOpen]=useState(false);
+  const [activeMapStyle,setActiveMapStyle]=useState("map");
   const [gps,setGps]=useState(null);
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");

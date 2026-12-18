@@ -17,7 +17,7 @@ const urbanPlanning=campusPlaces.find(place=>place.id==="dept-urban-and-regional
 assert.ok(urbanPlanning,"Urban and Regional Planning must remain in the searchable campus catalogue.");
 assert.deepEqual(urbanPlanning.coordinates,[6.993195,5.385165],"Urban and Regional Planning must use the latest user-supplied coordinate (longitude, latitude).");
 assert.equal(urbanPlanning.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED","User-supplied Urban and Regional Planning coordinates must not be described as field-verified.");
-assert.equal(mapped.length,309,"All 309 active coordinate-bearing catalogue location records must retain map coordinates after removing PWD, SCAN Unit, Metrology Block Offices and Institute of Foundation Studies.");
+assert.equal(mapped.length,308,"All 308 active coordinate-bearing catalogue location records must retain map coordinates after removing PWD, SCAN Unit, Metrology Block Offices, Institute of Foundation Studies and FUTO Bus Park.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -32,7 +32,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:20,field:0,provisional:105,userObserved:54,gisFieldSurvey:6,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:19,field:0,provisional:105,userObserved:54,gisFieldSurvey:6,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -141,7 +141,6 @@ const expected=[
   ["saat-extension",[6.993578125000001,5.3826374999999995],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["senate-conference-hall",[6.987078125,5.3918875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["institute-environmental-health-justice",[6.993359375,5.3892625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["futo-bus-park",[6.98467,5.40286],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["futo-water",[6.98470,5.39357],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["cep-international-conference-centre",[6.98348,5.39167],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
     ["futo-consult",[6.99370,5.38798],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
@@ -410,7 +409,7 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,309);
+assert.equal(campusSummary.mappedCoordinateCount,308);
 assert.equal(campusSummary.provisionalPinCount,105);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,6);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
@@ -420,7 +419,7 @@ assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
 assert.equal(campusSummary.unpinnedPlaceCount,2);
-assert.equal(campusPlaces.length,311);
+assert.equal(campusPlaces.length,310);
 assert.equal(campusSummary.residentialFacilityCount,5);
 assert.equal(campusSummary.masterPlanLegendEntryCount,81);
 assert.equal(campusSummary.regionalCommunityCount,3);
@@ -433,6 +432,8 @@ assert.ok(!campusPlaces.some(p=>p.id==="soes-surveying-department"),"The withdra
 assert.ok(!campusPlaces.some(p=>p.id==="ecobank"||p.id==="plan-ecobank"),"Ecobank and its master-plan search entry must be absent from the active catalogue.");
 assert.ok(campusPlaces.some(p=>p.id==="dept-surveying-and-geoinformatics"&&!Array.isArray(p.coordinates)),"The Surveying and Geoinformatics academic directory entry remains in the catalogue but has no mapped building destination.");
 assert.ok(campusPlaces.some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999216,5.385397])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
+assert.ok(!campusPlaces.some(p=>p.id==="futo-bus-park"||p.name==="FUTO Bus Park"),"FUTO Bus Park must be absent from the active campus catalogue.");
+for(const retiredBusParkQuery of ["FUTO Bus Park","Bus Park","Campus Bus Park","FUTO BUS Park near entrance"])assert.equal(searchCampusPlaces(retiredBusParkQuery).length,0,`${retiredBusParkQuery} must remain excluded from campus search.`);
 assert.ok(campusPlaces.some(p=>p.id==="nuclear-energy-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993126,5.384055])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 assert.equal(searchCampusPlaces("Ecobank").length,0);
 assert.equal(searchCampusPlaces("SOES Block C").length,0);

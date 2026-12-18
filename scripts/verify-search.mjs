@@ -183,8 +183,11 @@ assert.ok(searchCampusPlaces("School of Environmental Sciences Staff Offices").s
 assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="dept-human-physiology"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("School of Environmental Technology").some(p=>p.id==="soes-faculty-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("SOPS Theatre").some(p=>p.id==="sops-theatre"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("SOBS Hall").some(p=>p.id==="old-seet-head"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("School of Biological Sciences Hall").some(p=>p.id==="old-seet-head"&&Array.isArray(p.coordinates)));
+const sobsHallSearch=searchCampusPlaces("SOBS Hall").find(p=>p.id==="sobs-hall");
+assert.ok(sobsHallSearch,"SOBS Hall must resolve to its dedicated searchable record.");
+assert.deepEqual(sobsHallSearch.coordinates,[6.992609,5.384037],"SOBS Hall must navigate to latitude 5.384037, longitude 6.992609.");
+assert.ok(searchCampusPlaces("School of Biological Sciences Hall").some(p=>p.id==="sobs-hall"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992609,5.384037])));
+assert.ok(searchCampusPlaces("Old SEET Head Building").some(p=>p.id==="old-seet-head"&&Array.isArray(p.coordinates)),"Old SEET Head must remain separately searchable.");
 
 
 

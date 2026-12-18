@@ -20,6 +20,8 @@ The following foundations are already present:
 - School and department directory structure, including Medicine and Surgery under the College of Medicine and CE-sPESS representation.
 - Index of 89 numbered entries from the FUTO Updated Master Plan legend.
 - Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
+- Expanded full names for known location abbreviations in search results, place details, and long-press inspection; original short labels remain searchable and are retained on the map for readability. Unverified master-plan initials are explicitly flagged rather than guessed.
+- Full-name expansion register and unresolved initials: `docs/LOCATION_FULL_NAMES.md`.
 - Current GPS location, quick-first location path, provider warming, coarse and precise position acquisition, and live location following.
 - Walking and road/vehicle routing through public FOSSGIS OSRM with Valhalla fallback, route geometry, distance/time estimates, and instruction list.
 - Manual map-picked start/destination, GPS origin, and Main Entrance origin options.

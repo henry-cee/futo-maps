@@ -110,7 +110,7 @@ function applyFutoCartography(map){
     "text-size":["interpolate",["linear"],["zoom"],13.8,8.5,16,11,20,14],
     "text-max-width":10,
     "text-padding":3,
-    "text-anchor":"bottom","text-offset":[0,0],
+    "text-anchor":"bottom","text-offset":["coalesce",["get","labelTextOffset"],[0,0]],
     "text-allow-overlap":false,
     "text-ignore-placement":false
    },
@@ -140,7 +140,7 @@ function applyFutoCartography(map){
     type:"Feature",
     id:place.id,
     geometry:{type:"Point",coordinates:place.coordinates},
-    properties:{id:place.id,name:place.name,fullName:place.fullName||null,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED",overviewPlace:true,overviewLabel:place.id.startsWith("school-")?place.id.slice(7).toUpperCase():place.name}
+    properties:{id:place.id,name:place.name,fullName:place.fullName||null,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED",overviewPlace:true,overviewLabel:place.id.startsWith("school-")?place.id.slice(7).toUpperCase():place.name,overviewTextOffset:place.id==="futo-secondary-school"?[0,1.6]:place.id==="estate-and-works"?[0,-2.0]:[0,-0.45],labelTextOffset:place.id==="futo-secondary-school"?[0,1.45]:place.id==="estate-and-works"?[0,-2.0]:[0,0]}
    }))
   };
   map.addSource("futo-osm-campus",{type:"geojson",data:mappedFeatures});
@@ -162,7 +162,7 @@ function applyFutoCartography(map){
     "text-size":["interpolate",["linear"],["zoom"],12.3,8,13.6,9.2],
     "text-max-width":9,
     "text-padding":1.5,
-    "text-offset":[0,-0.45],
+    "text-offset":["coalesce",["get","overviewTextOffset"],[0,-0.45]],
     "text-anchor":"bottom",
     "text-allow-overlap":false,
     "text-ignore-placement":false,
@@ -181,7 +181,7 @@ function applyFutoCartography(map){
    source:"futo-osm-campus",
    minzoom:13.2,
    // SMAT Complex remains named, but its separate green point marker is intentionally hidden.
-   filter:["!=",["get","id"],"smat-complex"],
+   filter:["all",["!=",["get","id"],"smat-complex"],["!=",["get","id"],"estate-and-works"]],
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],13.2,2.8,14.5,3.7,16,5,19,6.2],
     "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"],
@@ -692,6 +692,8 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
     return;
    }
    const markerCoordinates=hasMapDestination?mapDestination:hasPlacePin?selectedPlace.coordinates:areaCoordinates;
+   const isSharedSchoolOfficeCoordinate=selectedPlace.id==="futo-secondary-school"||selectedPlace.id==="estate-and-works";
+   if(isSharedSchoolOfficeCoordinate){map.flyTo({center:markerCoordinates,zoom:18,duration:800});return;}
    const el=document.createElement("div");
    el.className=hasAreaReference||hasMapDestination?"place-marker-label area-reference-marker":"place-marker-label";
    const dot=document.createElement("span");

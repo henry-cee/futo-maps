@@ -185,13 +185,20 @@ FISO is an abbreviation and searchable alias for FUTO Secondary School, not a se
 The map draws one school point and uses MapLibre's standard label collision handling; labels are not forced to overlap.
 
 
-### FUTO Secondary School / FISO and Estate and Works shared coordinate — 18 December 2026
+### Independent FUTO Secondary School / FISO and Estate and Works locations — correction, 18 December 2026
 
-FISO remains a searchable abbreviation for **FUTO Secondary School**. The school and **Estate and Works** are maintained as two distinct catalogue records at the same user-supplied point:
+FISO remains a searchable abbreviation for **FUTO Secondary School**. The earlier instruction placing Estate and Works at the school's coordinate was a mistake and is superseded by the corrected Estate and Works point below. The two remain distinct catalogue and map records:
 
+**FUTO Secondary School (FISO)**
 - Latitude: **5.385480**
 - Longitude: **7.003670**
 - Stored map coordinate: **[7.003670, 5.385480]** (longitude, latitude)
-- Both are marked **USER_OBSERVED_NOT_FIELD_VERIFIED**.
+- Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
 
-The map renders one physical dot for this shared coordinate and gives the school and office separate labels on opposite sides of the point. Both labels retain the normal collision rules; selecting either place does not add a third overlapping marker. The shared coordinate is not evidence that the buildings occupy the same footprint; it is the exact point supplied for both records and still requires field confirmation.
+**Estate and Works**
+- Latitude: **5.385268**
+- Longitude: **6.992232**
+- Stored map coordinate: **[6.992232, 5.385268]** (longitude, latitude)
+- Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
+
+Each place has its own map point and its own selectable/searchable label. The map uses ordinary label collision handling rather than forcing either label to overlap. Selecting either place uses its own point and standard selected-place marker. These user-supplied coordinates are not independently field-survey verified.

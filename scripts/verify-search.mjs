@@ -337,6 +337,12 @@ assert.ok(searchCampusPlaces("New Lecture Theatre").some(item=>item.id==="lectur
 assert.ok(searchCampusPlaces("Professor Celestine Onyemobi Elihe Onwuliri Conference Hall").some(item=>item.id==="prof-onwuliri-conference-hall"));
 assert.ok(campusPlaces.filter(item=>item.name&&/\b[A-Z]{2,}(?:-[A-Z]+)?\b|(?:[A-Z]\.){2,}/.test(item.name)).every(item=>item.fullName||item.fullNameNote),"Every location name containing an acronym must expose an expansion or a clear unverified-expansion note.");
 
+const sictBuildingRecord=campusPlaces.find(place=>place.id==="sict-building");
+assert.ok(sictBuildingRecord,"SICT Building must remain a distinct catalogue entry.");
+assert.deepEqual(sictBuildingRecord.coordinates,[6.988918,5.381526],"SICT Building must use the supplied latitude 5.381526, longitude 6.988918 (stored longitude first).");
+assert.equal(sictBuildingRecord.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED","The supplied coordinate must not be represented as an independent field survey.");
+assert.ok(searchCampusPlaces("SICT Building").some(place=>place.id==="sict-building"&&JSON.stringify(place.coordinates)==="[6.988918,5.381526]"),"SICT Building must remain searchable at its supplied point.");
+
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");
 
 assert.equal(searchCampusPlaces("Sports Building").length,0,"Sports Building must be fully removed from search.");

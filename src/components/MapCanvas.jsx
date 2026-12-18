@@ -140,7 +140,7 @@ function applyFutoCartography(map){
     type:"Feature",
     id:place.id,
     geometry:{type:"Point",coordinates:place.coordinates},
-    properties:{id:place.id,name:place.name,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED",overviewPlace:true,overviewLabel:place.id.startsWith("school-")?place.id.slice(7).toUpperCase():place.name}
+    properties:{id:place.id,name:place.name,fullName:place.fullName||null,kind:place.kind,source:place.coordinateSource||"OpenStreetMap",coordinateStatus:place.coordinateStatus||"OSM_MAPPED_NOT_FIELD_VERIFIED",overviewPlace:true,overviewLabel:place.id.startsWith("school-")?place.id.slice(7).toUpperCase():place.name}
    }))
   };
   map.addSource("futo-osm-campus",{type:"geojson",data:mappedFeatures});
@@ -457,6 +457,7 @@ function getMapFeatureAtPoint(map,point){
   return{
    placeId:String(properties.id),
    name:getFeatureName(properties),
+   fullName:properties.fullName||null,
    kind:properties.kind||"Mapped FUTO place",
    source:properties.source||"FUTO MAPS catalogue",
    coordinates:Array.isArray(geometryCoordinates)?geometryCoordinates:null,

@@ -291,6 +291,10 @@ assert.equal(searchCampusPlaces("SCAN Unit").length,0,"SCAN Unit must be complet
 assert.ok(!campusPlaces.some(item=>item.id==="plan-scan-unit"||item.id==="scan-unit"||item.name==="SCAN Unit"),"SCAN Unit must not remain as a hidden catalogue record.");
 assert.equal(searchCampusPlaces("Metrology Block Offices").length,0,"Metrology Block Offices must be completely removed from campus search.");
 assert.ok(!campusPlaces.some(item=>item.id==="plan-metrology-block-offices"||item.name==="Metrology Block Offices"),"Metrology Block Offices must not remain as a hidden catalogue record.");
+assert.equal(searchCampusPlaces("Institute of Foundation Studies").length,0,"Institute of Foundation Studies must be completely removed from campus search.");
+assert.equal(searchCampusPlaces("Foundation Studies").length,0,"The retired Foundation Studies name must not return fuzzy suggestions.");
+assert.equal(searchCampusPlaces("IFS").length,0,"The retired IFS abbreviation must not return fuzzy suggestions.");
+assert.ok(!campusPlaces.some(item=>item.id==="institute-foundation-studies"||item.id==="plan-institute-foundation-studies"||item.name==="Institute of Foundation Studies"||(item.aliases||[]).includes("IFS")),"Institute of Foundation Studies and its IFS alias must not remain in the catalogue.");
 const unresolvedAbbreviationIds=["pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
 for(const id of unresolvedAbbreviationIds){
  const place=campusPlaces.find(item=>item.id===id);

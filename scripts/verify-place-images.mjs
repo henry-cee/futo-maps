@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {campusPlaces} from "../src/data/places.js";
-import {APPROVED_PLACE_IMAGES,PLACE_IMAGE_CANDIDATES,buildPlaceImageInventory,getPlaceImage} from "../src/data/placeImages.js";
+import {APPROVED_PLACE_IMAGES,PLACE_IMAGE_CANDIDATES,buildPlaceImageInventory,getPlaceImage} from "../src/data/placePhotos.js";
 
 const inventory = buildPlaceImageInventory(campusPlaces);
 const liveIds = new Set(campusPlaces.map(place => place.id));
@@ -14,7 +14,7 @@ for (const id of Object.keys(APPROVED_PLACE_IMAGES)) {
   const image = APPROVED_PLACE_IMAGES[id];
   assert.equal(image.status, "approved", "Approved image must declare approved status: " + id);
   assert.equal(image.rightsStatus, "approved", "Approved image must have approved reuse rights: " + id);
-  assert.ok(image.src && image.alt && image.credit && image.sourcePage, "Approved image needs source, alt text and credit: " + id);
+  assert.ok(image.src && image.alt && image.credit && image.sourcePage && image.licenseName && image.licenseUrl, "Approved image needs source, alt text, credit and license: " + id);
   assert.ok(getPlaceImage(campusPlaces.find(place => place.id === id)), "Approved image was not resolved: " + id);
 }
 for (const id of Object.keys(PLACE_IMAGE_CANDIDATES)) {

@@ -1,6 +1,6 @@
 import {writeFile} from "node:fs/promises";
 import {campusPlaces} from "../src/data/places.js";
-import {buildPlaceImageInventory} from "../src/data/placeImages.js";
+import {buildPlaceImageInventory} from "../src/data/placePhotos.js";
 
 const quote = value => '"' + String(value ?? "").replaceAll('"','""') + '"';
 const rows = buildPlaceImageInventory(campusPlaces);

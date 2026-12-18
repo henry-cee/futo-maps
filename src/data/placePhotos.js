@@ -2,7 +2,17 @@
 // Candidate photographs are deliberately not displayed until identity and reuse permission are confirmed.
 
 export const APPROVED_PLACE_IMAGES = Object.freeze({
-  // Add records here only after the exact building is matched and written reuse permission or a suitable licence is recorded.
+  "senate-building": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/The_Senate_Building.jpg/1280px-The_Senate_Building.jpg",
+    alt: "Historic exterior view of the Senate Building at FUTO, photographed 18 February 2012.",
+    credit: "Can4cool",
+    sourcePage: "https://commons.wikimedia.org/wiki/File:The_Senate_Building.jpg",
+    licenseName: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    caption: "Archive photograph · 18 February 2012",
+    status: "approved",
+    rightsStatus: "approved"
+  }
 });
 
 export const PLACE_IMAGE_CANDIDATES = Object.freeze({

@@ -1,6 +1,6 @@
 id,name,kind,coordinate_state,image_status,source_page
 "futo-main-gate","FUTO Main Entrance","Landmark","mapped","pending",""
-"senate-building","Senate Building","Building","mapped","pending",""
+"senate-building","Senate Building","Building","mapped","approved","https://commons.wikimedia.org/wiki/File:The_Senate_Building.jpg"
 "chancellors-conference-centre","Chancellor's Conference Centre","Facility","mapped","pending",""
 "convocation-ground","Convocation Ground","Landmark","mapped","pending",""
 "futo-water","FUTO Water","Facility","mapped","pending",""

@@ -37,6 +37,7 @@ export default function App() {
   const [mode,setMode]=useState("walk");
   const [panel,setPanel]=useState(true);
   const mapActions=useRef(null);
+  const routeRequestIdRef=useRef(0);
   const locationRequestRef=useRef(0);
   const gpsFixRef=useRef(null);
   const panelScrollRef=useRef(null);
@@ -179,6 +180,24 @@ export default function App() {
   };
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
+  const clearSearchDestinationRoute=(place)=>{
+    if(!place)return false;
+    const destinationMatches=destinationPlace?.id===place.id||
+      (destinationQuery.trim()&&normalizeMapPlaceName(destinationQuery)===normalizeMapPlaceName(place.name));
+    if(!destinationMatches)return false;
+    // Invalidate any router request still in flight so it cannot redraw the deleted route.
+    routeRequestIdRef.current+=1;
+    stopNavigation();
+    setRouteLoading(false);
+    setRouteResult(null);
+    setDestinationQuery("");
+    setDestinationPlace(null);
+    setMapDestination(null);
+    setActiveRouteField("");
+    setMapPickMode("");
+    setRouteMessage("The selected destination was removed from search. The route has been cleared.");
+    return true;
+  };
   const clearLiveLocationWatches=()=>{
     const active=liveLocationWatchRef.current;
     if(navigator.geolocation&&active!==null){
@@ -528,15 +547,17 @@ export default function App() {
     if(!destinationCoordinates){setRouteMessage("This place has no mapped pin yet. Use Pick on map and tap the campus building or facility location.");if(reopenPanel)setPanel(true);return;}
     if(!isWithinFutoMapArea(originCoordinates)||!isWithinFutoMapArea(destinationCoordinates)){setRouteMessage("Both route endpoints must be inside the FUTO and nearby-community regional map area.");if(reopenPanel)setPanel(true);return;}
     stopNavigation();
+    const requestId=++routeRequestIdRef.current;
     setRouteLoading(true);setRouteResult(null);setRouteMessage("Calculating a mapped "+(mode==="walk"?"walking":"road")+" route…");
     try{
       const result=await requestCampusRoute(originCoordinates,destinationCoordinates,mode);
+      if(requestId!==routeRequestIdRef.current)return;
       const distance=result.distanceMeters>=1000?(result.distanceMeters/1000).toFixed(2)+" km":Math.round(result.distanceMeters)+" m";
       const minutes=Math.max(1,Math.round(result.durationSeconds/60));
       setRouteResult({...result,originCoordinates,destinationCoordinates,fromLabel:originMode==="main-gate"?"FUTO Main Entrance":originMode==="current"?"Current location":originMode==="map"?"Map starting point":originPlace?.name||"Old SEET Roundabout",toLabel:destinationPoint||mapDestination?"Selected map point":destinationPlace?.name||"Selected destination",approximateDestination:false});
       setRouteMessage("Route found: "+distance+" · estimated "+minutes+" min. The line follows the available OpenStreetMap "+(mode==="walk"?"footpath":"road")+" network.");
-    }catch(error){setRouteResult(null);setRouteMessage(error instanceof Error?error.message:"A route could not be calculated. Please try again.");}
-    finally{setRouteLoading(false);if(reopenPanel)setPanel(true);}
+    }catch(error){if(requestId===routeRequestIdRef.current){setRouteResult(null);setRouteMessage(error instanceof Error?error.message:"A route could not be calculated. Please try again.");}}
+    finally{if(requestId===routeRequestIdRef.current){setRouteLoading(false);if(reopenPanel)setPanel(true);}}
   };
   
   const handleMapPick=(point)=>{
@@ -591,7 +612,7 @@ export default function App() {
           <section className="welcome-block"><p className="eyebrow">YOUR CAMPUS, MAPPED</p><h1>Find your way<br/><span>around FUTO and nearby villages.</span></h1><p className="welcome-copy">Search FUTO schools, buildings, facilities, hostels and nearby villages in one place.</p></section>
           {!isOnline&&<div className="offline-banner" role="status"><WifiOff size={15}/><span>You are offline. Cached app content and saved places may remain available; the live basemap and route service need internet.</span></div>}
           <section>
-            <label className="search-box"><Search size={19}/><input value={query} onChange={(event)=>{setQuery(event.target.value);setSelected(null);}} placeholder="Search FUTO, a department, building, village or hostel" aria-label="Search FUTO and nearby communities"/>{query&&<button className="clear-search" onClick={()=>{setQuery("");setSelected(null);}} aria-label="Clear search"><X size={16}/></button>}<kbd>/</kbd></label>
+            <label className="search-box"><Search size={19}/><input value={query} onChange={(event)=>{const nextQuery=event.target.value;if(selected&&normalizeMapPlaceName(nextQuery)!==normalizeMapPlaceName(selected.name))clearSearchDestinationRoute(selected);setQuery(nextQuery);setSelected(null);}} placeholder="Search FUTO, a department, building, village or hostel" aria-label="Search FUTO and nearby communities"/>{query&&<button className="clear-search" onClick={()=>{if(selected)clearSearchDestinationRoute(selected);setQuery("");setSelected(null);}} aria-label="Clear search"><X size={16}/></button>}<kbd>/</kbd></label>
             <div className="filter-row">{["All","School","College","Department","Programme","Centre","Hostel","Residential","Community","Accommodation area","Place","Unpinned"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
             {query.trim()&&<div className="search-results"><div className="results-heading"><span>SEARCH RESULTS</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong>{place.fullName&&place.fullName!==place.name&&<small className="result-full-name">{place.fullName}</small>}<small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
           </section>

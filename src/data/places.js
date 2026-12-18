@@ -105,7 +105,6 @@ const extras = [
   {id:"food-cooperative-block",name:"Food Cooperative Block",kind:"Facility",aliases:["Food Co-operative Block"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"sbms-building",name:"School of Basic Medical Sciences Building",kind:"Building",aliases:["SBMS Building"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"estate-and-works",name:"Estate and Works",kind:"Service",aliases:["Estate & Works"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
-  {id:"institute-foundation-studies",name:"Institute of Foundation Studies",kind:"Academic unit",aliases:["IFS"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"seet-complex",name:"SEET Complex (Jonathan Building)",kind:"Building",aliases:["Jonathan Building","SEET Building","Goodluck Ebele Jonathan Engineering Complex"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"fst-building",name:"Food Science and Technology Building",kind:"Building",aliases:["FST Building"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"child-development-centre",name:"Child Development Centre",kind:"Facility",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -535,7 +534,8 @@ const RETIRED_SEARCH_QUERIES=new Set([
  "new ict block","ict block",
  "ictc","ictc building","futo ictc building","ict centre","ict center","university computer centre","university computer center",
  "sports building","sports extension",
- "pwd","scan unit","metrology","metrology block","metrology block offices","metrology offices"
+ "pwd","scan unit","metrology","metrology block","metrology block offices","metrology offices",
+ "ifs","institute of foundation studies","foundation studies"
 ]);
 export function searchCampusPlaces(rawQuery,filter="All"){
  const query=normalise(rawQuery);

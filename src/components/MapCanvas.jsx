@@ -430,8 +430,8 @@ map.addLayer({
 });
 }
 
-export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null);
+export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
   const map=new MapLibreMap({
@@ -459,7 +459,8 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
    onReady?.({
     zoomIn:()=>map.zoomIn({duration:250}),
     zoomOut:()=>map.zoomOut({duration:250}),
-    reset:()=>map.flyTo({...START,duration:700})
+    reset:()=>map.flyTo({...START,duration:700}),
+    clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
    });
   });
   map.on("error",event=>{
@@ -467,6 +468,7 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   });
   return()=>{
    gpsMarker.current?.remove();
+   inspectionMarker.current?.remove();
    placeMarker.current?.remove();
    originMarker.current?.remove();
    destinationMarker.current?.remove();
@@ -474,6 +476,61 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
    mapRef.current=null;
   };
  },[onReady,onStatus]);
+ useEffect(()=>{
+  const map=mapRef.current;
+  if(!map||pickMode||!onMapLongPress)return;
+  const canvas=map.getCanvas();
+  let timer=null;
+  let start=null;
+  let pointerId=null;
+  const clearPress=()=>{
+   if(timer!==null)window.clearTimeout(timer);
+   timer=null;
+   start=null;
+   pointerId=null;
+  };
+  const handlePointerDown=event=>{
+   if(event.pointerType==="mouse"&&event.button!==0)return;
+   clearPress();
+   start={x:event.clientX,y:event.clientY};
+   pointerId=event.pointerId;
+   const pressStart=start;
+   timer=window.setTimeout(()=>{
+    if(start!==pressStart)return;
+    const rect=canvas.getBoundingClientRect();
+    const lngLat=map.unproject([pressStart.x-rect.left,pressStart.y-rect.top]);
+    const coordinates=[lngLat.lng,lngLat.lat];
+    inspectionMarker.current?.remove();
+    const markerElement=document.createElement("div");
+    markerElement.className="map-inspection-marker";
+    markerElement.setAttribute("aria-label","Inspected map point");
+    inspectionMarker.current=new Marker({element:markerElement,anchor:"center"}).setLngLat(coordinates).addTo(map);
+    timer=null;
+    onMapLongPress({longitude:lngLat.lng,latitude:lngLat.lat});
+   },650);
+  };
+  const handlePointerMove=event=>{
+   if(!start||(pointerId!==null&&event.pointerId!==pointerId))return;
+   if(Math.hypot(event.clientX-start.x,event.clientY-start.y)>12)clearPress();
+  };
+  const handlePointerEnd=event=>{
+   if(pointerId!==null&&event.pointerId!==pointerId)return;
+   clearPress();
+  };
+  canvas.addEventListener("pointerdown",handlePointerDown);
+  canvas.addEventListener("pointermove",handlePointerMove);
+  canvas.addEventListener("pointerup",handlePointerEnd);
+  canvas.addEventListener("pointercancel",handlePointerEnd);
+  canvas.addEventListener("lostpointercapture",handlePointerEnd);
+  return()=>{
+   clearPress();
+   canvas.removeEventListener("pointerdown",handlePointerDown);
+   canvas.removeEventListener("pointermove",handlePointerMove);
+   canvas.removeEventListener("pointerup",handlePointerEnd);
+   canvas.removeEventListener("pointercancel",handlePointerEnd);
+   canvas.removeEventListener("lostpointercapture",handlePointerEnd);
+  };
+ },[pickMode,onMapLongPress]);
  useEffect(()=>{
   if(!mapRef.current||!pickMode||!onMapPick)return;
   const handleMapClick=event=>{

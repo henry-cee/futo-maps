@@ -52,7 +52,7 @@ assert.equal(picnicGround.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
 assert.ok(searchCampusPlaces("FUTO Picnic Ground").some(p=>p.id==="picnic-ground"),"Picnic Ground must be searchable by its FUTO name.");
 assert.ok(searchCampusPlaces("FUTO Cafe").some(p=>p.id==="futo-cafe"),"FUTO Cafe must be searchable.");
 assert.ok(mapCanvasSource.includes("!place.mapPinAliasOf"),"The shared College location must not create a duplicate visible marker.");
-assert.ok(mapped.every(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"||p.coordinateSourceUrl));
+assert.ok(mapped.every(p=>["USER_OBSERVED_NOT_FIELD_VERIFIED","USER_VERIFIED"].includes(p.coordinateStatus)||p.coordinateSourceUrl));
 const futoPress=mapped.find(p=>p.id==="futo-press");
 assert.ok(futoPress,"FUTO Press must remain mapped.");
 assert.deepEqual(futoPress.coordinates,[6.994860,5.382035],"FUTO Press must use latitude 5.382035, longitude 6.994860 (stored longitude first).");

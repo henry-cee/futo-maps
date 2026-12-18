@@ -201,6 +201,8 @@ assert.ok(searchCampusPlaces("STACC Multipurpose Centre").some(p=>p.id==="stacc-
 
 
 assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)));
+assert.equal(searchCampusPlaces("FUTO Connect").length,0,"FUTO Connect must be fully removed from campus search.");
+assert.ok(!campusPlaces.some(p=>p.id==="futo-connect"||p.id==="plan-futo-connect"||p.name==="FUTO Connect"),"FUTO Connect must not remain as a hidden catalogue record.");
 assert.ok(searchCampusPlaces("Urban & Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&JSON.stringify(p.coordinates)==="[6.993195,5.385165]"),"Urban & Regional Planning must resolve to the corrected map pin.");
 assert.ok(searchCampusPlaces("Department of Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)),"The full department name must resolve to the same location.");
 assert.ok(searchCampusPlaces("URP").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)),"The URP abbreviation must resolve to the same location.");

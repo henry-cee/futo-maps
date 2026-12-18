@@ -218,6 +218,52 @@ assert.ok(searchCampusPlaces("FUTO Press").some(p=>p.id==="futo-press"&&Array.is
 assert.ok(searchCampusPlaces("University Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("PMF").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 assert.ok(searchCampusPlaces("750 Capacity Hall").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
+
+const requiredFullNames=[
+ ["gst-old-building","Old General Studies Building (Old GST Building)"],
+ ["slt-head-building","Science Laboratory Technology Head Building (SLT Head Building)"],
+ ["seet-complex","School of Engineering and Engineering Technology Complex (SEET Complex)"],
+ ["sos-building","School of Sciences Building (SOS Building)"],
+ ["ndic-hostel","Niger Delta Development Commission Hostel (NDDC Hostel)"],
+ ["nasu-building","Non-Academic Staff Union (NASU) Building"],
+ ["smat-complex","School of Management Technology (SMAT) Complex"],
+ ["care-futo","Centre for Agricultural Research and Extension (CARE FUTO)"],
+ ["sict-building","School of Information and Communication Technology (SICT) Building"],
+ ["saat-building","School of Agriculture and Agricultural Technology (SAAT) Building"],
+ ["soes-faculty-building","School of Environmental Sciences (SOES) Faculty Building"],
+ ["soes-faculty","School of Environmental Sciences (SOES) Faculty"],
+ ["soes-extension","School of Environmental Sciences (SOES) Extension"],
+ ["sops-theatre","School of Physical Sciences (SOPS) Theatre"],
+ ["old-seet-head","Old School of Engineering and Engineering Technology (SEET) Head Building"],
+ ["futo-ict-building","Federal University of Technology, Owerri Information and Communication Technology Building (FUTO ICT Building)"],
+ ["cng-station-futo","Compressed Natural Gas (CNG) Station — Federal University of Technology, Owerri (FUTO)"],
+ ["futowa-event-hall","Federal University of Technology, Owerri Women Association (FUTOWA) Event Hall"],
+ ["sosc-building","School of Sciences Complex (SOSC) Building"],
+ ["smat-auditorium","School of Management Technology (SMAT) Auditorium"],
+ ["cyb-auditorium","Cybersecurity (CYB) Auditorium"],
+ ["fwt-auditorium","Forestry and Wildlife Technology (FWT) Auditorium"],
+ ["ace-fuels-multipurpose-hall","African Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall"],
+ ["plan-fiso","Federal University of Technology, Owerri International Secondary School (FISO)"],
+ ["plan-old-ict-building","Old Information and Communication Technology Building (OLD ICT BUILDING)"]
+];
+for(const [id,fullName] of requiredFullNames){
+ const place=campusPlaces.find(item=>item.id===id);
+ assert.ok(place, `Full-name record ${id} must exist in the catalogue`);
+ assert.equal(place.fullName,fullName,`Full name for ${id} must match the verified expansion`);
+ assert.ok(place.aliases.includes(fullName),`Full name for ${id} must be searchable as an alias`);
+ assert.ok(searchCampusPlaces(fullName).some(item=>item.id===id),`Searching the full name for ${id} must resolve to the same location`);
+}
+assert.ok(campusPlaces.find(item=>item.id==="plan-old-ict-building")?.name==="OLD ICT BUILDING","The exact previously requested OLD ICT BUILDING map label must remain unchanged.");
+assert.ok(searchCampusPlaces("Old Information and Communication Technology Building").some(item=>item.id==="plan-old-ict-building"),"The expanded Old ICT Building name must be searchable.");
+assert.ok(searchCampusPlaces("Compressed Natural Gas Station").some(item=>item.id==="cng-station-futo"),"The expanded CNG station name must be searchable.");
+assert.ok(searchCampusPlaces("Niger Delta Development Commission Hostel").some(item=>item.id==="research-nddc-hostel"||item.id==="ndic-hostel"),"The expanded NDDC name must be searchable.");
+assert.ok(searchCampusPlaces("Federal University of Technology, Owerri International Secondary School").some(item=>item.id==="plan-fiso"||item.id==="futo-secondary-school"),"The full FISO school name must be searchable.");
+const unresolvedAbbreviationIds=["scan-unit","plan-pwd","pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
+for(const id of unresolvedAbbreviationIds){
+ const place=campusPlaces.find(item=>item.id===id);
+ if(place)assert.ok(place.fullNameNote,`Unexpanded acronym ${id} must explain why its official full form is not asserted`);
+}
+
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");
 
 assert.equal(searchCampusPlaces("Sports Building").length,0,"Sports Building must be fully removed from search.");

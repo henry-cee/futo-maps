@@ -13,12 +13,14 @@
     "verify:campus": "node scripts/verify-campus-area.mjs",
     "verify:search": "node scripts/verify-search.mjs",
     "verify:route-progress": "node scripts/verify-route-progress.mjs",
-    "test": "npm run verify:campus && npm run verify:search && npm run verify:route-progress && npm run verify:routing && npm run verify:roundabout-visibility && npm run verify:live-location-follow && npm run verify:map-inspection && npm run verify:startup",
+    "test": "npm run verify:campus && npm run verify:search && npm run verify:route-progress && npm run verify:routing && npm run verify:roundabout-visibility && npm run verify:live-location-follow && npm run verify:map-inspection && npm run verify:startup && npm run verify:place-images",
     "verify:routing": "node scripts/verify-routing.mjs",
     "verify:roundabout-visibility": "node scripts/verify-roundabout-visibility.mjs",
     "verify:live-location-follow": "node scripts/verify-live-location-follow.mjs",
     "verify:map-inspection": "node scripts/verify-map-inspection.mjs",
-    "verify:startup": "node scripts/verify-startup.mjs"
+    "verify:startup": "node scripts/verify-startup.mjs",
+    "generate:place-image-inventory": "node scripts/generate-place-image-inventory.mjs",
+    "verify:place-images": "node scripts/verify-place-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.87.0",

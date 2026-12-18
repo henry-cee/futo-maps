@@ -44,8 +44,7 @@ export const LOCATION_FULL_NAMES = Object.freeze({
   "cyb-auditorium":"Cybersecurity (CYB) Auditorium",
   "fwt-auditorium":"Forestry and Wildlife Technology (FWT) Auditorium",
   "ace-fuels-multipurpose-hall":"Africa Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall",
-  "plan-fiso":"Federal University of Technology, Owerri International Secondary School (FISO)",
-  "futo-secondary-school":"Federal University of Technology, Owerri International Secondary School (FISO)",
+  "futo-secondary-school":"Federal University of Technology, Owerri Secondary School",
   "dgs-administration-gis-reference":"Directorate of General Studies Administration — 2024 Geographic Information System (GIS) Survey Reference",
   "new-futo-cespess-auditorium-complex":"New Federal University of Technology, Owerri Centre of Excellence in Sustainable Procurement, Environmental and Social Standards (CE-sPESS) Auditorium Complex",
   "research-pmf-750-capacity-hall":"750-Capacity Hall (PMF)"

@@ -24,7 +24,7 @@ FUTO MAPS keeps compact original map labels so the map remains readable, but now
 | NDDC | Niger Delta Development Commission |
 | NASU | Non-Academic Staff Union |
 | CARE FUTO | Centre for Agricultural Research and Extension |
-| FISO | Federal University of Technology, Owerri International Secondary School |
+| FISO | FUTO Secondary School (searchable abbreviation/alias; not a separate location) |
 | CNG | Compressed Natural Gas |
 | FUTOWA | Federal University of Technology, Owerri Women Association |
 | CYB | Cybersecurity |
@@ -35,7 +35,7 @@ FUTO MAPS keeps compact original map labels so the map remains readable, but now
 | FUTO | Federal University of Technology, Owerri |
 | CE-sPESS | Centre of Excellence in Sustainable Procurement, Environmental and Social Standards |
 
-The school names above follow FUTO's published school directory and current admission notices. DGS is confirmed by FUTO's October 2026 General Studies news; SMAT appears in FUTO's own Information Technology history as the former School of Management Technology (SMAT); FISO is expanded in historical FUTO school material; and FUTO's published events and postgraduate notices spell out CYB/FWT/ACE-FUELS-related names.
+The school names above follow FUTO's published school directory and current admission notices. DGS is confirmed by FUTO's October 2026 General Studies news; SMAT appears in FUTO's own Information Technology history as the former School of Management Technology (SMAT); FISO is used as an abbreviation and searchable alias for FUTO Secondary School, following the user's location correction on 18 December 2026; and FUTO's published events and postgraduate notices spell out CYB/FWT/ACE-FUELS-related names.
 
 ## Initials not expanded without official confirmation
 
@@ -66,12 +66,23 @@ Do not infer that PWD means “Public Works Department”, that PMF means any pa
 - FUTO 2026/2027 postgraduate admissions (lists expanded centre names including ACE-FUELS): https://futo.edu.ng/news/postgraduate-admissions-for-2026-2027-academic-session
 - FUTO All Events (uses CYB Auditorium and Forestry and Wildlife Technology/FWT venues): https://futo.edu.ng/all-events
 - FUTO Women Association / FUTOWA (22 September 2026): https://futo.edu.ng/news/futowa-holds-historic-fitness-walk-at-futo
-- FUTO 2006 News archive identifies FUTO International Secondary Schools, Owerri (FISO): https://futolibrary.wordpress.com/wp-content/uploads/2017/11/futonews-2006-vol-26-no-2-july-september1.pdf#page=15
 - Biographical source for Professor Celestine Onyemobi Elihe Onwuliri: https://globalpatriotnews.com/zoom-link-for-9th-prof-onwuliri-memorial-lecture-by-prof-b-e-b-nwoke-today-thursday-nov-4-2021-is-httpsbit-ly3ekttr7/
 - FUTO School of Sciences service listing: https://services.futo.edu.ng/faculties/10d5fa7c-f886-4b44-9aeb-838021a6e0d5
-- FUTO historical FISO announcement: https://futolibrary.wordpress.com/wp-content/uploads/2017/11/futonews-2006-vol-26-no-2-july-september1.pdf
 - FUTO updated master-plan legend (source labels include SCAN, SLAT, PWD and P.M.; expansions are not given in the legend): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59
 
 ## Accuracy rule
 
 The full-name register expands only acronyms with adequate supporting evidence. Short source labels remain visible as aliases. Unresolved labels stay explicitly unresolved until an authoritative FUTO source or direct institutional confirmation provides the expansion.
+
+
+## FUTO Secondary School / FISO map correction — 18 December 2026
+
+FISO is treated as an abbreviation and search alias for **FUTO Secondary School**, not as a separate facility and not as an expansion to “International Secondary School”. The two source records have been merged into one canonical location.
+
+- Display label: **FUTO Secondary School**
+- Search aliases include: **FISO**, Federal Government Secondary School FUTO
+- Latitude: **5.385480**
+- Longitude: **7.003670**
+- Stored coordinate order: **[7.003670, 5.385480]**
+- Coordinate status: **user-observed; not independently field-verified**
+- The obsolete separate FISO master-plan provisional pin is removed. The single school label uses normal MapLibre collision rules so nearby labels are not forced to overlap.

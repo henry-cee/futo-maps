@@ -31,8 +31,9 @@ const counts={
 counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED").length;
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
+counts.userVerified=mapped.filter(p=>p.coordinateStatus==="USER_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:82,thirdParty:15,research:17,field:0,provisional:98,userObserved:55,gisFieldSurvey:6,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:82,thirdParty:15,research:17,field:0,provisional:98,userObserved:55,gisFieldSurvey:6,directoryPlusCode:11,userVerified:12});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");

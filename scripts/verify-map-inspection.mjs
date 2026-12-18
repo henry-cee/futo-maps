@@ -58,7 +58,11 @@ assert.match(css,/@media\(max-width:760px\)\{\.desktop-panel-close,\.desktop-pan
 
 assert.match(app,/const routeRequestIdRef=useRef\(0\)/,"Route requests must have a generation token so a deleted destination cannot reappear when an older request completes");
 assert.match(app,/const clearSearchDestinationRoute=\(place\)=>\{[\s\S]*?destinationPlace\?\.id===place\.id/,"Clearing a selected search place must identify whether it is the active route destination");
-assert.match(app,/routeRequestIdRef\.current\+\+;[\s\S]*?setRouteResult\(null\);[\s\S]*?setDestinationQuery\(""\);[\s\S]*?setDestinationPlace\(null\);[\s\S]*?setMapDestination\(null\);/,"Removing the searched destination must clear the route, route destination and map destination");
+const clearRouteHelper=app.slice(app.indexOf("const clearSearchDestinationRoute="),app.indexOf("const clearLiveLocationWatches="));
+assert.ok(clearRouteHelper.includes("routeRequestIdRef.current++"),"Clearing a destination must invalidate a route request already in progress");
+assert.ok(clearRouteHelper.includes("setRouteResult(null)"),"Removing the searched destination must clear the active route geometry and instructions");
+assert.ok(clearRouteHelper.includes("setDestinationQuery(\"\")")&&clearRouteHelper.includes("setDestinationPlace(null)"),"Removing the searched destination must empty the route destination field");
+assert.ok(clearRouteHelper.includes("setMapDestination(null)"),"Removing the searched destination must clear any map destination associated with the search");
 assert.match(app,/onChange=\{\(event\)=>\{const nextQuery=event\.target\.value;if\(selected&&normalizeMapPlaceName\(nextQuery\)!==normalizeMapPlaceName\(selected\.name\)\)clearSearchDestinationRoute\(selected\);/,"Manually deleting or changing the selected main-search text must clear its linked directions route");
 assert.match(app,/className="clear-search" onClick=\{\(\)=>\{if\(selected\)clearSearchDestinationRoute\(selected\);setQuery\(""\);setSelected\(null\);\}\}/,"The main search X button must clear a route that belongs to its selected destination");
 assert.match(app,/const requestId=\+\+routeRequestIdRef\.current/,"Every new route calculation must receive a fresh request generation");

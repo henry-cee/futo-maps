@@ -201,6 +201,10 @@ assert.ok(searchCampusPlaces("STACC Multipurpose Centre").some(p=>p.id==="stacc-
 
 
 assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Urban & Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&JSON.stringify(p.coordinates)==="[6.993195,5.385165]"),"Urban & Regional Planning must resolve to the corrected map pin.");
+assert.ok(searchCampusPlaces("Department of Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)),"The full department name must resolve to the same location.");
+assert.ok(searchCampusPlaces("URP").some(p=>p.id==="dept-urban-and-regional-planning"&&Array.isArray(p.coordinates)),"The URP abbreviation must resolve to the same location.");
+
 assert.ok(!searchCampusPlaces("Forensic Science Lecture Hall").some(p=>p.id==="forensic-science-lecture-hall"),"The obsolete Forensic Science Lecture Hall must not be searchable.");
 assert.ok(searchCampusPlaces("Department of Forensic Science").some(p=>p.id==="dept-forensic-science"&&JSON.stringify(p.coordinates)===JSON.stringify([6.991719,5.385979])));
 assert.ok(searchCampusPlaces("Public Health Lecture Hall").some(p=>p.id==="dept-public-health-lecture-hall"&&Array.isArray(p.coordinates)));

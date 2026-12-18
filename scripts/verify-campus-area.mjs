@@ -188,9 +188,9 @@ assert.deepEqual(estateAndWorks.coordinates,[6.992232,5.385268],"Estate and Work
 assert.equal(estateAndWorks.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
 assert.notDeepEqual(estateAndWorks.coordinates,futoSecondarySchool.coordinates,"Estate and Works must remain at its corrected, separate coordinate from FUTO Secondary School.");
 assert.equal(estateAndWorks.mapPinAliasOf,undefined,"Estate and Works stays separately searchable and is not merged into the school record.");
-assert.doesNotMatch(mapCanvasSource,/overviewTextOffset|place\\.id==="estate-and-works"/,"Distinct school and office points must not need special co-location label offsets.");
+assert.doesNotMatch(mapCanvasSource,/estate-and-works|overviewTextOffset/,"Distinct school and office points must not need special co-location label offsets.");
 assert.doesNotMatch(mapCanvasSource,/labelTextOffset/,"Detailed labels must use standard independent placement.");
-assert.match(mapCanvasSource,/filter:\\["!=",\\["get","id"\\],"smat-complex"\\]/,"Estate and Works must receive its own independent map dot.");
+assert.ok(mapCanvasSource.includes('filter:["!=",["get","id"],"smat-complex"],'),"Estate and Works must receive its own independent map dot.");
 assert.doesNotMatch(mapCanvasSource,/isSharedSchoolOfficeCoordinate/,"Selecting Estate and Works or FUTO Secondary School must use the normal individual-place marker.");
 assert.ok(futoSecondarySchool.aliases.includes("FISO"));
 assert.equal(campusPlaces.some(p=>p.id==="plan-fiso"),false,"The old separate FISO map record must be filtered out.");

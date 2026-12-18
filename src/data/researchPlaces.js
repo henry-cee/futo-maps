@@ -81,7 +81,6 @@ export const researchPlaces = [
   plan(64,"plan-administrative-building","Administrative Building","Building",["Admin Building"]),
   plan(65,"plan-old-ict-building","OLD ICT BUILDING","Academic building",["ICT","Old ICT Building","Old ICT"]),
   plan(66,"plan-500-capacity-lecture-theatre","500-Capacity Lecture Theatre","Lecture hall",["500 Cap. Lecture Theater","500 Capacity Lecture Theatre"]),
-  plan(67,"plan-metrology-block-offices","Metrology Block Offices","Office"),
   plan(68,"plan-hall-of-mercy","Hall of Mercy (Lecture Theatre)","Lecture hall",["Hall of Mercy","Hall of Mercy Lecture Theatre"]),
   plan(69,"plan-pm-lecture-theatre","P.M. Lecture Theatre","Lecture hall",["PM Lecture Theatre"]),
   plan(70,"plan-hall-of-excellence","Hall of Excellence","Lecture hall"),

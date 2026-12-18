@@ -1,5 +1,6 @@
 import {researchPlaces} from "./researchPlaces.js";
 import {provisionalPins} from "./provisionalPins.js";
+import {applyLocationFullNames} from "./locationNames.js";
 
 const groups = [
   { name:"School of Agriculture and Agricultural Technology", code:"SAAT", departments:["Agribusiness","Agricultural Economics","Agricultural Extension","Animal Science and Technology","Crop Science and Technology","Soil Science and Technology","Fisheries and Aquaculture Technology","Forestry and Wildlife Technology"] },

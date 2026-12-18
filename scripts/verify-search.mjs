@@ -243,7 +243,7 @@ const requiredFullNames=[
  ["cyb-auditorium","Cybersecurity (CYB) Auditorium"],
  ["fwt-auditorium","Forestry and Wildlife Technology (FWT) Auditorium"],
  ["ace-fuels-multipurpose-hall","Africa Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall"],
- ["plan-fiso","Federal University of Technology, Owerri International Secondary School (FISO)"],
+ ["futo-secondary-school","Federal University of Technology, Owerri Secondary School"],
  ["plan-old-ict-building","Old Information and Communication Technology Building (OLD ICT BUILDING)"]
 ];
 for(const [id,fullName] of requiredFullNames){
@@ -257,7 +257,17 @@ assert.ok(campusPlaces.find(item=>item.id==="plan-old-ict-building")?.name==="OL
 assert.ok(searchCampusPlaces("Old Information and Communication Technology Building").some(item=>item.id==="plan-old-ict-building"),"The expanded Old ICT Building name must be searchable.");
 assert.ok(searchCampusPlaces("Compressed Natural Gas Station").some(item=>item.id==="cng-station-futo"),"The expanded CNG station name must be searchable.");
 assert.ok(searchCampusPlaces("Niger Delta Development Commission Hostel").some(item=>item.id==="research-nddc-hostel"||item.id==="ndic-hostel"),"The expanded NDDC name must be searchable.");
-assert.ok(searchCampusPlaces("Federal University of Technology, Owerri International Secondary School").some(item=>item.id==="plan-fiso"||item.id==="futo-secondary-school"),"The full FISO school name must be searchable.");
+assert.ok(searchCampusPlaces("Federal University of Technology, Owerri Secondary School").some(item=>item.id==="futo-secondary-school"),"The expanded FUTO Secondary School name must be searchable.");
+const fisoResults=searchCampusPlaces("FISO");
+assert.equal(fisoResults.length,1,"FISO must resolve to one canonical school, not a separate overlapping master-plan pin.");
+assert.equal(fisoResults[0].id,"futo-secondary-school","FISO must select the canonical FUTO Secondary School record.");
+assert.equal(fisoResults[0].name,"FUTO Secondary School");
+assert.deepEqual(fisoResults[0].coordinates,[7.00367,5.38548],"FISO must navigate to latitude 5.385480, longitude 7.003670 (stored longitude first).");
+assert.equal(fisoResults[0].coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.ok(fisoResults[0].aliases.includes("FISO"),"FISO must remain a searchable alias of FUTO Secondary School.");
+assert.equal(campusPlaces.filter(item=>item.id==="futo-secondary-school").length,1,"The school must have one catalogue record.");
+assert.equal(campusPlaces.some(item=>item.id==="plan-fiso"),false,"The separate FISO master-plan pin must no longer appear as a second place.");
+assert.equal(searchCampusPlaces("FUTO International Secondary School").filter(item=>item.id==="futo-secondary-school").length,0,"The unconfirmed International-name alias must not be retained.");
 const unresolvedAbbreviationIds=["scan-unit","plan-pwd","pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
 for(const id of unresolvedAbbreviationIds){
  const place=campusPlaces.find(item=>item.id===id);

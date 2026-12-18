@@ -202,3 +202,14 @@ FISO remains a searchable abbreviation for **FUTO Secondary School**. The earlie
 - Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
 
 Each place has its own map point and its own selectable/searchable label. The map uses ordinary label collision handling rather than forcing either label to overlap. Selecting either place uses its own point and standard selected-place marker. These user-supplied coordinates are not independently field-survey verified.
+
+### SOBS Hall coordinate correction — 18 December 2026
+
+SOBS Hall is maintained as its own searchable lecture-hall record. Its former provisional point at the Old SEET Head Building reference is superseded by the user-supplied location below. Old SEET Head remains a separate building destination.
+
+- Latitude: **5.384037**
+- Longitude: **6.992609**
+- Stored map coordinate: **[6.992609, 5.384037]** (longitude, latitude)
+- Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
+
+The canonical search result for “SOBS Hall” and “School of Biological Sciences Hall” opens this point. Its label follows the normal MapLibre collision rules and is not forced to overlap nearby SOBS-area labels. The coordinate is user-provided and has not been independently field-survey verified.

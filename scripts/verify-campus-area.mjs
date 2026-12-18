@@ -148,7 +148,7 @@ const expected=[
   ["old-registry",[6.99652,5.37857],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["plan-futo-guest-house-55",[7.003578125,5.3833625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-secondary-school",[7.00367,5.38548],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
-  ["estate-and-works",[6.992232,5.385268],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+  ["estate-and-works",[6.998181,5.379375],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["futo-back-gate",[7.00756,5.39262],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["dept-petroleum-engineering",[7.001911,5.382955],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["all-saints-chapel",[6.998140625,5.3855375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -195,7 +195,7 @@ assert.equal(futoSecondarySchool.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIF
 const estateAndWorks=mapped.find(p=>p.id==="estate-and-works");
 assert.ok(estateAndWorks,"Estate and Works must remain a separate mapped service location.");
 assert.equal(estateAndWorks.name,"Estate and Works");
-assert.deepEqual(estateAndWorks.coordinates,[6.992232,5.385268],"Estate and Works must use latitude 5.385268, longitude 6.992232 (stored longitude first).");
+assert.deepEqual(estateAndWorks.coordinates,[6.998181,5.379375],"Estate and Works must use latitude 5.379375, longitude 6.998181 (stored longitude first).");
 assert.equal(estateAndWorks.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
 assert.notDeepEqual(estateAndWorks.coordinates,futoSecondarySchool.coordinates,"Estate and Works must remain at its corrected, separate coordinate from FUTO Secondary School.");
 assert.equal(estateAndWorks.mapPinAliasOf,undefined,"Estate and Works stays separately searchable and is not merged into the school record.");

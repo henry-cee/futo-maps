@@ -583,7 +583,7 @@ export default function App() {
         <div className="mobile-actions"><button className={followingCurrentLocation?"icon-button live-location-active":"icon-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button></div>
       </header>
       <aside className={"explore-panel " + (panel?"panel-open":"panel-collapsed")}>
-        <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span></div></div>
+        <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span><button className="desktop-panel-close" onClick={()=>setPanel(false)} aria-label="Close sidebar" title="Close sidebar"><X size={18}/></button></div></div>
         <div className="panel-scroll" ref={panelScrollRef}>
           <div className="pull-refresh-indicator" style={{height:pullDistance,opacity:pullDistance>4?1:0}}><RefreshCw size={15} className={isRefreshing?"refresh-spinning":""}/><span>{isRefreshing?"Refreshing FUTO MAPS…":pullDistance>=68?"Release to refresh":"Pull down to refresh"}</span></div>
           <section className="welcome-block"><p className="eyebrow">YOUR CAMPUS, MAPPED</p><h1>Find your way<br/><span>around FUTO and nearby villages.</span></h1><p className="welcome-copy">Search FUTO schools, buildings, facilities, hostels and nearby villages in one place.</p></section>
@@ -639,6 +639,7 @@ export default function App() {
         </div>
         <footer className="panel-footer"><span><ShieldCheck size={14}/> GPS is used only when requested</span><span>© OpenStreetMap contributors</span></footer>
       </aside>
+      {!panel&&<button className="desktop-panel-open" onClick={()=>setPanel(true)} aria-label="Open sidebar" title="Open sidebar"><Menu size={19}/></button>}
       {mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}
       {mapInspection&&<section className="map-inspection-card" aria-live="polite" aria-label="Selected map place details">
         <div className="map-inspection-head">

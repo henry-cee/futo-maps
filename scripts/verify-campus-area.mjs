@@ -148,15 +148,6 @@ const expected=[
   ["old-registry",[6.99652,5.37857],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["plan-futo-guest-house-55",[7.003578125,5.3833625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-secondary-school",[7.00367,5.38548],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
-const futoSecondarySchool=mapped.find(p=>p.id==="futo-secondary-school");
-assert.ok(futoSecondarySchool,"FUTO Secondary School must remain mapped after FISO is merged.");
-assert.equal(futoSecondarySchool.name,"FUTO Secondary School");
-assert.deepEqual(futoSecondarySchool.coordinates,[7.00367,5.38548]);
-assert.equal(futoSecondarySchool.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
-assert.ok(futoSecondarySchool.aliases.includes("FISO"));
-assert.equal(campusPlaces.some(p=>p.id==="plan-fiso"),false,"The old separate FISO map record must be filtered out.");
-assert.equal(Object.hasOwn(provisionalPins,"plan-fiso"),false,"The stale provisional FISO point must be removed.");
-assert.match(mapCanvasSource,/"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"School and facility labels must keep normal collision avoidance so they do not overlap.");
   ["futo-back-gate",[7.00756,5.39262],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["dept-petroleum-engineering",[7.001911,5.382955],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["all-saints-chapel",[6.998140625,5.3855375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -183,6 +174,16 @@ assert.match(mapCanvasSource,/"text-allow-overlap":false[\s\S]*?"text-ignore-pla
   ["smat-auditorium",[6.987203125,5.3814625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
 ];
 for(const [id,coords,status] of expected){const p=mapped.find(x=>x.id===id);assert.ok(p,"Missing "+id);assert.deepEqual(p.coordinates,coords);assert.equal(p.coordinateStatus,status);}
+
+const futoSecondarySchool=mapped.find(p=>p.id==="futo-secondary-school");
+assert.ok(futoSecondarySchool,"FUTO Secondary School must remain mapped after FISO is merged.");
+assert.equal(futoSecondarySchool.name,"FUTO Secondary School");
+assert.deepEqual(futoSecondarySchool.coordinates,[7.00367,5.38548]);
+assert.equal(futoSecondarySchool.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.ok(futoSecondarySchool.aliases.includes("FISO"));
+assert.equal(campusPlaces.some(p=>p.id==="plan-fiso"),false,"The old separate FISO map record must be filtered out.");
+assert.equal(Object.hasOwn(provisionalPins,"plan-fiso"),false,"The stale provisional FISO point must be removed.");
+assert.match(mapCanvasSource,/"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"School and facility labels must keep normal collision avoidance so they do not overlap.");
 const sopsTheatre=mapped.find(p=>p.id==="sops-theatre");
 assert.ok(sopsTheatre&&sopsTheatre.name==="SOPS Theatre");
 assert.deepEqual(sopsTheatre.coordinates,[6.995453125,5.3804125]);

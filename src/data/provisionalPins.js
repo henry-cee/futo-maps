@@ -339,17 +339,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+Imo+Nigeria",
     "provisionalPinNote": "Provisional map placement: Academic/student-services area reference; no separate entrance confirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "futo-connect": {
-    "coordinates": [
-      6.9945625,
-      5.3870625
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing and FUTO registration notice. Anchor: Plus Code 9XPV+RRG. Provisional academic/student-services area reference; no separate entrance confirmed.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XPV%2BRRG%2C+Ihiagwa+Imo+Nigeria",
-    "provisionalPinNote": "Provisional map placement: Academic/student-services area reference; no separate entrance confirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "plan-old-ict-building": {
     "coordinates": [
       6.994892,

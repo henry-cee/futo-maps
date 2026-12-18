@@ -55,4 +55,14 @@ assert.match(css,/\.desktop-panel-close/,"Desktop sidebar close control must be 
 assert.match(css,/\.desktop-panel-open/,"Desktop sidebar reopen control must be styled");
 assert.match(css,/@media\(max-width:760px\)\{\.desktop-panel-close,\.desktop-panel-open\{display:none\}\}/,"Desktop-only sidebar controls must not interfere with the mobile header controls");
 
+
+assert.match(app,/const routeRequestIdRef=useRef\(0\)/,"Route requests must have a generation token so a deleted destination cannot reappear when an older request completes");
+assert.match(app,/const clearSearchDestinationRoute=\(place\)=>\{[\s\S]*?destinationPlace\?\.id===place\.id/,"Clearing a selected search place must identify whether it is the active route destination");
+assert.match(app,/routeRequestIdRef\.current\+\+;[\s\S]*?setRouteResult\(null\);[\s\S]*?setDestinationQuery\(""\);[\s\S]*?setDestinationPlace\(null\);[\s\S]*?setMapDestination\(null\);/,"Removing the searched destination must clear the route, route destination and map destination");
+assert.match(app,/onChange=\{\(event\)=>\{const nextQuery=event\.target\.value;if\(selected&&normalizeMapPlaceName\(nextQuery\)!==normalizeMapPlaceName\(selected\.name\)\)clearSearchDestinationRoute\(selected\);/,"Manually deleting or changing the selected main-search text must clear its linked directions route");
+assert.match(app,/className="clear-search" onClick=\{\(\)=>\{if\(selected\)clearSearchDestinationRoute\(selected\);setQuery\(""\);setSelected\(null\);\}\}/,"The main search X button must clear a route that belongs to its selected destination");
+assert.match(app,/const requestId=\+\+routeRequestIdRef\.current/,"Every new route calculation must receive a fresh request generation");
+assert.match(app,/if\(requestId!==routeRequestIdRef\.current\)return/,"A route response arriving after destination removal must be ignored");
+assert.match(app,/finally\{if\(requestId===routeRequestIdRef\.current\)/,"A stale route request must not alter loading state for a newer route");
+
 console.log("Map inspection verification passed: long press identifies the pressed coordinates, finds the nearest canonical mapped place, and displays both coordinate sets.");

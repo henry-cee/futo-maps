@@ -74,7 +74,7 @@ assert.ok(searchCampusPlaces("Lecture Hall 2").some(p=>p.id==="research-lecture-
 assert.ok(searchCampusPlaces("9XHW+MQ6").some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Market Square behind Catholic Church").some(p=>p.id==="market-square-catholic-church"));
 assert.ok(searchCampusPlaces("commercial building behind old registry").some(p=>p.id==="commercial-building-behind-old-registry"));
-assert.ok(searchCampusPlaces("SOES GPS study reference").some(p=>p.id==="soes-study-reference"));
+assert.equal(searchCampusPlaces("SOES GPS study reference").length,0,"The retired SOES GPS Study Reference must not appear in search.");
 assert.ok(searchCampusPlaces("FUTO Mini Market").some(p=>p.id==="futo-mini-market"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Optometry Department").some(p=>p.id==="dept-optometry"&&JSON.stringify(p.coordinates)==JSON.stringify([6.99,5.38655])));
 assert.ok(searchCampusPlaces("Department of Optometry").some(p=>p.id==="dept-optometry"&&Array.isArray(p.coordinates)));
@@ -298,6 +298,8 @@ assert.equal(searchCampusPlaces("IFS").length,0,"The retired IFS abbreviation mu
 assert.equal(searchCampusPlaces("Bukateria").length,0,"Bukateria must be completely removed from campus search.");
 assert.equal(searchCampusPlaces("Cafeteria").length,0,"The retired Cafeteria alias must not return fuzzy suggestions.");
 assert.equal(searchCampusPlaces("Elvis Bukateria").length,0,"The retired Elvis Bukateria name must not return fuzzy suggestions.");
+assert.equal(searchCampusPlaces("SOES GPS").length,0,"The retired SOES GPS reference and short alias must not return fuzzy suggestions.");
+assert.equal(searchCampusPlaces("SOES study location").length,0,"The retired SOES study-location alias must not return fuzzy suggestions.");
 assert.ok(!campusPlaces.some(item=>item.id==="bukateria"||item.id==="plan-bukateria"||item.name==="Bukateria"||(item.aliases||[]).some(alias=>String(alias).toLowerCase().includes("bukateria"))),"Bukateria must not remain as an active catalogue record or alias.");
 assert.ok(searchCampusPlaces("NASU Building").some(item=>item.id==="nasu-building"),"The separate NASU Building destination must remain searchable.");
 assert.ok(searchCampusPlaces("Elvis Buka NASU Building").some(item=>item.id==="nasu-building"),"The NASU Building's distinct Elvis Buka NASU Building name must remain searchable.");
@@ -316,7 +318,7 @@ assert.equal(campusPlaces.find(item=>item.id==="wogds")?.fullName,"Institute for
 assert.equal(campusPlaces.find(item=>item.id==="pprc")?.fullName,"Public Procurement Research Centre (PPRC)");
 assert.equal(campusPlaces.find(item=>item.id==="lecture-theatre-500")?.fullName,"New Lecture Theatre (NLT) — 500-Capacity Lecture Theatre");
 assert.equal(campusPlaces.find(item=>item.id==="saat-faculty")?.fullName,"School of Agriculture and Agricultural Technology (SAAT) Faculty");
-assert.equal(campusPlaces.find(item=>item.id==="soes-study-reference")?.fullName,"School of Environmental Sciences (SOES) Global Positioning System (GPS) Study Reference");
+assert.equal(campusPlaces.some(item=>item.id==="soes-study-reference"||item.name==="SOES GPS Study Reference"),false,"The retired SOES GPS study reference must not remain in the full-name catalogue.");
 assert.equal(campusPlaces.find(item=>item.id==="workshop-iii")?.fullName,"Workshop 3 (Workshop III)");
 assert.equal(campusPlaces.find(item=>item.id==="prof-onwuliri-conference-hall")?.fullName,"Professor Celestine Onyemobi Elihe Onwuliri Conference Hall");
 assert.ok(searchCampusPlaces("Institute of Erosion Studies").some(item=>item.id==="ies"));

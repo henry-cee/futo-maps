@@ -47,4 +47,11 @@ assert.match(css,/\.map-style-trigger/,"The map-layer control must use the compa
 assert.match(css,/\.map-style-menu/,"Map and Satellite choices must appear in a compact pop-out menu");
 assert.match(css,/\.map-style-option/,"Layer choices must use compact map-style tiles");
 
+
+assert.match(app,/className="desktop-panel-close" onClick=\{\(\)=>setPanel\(false\)\}/,"Desktop sidebar must have a close X control that collapses the panel");
+assert.match(app,/className="desktop-panel-open" onClick=\{\(\)=>setPanel\(true\)\}/,"Desktop users must be able to reopen the sidebar after closing it");
+assert.match(css,/\.desktop-panel-close/,"Desktop sidebar close control must be styled");
+assert.match(css,/\.desktop-panel-open/,"Desktop sidebar reopen control must be styled");
+assert.match(css,/@media\(max-width:760px\)\{\.desktop-panel-close,\.desktop-panel-open\{display:none\}\}/,"Desktop-only sidebar controls must not interfere with the mobile header controls");
+
 console.log("Map inspection verification passed: long press identifies the pressed coordinates, finds the nearest canonical mapped place, and displays both coordinate sets.");

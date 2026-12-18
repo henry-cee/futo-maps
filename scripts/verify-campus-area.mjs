@@ -32,7 +32,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:20,field:0,provisional:110,userObserved:53,gisFieldSurvey:7,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:20,field:0,provisional:110,userObserved:54,gisFieldSurvey:6,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -105,7 +105,7 @@ const expected=[
   ["university-library",[6.995421875,5.3862875],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["care-futo",[6.992453125,5.3882625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-ict-building",[6.998056,5.383365],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
- ["dept-urban-and-regional-planning",[6.99495926,5.39016404],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],
+ ["dept-urban-and-regional-planning",[6.993195,5.385165],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["soes-lecture-theatre",[6.990719,5.38405],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["gst-building",[6.992084,5.3855],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["dept-public-health-lecture-hall",[6.99013339,5.38938268],"GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED"],

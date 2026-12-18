@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Copy,Download,Footprints,GraduationCap,Images,Layers3,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
+import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Copy,Download,Footprints,GraduationCap,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
 import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces,resolveMapDestination} from "./data/places.js";
 import {requestCampusRoute} from "./lib/routing.js";
@@ -14,8 +14,6 @@ export default function App() {
   const [filter,setFilter]=useState("All");
   const [selected,setSelected]=useState(null);
   const [mapInspection,setMapInspection]=useState(null);
-  const [mapStyleMenuOpen,setMapStyleMenuOpen]=useState(false);
-  const [activeMapStyle,setActiveMapStyle]=useState("map");
   const [gps,setGps]=useState(null);
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
@@ -599,7 +597,12 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas basemapMode={activeMapStyle} onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive} followUserLocation={followingCurrentLocation} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive} followUserLocation={followingCurrentLocation} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      {mapStatus==="error"&&<div className="map-load-error" role="alert">
+        <strong>The map could not start.</strong>
+        <span>Check your internet connection and reload the map.</span>
+        <button onClick={()=>window.location.reload()}>Reload map</button>
+      </div>}
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
@@ -697,21 +700,7 @@ export default function App() {
         <p className="map-inspection-footnote">Coordinates are shown in latitude/longitude order. Catalogue pins and basemap footprints may still need on-site verification.</p>
       </section>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>FUTO, Umuchima, Eziobodo and Ihiagwa stay visible normally. Turn on Live Location to follow your movement.</small></div>
-      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-style-control">
-        <button className={mapStyleMenuOpen?"map-tool-button map-style-trigger is-open":"map-tool-button map-style-trigger"} onClick={()=>setMapStyleMenuOpen(value=>!value)} aria-label="Map layers" aria-expanded={mapStyleMenuOpen} aria-controls="map-style-menu" title="Map layers"><Layers3 size={19}/></button>
-        {mapStyleMenuOpen&&<div className="map-style-menu" id="map-style-menu" role="group" aria-label="Map style">
-                     <button className={activeMapStyle==="map"?"map-style-option selected":"map-style-option"} onClick={()=>{setActiveMapStyle("map");setMapStyleMenuOpen(false);}} aria-pressed={activeMapStyle==="map"}>
-             <span className="map-style-preview map-preview-map"><Layers3 size={18}/></span>
-             <span className="map-style-label">Map</span>
-             {activeMapStyle==="map"&&<span className="map-style-check"><Check size={11}/></span>}
-           </button>
-           <button className={activeMapStyle==="satellite"?"map-style-option selected":"map-style-option"} onClick={()=>{setActiveMapStyle("satellite");setMapStyleMenuOpen(false);}} aria-pressed={activeMapStyle==="satellite"}>
-             <span className="map-style-preview map-preview-satellite"><Images size={18}/></span>
-             <span className="map-style-label">Satellite</span>
-             {activeMapStyle==="satellite"&&<span className="map-style-check"><Check size={11}/></span>}
-           </button>
-        </div>}
-      </div></div>
+      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
     </main>
   );

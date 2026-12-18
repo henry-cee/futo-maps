@@ -497,65 +497,82 @@ function getMapFeatureAtPoint(map,point){
  return null;
 }
 
-export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult,basemapMode="map"}){
+export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
-  const map=new MapLibreMap({
-   container:node.current,
-   style:LIGHT_STYLE,
-   center:START.center,
-   zoom:START.zoom,
-   minZoom:9.8,
-   maxZoom:20,
-   maxBounds:MAP_PAN_BOUNDS,
-   maxPitch:0,
-   dragRotate:false,
-   renderWorldCopies:false,
-   dragPan:true,
-   cooperativeGestures:false,
-   touchPitch:false
-  });
-  mapRef.current=map;
-  map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
-  map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
-  map.on("style.load",()=>applyFutoCartography(map));
-  map.once("load",()=>{
-   applyFutoCartography(map);
-   map.addSource("futo-satellite-imagery",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,attribution:"Sources: Esri, Vantor, Earthstar Geographics, and the GIS User Community"});
-   const firstLayer=map.getStyle()?.layers?.[0]?.id;
-   map.addLayer({id:"futo-satellite-imagery-layer",type:"raster",source:"futo-satellite-imagery",layout:{visibility:"none"},paint:{"raster-opacity":1,"raster-fade-duration":150}},firstLayer);
-   onStatus?.("ready");
-   onReady?.({
-    zoomIn:()=>map.zoomIn({duration:250}),
-    zoomOut:()=>map.zoomOut({duration:250}),
-    reset:()=>map.flyTo({...START,duration:700}),
-    clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
+  let map=null;
+  let mapLoaded=false;
+  let loadTimeout=null;
+  const reportStartupError=(error)=>{
+   console.error("FUTO MAPS map startup:",error);
+   if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
+   if(!mapLoaded)onStatus?.("error");
+  };
+  try{
+   map=new MapLibreMap({
+    container:node.current,
+    style:LIGHT_STYLE,
+    center:START.center,
+    zoom:START.zoom,
+    minZoom:9.8,
+    maxZoom:20,
+    maxBounds:MAP_PAN_BOUNDS,
+    maxPitch:0,
+    dragRotate:false,
+    renderWorldCopies:false,
+    dragPan:true,
+    cooperativeGestures:false,
+    touchPitch:false
    });
-  });
-  map.on("error",event=>{
-   if(event?.error){console.warn("Map service:",event.error.message);onStatus?.("degraded");}
-  });
+   mapRef.current=map;
+   map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
+   map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
+   map.on("style.load",()=>{
+    try{applyFutoCartography(map);}catch(error){reportStartupError(error);}
+   });
+   loadTimeout=window.setTimeout(()=>{
+    if(!mapLoaded){
+     reportStartupError(new Error("The map did not finish loading before the startup timeout."));
+    }
+   },20000);
+   map.once("load",()=>{
+    mapLoaded=true;
+    if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
+    try{
+     applyFutoCartography(map);
+     onStatus?.("ready");
+     onReady?.({
+      zoomIn:()=>map.zoomIn({duration:250}),
+      zoomOut:()=>map.zoomOut({duration:250}),
+      reset:()=>map.flyTo({...START,duration:700}),
+      clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
+     });
+    }catch(error){reportStartupError(error);}
+   });
+   map.on("error",event=>{
+    if(event?.error){
+     console.warn("Map service:",event.error.message);
+     if(!mapLoaded)onStatus?.("error");
+    }
+   });
+  }catch(error){
+   reportStartupError(error);
+   try{map?.remove();}catch{}
+   mapRef.current=null;
+   return;
+  }
   return()=>{
+   if(loadTimeout!==null)window.clearTimeout(loadTimeout);
    gpsMarker.current?.remove();
    inspectionMarker.current?.remove();
    placeMarker.current?.remove();
    originMarker.current?.remove();
    destinationMarker.current?.remove();
-   map.remove();
+   try{map?.remove();}catch(error){console.warn("FUTO MAPS map cleanup:",error);}
    mapRef.current=null;
   };
  },[onReady,onStatus]);
- useEffect(()=>{
-  const map=mapRef.current;
-  if(!map||!map.isStyleLoaded()||!map.getLayer("futo-satellite-imagery-layer"))return;
-  const satellite=basemapMode==="satellite";
-  for(const layer of map.getStyle()?.layers||[]){
-   if(layer.id==="futo-satellite-imagery-layer"||layer.id.startsWith("futo-"))continue;
-   map.setLayoutProperty(layer.id,"visibility",satellite?(layer.type==="symbol"?"visible":"none"):"visible");
-  }
-  map.setLayoutProperty("futo-satellite-imagery-layer","visibility",satellite?"visible":"none");
- },[basemapMode]);
  useEffect(()=>{
   const map=mapRef.current;
   if(!map||pickMode||!onMapLongPress)return;

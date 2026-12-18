@@ -45,7 +45,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 38 | Maternity Building | Existing name-only record |
 | 39 | Micro Finance Bank | Existing name-only record |
 | 40 | Workshops 2 and 3 | Existing name-only record |
-| 41 | SCAN Unit | Existing name-only record |
 | 42 | Lecture Halls | Name-only record |
 | 43 | JU… ESTATE (partially legible in text extraction) | Searchable research lead only; exact name and physical location unresolved |
 | 44 | Food Cooperative Block | Existing name-only record |

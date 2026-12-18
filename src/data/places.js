@@ -534,7 +534,8 @@ const RETIRED_SEARCH_QUERIES=new Set([
  "svg department administration and lecture hall","administration lecture hall svg dept",
  "new ict block","ict block",
  "ictc","ictc building","futo ictc building","ict centre","ict center","university computer centre","university computer center",
- "sports building","sports extension"
+ "sports building","sports extension",
+ "pwd","scan unit","metrology","metrology block","metrology block offices","metrology offices"
 ]);
 export function searchCampusPlaces(rawQuery,filter="All"){
  const query=normalise(rawQuery);

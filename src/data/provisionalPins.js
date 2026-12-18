@@ -762,17 +762,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2",
     "provisionalPinNote": "Provisional map placement: Published map places Petroleum Engineering toward eastern campus side; broad orientation only. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "plan-metrology-block-offices": {
-    "coordinates": [
-      6.99147,
-      5.38443
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197261872. Anchor: Administrative Building. Administrative-office zone reference; Metrology block not independently located.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197261872",
-    "provisionalPinNote": "Provisional map placement: Administrative-office zone reference; Metrology block not independently located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "plan-futo-water-building": {
     "coordinates": [
       6.9847,

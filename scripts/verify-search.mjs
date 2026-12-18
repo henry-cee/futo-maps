@@ -264,6 +264,22 @@ for(const id of unresolvedAbbreviationIds){
  if(place)assert.ok(place.fullNameNote,`Unexpanded acronym ${id} must explain why its official full form is not asserted`);
 }
 
+
+assert.equal(campusPlaces.find(item=>item.id==="ies")?.fullName,"Institute of Erosion Studies (IES)");
+assert.equal(campusPlaces.find(item=>item.id==="wogds")?.fullName,"Institute for Women, Gender and Development Studies (IWoGDS)");
+assert.equal(campusPlaces.find(item=>item.id==="pprc")?.fullName,"Public Procurement Research Centre (PPRC)");
+assert.equal(campusPlaces.find(item=>item.id==="lecture-theatre-500")?.fullName,"New Lecture Theatre (NLT) — 500-Capacity Lecture Theatre");
+assert.equal(campusPlaces.find(item=>item.id==="saat-faculty")?.fullName,"School of Agriculture and Agricultural Technology (SAAT) Faculty");
+assert.equal(campusPlaces.find(item=>item.id==="soes-study-reference")?.fullName,"School of Environmental Sciences (SOES) Global Positioning System (GPS) Study Reference");
+assert.equal(campusPlaces.find(item=>item.id==="workshop-iii")?.fullName,"Workshop 3 (Workshop III)");
+assert.equal(campusPlaces.find(item=>item.id==="prof-onwuliri-conference-hall")?.fullName,"Professor Celestine Onyemobi Elihe Onwuliri Conference Hall");
+assert.ok(searchCampusPlaces("Institute of Erosion Studies").some(item=>item.id==="ies"));
+assert.ok(searchCampusPlaces("Institute for Women Gender and Development Studies").some(item=>item.id==="wogds"));
+assert.ok(searchCampusPlaces("Public Procurement Research Centre").some(item=>item.id==="pprc"));
+assert.ok(searchCampusPlaces("New Lecture Theatre").some(item=>item.id==="lecture-theatre-500"));
+assert.ok(searchCampusPlaces("Professor Celestine Onyemobi Elihe Onwuliri Conference Hall").some(item=>item.id==="prof-onwuliri-conference-hall"));
+assert.ok(campusPlaces.filter(item=>item.name&&/\b[A-Z]{2,}(?:-[A-Z]+)?\b|(?:[A-Z]\.){2,}/.test(item.name)).every(item=>item.fullName||item.fullNameNote),"Every location name containing an acronym must expose an expansion or a clear unverified-expansion note.");
+
 console.log("Smart Search verification passed: names, aliases, villages, hostels, partial terms, typo tolerance and filter fallback.");
 
 assert.equal(searchCampusPlaces("Sports Building").length,0,"Sports Building must be fully removed from search.");

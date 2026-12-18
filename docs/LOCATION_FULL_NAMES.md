@@ -30,7 +30,7 @@ FUTO MAPS keeps compact original map labels so the map remains readable, but now
 | CYB | Cybersecurity |
 | FWT | Forestry and Wildlife Technology |
 | FST | Food Science and Technology |
-| ACE-FUELS | African Centre of Excellence in Future Energies and Electrochemical Systems |
+| ACE-FUELS | Africa Centre of Excellence in Future Energies and Electrochemical Systems |
 | SOSC | School of Sciences Complex |
 | FUTO | Federal University of Technology, Owerri |
 | CE-sPESS | Centre of Excellence in Sustainable Procurement, Environmental and Social Standards |
@@ -49,6 +49,12 @@ These labels remain as published because the research located for this update di
 | SLAT Dean's Office / SLAT Departmental Building | Retained as source labels; exact historical expansion and relationship to the current School of Logistics and Innovation Technology (SLIT) not confirmed |
 | CEP International Conference Centre | Retained; CEP expansion not verified |
 | PMF — 750-Capacity Hall | Full capacity description surfaced; the letters PMF are not expanded because the timetable does not spell them out |
+| NLT / 500-Capacity Lecture Theatre | New Lecture Theatre (NLT); the master-plan uses the capacity-based name |
+| IES | Institute of Erosion Studies |
+| IWoGDS / WoGDS | Institute for Women, Gender and Development Studies |
+| PPRC | Public Procurement Research Centre |
+| C.O.E. Onwuliri Conference Hall | Professor Celestine Onyemobi Elihe Onwuliri Conference Hall |
+| FUTOWA | Federal University of Technology, Owerri Women Association |
 
 Do not infer that PWD means “Public Works Department”, that PMF means any particular department, or that SLAT is identical to the current SLIT name without documentary confirmation from FUTO.
 
@@ -59,6 +65,9 @@ Do not infer that PWD means “Public Works Department”, that PMF means any pa
 - FUTO Information Technology history (mentions the former School of Management Technology, SMAT): https://futo.edu.ng/department/ift
 - FUTO 2026/2027 postgraduate admissions (lists expanded centre names including ACE-FUELS): https://futo.edu.ng/news/postgraduate-admissions-for-2026-2027-academic-session
 - FUTO All Events (uses CYB Auditorium and Forestry and Wildlife Technology/FWT venues): https://futo.edu.ng/all-events
+- FUTO Women Association / FUTOWA (22 September 2026): https://futo.edu.ng/news/futowa-holds-historic-fitness-walk-at-futo
+- FUTO 2006 News archive identifies FUTO International Secondary Schools, Owerri (FISO): https://futolibrary.wordpress.com/wp-content/uploads/2017/11/futonews-2006-vol-26-no-2-july-september1.pdf#page=15
+- Biographical source for Professor Celestine Onyemobi Elihe Onwuliri: https://globalpatriotnews.com/zoom-link-for-9th-prof-onwuliri-memorial-lecture-by-prof-b-e-b-nwoke-today-thursday-nov-4-2021-is-httpsbit-ly3ekttr7/
 - FUTO School of Sciences service listing: https://services.futo.edu.ng/faculties/10d5fa7c-f886-4b44-9aeb-838021a6e0d5
 - FUTO historical FISO announcement: https://futolibrary.wordpress.com/wp-content/uploads/2017/11/futonews-2006-vol-26-no-2-july-september1.pdf
 - FUTO updated master-plan legend (source labels include SCAN, SLAT, PWD and P.M.; expansions are not given in the legend): https://www.afdb.org/sites/default/files/environmental_and_social_impact_assessment_futo_nep_p-ng-f00-020.pdf#page=59

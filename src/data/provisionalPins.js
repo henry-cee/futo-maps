@@ -295,28 +295,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJW%2BFQQ%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: General workshop cluster reference, not combined doorway. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "food-cooperative-block": {
-    "coordinates": [
-      6.998390625,
-      5.3892875
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: FUTO Mini Market PC 9XQX+P96. General campus food/retail reference; exact cooperative/bukateria entrance not verified.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XQX%2BP96%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: General campus food/retail reference; exact cooperative/bukateria entrance not verified. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
-  "bukateria": {
-    "coordinates": [
-      6.998390625,
-      5.3892875
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps Plus Code cell centre. Anchor: FUTO Mini Market PC 9XQX+P96. General campus food/retail reference; exact cooperative/bukateria entrance not verified.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XQX%2BP96%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: General campus food/retail reference; exact cooperative/bukateria entrance not verified. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "plan-old-ict-building": {
     "coordinates": [
       6.994892,

@@ -86,7 +86,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 86 | Teaching Hostels | Existing on-campus residential record |
 | 87 | NDIC Hostel | Existing on-campus residential record |
 | 88 | FUTO Quarters | Existing on-campus residential record |
-| 89 | Bukateria | Existing name-only record |
 | 90 | NASU Building | Existing name-only record |
 
 ## Duplicate and uncertainty handling

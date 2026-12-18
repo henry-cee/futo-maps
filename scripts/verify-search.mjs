@@ -295,6 +295,14 @@ assert.ok(!campusPlaces.some(item=>item.id==="plan-metrology-block-offices"||ite
 assert.equal(searchCampusPlaces("Institute of Foundation Studies").length,0,"Institute of Foundation Studies must be completely removed from campus search.");
 assert.equal(searchCampusPlaces("Foundation Studies").length,0,"The retired Foundation Studies name must not return fuzzy suggestions.");
 assert.equal(searchCampusPlaces("IFS").length,0,"The retired IFS abbreviation must not return fuzzy suggestions.");
+assert.equal(searchCampusPlaces("Bukateria").length,0,"Bukateria must be completely removed from campus search.");
+assert.equal(searchCampusPlaces("Cafeteria").length,0,"The retired Cafeteria alias must not return fuzzy suggestions.");
+assert.equal(searchCampusPlaces("Elvis Bukateria").length,0,"The retired Elvis Bukateria name must not return fuzzy suggestions.");
+assert.ok(!campusPlaces.some(item=>item.id==="bukateria"||item.id==="plan-bukateria"||item.name==="Bukateria"||(item.aliases||[]).some(alias=>/\\bbukateria\\b/i.test(alias))),"Bukateria must not remain as an active catalogue record or alias.");
+assert.ok(searchCampusPlaces("NASU Building").some(item=>item.id==="nasu-building"),"The separate NASU Building destination must remain searchable.");
+assert.ok(searchCampusPlaces("Elvis Buka NASU Building").some(item=>item.id==="nasu-building"),"The NASU Building's distinct Elvis Buka NASU Building name must remain searchable.");
+assert.ok(searchCampusPlaces("Food Cooperative Block").some(item=>item.id==="food-cooperative-block"&&JSON.stringify(item.coordinates)==="[6.999196,5.39004]"),"Food Cooperative Block must resolve to its latest user-supplied coordinate.");
+
 assert.ok(!campusPlaces.some(item=>item.id==="institute-foundation-studies"||item.id==="plan-institute-foundation-studies"||item.name==="Institute of Foundation Studies"||(item.aliases||[]).includes("IFS")),"Institute of Foundation Studies and its IFS alias must not remain in the catalogue.");
 const unresolvedAbbreviationIds=["pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
 for(const id of unresolvedAbbreviationIds){

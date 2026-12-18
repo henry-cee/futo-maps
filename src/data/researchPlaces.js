@@ -99,7 +99,6 @@ export const researchPlaces = [
   plan(86,"plan-teaching-hostels","Hostel A","Residential",["FUTO Hostel A"]),
   plan(87,"plan-ndic-hostel","NDDC Hostel","Residential",["NDDC"]),
   plan(88,"plan-futo-quarters","FUTO Quarters","Residential"),
-  plan(89,"plan-bukateria","Bukateria","Food",["Cafeteria"]),
   plan(90,"plan-nasu-building","NASU Building","Facility",["Elvis Buka NASU Building"]),
   {
     id:"research-pmf-750-capacity-hall",

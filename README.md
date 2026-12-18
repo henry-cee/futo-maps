@@ -291,3 +291,6 @@ The catalogue now contains **317 records**: 314 coordinate-bearing entries and t
 
 ### Removed campus locations
 - **Sports Building** and **Sports Extension** have been removed completely from the active map catalogue, provisional pins, master-plan research catalogue, and searchable destinations. Neither name is returned by campus search.
+
+
+- Urban and Regional Planning is mapped at `[6.993195, 5.385165]` (longitude, latitude), using the user-supplied coordinate; it is marked user-observed, not field-verified.

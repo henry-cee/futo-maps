@@ -8,16 +8,6 @@ import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
 
 const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-const cleanLocationDescription=value=>String(value||"").split(/(?<=[.!?])\s+/).filter(sentence=>![
-  /plus codes?|cell cent(?:re|er)|recovered relative to|not (?:a )?(?:field[- ]?)?surveyed|not field[- ]verified|not been field[- ]survey|field[- ]confirmation|confirm .*entrance|exact entrance|entrance .*unverified/i,
-  /user[- ](?:supplied|provided|marked|reported|confirmed)|user['’]s/i,
-  /screenshots?|arrow(?:[- ]?(?:tip|target))?|digitiz(?:ed|ing)|digitis(?:ed|ing)|georeferenced|geocoded|screen[- ]to[- ]map|screen[- ]calibrated|calibrated from/i,
-  /(?:added|moved|repositioned|corrected|updated)\s+(?:to|at|from|as|into)/i,
-  /(?:coordinate|location|position)\s+(?:was\s+)?(?:supplied|provided|corrected|updated)/i,
-  /(?:verified|confirmed)\s+by\s+(?:the\s+)?user/i,
-  /(?:on\s+)?\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+202\d/i
-].some(pattern=>pattern.test(sentence))).join(" ").replace(/\s{2,}/g," ").trim();
-
 export default function App() {
   const [splashVisible,setSplashVisible]=useState(true);
   const [query,setQuery]=useState("");
@@ -625,7 +615,7 @@ export default function App() {
             <div className="filter-row">{["All","School","College","Department","Programme","Centre","Hostel","Residential","Community","Accommodation area","Place","Unpinned"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
             {query.trim()&&<div className="search-results"><div className="results-heading"><span>SEARCH RESULTS</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong>{place.fullName&&place.fullName!==place.name&&<small className="result-full-name">{place.fullName}</small>}<small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
           </section>
-          {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><span className="eyebrow">{selected.kind.toUpperCase()}</span><h2>{selected.name}</h2>{selected.fullName&&selected.fullName!==selected.name&&<small className="place-full-name">{selected.fullName}</small>}{selected.fullNameNote&&<small className="place-full-name-note">{selected.fullNameNote}</small>}{selected.school&&<span className="school-tag">{selected.school}</span>}{selected.community&&<span className="school-tag">{selected.community}</span>}</div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div>{cleanLocationDescription(selected.description)&&<p>{cleanLocationDescription(selected.description)}</p>}<div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button><span className="detail-muted"><Images size={14}/> Imagery not yet available</span></div></section>}
+          {selected&&<section className="place-detail-card"><div className="place-detail-top"><div className="place-photo-placeholder"><Building2 size={27}/></div><div className="place-heading"><h2>{selected.name}</h2></div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button></div></section>}
           {directions&&<section className="directions-card">
             <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Close directions sidebar" title="Close directions sidebar"><X size={19}/></button></div>
             <label className="field-label">START FROM</label>

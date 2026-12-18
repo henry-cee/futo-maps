@@ -195,11 +195,13 @@ FISO remains a searchable abbreviation for **FUTO Secondary School**. The earlie
 - Stored map coordinate: **[7.003670, 5.385480]** (longitude, latitude)
 - Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
 
-**Estate and Works**
-- Latitude: **5.385268**
-- Longitude: **6.992232**
-- Stored map coordinate: **[6.992232, 5.385268]** (longitude, latitude)
+**Estate and Works — latest user-supplied update, 18 December 2026**
+- Latitude: **5.379375**
+- Longitude: **6.998181**
+- Stored map coordinate: **[6.998181, 5.379375]** (longitude, latitude)
 - Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
+
+This latest coordinate supersedes the earlier Estate and Works point recorded in this audit.
 
 Each place has its own map point and its own selectable/searchable label. The map uses ordinary label collision handling rather than forcing either label to overlap. Selecting either place uses its own point and standard selected-place marker. These user-supplied coordinates are not independently field-survey verified.
 

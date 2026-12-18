@@ -58,7 +58,9 @@ assert.match(css,/@media\(max-width:760px\)\{\.desktop-panel-close,\.desktop-pan
 
 assert.match(app,/const routeRequestIdRef=useRef\(0\)/,"Route requests must have a generation token so a deleted destination cannot reappear when an older request completes");
 assert.match(app,/const clearSearchDestinationRoute=\(place\)=>\{[\s\S]*?destinationPlace\?\.id===place\.id/,"Clearing a selected search place must identify whether it is the active route destination");
-const clearRouteHelper=app.slice(app.indexOf("const clearSearchDestinationRoute="),app.indexOf("const clearLiveLocationWatches="));
+const clearRouteHelperStart=app.indexOf("const clearSearchDestinationRoute=");
+const clearRouteHelperEnd=app.indexOf("const clearLiveLocationWatches=",clearRouteHelperStart);
+const clearRouteHelper=app.slice(clearRouteHelperStart,clearRouteHelperEnd);
 assert.ok(clearRouteHelper.includes("routeRequestIdRef.current++"),"Clearing a destination must invalidate a route request already in progress");
 assert.ok(clearRouteHelper.includes("setRouteResult(null)"),"Removing the searched destination must clear the active route geometry and instructions");
 assert.ok(clearRouteHelper.includes("setDestinationQuery(\"\")")&&clearRouteHelper.includes("setDestinationPlace(null)"),"Removing the searched destination must empty the route destination field");

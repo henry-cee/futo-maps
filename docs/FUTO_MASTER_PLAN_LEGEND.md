@@ -75,7 +75,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 70 | Hall of Excellence | Existing name-only record; not SOPS Theatre |
 | 71 | FUTO Water Building | Separate name-only label from FUTO Water |
 | 72 | Twins Building | Name-only record |
-| 73 | FUTO Connect | Existing name-only record |
 | 74 | Department of Health Services | Existing name-only record |
 | 75 | Catholic Church | Existing name-only record |
 | 76 | Anglican Church Outpost | Existing name-only record |

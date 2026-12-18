@@ -2,7 +2,7 @@
 
 ## Latest catalogue reconciliation — 18 December 2026
 
-The current source-code verification expects **317 catalogue records: 315 with coordinates and two searchable but unpinned**. The field-verified-coordinate count remains **zero**. Coordinate-bearing records include user-supplied positions, Plus Code cell centres, user/GIS research leads and published-map digitizations; none should be represented as a surveyed entrance unless it has been independently field-verified. The assertions in `scripts/verify-campus-area.mjs` are the count authority for the active catalogue.
+The current source-code verification expects **316 catalogue records: 314 with coordinates and two searchable but unpinned**. The field-verified-coordinate count remains **zero**. Coordinate-bearing records include user-supplied positions, Plus Code cell centres, user/GIS research leads and published-map digitizations; none should be represented as a surveyed entrance unless it has been independently field-verified. The assertions in `scripts/verify-campus-area.mjs` are the count authority for the active catalogue.
 
 ### ICT destination correction and withdrawals (18 December 2026)
 
@@ -111,7 +111,7 @@ Source: Obiezi, Ejiogu & Verla (2023), *Assessment and Characterization of Indoo
 
 ## Published map digitizations
 
-Fourteen additional locations were digitized approximately from the labelled FUTO campus schematic with geographic grid ticks: FUTO Bus Park, FUTO Water Processing Building, CEP International Conference Centre, TETFUND 1000-Capacity Lecture Hall, FUTO Consult, Asiabaka's Square, Pilot Library, Bike Stand, Workshop III, Old Registry, the first FUTO Guest House listing, FUTO Secondary School, FUTO Back Gate and Petroleum Engineering. These are rough reference positions, not surveyed entrances. The map reproduced in the 2026 IPS Journal of Toxicology article names further landmarks such as Front Gate, FUTO Block Gate, Senate Building, Optometry, Computer Science and ICT; the article credits Chinaza et al. (2023) for this figure. See the [full December 2026 research report](LOCATION_RESEARCH_UPDATE_2026-12-05.md).
+Thirteen additional locations were digitized approximately from the labelled FUTO campus schematic with geographic grid ticks: FUTO Bus Park, FUTO Water Processing Building, CEP International Conference Centre, TETFUND 1000-Capacity Lecture Hall, FUTO Consult, Asiabaka's Square, Pilot Library, Bike Stand, Workshop III, Old Registry, the first FUTO Guest House listing, FUTO Back Gate and Petroleum Engineering. FUTO Secondary School is now represented separately at the user-supplied coordinate below. These are rough reference positions, not surveyed entrances. The map reproduced in the 2026 IPS Journal of Toxicology article names further landmarks such as Front Gate, FUTO Block Gate, Senate Building, Optometry, Computer Science and ICT; the article credits Chinaza et al. (2023) for this figure. See the [full December 2026 research report](LOCATION_RESEARCH_UPDATE_2026-12-05.md).
 
 ## Master-plan review
 
@@ -169,3 +169,17 @@ Until these inputs are received, searchable-but-unpinned or mapped-but-not-field
 - SOES: https://futo.edu.ng/school/soes
 - SOPS: https://futo.edu.ng/school/sops
 - SOHT: https://futo.edu.ng/school/soht
+
+
+### FUTO Secondary School / FISO correction — 18 December 2026
+
+FISO is an abbreviation and searchable alias for FUTO Secondary School, not a separate facility. The former plan-fiso master-plan pin at the generic administrative-zone coordinate has been removed and consolidated into the canonical school record.
+
+- Canonical map label: **FUTO Secondary School**
+- Search abbreviation: **FISO**
+- Latitude: **5.385480**
+- Longitude: **7.003670**
+- Stored order: **[7.003670, 5.385480]** (longitude, latitude)
+- Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
+
+The map draws one school point and uses MapLibre's standard label collision handling; labels are not forced to overlap.

@@ -285,7 +285,9 @@ assert.ok(fisoResults[0].aliases.includes("FISO"),"FISO must remain a searchable
 assert.equal(campusPlaces.filter(item=>item.id==="futo-secondary-school").length,1,"The school must have one catalogue record.");
 assert.equal(campusPlaces.some(item=>item.id==="plan-fiso"),false,"The separate FISO master-plan pin must no longer appear as a second place.");
 assert.ok(!fisoResults[0].aliases.includes("FUTO International Secondary School"),"The unconfirmed International-name alias must not be retained in the school record.");
-const unresolvedAbbreviationIds=["scan-unit","plan-pwd","pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
+assert.equal(searchCampusPlaces("PWD").length,0,"PWD must be completely removed from campus search.");
+assert.ok(!campusPlaces.some(item=>item.id==="plan-pwd"||item.name==="PWD"),"PWD must not remain as a hidden catalogue record.");
+const unresolvedAbbreviationIds=["scan-unit","pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
 for(const id of unresolvedAbbreviationIds){
  const place=campusPlaces.find(item=>item.id===id);
  if(place)assert.ok(place.fullNameNote,`Unexpanded acronym ${id} must explain why its official full form is not asserted`);

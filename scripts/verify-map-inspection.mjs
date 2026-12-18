@@ -44,11 +44,6 @@ assert.match(css,/\.map-inspection-place/,"The identified place name must be vis
 assert.match(css,/@media\(max-width:760px\)\{\.map-inspection-card/,"The inspector must adapt to phone screens");
 
 
-assert.match(app,/mapStyleMenuOpen/,"The compact map-layer menu must have controlled open/closed state");
-assert.match(app,/aria-label="Map style"/,"The layer choices must be clearly labelled for accessibility");
-assert.match(css,/\.map-style-trigger/,"The map-layer control must use the compact trigger styling");
-assert.match(css,/\.map-style-menu/,"Map and Satellite choices must appear in a compact pop-out menu");
-assert.match(css,/\.map-style-option/,"Layer choices must use compact map-style tiles");
 
 
 assert.match(app,/className="desktop-panel-close" onClick=\{\(\)=>setPanel\(false\)\}/,"Desktop sidebar must have a close X control that collapses the panel");

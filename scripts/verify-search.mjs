@@ -289,6 +289,8 @@ assert.equal(searchCampusPlaces("PWD").length,0,"PWD must be completely removed 
 assert.ok(!campusPlaces.some(item=>item.id==="plan-pwd"||item.name==="PWD"),"PWD must not remain as a hidden catalogue record.");
 assert.equal(searchCampusPlaces("SCAN Unit").length,0,"SCAN Unit must be completely removed from campus search.");
 assert.ok(!campusPlaces.some(item=>item.id==="plan-scan-unit"||item.id==="scan-unit"||item.name==="SCAN Unit"),"SCAN Unit must not remain as a hidden catalogue record.");
+assert.equal(searchCampusPlaces("Metrology Block Offices").length,0,"Metrology Block Offices must be completely removed from campus search.");
+assert.ok(!campusPlaces.some(item=>item.id==="plan-metrology-block-offices"||item.name==="Metrology Block Offices"),"Metrology Block Offices must not remain as a hidden catalogue record.");
 const unresolvedAbbreviationIds=["pm-lecture-theatre","plan-slat-deans-office","plan-slat-departmental-building","cep-international-conference-centre","research-pmf-750-capacity-hall"];
 for(const id of unresolvedAbbreviationIds){
  const place=campusPlaces.find(item=>item.id===id);

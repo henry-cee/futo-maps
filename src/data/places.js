@@ -453,10 +453,13 @@ const curatedResearchPlaces = researchPlaces
 const baseCampusPlaces = extras.concat(regionalCommunityPlaces,researchLabelEntries,curatedResearchPlaces,schools,departments);
 const uniqueMappedCampusPlaces = [...new Map(mappedCampusPlaces.map((place) => [place.id, place])).values()];
 const osmMappedById = new Map(uniqueMappedCampusPlaces.map((place) => [place.id, place]));
-export const campusPlaces = baseCampusPlaces.map((place) => {
+const mergedCampusPlaces = baseCampusPlaces.map((place) => {
   const mapped = osmMappedById.get(place.id);
   return mapped ? {...place, ...mapped, ...(provisionalPins[place.id]||{})} : provisionalPins[place.id] ? {...place, ...provisionalPins[place.id]} : place;
 }).concat(uniqueMappedCampusPlaces.filter((place) => !baseCampusPlaces.some((existing) => existing.id === place.id)).map((place) => provisionalPins[place.id] ? {...place, ...provisionalPins[place.id]} : place));
+
+export const campusPlaces = applyLocationFullNames(mergedCampusPlaces);
+
 export const campusSummary = {
   schoolCount:schools.length,
   departmentCount:departments.filter((place) => place.school !== "COM").length,

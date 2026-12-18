@@ -32,7 +32,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:17,field:0,provisional:101,userObserved:58,gisFieldSurvey:6,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:82,thirdParty:15,research:17,field:0,provisional:98,userObserved:55,gisFieldSurvey:6,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -439,12 +439,16 @@ assert.equal(campusSummary.collegeProgrammeCount,1);
 assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
-assert.equal(campusSummary.verifiedCoordinateCount,0);
+assert.equal(campusSummary.verifiedCoordinateCount,0,"No locations have been independently GPS field-surveyed.");
+assert.equal(campusSummary.userVerifiedCoordinateCount,12,"All 11 school/college destinations are user-verified; College of Medicine shares a visible point with Medicine and Surgery.");
+for(const id of ["school-slit","school-saat","school-seset","school-sict","school-soes","school-seet","school-soht","school-sbms","school-sobs","school-sops","school-com"]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_VERIFIED"&&Array.isArray(p.coordinates),id+" must be marked user-verified.");}
+assert.equal(campusPlaces.find(x=>x.id==="dept-medicine-and-surgery").coordinateStatus,"USER_VERIFIED","The shared College of Medicine / Medicine and Surgery visible point must show the verified status.");
+assert.ok(["community-umuchima","community-eziobodo","community-ihiagwa"].every(id=>campusPlaces.find(p=>p.id===id)?.coordinateStatus!=="USER_VERIFIED"),"Community area references must remain unverified.");
 assert.equal(campusSummary.mappedCoordinateCount,306);
-assert.equal(campusSummary.provisionalPinCount,101);
+assert.equal(campusSummary.provisionalPinCount,98);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,6);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
-assert.equal(campusSummary.userObservedCoordinateCount,58);
+assert.equal(campusSummary.userObservedCoordinateCount,55);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");

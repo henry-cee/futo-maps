@@ -833,8 +833,8 @@ export const provisionalPins = {
       6.998734375,
       5.3798875
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
+    "coordinateStatus": "USER_VERIFIED",
+    "status": "user-verified",
     "coordinateSource": "Google Maps Plus Code cell centre. Anchor: SBMS Building PC 9XHX+XF5. SBMS parent-building area reference; department entrance not separately located.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XHX%2BXF5%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: SBMS parent-building area reference; department entrance not separately located. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
@@ -855,8 +855,8 @@ export const provisionalPins = {
       6.992609375,
       5.3840375
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
+    "coordinateStatus": "USER_VERIFIED",
+    "status": "user-verified",
     "coordinateSource": "Google Maps listing used as SOBS area anchor. Anchor: Biology Department PC 9XMW+J29. SOBS area reference from Biology listing; no individual departmental entrances claimed.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMW%2BJ29%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: SOBS area reference from Biology listing; no individual departmental entrances claimed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
@@ -897,8 +897,8 @@ export const provisionalPins = {
       6.995453125,
       5.3804125
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
+    "coordinateStatus": "USER_VERIFIED",
+    "status": "user-verified",
     "coordinateSource": "Google Maps listing used as SOPS area anchor. Anchor: SOPS Theatre PC 9XJW+558. SOPS area reference; individual department entrances unresolved.",
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJW%2B558+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: SOPS area reference; individual department entrances unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
@@ -941,8 +941,8 @@ export const provisionalPins = {
       6.99465,
       5.38041
     ],
-    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
-    "status": "user-reported-reference",
+    "coordinateStatus": "USER_VERIFIED",
+    "status": "user-verified",
     "coordinateSource": "User-supplied screenshot named for the College of Medicine and Medicine and Surgery, dated 12 December 2026. The blue location marker was digitized against the existing Old SEET Roundabout and Old SEET Head Building map references; approximate screen-to-map placement, not a direct GPS export.",
     "mapPinAliasOf": "dept-medicine-and-surgery",
     "provisionalPinNote": "College of Medicine shares the same user-marked physical location as its Medicine and Surgery programme entry. It is intentionally treated as one map pin to avoid duplicate overlapping symbols. User-observed and not field-verified."
@@ -952,8 +952,8 @@ export const provisionalPins = {
       6.99465,
       5.38041
     ],
-    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
-    "status": "user-reported-reference",
+    "coordinateStatus": "USER_VERIFIED"",
+    "status": "user-verified",
     "coordinateSource": "User-supplied screenshot named for the College of Medicine and Medicine and Surgery, dated 12 December 2026. The blue location marker was digitized against the existing Old SEET Roundabout and Old SEET Head Building map references; approximate screen-to-map placement, not a direct GPS export.",
     "provisionalPinNote": "Moved from the former broad medical-sciences area reference to the location marked by the user. This is the shared College of Medicine / Medicine and Surgery point; the exact building entrance still needs field confirmation."
   },
@@ -1316,8 +1316,8 @@ export const provisionalPins = {
   },
   "school-seset": {
     "coordinates": [6.992453125, 5.3882625],
-    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
-    "status": "user-reported-reference",
+    "coordinateStatus": "USER_VERIFIED",
+    "status": "user-verified",
     "coordinateSource": "User-supplied FUTO Maps correction screenshot in uploaded ZIP, 16 December 2026. SESET faculty and all its departments are located at the user-marked CARE FUTO area, not at the old SEET-side reference.",
     "coordinateSourceUrl": null,
     "provisionalPinNote": "SESET faculty and all its departments are located at the user-marked CARE FUTO area, not at the old SEET-side reference."

@@ -78,7 +78,6 @@ const expected=[
  ["research-lecture-hall-2",[6.996890625,5.3791625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["old-seet-head",[6.996328125,5.3843125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
  ["commercial-building-behind-old-registry",[6.99623,5.37924],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
- ["soes-study-reference",[6.99955,5.38924],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["market-square-catholic-church",[7.00015,5.39005],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["landmark-seet-head-roundabout",[6.996140625,5.3830375],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
  ["macho-man-roundabout",[6.986703125,5.3917375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],

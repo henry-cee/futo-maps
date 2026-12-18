@@ -58,7 +58,6 @@ export const researchPlaces = [
   plan(38,"plan-maternity-building","Maternity Building","Health facility"),
   plan(39,"plan-micro-finance-bank","Micro Finance Bank","Bank",["Microfinance Bank"]),
   plan(40,"plan-workshops-2-and-3","Workshops 2 & 3","Workshop",["Workshops 2 and 3","Workshop 2","Workshop 3"]),
-  plan(41,"plan-scan-unit","SCAN Unit","Service"),
   plan(42,"plan-lecture-halls","Lecture Halls","Lecture hall",["FUTO Lecture Halls"]),
   plan(43,"plan-unresolved-entry-43","JU… ESTATE — unresolved master-plan label","Unresolved campus label",["JU ESTATE","JU… ESTATE","Master Plan Entry 43"],"The searchable text of the 2024 FUTO master-plan legend renders item 43 only partly as JU… ESTATE. The complete name and physical location remain unresolved; do not expand or pin it until the original plan and current signage are checked."),
   plan(44,"plan-food-cooperative-block","Food Cooperative Block","Facility",["Food Co-operative Block"]),

@@ -215,3 +215,8 @@ SOBS Hall is maintained as its own searchable lecture-hall record. Its former pr
 - Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
 
 The canonical search result for “SOBS Hall” and “School of Biological Sciences Hall” opens this point. Its label follows the normal MapLibre collision rules and is not forced to overlap nearby SOBS-area labels. The coordinate is user-provided and has not been independently field-survey verified.
+
+
+### Urban and Regional Planning coordinate update (18 December 2026)
+
+Urban and Regional Planning now uses the user-supplied coordinate latitude **5.385165**, longitude **6.993195**, stored as `[6.993195, 5.385165]` (longitude, latitude). This supersedes the earlier GIS-derived point for the active pin. The new coordinate is classified `USER_OBSERVED_NOT_FIELD_VERIFIED`; it is not represented as an independently field-verified building entrance.

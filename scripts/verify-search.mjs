@@ -149,6 +149,8 @@ assert.ok(searchCampusPlaces("1000 Capacity Lecture Hall").some(p=>p.id==="hall-
 assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999216,5.385397])));
 assert.ok(searchCampusPlaces("University Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999216,5.385397])));
+assert.ok(searchCampusPlaces("KINGX LODGE").some(p=>p.id==="kingx-lodge"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999501,5.379453])),"KINGX LODGE must be searchable at its supplied coordinate.");
+
 assert.ok(searchCampusPlaces("Nuclear Energy Building").some(p=>p.id==="nuclear-energy-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993126,5.384055])));
 assert.equal(searchCampusPlaces("Pharmacy Building").length,0,"Pharmacy Building must not appear in the search library.");
 const exactSesetResults=searchCampusPlaces("SESET");

@@ -497,7 +497,7 @@ function getMapFeatureAtPoint(map,point){
 }
 
 export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null),suppressNextInspectionClick=useRef(false);
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
   const map=new MapLibreMap({
@@ -573,7 +573,6 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
     markerElement.setAttribute("aria-label","Inspected map point");
     inspectionMarker.current=new Marker({element:markerElement,anchor:"center"}).setLngLat(coordinates).addTo(map);
     timer=null;
-    longPressCompleted=true;
     onMapLongPress({longitude:lngLat.lng,latitude:lngLat.lat,mapFeature});
    },650);
   };
@@ -581,14 +580,8 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
    if(!start||(pointerId!==null&&event.pointerId!==pointerId))return;
    if(Math.hypot(event.clientX-start.x,event.clientY-start.y)>12)clearPress();
   };
-  let longPressCompleted=false;
   const handlePointerEnd=event=>{
    if(pointerId!==null&&event.pointerId!==pointerId)return;
-   if(longPressCompleted){
-    suppressNextInspectionClick.current=true;
-    window.setTimeout(()=>{suppressNextInspectionClick.current=false;},1200);
-    longPressCompleted=false;
-   }
    clearPress();
   };
   canvas.addEventListener("pointerdown",handlePointerDown);
@@ -604,24 +597,6 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
    canvas.removeEventListener("pointercancel",handlePointerEnd);
    canvas.removeEventListener("lostpointercapture",handlePointerEnd);
   };
- },[pickMode,onMapLongPress]);
- useEffect(()=>{
-  const map=mapRef.current;
-  if(!map||pickMode||!onMapLongPress)return;
-  const handleFeatureClick=event=>{
-   if(suppressNextInspectionClick.current){suppressNextInspectionClick.current=false;return;}
-   const mapFeature=getMapFeatureAtPoint(map,event.point);
-   if(!mapFeature)return;
-   const coordinates=mapFeature.coordinates||[event.lngLat.lng,event.lngLat.lat];
-   inspectionMarker.current?.remove();
-   const markerElement=document.createElement("div");
-   markerElement.className="map-inspection-marker";
-   markerElement.setAttribute("aria-label","Selected mapped place");
-   inspectionMarker.current=new Marker({element:markerElement,anchor:"center"}).setLngLat(coordinates).addTo(map);
-   onMapLongPress({longitude:event.lngLat.lng,latitude:event.lngLat.lat,mapFeature});
-  };
-  map.on("click",handleFeatureClick);
-  return()=>map.off("click",handleFeatureClick);
  },[pickMode,onMapLongPress]);
  useEffect(()=>{
   if(!mapRef.current||!pickMode||!onMapPick)return;

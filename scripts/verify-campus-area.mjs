@@ -28,7 +28,7 @@ counts.userObserved=mapped.filter(p=>p.coordinateStatus==="USER_OBSERVED_NOT_FIE
 counts.gisFieldSurvey=mapped.filter(p=>p.coordinateStatus==="GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED").length;
 counts.directoryPlusCode=mapped.filter(p=>p.coordinateStatus==="PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED").length;
 
-assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:21,field:0,provisional:111,userObserved:51,gisFieldSurvey:7,directoryPlusCode:11});
+assert.deepEqual(counts,{osm:10,google:88,thirdParty:15,research:21,field:0,provisional:110,userObserved:52,gisFieldSurvey:7,directoryPlusCode:11});
 assert.ok(mapped.every(p=>p.coordinateSource));
 const collegeOfMedicine=mapped.find(p=>p.id==="school-com");
 const medicineAndSurgery=mapped.find(p=>p.id==="dept-medicine-and-surgery");
@@ -148,6 +148,7 @@ const expected=[
   ["old-registry",[6.99652,5.37857],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["plan-futo-guest-house-55",[7.003578125,5.3833625],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-secondary-school",[7.00367,5.38548],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+  ["estate-and-works",[7.00367,5.38548],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["futo-back-gate",[7.00756,5.39262],"RESEARCH_REFERENCE_NOT_FIELD_VERIFIED"],
   ["dept-petroleum-engineering",[7.001911,5.382955],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["all-saints-chapel",[6.998140625,5.3855375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -180,6 +181,17 @@ assert.ok(futoSecondarySchool,"FUTO Secondary School must remain mapped after FI
 assert.equal(futoSecondarySchool.name,"FUTO Secondary School");
 assert.deepEqual(futoSecondarySchool.coordinates,[7.00367,5.38548]);
 assert.equal(futoSecondarySchool.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+const estateAndWorks=mapped.find(p=>p.id==="estate-and-works");
+assert.ok(estateAndWorks,"Estate and Works must remain a separate mapped service location.");
+assert.equal(estateAndWorks.name,"Estate and Works");
+assert.deepEqual(estateAndWorks.coordinates,[7.00367,5.38548],"Estate and Works must use latitude 5.385480, longitude 7.003670 (stored longitude first).");
+assert.equal(estateAndWorks.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED");
+assert.deepEqual(estateAndWorks.coordinates,futoSecondarySchool.coordinates,"Estate and Works intentionally shares the supplied coordinate with FUTO Secondary School.");
+assert.equal(estateAndWorks.mapPinAliasOf,undefined,"Estate and Works stays separately searchable and is not merged into the school record.");
+assert.match(mapCanvasSource,/overviewTextOffset:place\.id==="futo-secondary-school"\?\[0,1\.6\]:place\.id==="estate-and-works"\?\[0,-2\.0\]/,"The two co-located labels must be offset to opposite sides at overview zoom.");
+assert.match(mapCanvasSource,/labelTextOffset:place\.id==="futo-secondary-school"\?\[0,1\.45\]:place\.id==="estate-and-works"\?\[0,-2\.0\]/,"The two co-located labels must stay apart at close zoom.");
+assert.match(mapCanvasSource,/filter:\["all",\["!=",\["get","id"\],"smat-complex"\],\["!=",\["get","id"\],"estate-and-works"\]\]/,"Only one circle marker should be drawn for the shared school/office coordinate.");
+assert.match(mapCanvasSource,/isSharedSchoolOfficeCoordinate=selectedPlace\.id==="futo-secondary-school"\|\|selectedPlace\.id==="estate-and-works"/,"Selecting either co-located location must not add a third overlapping HTML marker.");
 assert.ok(futoSecondarySchool.aliases.includes("FISO"));
 assert.equal(campusPlaces.some(p=>p.id==="plan-fiso"),false,"The old separate FISO map record must be filtered out.");
 assert.equal(Object.hasOwn(provisionalPins,"plan-fiso"),false,"The stale provisional FISO point must be removed.");
@@ -372,10 +384,10 @@ assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
 assert.equal(campusSummary.mappedCoordinateCount,314);
-assert.equal(campusSummary.provisionalPinCount,111);
+assert.equal(campusSummary.provisionalPinCount,110);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,7);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
-assert.equal(campusSummary.userObservedCoordinateCount,51);
+assert.equal(campusSummary.userObservedCoordinateCount,52);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");

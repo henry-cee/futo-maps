@@ -381,7 +381,7 @@ for(const id of sesetDepartmentIds){
  assert.equal(p.mapPinAliasOf,"school-seset",id+" must not create a separate always-visible map marker or overlapping label.");
 }
 assert.equal(campusPlaces.filter(p=>p.mapPinAliasOf==="school-seset").length,5,"All five SESET departments remain searchable as children of the single school map point.");
-assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,301,"After removing FUTO Connect, twelve shared/alias entries remain suppressed and the merged FISO school uses one canonical marker.");
+assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,300,"After removing FUTO Connect and PWD, twelve shared/alias entries remain suppressed and the merged FISO school uses one canonical marker.");
 assert.equal(mapped.filter(p=>p.id==="school-seset"&&!p.mapPinAliasOf).length,1,"The single full-name SESET school marker must remain visible.");
 for(const [id,coords] of [["career-services-counseling-center",[6.99055,5.383721]],["architecture-laboratory",[6.991,5.385]],["new-futo-cespess-auditorium-complex",[6.99275,5.38895]],["hostel-b",[7.00006,5.38621]],["mac-joe-lodge",[6.99854,5.39066]]]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify(coords),id+" must be plotted at its screenshot location.");}
 assert.ok(campusPlaces.some(p=>p.id==="dept-forensic-science"&&JSON.stringify(p.coordinates)==JSON.stringify([6.991719,5.385979])),"Department of Forensic Science must remain searchable at the newly supplied location, separate from Hall of Excellence.");
@@ -393,6 +393,8 @@ assert.equal(campusPlaces.filter(p=>p.id==="plan-futo-guest-house-55"||p.id==="p
 assert.equal(new Set(campusPlaces.map(p=>p.id)).size,campusPlaces.length);
 assert.ok(!campusPlaces.some(p=>p.id==="futo-connect"||p.id==="plan-futo-connect"||p.name==="FUTO Connect"),"FUTO Connect must be completely absent from the active catalogue.");
 assert.ok(!Object.hasOwn(provisionalPins,"futo-connect"),"FUTO Connect must not retain a provisional map pin.");
+assert.ok(!campusPlaces.some(p=>p.id==="plan-pwd"||p.name==="PWD"),"PWD must be completely absent from the active catalogue.");
+assert.ok(!Object.hasOwn(provisionalPins,"plan-pwd"),"PWD must not retain a provisional map pin.");
 assert.equal(campusSummary.schoolCount,11);
 assert.equal(campusSummary.departmentCount,58);
 assert.equal(campusSummary.collegeProgrammeCount,1);
@@ -400,8 +402,8 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,313);
-assert.equal(campusSummary.provisionalPinCount,109);
+assert.equal(campusSummary.mappedCoordinateCount,312);
+assert.equal(campusSummary.provisionalPinCount,108);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,6);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,54);

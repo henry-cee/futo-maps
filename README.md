@@ -16,7 +16,7 @@ Continue the existing FUTO MAPS application. This is not a rebuild. Preserve wor
 The following foundations are already present:
 
 - Interactive MapLibre map using the OpenFreeMap vector basemap, covering FUTO and surrounding areas including Umuchima, Eziobodo, and Ihiagwa.
-- Searchable catalogue with 312 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
+- Searchable catalogue with 311 records, fuzzy and partial-word search, common typo handling, aliases, category filters, suggestions, and nearby-place suggestions.
 - School and department directory structure, including Medicine and Surgery under the College of Medicine and CE-sPESS representation.
 - Index of 89 numbered entries from the FUTO Updated Master Plan legend.
 - Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
@@ -40,11 +40,11 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 Current repository data baseline: **18 December 2026**, after the latest user-supplied campus location corrections and search updates.
 
-- **312 catalogue records**, of which **310 have map coordinates** and two are unpinned academic-directory entries.
-- **298 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
+- **311 catalogue records**, of which **309 have map coordinates** and two are unpinned academic-directory entries.
+- **297 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
 - **2 unpinned academic-directory entries**: Surveying and Geoinformatics remains listed as a programme, and SICT Building remains a separate directory destination; neither has a building pin. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
-- **54 user-observed coordinates**, **6 GIS-survey-derived references**, **106 provisional area references**, and **0 field-verified coordinates**.
-- **11 school/college entries**, **58 conventional departments**, **82 active master-plan legend labels**, and **3 nearby community-area references**.
+- **54 user-observed coordinates**, **6 GIS-survey-derived references**, **105 provisional area references**, and **0 field-verified coordinates**.
+- **11 school/college entries**, **58 conventional departments**, **81 active master-plan legend labels**, and **3 nearby community-area references**.
 
 A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.
 

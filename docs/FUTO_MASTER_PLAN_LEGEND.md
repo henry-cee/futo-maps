@@ -86,7 +86,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 82 | Hospital E | Separate health-facility label; unpinned |
 | 83 | Hospital F | Separate health-facility label; unpinned |
 | 84 | FISO | Name-only record |
-| 85 | PWD | Name-only record; expansion not assumed |
 | 86 | Teaching Hostels | Existing on-campus residential record |
 | 87 | NDIC Hostel | Existing on-campus residential record |
 | 88 | FUTO Quarters | Existing on-campus residential record |

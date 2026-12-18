@@ -308,3 +308,5 @@ assert.equal(searchCampusPlaces("Sports Extension").length,0,"Sports Extension m
 assert.equal(searchCampusPlaces("FUTO Sports Building").length,0,"Sports Building must remain blocked inside longer queries.");
 assert.equal(searchCampusPlaces("Sports Extension FUTO").length,0,"Sports Extension must remain blocked inside longer queries.");
 assert.ok(!campusPlaces.some(p=>["sports-building","sports-extension","plan-sports-building","plan-sports-extension"].includes(p.id)),"Both sports building records must be absent from the active catalogue.");
+
+assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993195,5.385165])),"Urban and Regional Planning search must resolve to its latest user-supplied pin.");

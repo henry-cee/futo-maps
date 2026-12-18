@@ -952,7 +952,7 @@ export const provisionalPins = {
       6.99465,
       5.38041
     ],
-    "coordinateStatus": "USER_VERIFIED"",
+    "coordinateStatus": "USER_VERIFIED",
     "status": "user-verified",
     "coordinateSource": "User-supplied screenshot named for the College of Medicine and Medicine and Surgery, dated 12 December 2026. The blue location marker was digitized against the existing Old SEET Roundabout and Old SEET Head Building map references; approximate screen-to-map placement, not a direct GPS export.",
     "provisionalPinNote": "Moved from the former broad medical-sciences area reference to the location marked by the user. This is the shared College of Medicine / Medicine and Surgery point; the exact building entrance still needs field confirmation."

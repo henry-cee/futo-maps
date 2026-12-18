@@ -66,7 +66,7 @@ Direct OSM source links are stored on each record; status is `OSM_MAPPED_NOT_FIE
 - SOS Building — https://nigeria.worldplaces.me/view-place/83010501-sos-building-futo.html
 - Convocation Ground — GPS 7.00085 E, 5.38679 N; https://nigeria.worldplaces.me/view-place/54681668-convocation-ground-federal-university-of-technology-owerri.html
 
-### Published GPS study points (6)
+### Published GPS study points (5)
 
 A November 2023 study of FUTO facilities reports handheld GPS sample coordinates in Table 1 (printed page 55). The map uses these as research-reference pins, not surveyed entrances or verified building footprints.
 
@@ -76,7 +76,6 @@ A November 2023 study of FUTO facilities reports handheld GPS sample coordinates
 | Old SEET Head Building | 6.99609 | 5.38350 |
 | Female Hostel C | 6.99713 | 5.37874 |
 | Commercial Building behind Old Registry | 6.99623 | 5.37924 |
-| SOES GPS Study Reference | 6.99955 | 5.38924 |
 | Market Square behind Catholic Church | 7.00015 | 5.39005 |
 
 Source: Obiezi, Ejiogu & Verla (2023), *Assessment and Characterization of Indoor and Outdoor Air Quality of Selected Facilities in a University Environment Using Different Fuel Sources*, Table 1. The Senate sample coordinate is very close to an OSM point labelled SOES Faculty; those identities need on-site reconciliation. The paper spells Old SEET Head as “Old Seat Head” in the table, but its description elsewhere uses Old SEET Head. [Study PDF](https://hspublishing.org/GRES/article/download/286/307/493#page=2).

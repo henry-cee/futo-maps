@@ -3,7 +3,6 @@
 export const LOCATION_FULL_NAMES = Object.freeze({
   "gst-old-building":"Old General Studies Building (Old GST Building)",
   "saat-faculty":"School of Agriculture and Agricultural Technology (SAAT) Faculty",
-  "soes-study-reference":"School of Environmental Sciences (SOES) Global Positioning System (GPS) Study Reference",
   "lecture-theatre-500":"New Lecture Theatre (NLT) — 500-Capacity Lecture Theatre",
   "workshop-iii":"Workshop 3 (Workshop III)",
   "ies":"Institute of Erosion Studies (IES)",

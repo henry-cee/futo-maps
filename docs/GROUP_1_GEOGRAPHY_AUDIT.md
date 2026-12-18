@@ -74,7 +74,7 @@ Sources: https://futo.edu.ng/center/uao and https://futo.edu.ng/schools.
 | OpenStreetMap objects | 15 | Mapped, not field-verified |
 | Google Maps Plus Code cell centres | 56 | Listed, not field-verified (47 added in this research pass) |
 | Third-party directory points | 3 | Mapped, not field-verified |
-| Published GPS study reference points | 6 | Readings reported in a 2023 study; not independently field-verified by our project |
+| Published GPS study reference points | 5 | Readings reported in a 2023 study; not independently field-verified by our project |
 | Roundabout map references | 2 | One Plus Code reference and one approximate published-map georeference; neither field-verified |
 | NEMSA FUTO site reference | 1 | Approximate reference, not field-verified |
 | Published campus-map grid digitizations | 14 | Approximate references digitized from labelled grid map; not survey-grade |
@@ -94,9 +94,9 @@ Third-party points are SOPS Theatre, SOS Building and Convocation Ground. Convoc
 
 Both points are searchable and labelled on the map as research references, not verified junction centres. Sources: [FUTO Resources registration notice](https://resources.futo.edu.ng/news/new-students-registration-procedure/), [Macho Man roundabout procession reference](https://www.campusinfo.com.ng/federal-university-of-technology-owerri-futo-issues-directive-to-all-matriculating-student-2020-2021/), [published georeferenced FUTO map](https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2).
 
-### Published GPS study points (6)
+### Published GPS study points (5)
 
-A November 2023 FUTO-environment study reports GPS sample coordinates for six locations. We added them as visible research-reference pins, not as verified building footprints or entrance positions:
+A November 2023 FUTO-environment study reports GPS sample coordinates for five retained locations. They are research-reference pins, not verified building footprints or entrance positions:
 
 | Place | Longitude | Latitude | Note |
 |---|---:|---:|---|
@@ -104,7 +104,6 @@ A November 2023 FUTO-environment study reports GPS sample coordinates for six lo
 | Old SEET Head Building | 6.99609 | 5.38350 | The source table says “Old Seat Head”; the paper's description uses Old SEET Head |
 | Female Hostel C | 6.99713 | 5.37874 | GPS sampling point; not a hostel entrance survey |
 | Commercial Building behind Old Registry | 6.99623 | 5.37924 | GPS sampling point |
-| SOES GPS Study Reference | 6.99955 | 5.38924 | Kept distinct from the separate SOES Faculty point |
 | Market Square behind Catholic Church | 7.00015 | 5.39005 | GPS sampling point, not a market entrance survey |
 
 Source: Obiezi, Ejiogu & Verla (2023), *Assessment and Characterization of Indoor and Outdoor Air Quality of Selected Facilities in a University Environment Using Different Fuel Sources*, Table 1, printed page 55. The authors state that GPS readings were taken for the sample locations. Our project has not independently checked the readings or their current facility identity. [Study PDF](https://hspublishing.org/GRES/article/download/286/307/493#page=2).
@@ -156,7 +155,7 @@ Source: [Development of a GIS Based Land Information System: A Case Study of FUT
 4. Verify the College of Medicine and CE-sPESS building entrances; the UAO page confirms programmes and academic units, not their physical positions.
 5. Confirm current signage, operating status and the distinct locations behind repeated master-plan labels.
 
-Until these inputs are received, searchable-but-unpinned or mapped-but-not-field-verified is the correct status. No location is marked `FIELD_VERIFIED`. The six published GPS sample points, 45 new Google Maps Plus Code cell centres, 14 published-map digitizations and the other research references are provisional map references; none should be treated as an exact public entrance.
+Until these inputs are received, searchable-but-unpinned or mapped-but-not-field-verified is the correct status. No location is marked `FIELD_VERIFIED`. The five retained published GPS sample points, 45 new Google Maps Plus Code cell centres, 14 published-map digitizations and the other research references are provisional map references; none should be treated as an exact public entrance.
 
 ## Primary references
 

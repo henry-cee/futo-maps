@@ -360,7 +360,7 @@ for (const [id,coords] of [
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing additional researched location "+id);
  assert.deepEqual(place.coordinates,coords);
- const expectedStatus = ["futo-staff-school"].includes(id) ? "USER_OBSERVED_NOT_FIELD_VERIFIED" : id==="school-seset" ? "USER_VERIFIED" : id==="research-hostel-a" ? "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED" : "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
+ const expectedStatus = ["school-slit","school-saat","school-seset","school-sict","school-soes","school-seet","school-soht"].includes(id) ? "USER_VERIFIED" : id==="futo-staff-school" ? "USER_OBSERVED_NOT_FIELD_VERIFIED" : id==="research-hostel-a" ? "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED" : "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
   assert.equal(place.coordinateStatus,expectedStatus,id+" has unexpected coordinate source "+place.coordinateStatus);
 }
 assert.ok(campusPlaces.some(p=>p.id==="plan-futo-guest-house-55"&&p.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));

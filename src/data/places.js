@@ -84,8 +84,7 @@ const extras = [
   {id:"convocation-ground",name:"Convocation Ground",kind:"Landmark",aliases:["Convocation Square","Convocation Arena"],description:"Moved to the area circled beside Access Bank in the user's annotated FUTO Maps screenshot. The coordinate is digitised from the screenshot and the user's first-hand location correction; it marks the indicated ground area, not a surveyed boundary or entrance.",status:"user-reported-reference",coordinates:[6.98460,5.39135],coordinateStatus:"USER_OBSERVED_NOT_FIELD_VERIFIED",coordinateSource:"User's annotated FUTO Maps screenshot and first-hand location correction, 5 December 2026"},
   {id:"futo-water",name:"FUTO Water",kind:"Facility",aliases:["FUTO Water Processing Building","Water Processing Building"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"access-bank",name:"Access Bank",kind:"Service",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
-  {id:"futo-bus-park",name:"FUTO Bus Park",kind:"Transport",aliases:["Bus Park","Campus Bus Park"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
-  {id:"futo-mini-market",name:"FUTO Mini Market",kind:"Shop",aliases:["Mini Market","Campus Market"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
+    {id:"futo-mini-market",name:"FUTO Mini Market",kind:"Shop",aliases:["Mini Market","Campus Market"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"diamond-mini",name:"Diamond Mini",kind:"Shop",aliases:[],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"optometry-dept-building",name:"Optometry Department Building",kind:"Building",aliases:["Department of Optometry","Optometry"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
   {id:"short-lecture-theatre",name:"Short Lecture Theatre",kind:"Lecture hall",aliases:["Short Lecture Theater"],description:"Listed in a published FUTO campus map or master-plan reference. Current name, operating status, exact position and entrance need field verification.",status:"needs-verification",coordinates:null},
@@ -253,7 +252,6 @@ const mappedCampusPlaces = [
   googleMapReference("institute-environmental-health-justice","Institute of Environmental Health and Justice","Research institute","9XQV+P85",[6.993359375,5.3892625],["Institute of Environmental Health & Justice"]),
 
   // Additional references digitized from a published campus map with longitude/latitude grid ticks.
-  researchMapReference("futo-bus-park","FUTO Bus Park","Transport",[6.98467,5.40286],["Bus Park","Campus Bus Park"]),
   researchMapReference("futo-water","FUTO Water","Facility",[6.98470,5.39357],["FUTO Water Processing Building","Water Processing Building"]),
   researchMapReference("cep-international-conference-centre","CEP International Conference Centre","Conference facility",[6.98348,5.39167],["CEP Intl Conference Centre","CEP Conference Centre"]),
   researchMapReference("futo-consult","FUTO Consult","Service",[6.99370,5.38798],["FUTO Consultancy"]),
@@ -535,7 +533,8 @@ const RETIRED_SEARCH_QUERIES=new Set([
  "ictc","ictc building","futo ictc building","ict centre","ict center","university computer centre","university computer center",
  "sports building","sports extension",
  "pwd","scan unit","metrology","metrology block","metrology block offices","metrology offices",
- "ifs","institute of foundation studies","foundation studies"
+ "ifs","institute of foundation studies","foundation studies",
+ "futo bus park","bus park","campus bus park"
 ]);
 export function searchCampusPlaces(rawQuery,filter="All"){
  const query=normalise(rawQuery);

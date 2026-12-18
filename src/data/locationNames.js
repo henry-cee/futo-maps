@@ -2,6 +2,16 @@
 // Keep the short source label on the map; surface this fullName in search and details.
 export const LOCATION_FULL_NAMES = Object.freeze({
   "gst-old-building":"Old General Studies Building (Old GST Building)",
+  "saat-faculty":"School of Agriculture and Agricultural Technology (SAAT) Faculty",
+  "soes-study-reference":"School of Environmental Sciences (SOES) Global Positioning System (GPS) Study Reference",
+  "lecture-theatre-500":"New Lecture Theatre (NLT) — 500-Capacity Lecture Theatre",
+  "workshop-iii":"Workshop 3 (Workshop III)",
+  "ies":"Institute of Erosion Studies (IES)",
+  "wogds":"Institute for Women, Gender and Development Studies (IWoGDS)",
+  "pprc":"Public Procurement Research Centre (PPRC)",
+  "prof-onwuliri-conference-hall":"Professor Celestine Onyemobi Elihe Onwuliri Conference Hall",
+  "sug-resources-center":"Student Union Government (SUG) Resources Center",
+  "school-health-technology-lecture-hall":"School of Health Technology (SOHT) Lecture Hall",
   "slt-head-building":"Science Laboratory Technology Head Building (SLT Head Building)",
   "plan-slt-departmental-building-24":"Science Laboratory Technology Departmental Building (SLT Departmental Building)",
   "plan-slt-departmental-building-32":"Science Laboratory Technology Departmental Building — second master-plan listing (SLT Departmental Building)",
@@ -33,7 +43,7 @@ export const LOCATION_FULL_NAMES = Object.freeze({
   "smat-auditorium":"School of Management Technology (SMAT) Auditorium",
   "cyb-auditorium":"Cybersecurity (CYB) Auditorium",
   "fwt-auditorium":"Forestry and Wildlife Technology (FWT) Auditorium",
-  "ace-fuels-multipurpose-hall":"African Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall",
+  "ace-fuels-multipurpose-hall":"Africa Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall",
   "plan-fiso":"Federal University of Technology, Owerri International Secondary School (FISO)",
   "futo-secondary-school":"Federal University of Technology, Owerri International Secondary School (FISO)",
   "dgs-administration-gis-reference":"Directorate of General Studies Administration — 2024 Geographic Information System (GIS) Survey Reference",
@@ -54,10 +64,13 @@ export const LOCATION_FULL_NAME_NOTES = Object.freeze({
 export function applyLocationFullNames(places){
   return places.map(place=>{
     const explicitFullName=LOCATION_FULL_NAMES[place.id];
-    const institutionExpandedName=!explicitFullName&&/\\bFUTO\\b/.test(place.name)
-      ?place.name.replace(/\\bFUTO\\b/g,"Federal University of Technology, Owerri (FUTO)")
+    const schoolCodeExpansion=place.shortName&&place.shortName!==place.name
+      ?place.name+" ("+place.shortName+")"
       :null;
-    const fullName=explicitFullName||institutionExpandedName||null;
+    const institutionExpandedName=!explicitFullName&&/\bFUTO\b/.test(place.name)
+      ?place.name.replace(/\bFUTO\b/g,"Federal University of Technology, Owerri (FUTO)")
+      :null;
+    const fullName=explicitFullName||schoolCodeExpansion||institutionExpandedName||null;
     const fullNameNote=LOCATION_FULL_NAME_NOTES[place.id]||null;
     const aliases=[...new Set([
       ...(Array.isArray(place.aliases)?place.aliases:[]),
@@ -67,6 +80,7 @@ export function applyLocationFullNames(places){
       ...place,
       ...(fullName?{fullName}:{}),
       ...(fullNameNote?{fullNameNote}:{}),
+      ...(!fullName&&!fullNameNote&&/\b[A-Z]{2,}(?:-[A-Z]+)?\b|(?:[A-Z]\.){2,}/.test(place.name)?{fullNameNote:"This source label contains an abbreviation whose official full form has not been verified. The original label is retained until FUTO confirms its expansion."}:{}),
       aliases
     };
   });

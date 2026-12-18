@@ -64,7 +64,6 @@ export const researchPlaces = [
   plan(45,"plan-instrumentation-block","Instrumentation Block","Building",["Instrumentation Block Offices"]),
   plan(46,"plan-school-basic-medical-sciences","School of Basic Medical Sciences","School building",["SBMS Building"]),
   plan(47,"plan-estate-and-works","Estate & Works","Office",["Estate and Works"]),
-  plan(48,"plan-institute-foundation-studies","Institute of Foundation Studies","Academic unit",["IFS"]),
   plan(50,"plan-engineering-building-education","Engineering Building Education","Academic building",["Engineering Education Building"]),
   plan(51,"plan-seet-complex-jonathan-building","SEET Complex (Jonathan Building)","Academic complex",["Jonathan Building"]),
   plan(52,"plan-fst-building","FST Building","Academic building",["Food Science and Technology Building"]),

@@ -89,7 +89,7 @@ assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petro
 assert.ok(searchCampusPlaces("FUTO Bus Park").some(p=>p.id==="futo-bus-park"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Secondary School").some(p=>p.id==="futo-secondary-school"&&Array.isArray(p.coordinates)));
 const estateAndWorksResults=searchCampusPlaces("Estate and Works");
-assert.ok(estateAndWorksResults.some(p=>p.id==="estate-and-works"&&p.name==="Estate and Works"&&JSON.stringify(p.coordinates)===JSON.stringify([6.992232,5.385268])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Estate and Works must resolve to latitude 5.385268, longitude 6.992232 (stored longitude first).");
+assert.ok(estateAndWorksResults.some(p=>p.id==="estate-and-works"&&p.name==="Estate and Works"&&JSON.stringify(p.coordinates)===JSON.stringify([6.998181,5.379375])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Estate and Works must resolve to latitude 5.379375, longitude 6.998181 (stored longitude first).");
 assert.ok(searchCampusPlaces("Estate & Works").some(p=>p.id==="estate-and-works"),"The ampersand alias must also find the same Estate and Works record.");
 const futoSchoolResult=searchCampusPlaces("FISO").find(p=>p.id==="futo-secondary-school");
 assert.ok(futoSchoolResult,"FISO must still resolve to FUTO Secondary School.");

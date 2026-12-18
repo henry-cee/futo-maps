@@ -11,7 +11,7 @@ const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/
 const cleanLocationDescription=value=>String(value||"").split(/(?<=[.!?])\s+/).filter(sentence=>![
   /plus codes?|cell cent(?:re|er)|recovered relative to|not (?:a )?(?:field[- ]?)?surveyed|not field[- ]verified|not been field[- ]survey|field[- ]confirmation|confirm .*entrance|exact entrance|entrance .*unverified/i,
   /user[- ](?:supplied|provided|marked|reported|confirmed)|user['’]s/i,
-  /screenshots?|arrow(?:[- ]?(?:tip|target))?|digitis?ed|georeferenced|screen[- ]to[- ]map/i,
+  /screenshots?|arrow(?:[- ]?(?:tip|target))?|digitiz(?:ed|ing)|digitis(?:ed|ing)|georeferenced|geocoded|screen[- ]to[- ]map|screen[- ]calibrated|calibrated from/i,
   /(?:added|moved|repositioned|corrected|updated)\s+(?:to|at|from|as|into)/i,
   /(?:coordinate|location|position)\s+(?:was\s+)?(?:supplied|provided|corrected|updated)/i,
   /(?:verified|confirmed)\s+by\s+(?:the\s+)?user/i,

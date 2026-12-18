@@ -21,6 +21,7 @@ assert.match(app,/mapInspection\.latitude\.toFixed\(6\)/,"Pressed latitude must 
 assert.match(app,/mapInspection\.longitude\.toFixed\(6\)/,"Pressed longitude must be shown clearly");
 assert.match(app,/mapInspection\.nearest\.coordinates\[1\]\.toFixed\(6\)/,"Nearest-place coordinates must be displayed as latitude, longitude");
 assert.match(app,/copyMapInspectionCoordinates/,"The pressed coordinates must be copyable");
+assert.match(app,/toFixed\(6\)\+"\\nLongitude: "\+/,"Copied coordinates must use a real line break between latitude and longitude");
 assert.match(app,/Open nearest place/,"The nearest catalogue place must be openable from the inspector");
 assert.match(css,/\.map-inspection-card/,"The inspector must have a dedicated visible panel");
 assert.match(css,/\.map-inspection-marker/,"The selected point must have a visible map marker");

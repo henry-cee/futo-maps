@@ -681,14 +681,14 @@ export default function App() {
           <div><span>Latitude</span><strong>{mapInspection.latitude.toFixed(6)}</strong></div>
           <div><span>Longitude</span><strong>{mapInspection.longitude.toFixed(6)}</strong></div>
         </div>
-        <div className="map-inspection-source">{mapInspection.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":mapInspection.place?"Mapped reference · not field verified":mapInspection.source}</div>
+        <div className="map-inspection-source">{mapInspection.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":mapInspection.coordinateStatus==="USER_VERIFIED"?"User-verified location":mapInspection.place?"Mapped reference · not field verified":mapInspection.source}</div>
         {mapInspection.distanceFromPressKm>0.008&&<p className="map-inspection-offset">Pressed point is {mapInspection.distanceFromPressKm<1?Math.round(mapInspection.distanceFromPressKm*1000)+" m":mapInspection.distanceFromPressKm.toFixed(2)+" km"} from this place's mapped coordinate.</p>}
         {mapInspection.nearest&&mapInspection.nearest.id!==mapInspection.place?.id&&<div className="map-inspection-nearest">
           <span className="map-inspection-label">NEAREST CATALOGUE LOCATION</span>
           <strong>{mapInspection.nearest.name}</strong>
           <small>{mapInspection.nearest.distanceKm<1?Math.round(mapInspection.nearest.distanceKm*1000)+" m":mapInspection.nearest.distanceKm.toFixed(2)+" km"} from the pressed point</small>
           <small>Latitude {mapInspection.nearest.coordinates[1].toFixed(6)} · Longitude {mapInspection.nearest.coordinates[0].toFixed(6)}</small>
-          <small>{mapInspection.nearest.coordinateStatus==="FIELD_VERIFIED"?"Field verified":"Catalogue reference · not field verified"}</small>
+          <small>{mapInspection.nearest.coordinateStatus==="FIELD_VERIFIED"?"Field verified":mapInspection.nearest.coordinateStatus==="USER_VERIFIED"?"User verified":"Catalogue reference · not field verified"}</small>
         </div>}
         <div className="map-inspection-actions">
           <button className="map-inspection-copy" onClick={copyMapInspectionCoordinates}>{mapInspection.copied?<Check size={14}/>:<Copy size={14}/>} {mapInspection.copied?"Coordinates copied":"Copy coordinates"}</button>

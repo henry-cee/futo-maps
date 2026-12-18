@@ -795,17 +795,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://journals.unizik.edu.ng/index.php/afnrj/article/download/5906/4903/13397#page=2",
     "provisionalPinNote": "Provisional map placement: Published FUTO Water Processing area reference; identity of separate master-plan label unconfirmed. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "plan-pwd": {
-    "coordinates": [
-      6.99147,
-      5.38443
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197261872. Anchor: Administrative Building. Generic campus service zone reference; abbreviations and exact facility identities unresolved.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197261872",
-    "provisionalPinNote": "Provisional map placement: Generic campus service zone reference; abbreviations and exact facility identities unresolved. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "research-stan-lodge": {
     "coordinates": [
       7.007,

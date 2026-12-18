@@ -51,7 +51,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 45 | Instrumentation Block | Name-only record |
 | 46 | School of Basic Medical Sciences | Existing name-only record |
 | 47 | Estate & Works | Existing name-only record |
-| 48 | Institute of Foundation Studies | Existing name-only record |
 | 50 | Engineering Building Education | Existing name-only record |
 | 51 | SEET Complex (Jonathan Building) | Existing name-only record |
 | 52 | FST Building | Existing name-only record |

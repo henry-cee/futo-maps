@@ -166,12 +166,12 @@ export const provisionalPins = {
   },
   "estate-and-works": {
     "coordinates": [
-      7.00367,
-      5.38548
+      6.992232,
+      5.385268
     ],
     "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
     "status": "user-reported-reference",
-    "coordinateSource": "User-supplied coordinate correction, 18 December 2026: Estate and Works at latitude 5.385480, longitude 7.003670; stored as [longitude, latitude]. This is the same user-supplied coordinate as FUTO Secondary School; both remain separate searchable places sharing one map point.",
+    "coordinateSource": "User-supplied correction, 18 December 2026: Estate and Works at latitude 5.385268, longitude 6.992232; stored as [longitude, latitude]. This correction replaces the earlier mistaken shared coordinate; Estate and Works is separately located from FUTO Secondary School.",
     "coordinateSourceUrl": null
   },
   "scan-unit": {

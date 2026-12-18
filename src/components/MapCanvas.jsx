@@ -507,7 +507,7 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   const reportStartupError=(error)=>{
    console.error("FUTO MAPS map startup:",error);
    if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
-   if(!mapLoaded)onStatus?.("error");
+   onStatus?.("error");
   };
   try{
    map=new MapLibreMap({

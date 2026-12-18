@@ -23,6 +23,7 @@ The following foundations are already present:
 - Expanded full names for known location abbreviations in search results, place details, and long-press inspection; original short labels remain searchable and are retained on the map for readability. Unverified master-plan initials are explicitly flagged rather than guessed.
 - FISO is a searchable abbreviation of FUTO Secondary School; it resolves to the school’s single canonical marker at `[7.003670, 5.385480]` (longitude, latitude), with the duplicate FISO pin removed.
 - Estate and Works is a separate searchable service location at `[6.992232, 5.385268]` (longitude, latitude); its corrected point is distinct from FUTO Secondary School, and both labels use normal map collision avoidance.
+- SOBS Hall is a separate searchable lecture-hall location at `[6.992609, 5.384037]` (longitude, latitude), using the user-supplied coordinate; its label follows the map's normal collision handling.
 - Full-name expansion register and unresolved initials: `docs/LOCATION_FULL_NAMES.md`.
 - Current GPS location, quick-first location path, provider warming, coarse and precise position acquisition, and live location following.
 - Walking and road/vehicle routing through public FOSSGIS OSRM with Valhalla fallback, route geometry, distance/time estimates, and instruction list.

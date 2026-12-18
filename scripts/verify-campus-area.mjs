@@ -17,7 +17,7 @@ const urbanPlanning=campusPlaces.find(place=>place.id==="dept-urban-and-regional
 assert.ok(urbanPlanning,"Urban and Regional Planning must remain in the searchable campus catalogue.");
 assert.deepEqual(urbanPlanning.coordinates,[6.993195,5.385165],"Urban and Regional Planning must use the latest user-supplied coordinate (longitude, latitude).");
 assert.equal(urbanPlanning.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED","User-supplied Urban and Regional Planning coordinates must not be described as field-verified.");
-assert.equal(mapped.length,312,"All 312 active coordinate-bearing catalogue location records must retain map coordinates after PWD removal.");
+assert.equal(mapped.length,311,"All 311 active coordinate-bearing catalogue location records must retain map coordinates after PWD and SCAN Unit removal.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={
@@ -381,7 +381,7 @@ for(const id of sesetDepartmentIds){
  assert.equal(p.mapPinAliasOf,"school-seset",id+" must not create a separate always-visible map marker or overlapping label.");
 }
 assert.equal(campusPlaces.filter(p=>p.mapPinAliasOf==="school-seset").length,5,"All five SESET departments remain searchable as children of the single school map point.");
-assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,300,"After removing FUTO Connect and PWD, twelve shared/alias entries remain suppressed and the merged FISO school uses one canonical marker.");
+assert.equal(mapped.filter(p=>!p.mapPinAliasOf).length,299,"After removing FUTO Connect, PWD and SCAN Unit, twelve shared/alias entries remain suppressed and the merged FISO school uses one canonical marker.");
 assert.equal(mapped.filter(p=>p.id==="school-seset"&&!p.mapPinAliasOf).length,1,"The single full-name SESET school marker must remain visible.");
 for(const [id,coords] of [["career-services-counseling-center",[6.99055,5.383721]],["architecture-laboratory",[6.991,5.385]],["new-futo-cespess-auditorium-complex",[6.99275,5.38895]],["hostel-b",[7.00006,5.38621]],["mac-joe-lodge",[6.99854,5.39066]]]){const p=campusPlaces.find(x=>x.id===id);assert.ok(p&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&JSON.stringify(p.coordinates)===JSON.stringify(coords),id+" must be plotted at its screenshot location.");}
 assert.ok(campusPlaces.some(p=>p.id==="dept-forensic-science"&&JSON.stringify(p.coordinates)==JSON.stringify([6.991719,5.385979])),"Department of Forensic Science must remain searchable at the newly supplied location, separate from Hall of Excellence.");
@@ -395,6 +395,8 @@ assert.ok(!campusPlaces.some(p=>p.id==="futo-connect"||p.id==="plan-futo-connect
 assert.ok(!Object.hasOwn(provisionalPins,"futo-connect"),"FUTO Connect must not retain a provisional map pin.");
 assert.ok(!campusPlaces.some(p=>p.id==="plan-pwd"||p.name==="PWD"),"PWD must be completely absent from the active catalogue.");
 assert.ok(!Object.hasOwn(provisionalPins,"plan-pwd"),"PWD must not retain a provisional map pin.");
+assert.ok(!campusPlaces.some(p=>p.id==="plan-scan-unit"||p.id==="scan-unit"||p.name==="SCAN Unit"),"SCAN Unit must be completely absent from the active catalogue.");
+assert.ok(!Object.hasOwn(provisionalPins,"scan-unit"),"SCAN Unit must not retain a provisional map pin.");
 assert.equal(campusSummary.schoolCount,11);
 assert.equal(campusSummary.departmentCount,58);
 assert.equal(campusSummary.collegeProgrammeCount,1);
@@ -402,8 +404,8 @@ assert.equal(campusSummary.totalUndergraduateProgrammes,62);
 assert.equal(campusSummary.centreCount,2);
 assert.equal(campusSummary.centreProgrammeCount,3);
 assert.equal(campusSummary.verifiedCoordinateCount,0);
-assert.equal(campusSummary.mappedCoordinateCount,312);
-assert.equal(campusSummary.provisionalPinCount,108);
+assert.equal(campusSummary.mappedCoordinateCount,311);
+assert.equal(campusSummary.provisionalPinCount,107);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,6);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
 assert.equal(campusSummary.userObservedCoordinateCount,54);
@@ -412,11 +414,11 @@ assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinates,[7.001953125,5.3892875]);
 assert.equal(campusSummary.unpinnedPlaceCount,2);
-assert.equal(campusPlaces.length,315);
+assert.equal(campusPlaces.length,313);
 assert.equal(campusSummary.residentialFacilityCount,5);
-assert.equal(campusSummary.masterPlanLegendEntryCount,85);
+assert.equal(campusSummary.masterPlanLegendEntryCount,83);
 assert.equal(campusSummary.regionalCommunityCount,3);
-assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,85);
+assert.equal(researchPlaces.filter(p=>p.sourceReference==="FUTO_UPDATED_MASTER_PLAN_2024").length,83);
 assert.ok(researchPlaces.some(p=>p.name==="Mavick Lodge"));
 assert.ok(campusPlaces.some(p=>p.id==="research-pmf-750-capacity-hall"&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));
 assert.ok(researchPlaces.some(p=>p.name==="Stan Lodge"));

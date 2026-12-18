@@ -17,7 +17,7 @@ const urbanPlanning=campusPlaces.find(place=>place.id==="dept-urban-and-regional
 assert.ok(urbanPlanning,"Urban and Regional Planning must remain in the searchable campus catalogue.");
 assert.deepEqual(urbanPlanning.coordinates,[6.993195,5.385165],"Urban and Regional Planning must use the latest user-supplied coordinate (longitude, latitude).");
 assert.equal(urbanPlanning.coordinateStatus,"USER_OBSERVED_NOT_FIELD_VERIFIED","User-supplied Urban and Regional Planning coordinates must not be described as field-verified.");
-assert.equal(mapped.length,313,"All 313 active coordinate-bearing catalogue location records must retain map coordinates.");
+assert.equal(mapped.length,312,"All 312 active coordinate-bearing catalogue location records must retain map coordinates after PWD removal.");
 assert.ok(campusPlaces.some(p=>p.id==="research-lecture-hall-2"&&Array.isArray(p.coordinates)),"Lecture Hall 2 must be in the primary searchable campus catalogue");
 assert.ok(mapped.every(place=>isWithinFutoMapArea(place.coordinates)));
 const counts={

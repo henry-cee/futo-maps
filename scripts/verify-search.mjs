@@ -26,8 +26,14 @@ assert.ok(searchCampusPlaces("ICT Building").some(p=>p.id==="futo-ict-building"&
 assert.ok(searchCampusPlaces("Human Physiology").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Physiology Departmental Building").some(p=>p.id==="physiology-building"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO ICT Building").some(p=>p.id==="futo-ict-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.998056,5.383365])));
-assert.ok(searchCampusPlaces("Old ICT Building").some(p=>p.id==="plan-old-ict-building"&&p.name==="ICT"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"Old ICT Building alias must locate the ICT display pin at its supplied coordinate.");
-assert.ok(searchCampusPlaces("ICT").some(p=>p.id==="plan-old-ict-building"&&p.name==="ICT"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"The ICT display pin must use the corrected Old ICT Building coordinate.");
+assert.ok(searchCampusPlaces("Old ICT Building").some(p=>p.id==="plan-old-ict-building"&&p.name==="OLD ICT BUILDING"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"Old ICT Building alias must locate the renamed OLD ICT BUILDING map pin.");
+assert.ok(searchCampusPlaces("ICT").some(p=>p.id==="plan-old-ict-building"&&p.name==="OLD ICT BUILDING"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"ICT must remain a search alias for the renamed OLD ICT BUILDING destination.");
+assert.ok(searchCampusPlaces("OLD ICT BUILDING").some(p=>p.id==="plan-old-ict-building"&&p.name==="OLD ICT BUILDING"&&JSON.stringify(p.coordinates)===JSON.stringify([6.994892,5.387027])),"The exact OLD ICT BUILDING label must be searchable.");
+assert.ok(searchCampusPlaces("Student Affairs Unit").some(p=>p.id==="student-affairs-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.997594,5.378913])),"Student Affairs Unit must search to its supplied coordinate.");
+assert.ok(searchCampusPlaces("Student Affairs").some(p=>p.id==="student-affairs-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.997594,5.378913])),"Student Affairs alias must resolve to the corrected unit position.");
+assert.ok(searchCampusPlaces("CNG Station FUTO").some(p=>p.id==="cng-station-futo"&&JSON.stringify(p.coordinates)===JSON.stringify([6.997188,5.379584])),"CNG Station FUTO must be searchable at its supplied coordinate.");
+assert.ok(searchCampusPlaces("CNG Station").some(p=>p.id==="cng-station-futo"&&JSON.stringify(p.coordinates)===JSON.stringify([6.997188,5.379584])),"CNG Station alias must resolve to the FUTO location.");
+assert.ok(searchCampusPlaces("FUTO CNG Station").some(p=>p.id==="cng-station-futo"),"FUTO CNG alias must resolve to the new station.");
 for(const retiredICTQuery of ["New ICT Block","ICT Block","ICTC","ICTC Building","ICT Centre","ICT Center","FUTO ICTC Building","University Computer Centre","University Computer Center"]){assert.equal(searchCampusPlaces(retiredICTQuery).length,0,`${retiredICTQuery} must not return an active destination.`);}
 assert.ok(searchCampusPlaces("Chemical Engineering Building").some(p=>p.id==="chemical-engineering-building"));
 assert.ok(searchCampusPlaces("Sustainable Environmental Studies","Programme").some(p=>p.school==="CE-sPESS"));

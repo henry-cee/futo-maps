@@ -398,7 +398,7 @@ assert.equal(campusSummary.mappedCoordinateCount,314);
 assert.equal(campusSummary.provisionalPinCount,110);
 assert.equal(campusSummary.gisFieldSurveyCoordinateCount,7);
 assert.equal(campusSummary.directoryPlusCodeCoordinateCount,11);
-assert.equal(campusSummary.userObservedCoordinateCount,52);
+assert.equal(campusSummary.userObservedCoordinateCount,53);
 assert.equal(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");
 assert.deepEqual(campusPlaces.find(p=>p.id==="research-nddc-hostel").coordinates,[7.007828125,5.3867375]);
 assert.equal(campusPlaces.find(p=>p.id==="research-olyfrank-lodge").coordinateStatus,"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED");

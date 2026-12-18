@@ -15,6 +15,7 @@ export default function App() {
   const [filter,setFilter]=useState("All");
   const [selected,setSelected]=useState(null);
   const [mapInspection,setMapInspection]=useState(null);
+  const [mapStyleMenuOpen,setMapStyleMenuOpen]=useState(false);
   const [gps,setGps]=useState(null);
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
@@ -670,7 +671,20 @@ export default function App() {
         <p className="map-inspection-footnote">Coordinates are shown in latitude/longitude order. Catalogue pins and basemap footprints may still need on-site verification.</p>
       </section>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>FUTO, Umuchima, Eziobodo and Ihiagwa stay visible normally. Turn on Live Location to follow your movement.</small></div>
-      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-view-switch"><button className="view-active"><Layers3 size={15}/> Map</button><button disabled title="Satellite imagery requires a separately licensed source"><Images size={15}/> Satellite</button></div></div>
+      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-style-control">
+        <button className={mapStyleMenuOpen?"map-tool-button map-style-trigger is-open":"map-tool-button map-style-trigger"} onClick={()=>setMapStyleMenuOpen(value=>!value)} aria-label="Map layers" aria-expanded={mapStyleMenuOpen} aria-controls="map-style-menu" title="Map layers"><Layers3 size={19}/></button>
+        {mapStyleMenuOpen&&<div className="map-style-menu" id="map-style-menu" role="group" aria-label="Map style">
+          <button className="map-style-option selected" onClick={()=>setMapStyleMenuOpen(false)} aria-pressed="true">
+            <span className="map-style-preview map-preview-map"><Layers3 size={18}/></span>
+            <span className="map-style-label">Map</span>
+            <span className="map-style-check"><Check size={11}/></span>
+          </button>
+          <button className="map-style-option unavailable" disabled aria-disabled="true" title="Satellite imagery is not available yet">
+            <span className="map-style-preview map-preview-satellite"><Images size={18}/></span>
+            <span className="map-style-label">Satellite</span>
+          </button>
+        </div>}
+      </div></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
     </main>
   );

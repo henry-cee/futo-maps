@@ -86,7 +86,8 @@ assert.ok(searchCampusPlaces("1000 capacity lecture hall").some(p=>p.id==="hall-
 assert.ok(searchCampusPlaces("CARE FUTO").some(p=>p.id==="care-futo"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Micro Finance Bank").some(p=>p.id==="microfinance-bank"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petroleum-engineering"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("FUTO Bus Park").some(p=>p.id==="futo-bus-park"&&Array.isArray(p.coordinates)));
+for(const retiredBusParkQuery of ["FUTO Bus Park","Bus Park","Campus Bus Park","FUTO BUS Park near entrance"])assert.equal(searchCampusPlaces(retiredBusParkQuery).length,0,`${retiredBusParkQuery} must not return a place.`);
+assert.ok(!campusPlaces.some(p=>p.id==="futo-bus-park"||p.name==="FUTO Bus Park"));
 assert.ok(searchCampusPlaces("FUTO Secondary School").some(p=>p.id==="futo-secondary-school"&&Array.isArray(p.coordinates)));
 const estateAndWorksResults=searchCampusPlaces("Estate and Works");
 assert.ok(estateAndWorksResults.some(p=>p.id==="estate-and-works"&&p.name==="Estate and Works"&&JSON.stringify(p.coordinates)===JSON.stringify([6.998181,5.379375])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Estate and Works must resolve to latitude 5.379375, longitude 6.998181 (stored longitude first).");
@@ -146,8 +147,8 @@ assert.ok(searchCampusPlaces("Admin Block Architecture").some(p=>p.id==="archite
 assert.ok(searchCampusPlaces("TETFUND 1000-Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&p.name==="1000 capacity lecture hall (hall of excellence)"&&JSON.stringify(p.coordinates)==JSON.stringify([6.9913215,5.38848135])));
 assert.ok(searchCampusPlaces("1000 Capacity Lecture Hall").some(p=>p.id==="hall-of-excellence"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Computer Science Laboratory").some(p=>p.id==="computer-science-laboratory"&&Array.isArray(p.coordinates)));
-assert.ok(searchCampusPlaces("FUTO Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.996334,5.383231])));
-assert.ok(searchCampusPlaces("University Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.996334,5.383231])));
+assert.ok(searchCampusPlaces("FUTO Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999216,5.385397])));
+assert.ok(searchCampusPlaces("University Bus Service Unit").some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999216,5.385397])));
 assert.ok(searchCampusPlaces("Nuclear Energy Building").some(p=>p.id==="nuclear-energy-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993126,5.384055])));
 assert.equal(searchCampusPlaces("Pharmacy Building").length,0,"Pharmacy Building must not appear in the search library.");
 const exactSesetResults=searchCampusPlaces("SESET");

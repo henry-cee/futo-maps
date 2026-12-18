@@ -10,8 +10,13 @@ assert.doesNotMatch(source,/id:"futo-faculty-circles"/,"The added green faculty 
 assert.match(source,/id:"futo-campus-overview-labels"[\s\S]*?minzoom:12\.3[\s\S]*?maxzoom:13\.6[\s\S]*?filter:\["==",\["get","overviewPlace"\],true\][\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"More mapped campus places must be named at the opening zoom with normal collision placement.");
 assert.match(source,/overviewPlace:true/,"The overview layer should include the mapped campus place catalogue.");
 assert.match(source,/const START=\{center:\[[^\]]+\],zoom:12\.65\}/,"The faculty overview layer must cover the initial zoom.");
-assert.match(source,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2[\s\S]*?filter:\["!=",\["get","id"\],"smat-complex"\]/,"Ordinary individual markers remain progressive at closer zoom levels.");
+assert.match(source,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2[\s\S]*?filter:\["all",\["!=",[\s\S]*?"smat-complex"[\s\S]*?"estate-and-works"\]\]/,"Ordinary markers remain progressive while the shared Estate and Works circle is drawn only once.");
 assert.match(source,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Place labels must appear progressively and follow normal collision placement.");
+assert.match(source,/overviewTextOffset:place\.id==="futo-secondary-school"\?\[0,1\.6\]:place\.id==="estate-and-works"\?\[0,-2\.0\]/,"The school and Estate and Works labels must be offset in opposite directions at overview zoom.");
+assert.match(source,/labelTextOffset:place\.id==="futo-secondary-school"\?\[0,1\.45\]:place\.id==="estate-and-works"\?\[0,-2\.0\]/,"The school and Estate and Works labels must be offset in opposite directions at detailed zoom.");
+assert.match(source,/"text-offset":\["coalesce",\["get","overviewTextOffset"\]/,"Overview labels must apply per-feature offset metadata.");
+assert.match(source,/"text-offset":\["coalesce",\["get","labelTextOffset"\]/,"Detailed labels must apply per-feature offset metadata.");
+assert.match(source,/isSharedSchoolOfficeCoordinate=selectedPlace\.id==="futo-secondary-school"\|\|selectedPlace\.id==="estate-and-works"/,"Selecting a shared-coordinate place must not add a third overlapping selection marker.");
 assert.match(source,/id:"futo-building-labels"[\s\S]*?minzoom:13\.1/);
 assert.match(source,/id:"futo-poi-labels"[\s\S]*?minzoom:13/);
 assert.doesNotMatch(source,/id:"futo-user-observed-labels"/,"User-observed labels must not be forced to appear together.");

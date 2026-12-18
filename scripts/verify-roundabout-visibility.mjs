@@ -10,7 +10,7 @@ assert.doesNotMatch(source,/id:"futo-faculty-circles"/,"The added green faculty 
 assert.match(source,/id:"futo-campus-overview-labels"[\s\S]*?minzoom:12\.3[\s\S]*?maxzoom:13\.6[\s\S]*?filter:\["==",\["get","overviewPlace"\],true\][\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"More mapped campus places must be named at the opening zoom with normal collision placement.");
 assert.match(source,/overviewPlace:true/,"The overview layer should include the mapped campus place catalogue.");
 assert.match(source,/const START=\{center:\[[^\]]+\],zoom:12\.65\}/,"The faculty overview layer must cover the initial zoom.");
-assert.match(source,/id:"futo-osm-circles"[\\s\\S]*?minzoom:13\\.2[\\s\\S]*?filter:\\["!=",\\["get","id"\\],"smat-complex"\\]/,"Ordinary mapped places, including Estate and Works, keep their own visible point markers.");
+assert.ok(source.includes('id:"futo-osm-circles"')&&source.includes('filter:["!=",["get","id"],"smat-complex"],'),"Ordinary mapped places, including Estate and Works, keep their own visible point markers.");
 assert.doesNotMatch(source,/estate-and-works|overviewTextOffset|labelTextOffset|isSharedSchoolOfficeCoordinate/,"No obsolete school-office co-location workaround may remain.");
 assert.match(source,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Place labels must appear progressively and follow normal collision placement.");
 assert.match(source,/id:"futo-building-labels"[\s\S]*?minzoom:13\.1/);

@@ -6,6 +6,10 @@ const map=readFileSync(new URL("../src/components/MapCanvas.jsx",import.meta.url
 const css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
 
 assert.match(map,/onMapLongPress/,"MapCanvas must accept the map-inspection callback");
+assert.match(map,/getMapFeatureAtPoint/,"Map inspection must resolve the actual rendered building, POI or FUTO place");
+assert.match(map,/feature\.source==="futo-osm-campus"/,"FUTO-owned mapped pins must take priority over the generic basemap");
+assert.match(map,/sourceLayer==="building"\|\|sourceLayer==="poi"/,"Named basemap buildings and POIs must be inspectable");
+assert.match(map,/map\.on\("click",handleFeatureClick\)/,"A normal tap on a mapped feature must also open its details");
 assert.match(map,/pointerdown/,"Map inspection must respond to touch and pointer presses");
 assert.match(map,/setTimeout\(\(\)=>\{/,"A hold timer must distinguish a long press from a normal tap");
 assert.match(map,/},650\)/,"The inspection action must require a deliberate hold");
@@ -16,15 +20,22 @@ assert.match(map,/if\(!map\|\|pickMode\|\|!onMapLongPress\)return/,"Long press m
 
 assert.match(app,/onMapLongPress=\{inspectMapPoint\}/,"App must receive map inspection points");
 assert.match(app,/haversineDistanceKm\(pressedPoint/,"The nearest catalogue place must be calculated by geographic distance");
+assert.match(app,/const featureName=mapFeature\?\.name\|\|null/,"A directly identified mapped feature must be preferred over a generic nearest-place result");
+assert.match(app,/placeName,/,"The inspector must show the selected building or place name before its coordinates");
 assert.match(app,/!place\.mapPinAliasOf/,"Alias records should not outrank canonical mapped places");
 assert.match(app,/mapInspection\.latitude\.toFixed\(6\)/,"Pressed latitude must be shown clearly");
 assert.match(app,/mapInspection\.longitude\.toFixed\(6\)/,"Pressed longitude must be shown clearly");
 assert.match(app,/mapInspection\.nearest\.coordinates\[1\]\.toFixed\(6\)/,"Nearest-place coordinates must be displayed as latitude, longitude");
 assert.match(app,/copyMapInspectionCoordinates/,"The pressed coordinates must be copyable");
 assert.match(app,/toFixed\(6\)\+"\\nLongitude: "\+/,"Copied coordinates must use a real line break between latitude and longitude");
-assert.match(app,/Open nearest place/,"The nearest catalogue place must be openable from the inspector");
+assert.match(app,/Open place details/,"A recognized catalogue place must be openable from the inspector");
+assert.doesNotMatch(app,/notice-toast|map-bottom-note/,"Unnecessary floating bottom notification bars must be removed");
+assert.match(app,/const setNotice=\(\)=>\{\}/,"Transient GPS/status notices must no longer create bottom toast messages");
+assert.match(app,/mapInspection\.placeName/,"The inspector must lead with the actual feature name");
 assert.match(css,/\.map-inspection-card/,"The inspector must have a dedicated visible panel");
 assert.match(css,/\.map-inspection-marker/,"The selected point must have a visible map marker");
+assert.doesNotMatch(css,/\.notice-toast\{|\.map-bottom-note\{/,"Unused floating bottom message-bar styles must be removed");
+assert.match(css,/\.map-inspection-place/,"The identified place name must be visually prominent ahead of its coordinates");
 assert.match(css,/@media\(max-width:760px\)\{\.map-inspection-card/,"The inspector must adapt to phone screens");
 
 console.log("Map inspection verification passed: long press identifies the pressed coordinates, finds the nearest canonical mapped place, and displays both coordinate sets.");

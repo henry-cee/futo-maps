@@ -166,3 +166,12 @@
 .map-inspection-open{border-color:#176a48;color:#fff;background:#176a48}
 .map-inspection-footnote{margin:9px 0 0;color:#98a198;font-size:8px;line-height:1.45}
 @media(max-width:760px){.map-inspection-card{left:12px;right:12px;bottom:72px;width:auto;max-height:min(48vh,390px);padding:12px;border-radius:14px}.map-inspection-coordinates strong{font-size:13px}}
+
+/* Refined place-first map inspector */
+.map-inspection-place{display:grid;gap:4px;margin:12px 0 10px;padding:11px 12px;border:1px solid #dce9df;border-radius:11px;background:linear-gradient(135deg,#f7fbf7,#ffffff)}
+.map-inspection-place strong{color:#223b2b;font:800 15px/1.3 Manrope,sans-serif;overflow-wrap:anywhere}
+.map-inspection-place small{color:#839188;font-size:9px}
+.map-inspection-coordinate-title{margin:10px 0 6px;color:#89968d;font-size:8px;font-weight:900;letter-spacing:.1em}
+.map-inspection-source{margin-top:8px;color:#7e8d82;font-size:9px;line-height:1.4}
+.map-inspection-offset{margin:7px 0 0;color:#8b7958;font-size:9px;line-height:1.4}
+.map-inspection-footnote{margin-top:10px;padding-top:8px;border-top:1px solid #edf1ed}

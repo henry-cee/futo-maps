@@ -7,6 +7,8 @@ import {isWithinFutoMapArea} from "./data/campusBoundary.js";
 import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
 
+const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+
 export default function App() {
   const [splashVisible,setSplashVisible]=useState(true);
   const [query,setQuery]=useState("");
@@ -16,7 +18,7 @@ export default function App() {
   const [gps,setGps]=useState(null);
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
-  const [notice,setNotice]=useState("");
+  // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.\n  const setNotice=()=>{};
   const [directions,setDirections]=useState(false);
   const [originMode,setOriginMode]=useState("main-gate");
   const [originQuery,setOriginQuery]=useState("");
@@ -330,17 +332,45 @@ export default function App() {
     if(window.innerWidth<760)setPanel(false);
   };
 
-  const inspectMapPoint=useCallback(({longitude,latitude})=>{
+  const inspectMapPoint=useCallback(({longitude,latitude,mapFeature=null})=>{
     const pressedPoint={latitude,longitude};
-    const nearest=campusPlaces
+    const mappedCandidates=campusPlaces
       .filter(place=>!place.mapPinAliasOf&&Array.isArray(place.coordinates)&&place.coordinates.length>=2&&Number.isFinite(place.coordinates[0])&&Number.isFinite(place.coordinates[1]))
       .map(place=>({
         ...place,
         distanceKm:haversineDistanceKm(pressedPoint,{longitude:place.coordinates[0],latitude:place.coordinates[1]})
       }))
-      .sort((a,b)=>a.distanceKm-b.distanceKm)[0]||null;
-    setMapInspection({longitude,latitude,nearest});
-    setNotice("");
+      .sort((a,b)=>a.distanceKm-b.distanceKm);
+    const nearest=mappedCandidates[0]||null;
+    const placeById=mapFeature?.placeId
+      ?mappedCandidates.find(place=>place.id===mapFeature.placeId)||null
+      :null;
+    const featureName=mapFeature?.name||null;
+    const normalizedFeatureName=normalizeMapPlaceName(featureName);
+    const placeByName=normalizedFeatureName
+      ?mappedCandidates.find(place=>normalizeMapPlaceName(place.name)===normalizedFeatureName)||null
+      :null;
+    const nearbyFallback=!mapFeature&&nearest&&nearest.distanceKm<=0.045?nearest:null;
+    const place=placeById||placeByName||nearbyFallback;
+    const featureCoordinates=Array.isArray(mapFeature?.coordinates)&&mapFeature.coordinates.length>=2
+      ?mapFeature.coordinates
+      :null;
+    const selectedCoordinates=place?.coordinates||featureCoordinates||[longitude,latitude];
+    const placeName=featureName||place?.name||(mapFeature?.kind==="Building footprint"?"Unnamed building footprint":"Unmapped map point");
+    setMapInspection({
+      placeName,
+      kind:mapFeature?.kind||place?.kind||"Map point",
+      source:place?.coordinateSource||mapFeature?.source||"Coordinate read from the map",
+      coordinateStatus:place?.coordinateStatus||null,
+      latitude:selectedCoordinates[1],
+      longitude:selectedCoordinates[0],
+      pressedLatitude:latitude,
+      pressedLongitude:longitude,
+      place,
+      nearest,
+      distanceFromPressKm:haversineDistanceKm(pressedPoint,{longitude:selectedCoordinates[0],latitude:selectedCoordinates[1]}),
+      copied:false
+    });
     if(window.innerWidth<760)setPanel(false);
   },[]);
   const closeMapInspection=()=>{
@@ -349,13 +379,13 @@ export default function App() {
   };
   const copyMapInspectionCoordinates=async()=>{
     if(!mapInspection)return;
-    const coordinates="Latitude: "+mapInspection.latitude.toFixed(6)+"\nLongitude: "+mapInspection.longitude.toFixed(6);
+    const coordinates="Latitude: "+mapInspection.latitude.toFixed(6)+"\\nLongitude: "+mapInspection.longitude.toFixed(6);
     try{
       if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(coordinates);
-      setNotice("Map coordinates copied.");
+      setMapInspection(current=>current?{...current,copied:true}:current);
     }catch{
-      setNotice("Copy is unavailable here. The coordinates remain visible in the inspection card.");
+      setMapInspection(current=>current?{...current,copied:false}:current);
     }
   };
 
@@ -608,34 +638,39 @@ export default function App() {
         <footer className="panel-footer"><span><ShieldCheck size={14}/> GPS is used only when requested</span><span>© OpenStreetMap contributors</span></footer>
       </aside>
       {mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}
-      {mapInspection&&<section className="map-inspection-card" aria-live="polite" aria-label="Map point details">
+      {mapInspection&&<section className="map-inspection-card" aria-live="polite" aria-label="Selected map place details">
         <div className="map-inspection-head">
-          <div><span className="eyebrow">MAP POINT INSPECTOR</span><h2>Location details</h2></div>
+          <div><span className="eyebrow">FUTO MAP LOCATION</span><h2>Place details</h2></div>
           <button className="map-inspection-close" onClick={closeMapInspection} aria-label="Close location details"><X size={17}/></button>
         </div>
-        <p className="map-inspection-intro">This is the coordinate of the point you pressed and the nearest place in the FUTO MAPS catalogue.</p>
+        <div className="map-inspection-place">
+          <span className="map-inspection-label">{mapInspection.place?"MAPPED CATALOGUE PLACE":mapInspection.kind==="Building footprint"?"BUILDING FOOTPRINT":"MAP FEATURE"}</span>
+          <strong>{mapInspection.placeName}</strong>
+          <small>{mapInspection.kind}</small>
+        </div>
+        <div className="map-inspection-coordinate-title">LOCATION COORDINATES</div>
         <div className="map-inspection-coordinates">
           <div><span>Latitude</span><strong>{mapInspection.latitude.toFixed(6)}</strong></div>
           <div><span>Longitude</span><strong>{mapInspection.longitude.toFixed(6)}</strong></div>
         </div>
-        {mapInspection.nearest?<div className="map-inspection-nearest">
-          <span className="map-inspection-label">NEAREST MAPPED PLACE</span>
+        <div className="map-inspection-source">{mapInspection.coordinateStatus==="FIELD_VERIFIED"?"Field-verified location":mapInspection.place?"Mapped reference · not field verified":mapInspection.source}</div>
+        {mapInspection.distanceFromPressKm>0.008&&<p className="map-inspection-offset">Pressed point is {mapInspection.distanceFromPressKm<1?Math.round(mapInspection.distanceFromPressKm*1000)+" m":mapInspection.distanceFromPressKm.toFixed(2)+" km"} from this place's mapped coordinate.</p>}
+        {mapInspection.nearest&&mapInspection.nearest.id!==mapInspection.place?.id&&<div className="map-inspection-nearest">
+          <span className="map-inspection-label">NEAREST CATALOGUE LOCATION</span>
           <strong>{mapInspection.nearest.name}</strong>
           <small>{mapInspection.nearest.distanceKm<1?Math.round(mapInspection.nearest.distanceKm*1000)+" m":mapInspection.nearest.distanceKm.toFixed(2)+" km"} from the pressed point</small>
-          <small>Place coordinates: {mapInspection.nearest.coordinates[1].toFixed(6)}, {mapInspection.nearest.coordinates[0].toFixed(6)} (latitude, longitude)</small>
-          <small>{mapInspection.nearest.coordinateStatus==="FIELD_VERIFIED"?"Field-verified reference":"Mapped catalogue reference · not field verified"}</small>
-        </div>:<p className="map-inspection-empty">No mapped catalogue place with coordinates was found nearby.</p>}
+          <small>Latitude {mapInspection.nearest.coordinates[1].toFixed(6)} · Longitude {mapInspection.nearest.coordinates[0].toFixed(6)}</small>
+          <small>{mapInspection.nearest.coordinateStatus==="FIELD_VERIFIED"?"Field verified":"Catalogue reference · not field verified"}</small>
+        </div>}
         <div className="map-inspection-actions">
-          <button className="map-inspection-copy" onClick={copyMapInspectionCoordinates}><Copy size={14}/> Copy pressed coordinates</button>
-          {mapInspection.nearest&&<button className="map-inspection-open" onClick={()=>{const place=mapInspection.nearest;closeMapInspection();choose(place);}}>Open nearest place</button>}
+          <button className="map-inspection-copy" onClick={copyMapInspectionCoordinates}>{mapInspection.copied?<Check size={14}/>:<Copy size={14}/>} {mapInspection.copied?"Coordinates copied":"Copy coordinates"}</button>
+          {mapInspection.place&&<button className="map-inspection-open" onClick={()=>{const place=mapInspection.place;closeMapInspection();choose(place);}}>Open place details</button>}
         </div>
-        <p className="map-inspection-footnote">The pressed point is read from the map. The nearest named place may use an approximate or unverified catalogue pin; the distance is measured from that pin.</p>
+        <p className="map-inspection-footnote">Coordinates are shown in latitude/longitude order. Catalogue pins and basemap footprints may still need on-site verification.</p>
       </section>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>FUTO, Umuchima, Eziobodo and Ihiagwa stay visible normally. Turn on Live Location to follow your movement.</small></div>
       <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button><div className="map-view-switch"><button className="view-active"><Layers3 size={15}/> Map</button><button disabled title="Satellite imagery requires a separately licensed source"><Images size={15}/> Satellite</button></div></div>
-      <div className="map-bottom-note"><span><ShieldCheck size={14}/> Buildings, roads & POIs labelled</span><span>FUTO features awaiting survey</span></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
-      {notice&&<div className="notice-toast" role="status"><span>{notice}</span><button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
     </main>
   );
 }

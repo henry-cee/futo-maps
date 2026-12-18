@@ -430,8 +430,74 @@ map.addLayer({
 });
 }
 
+function getFeatureName(properties={}){
+ return properties["name:en"]||properties.name_en||properties.name||properties["name:latin"]||null;
+}
+function getMapFeatureAtPoint(map,point){
+ const styleLayers=map.getStyle()?.layers||[];
+ const layerIds=styleLayers.filter(layer=>{
+  const sourceLayer=layer["source-layer"];
+  return layer.id?.startsWith("futo-")||sourceLayer==="building"||sourceLayer==="poi";
+ }).map(layer=>layer.id).filter(Boolean);
+ if(!layerIds.length)return null;
+ let features=[];
+ try{
+  features=map.queryRenderedFeatures(
+   [[point.x-16,point.y-16],[point.x+16,point.y+16]],
+   {layers:layerIds}
+  );
+ }catch(error){
+  console.warn("FUTO map feature inspection:",error);
+  return null;
+ }
+ const campusFeature=features.find(feature=>feature.source==="futo-osm-campus"&&feature.properties?.id);
+ if(campusFeature){
+  const properties=campusFeature.properties||{};
+  const geometryCoordinates=campusFeature.geometry?.type==="Point"?campusFeature.geometry.coordinates:null;
+  return{
+   placeId:String(properties.id),
+   name:getFeatureName(properties),
+   kind:properties.kind||"Mapped FUTO place",
+   source:properties.source||"FUTO MAPS catalogue",
+   coordinates:Array.isArray(geometryCoordinates)?geometryCoordinates:null,
+   featureType:"catalogue-place"
+  };
+ }
+ const namedFeature=features.find(feature=>{
+  const sourceLayer=feature.layer?.["source-layer"]||feature.sourceLayer||"";
+  const isBuildingOrPoi=sourceLayer==="building"||sourceLayer==="poi"||
+   feature.layer?.id==="futo-building-labels"||feature.layer?.id==="futo-poi-labels";
+  return isBuildingOrPoi&&getFeatureName(feature.properties||{});
+ });
+ if(namedFeature){
+  const properties=namedFeature.properties||{};
+  const sourceLayer=namedFeature.layer?.["source-layer"]||namedFeature.sourceLayer||"map";
+  const geometryCoordinates=namedFeature.geometry?.type==="Point"?namedFeature.geometry.coordinates:null;
+  return{
+   name:getFeatureName(properties),
+   kind:sourceLayer==="poi"?"Point of interest":"Building",
+   source:"Open map building/POI feature",
+   coordinates:Array.isArray(geometryCoordinates)?geometryCoordinates:null,
+   featureType:"basemap-feature"
+  };
+ }
+ const buildingFeature=features.find(feature=>
+  (feature.layer?.["source-layer"]||feature.sourceLayer)==="building"
+ );
+ if(buildingFeature){
+  return{
+   name:null,
+   kind:"Building footprint",
+   source:"Open map building geometry",
+   coordinates:null,
+   featureType:"building-footprint"
+  };
+ }
+ return null;
+}
+
 export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null),suppressNextInspectionClick=useRef(false);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
   const map=new MapLibreMap({
@@ -500,21 +566,29 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
     const rect=canvas.getBoundingClientRect();
     const lngLat=map.unproject([pressStart.x-rect.left,pressStart.y-rect.top]);
     const coordinates=[lngLat.lng,lngLat.lat];
+    const mapFeature=getMapFeatureAtPoint(map,{x:pressStart.x-rect.left,y:pressStart.y-rect.top});
     inspectionMarker.current?.remove();
     const markerElement=document.createElement("div");
     markerElement.className="map-inspection-marker";
     markerElement.setAttribute("aria-label","Inspected map point");
     inspectionMarker.current=new Marker({element:markerElement,anchor:"center"}).setLngLat(coordinates).addTo(map);
     timer=null;
-    onMapLongPress({longitude:lngLat.lng,latitude:lngLat.lat});
+    longPressCompleted=true;
+    onMapLongPress({longitude:lngLat.lng,latitude:lngLat.lat,mapFeature});
    },650);
   };
   const handlePointerMove=event=>{
    if(!start||(pointerId!==null&&event.pointerId!==pointerId))return;
    if(Math.hypot(event.clientX-start.x,event.clientY-start.y)>12)clearPress();
   };
+  let longPressCompleted=false;
   const handlePointerEnd=event=>{
    if(pointerId!==null&&event.pointerId!==pointerId)return;
+   if(longPressCompleted){
+    suppressNextInspectionClick.current=true;
+    window.setTimeout(()=>{suppressNextInspectionClick.current=false;},1200);
+    longPressCompleted=false;
+   }
    clearPress();
   };
   canvas.addEventListener("pointerdown",handlePointerDown);
@@ -530,6 +604,24 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
    canvas.removeEventListener("pointercancel",handlePointerEnd);
    canvas.removeEventListener("lostpointercapture",handlePointerEnd);
   };
+ },[pickMode,onMapLongPress]);
+ useEffect(()=>{
+  const map=mapRef.current;
+  if(!map||pickMode||!onMapLongPress)return;
+  const handleFeatureClick=event=>{
+   if(suppressNextInspectionClick.current){suppressNextInspectionClick.current=false;return;}
+   const mapFeature=getMapFeatureAtPoint(map,event.point);
+   if(!mapFeature)return;
+   const coordinates=mapFeature.coordinates||[event.lngLat.lng,event.lngLat.lat];
+   inspectionMarker.current?.remove();
+   const markerElement=document.createElement("div");
+   markerElement.className="map-inspection-marker";
+   markerElement.setAttribute("aria-label","Selected mapped place");
+   inspectionMarker.current=new Marker({element:markerElement,anchor:"center"}).setLngLat(coordinates).addTo(map);
+   onMapLongPress({longitude:event.lngLat.lng,latitude:event.lngLat.lat,mapFeature});
+  };
+  map.on("click",handleFeatureClick);
+  return()=>map.off("click",handleFeatureClick);
  },[pickMode,onMapLongPress]);
  useEffect(()=>{
   if(!mapRef.current||!pickMode||!onMapPick)return;

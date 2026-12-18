@@ -287,7 +287,7 @@ assert.equal(campusPlaces.some(item=>item.id==="plan-fiso"),false,"The separate 
 assert.ok(!fisoResults[0].aliases.includes("FUTO International Secondary School"),"The unconfirmed International-name alias must not be retained in the school record.");
 assert.equal(searchCampusPlaces("PWD").length,0,"PWD must be completely removed from campus search.");
 assert.ok(!campusPlaces.some(item=>item.id==="plan-pwd"||item.name==="PWD"),"PWD must not remain as a hidden catalogue record.");
-assert.equal(searchCampusPlaces("SCAN Unit").length,0,"SCAN Unit must be completely removed from campus search.");
+assert.equal(searchCampusPlaces("SCAN Unit").length,0,"SCAN Unit must be completely removed from campus search, including fuzzy suggestions.");
 assert.ok(!campusPlaces.some(item=>item.id==="plan-scan-unit"||item.id==="scan-unit"||item.name==="SCAN Unit"),"SCAN Unit must not remain as a hidden catalogue record.");
 assert.equal(searchCampusPlaces("Metrology Block Offices").length,0,"Metrology Block Offices must be completely removed from campus search.");
 assert.ok(!campusPlaces.some(item=>item.id==="plan-metrology-block-offices"||item.name==="Metrology Block Offices"),"Metrology Block Offices must not remain as a hidden catalogue record.");

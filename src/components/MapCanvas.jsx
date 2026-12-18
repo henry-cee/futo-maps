@@ -497,7 +497,7 @@ function getMapFeatureAtPoint(map,point){
  return null;
 }
 
-export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
+export default function MapCanvas({onReady,userLocation,liveLocationActive=false,followUserLocation=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult,basemapMode="map"}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
@@ -522,6 +522,9 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
   map.on("style.load",()=>applyFutoCartography(map));
   map.once("load",()=>{
    applyFutoCartography(map);
+   map.addSource("futo-satellite-imagery",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,attribution:"Sources: Esri, Vantor, Earthstar Geographics, and the GIS User Community"});
+   const firstLayer=map.getStyle()?.layers?.[0]?.id;
+   map.addLayer({id:"futo-satellite-imagery-layer",type:"raster",source:"futo-satellite-imagery",layout:{visibility:"none"},paint:{"raster-opacity":1,"raster-fade-duration":150}},firstLayer);
    onStatus?.("ready");
    onReady?.({
     zoomIn:()=>map.zoomIn({duration:250}),
@@ -543,6 +546,16 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
    mapRef.current=null;
   };
  },[onReady,onStatus]);
+ useEffect(()=>{
+  const map=mapRef.current;
+  if(!map||!map.isStyleLoaded()||!map.getLayer("futo-satellite-imagery-layer"))return;
+  const satellite=basemapMode==="satellite";
+  for(const layer of map.getStyle()?.layers||[]){
+   if(layer.id==="futo-satellite-imagery-layer"||layer.id.startsWith("futo-"))continue;
+   map.setLayoutProperty(layer.id,"visibility",satellite?(layer.type==="symbol"?"visible":"none"):"visible");
+  }
+  map.setLayoutProperty("futo-satellite-imagery-layer","visibility",satellite?"visible":"none");
+ },[basemapMode]);
  useEffect(()=>{
   const map=mapRef.current;
   if(!map||pickMode||!onMapLongPress)return;

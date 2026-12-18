@@ -619,17 +619,6 @@ export const provisionalPins = {
     "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XMW%2BJ29%2C+FUTO+Owerri",
     "provisionalPinNote": "Provisional map placement: Biology listing used as SOBS area anchor, not a confirmed SOBS Building footprint. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
   },
-  "fwt-hall": {
-    "coordinates": [
-      6.994296875,
-      5.3811125
-    ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "Google Maps listing; FUTO events mention FWT Hall. Anchor: FWT Auditorium PC 9XJV+CPV. FUTO events name FWT Hall; FWT Auditorium listing used as nearby hall-area marker pending identity check.",
-    "coordinateSourceUrl": "https://www.google.com/maps/search/?api=1&query=9XJV%2BCPV%2C+FUTO+Owerri",
-    "provisionalPinNote": "Provisional map placement: FUTO events name FWT Hall; FWT Auditorium listing used as nearby hall-area marker pending identity check. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
-  },
   "ace-fuels-multipurpose-hall": {
     "coordinates": [
       6.984328125,
@@ -1036,14 +1025,13 @@ export const provisionalPins = {
   },
   "dept-forestry-and-wildlife-technology": {
     "coordinates": [
-      6.99342,
-      5.38405
+      6.992953,
+      5.381788
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197264691. Anchor: SAAT Building. SAAT parent-school area reference; individual departments not separately plotted.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197264691",
-    "provisionalPinNote": "Provisional map placement: SAAT parent-school area reference; individual departments not separately plotted. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied coordinate, 18 December 2026: latitude 5.381788, longitude 6.992953; stored as [longitude, latitude].",
+    "coordinateSourceUrl": null
   },
   "dept-agricultural-extension": {
     "coordinates": [

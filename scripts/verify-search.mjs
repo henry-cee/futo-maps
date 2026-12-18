@@ -236,6 +236,9 @@ assert.ok(searchCampusPlaces("Student Union Building").some(p=>p.id==="guild-bui
 assert.ok(searchCampusPlaces("SUG Resources Center").some(p=>p.id==="sug-resources-center"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("University Press").some(p=>p.id==="futo-press"&&Array.isArray(p.coordinates)));
+assert.ok(searchCampusPlaces("Forestry and Wildlife Technology").some(p=>p.id==="dept-forestry-and-wildlife-technology"&&JSON.stringify(p.coordinates)==="[6.992953,5.381788]"),"Forestry and Wildlife Technology must navigate to its newly supplied coordinate.");
+assert.ok(searchCampusPlaces("Forestry & Wildlife Technology").some(p=>p.id==="dept-forestry-and-wildlife-technology"),"The department's ampersand alias must remain searchable.");
+assert.ok(searchCampusPlaces("FWT Auditorium").some(p=>p.id==="fwt-auditorium"),"FWT Auditorium must remain separate from the removed Hall.");
 assert.ok(searchCampusPlaces("PMF").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 assert.ok(searchCampusPlaces("750 Capacity Hall").some(p=>p.id==="research-pmf-750-capacity-hall"&&Array.isArray(p.coordinates)&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 
@@ -302,6 +305,10 @@ assert.equal(searchCampusPlaces("Cafeteria").length,0,"The retired Cafeteria ali
 assert.equal(searchCampusPlaces("Elvis Bukateria").length,0,"The retired Elvis Bukateria name must not return fuzzy suggestions.");
 assert.equal(searchCampusPlaces("SOES GPS").length,0,"The retired SOES GPS reference and short alias must not return fuzzy suggestions.");
 assert.equal(searchCampusPlaces("SOES study location").length,0,"The retired SOES study-location alias must not return fuzzy suggestions.");
+assert.equal(searchCampusPlaces("Forestry and Wildlife Technology Hall").length,0,"Forestry and Wildlife Technology Hall must be completely removed from campus search.");
+assert.equal(searchCampusPlaces("FWT Hall").length,0,"FWT Hall must not return a retired alias or fuzzy suggestion.");
+assert.equal(searchCampusPlaces("FUTO Forestry and Wildlife Technology Hall").length,0,"The removed Hall must remain blocked inside longer queries.");
+assert.ok(!campusPlaces.some(item=>item.id==="fwt-hall"||item.name==="Forestry and Wildlife Technology Hall"||(item.aliases||[]).includes("FWT Hall")),"The deleted Hall must not remain as a hidden catalogue record or alias.");
 assert.ok(!campusPlaces.some(item=>item.id==="bukateria"||item.id==="plan-bukateria"||item.name==="Bukateria"||(item.aliases||[]).some(alias=>String(alias).toLowerCase().includes("bukateria"))),"Bukateria must not remain as an active catalogue record or alias.");
 assert.ok(searchCampusPlaces("NASU Building").some(item=>item.id==="nasu-building"),"The separate NASU Building destination must remain searchable.");
 assert.ok(searchCampusPlaces("Elvis Buka NASU Building").some(item=>item.id==="nasu-building"),"The NASU Building's distinct Elvis Buka NASU Building name must remain searchable.");

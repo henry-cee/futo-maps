@@ -183,3 +183,15 @@ FISO is an abbreviation and searchable alias for FUTO Secondary School, not a se
 - Status: **USER_OBSERVED_NOT_FIELD_VERIFIED**
 
 The map draws one school point and uses MapLibre's standard label collision handling; labels are not forced to overlap.
+
+
+### FUTO Secondary School / FISO and Estate and Works shared coordinate — 18 December 2026
+
+FISO remains a searchable abbreviation for **FUTO Secondary School**. The school and **Estate and Works** are maintained as two distinct catalogue records at the same user-supplied point:
+
+- Latitude: **5.385480**
+- Longitude: **7.003670**
+- Stored map coordinate: **[7.003670, 5.385480]** (longitude, latitude)
+- Both are marked **USER_OBSERVED_NOT_FIELD_VERIFIED**.
+
+The map renders one physical dot for this shared coordinate and gives the school and office separate labels on opposite sides of the point. Both labels retain the normal collision rules; selecting either place does not add a third overlapping marker. The shared coordinate is not evidence that the buildings occupy the same footprint; it is the exact point supplied for both records and still requires field confirmation.

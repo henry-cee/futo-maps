@@ -88,6 +88,13 @@ assert.ok(searchCampusPlaces("Micro Finance Bank").some(p=>p.id==="microfinance-
 assert.ok(searchCampusPlaces("Petroleum Engineering").some(p=>p.id==="dept-petroleum-engineering"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Bus Park").some(p=>p.id==="futo-bus-park"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("FUTO Secondary School").some(p=>p.id==="futo-secondary-school"&&Array.isArray(p.coordinates)));
+const estateAndWorksResults=searchCampusPlaces("Estate and Works");
+assert.ok(estateAndWorksResults.some(p=>p.id==="estate-and-works"&&p.name==="Estate and Works"&&JSON.stringify(p.coordinates)===JSON.stringify([7.00367,5.38548])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"),"Estate and Works must resolve to the supplied shared coordinate.");
+assert.ok(searchCampusPlaces("Estate & Works").some(p=>p.id==="estate-and-works"),"The ampersand alias must also find the same Estate and Works record.");
+const futoSchoolResult=searchCampusPlaces("FISO").find(p=>p.id==="futo-secondary-school");
+assert.ok(futoSchoolResult,"FISO must still resolve to FUTO Secondary School.");
+assert.deepEqual(futoSchoolResult.coordinates,[7.00367,5.38548],"FISO must retain the same coordinate after adding Estate and Works.");
+assert.equal(estateAndWorksResults.filter(p=>p.id==="estate-and-works").length,1,"Estate and Works must not produce duplicate search records.");
 assert.ok(searchCampusPlaces("All Saints Chapel").some(p=>p.id==="all-saints-chapel"&&Array.isArray(p.coordinates)));
 assert.ok(searchCampusPlaces("Computer Science FUTO").some(p=>p.id==="dept-computer-science"&&JSON.stringify(p.coordinates)===JSON.stringify([6.989222,5.380919])));
 assert.ok(searchCampusPlaces("Information Technology").some(p=>p.id==="dept-information-technology"&&JSON.stringify(p.coordinates)===JSON.stringify([6.988679,5.381084])));

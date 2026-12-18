@@ -166,14 +166,13 @@ export const provisionalPins = {
   },
   "estate-and-works": {
     "coordinates": [
-      6.99147,
-      5.38443
+      7.00367,
+      5.38548
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197261872. Anchor: Administrative Building. Campus administrative-services area reference; individual office entrances not identified.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197261872",
-    "provisionalPinNote": "Provisional map placement: Campus administrative-services area reference; individual office entrances not identified. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied coordinate correction, 18 December 2026: Estate and Works at latitude 5.385480, longitude 7.003670; stored as [longitude, latitude]. This is the same user-supplied coordinate as FUTO Secondary School; both remain separate searchable places sharing one map point.",
+    "coordinateSourceUrl": null
   },
   "scan-unit": {
     "coordinates": [

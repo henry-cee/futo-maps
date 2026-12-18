@@ -242,7 +242,7 @@ const requiredFullNames=[
  ["smat-auditorium","School of Management Technology (SMAT) Auditorium"],
  ["cyb-auditorium","Cybersecurity (CYB) Auditorium"],
  ["fwt-auditorium","Forestry and Wildlife Technology (FWT) Auditorium"],
- ["ace-fuels-multipurpose-hall","African Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall"],
+ ["ace-fuels-multipurpose-hall","Africa Centre of Excellence in Future Energies and Electrochemical Systems (ACE-FUELS) Multipurpose Hall"],
  ["plan-fiso","Federal University of Technology, Owerri International Secondary School (FISO)"],
  ["plan-old-ict-building","Old Information and Communication Technology Building (OLD ICT BUILDING)"]
 ];

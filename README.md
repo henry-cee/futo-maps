@@ -22,6 +22,7 @@ The following foundations are already present:
 - Place detail panels with descriptions, coordinate-status information, source links, and locally saved places.
 - Expanded full names for known location abbreviations in search results, place details, and long-press inspection; original short labels remain searchable and are retained on the map for readability. Unverified master-plan initials are explicitly flagged rather than guessed.
 - FISO is a searchable abbreviation of FUTO Secondary School; it shares the school’s single canonical marker at `[7.003670, 5.385480]` (longitude, latitude), with the duplicate FISO pin removed.
+- Estate and Works remains a distinct searchable service location at the same user-supplied coordinate as FUTO Secondary School; the map uses one shared dot and two opposite-side labels with collision avoidance.
 - Full-name expansion register and unresolved initials: `docs/LOCATION_FULL_NAMES.md`.
 - Current GPS location, quick-first location path, provider warming, coarse and precise position acquisition, and live location following.
 - Walking and road/vehicle routing through public FOSSGIS OSRM with Valhalla fallback, route geometry, distance/time estimates, and instruction list.
@@ -41,7 +42,7 @@ Current repository data baseline: **18 December 2026**, after the latest user-su
 - **316 catalogue records**, of which **314 have map coordinates** and two are unpinned academic-directory entries.
 - **302 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
 - **2 unpinned academic-directory entries**: Surveying and Geoinformatics remains listed as a programme, and SICT Building remains a separate directory destination; neither has a building pin. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
-- **51 user-observed coordinates**, **7 GIS-survey-derived references**, **111 provisional area references**, and **0 field-verified coordinates**.
+- **52 user-observed coordinates**, **7 GIS-survey-derived references**, **110 provisional area references**, and **0 field-verified coordinates**.
 - **11 school/college entries**, **58 conventional departments**, **86 active master-plan legend labels**, and **3 nearby community-area references**.
 
 A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.
@@ -145,7 +146,7 @@ The catalogue now contains **317 records**: 314 coordinate-bearing entries and t
 ### 1. Complete geographical research and field verification
 
 - Obtain authoritative FUTO campus data from Physical Planning and Development: official campus boundary, GIS/CAD data, georeferenced master plan, building footprints, roads, pedestrian paths, gates, and entrance data. Obtain written reuse/publication permission where required.
-- Audit all 314 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 111 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
+- Audit all 314 coordinate-bearing catalogue records individually. Classify each as an independently mappable destination, shared school/department area anchor, alias, duplicate, catalogue-only/non-mappable item, uncertain, or retired. Check the 110 provisional area references first; a coordinate on a catalogue record is not proof of an exact building or entrance.
 - Conduct a systematic field survey of the campus perimeter, gates, named roads, pedestrian paths, buildings, entrances, schools, departments, offices, laboratories, lecture venues, annexes, hostels, public facilities, and relevant service points.
 - Verify each school, college, department, programme, office, and physical building against authoritative FUTO sources. A programme listing does not prove the location of a physical building.
 - Investigate Umuchima, Eziobodo, and Ihiagwa. Identify and verify individual lodge/property entrances and relevant student services; current community pins are approximate area anchors, not individual property entrances.

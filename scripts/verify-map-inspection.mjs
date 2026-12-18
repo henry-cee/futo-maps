@@ -34,7 +34,7 @@ assert.match(app,/const setNotice=\(\)=>\{\}/,"Transient GPS/status notices must
 assert.match(app,/mapInspection\.placeName/,"The inspector must lead with the actual feature name");
 assert.match(css,/\.map-inspection-card/,"The inspector must have a dedicated visible panel");
 assert.match(css,/\.map-inspection-marker/,"The selected point must have a visible map marker");
-assert.doesNotMatch(css,/\.notice-toast\{|\.map-bottom-note\{/,"Unused floating bottom message-bar styles must be removed");
+assert.ok(!css.includes(".notice-toast")&&!css.includes(".map-bottom-note"),"Unused floating bottom message-bar styles must be removed");
 assert.match(css,/\.map-inspection-place/,"The identified place name must be visually prominent ahead of its coordinates");
 assert.match(css,/@media\(max-width:760px\)\{\.map-inspection-card/,"The inspector must adapt to phone screens");
 

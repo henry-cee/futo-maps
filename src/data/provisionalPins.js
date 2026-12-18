@@ -156,14 +156,13 @@ export const provisionalPins = {
   },
   "student-affairs-unit": {
     "coordinates": [
-      6.99147,
-      5.38443
+      6.997594,
+      5.378913
     ],
-    "coordinateStatus": "PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",
-    "status": "provisional-map-reference",
-    "coordinateSource": "OpenStreetMap way/1197261872. Anchor: Administrative Building. Campus administrative-services area reference; individual office entrances not identified.",
-    "coordinateSourceUrl": "https://www.openstreetmap.org/way/1197261872",
-    "provisionalPinNote": "Provisional map placement: Campus administrative-services area reference; individual office entrances not identified. This is an area or nearby-facility reference, not a confirmed building footprint, exact entrance or field-verified position."
+    "coordinateStatus": "USER_OBSERVED_NOT_FIELD_VERIFIED",
+    "status": "user-reported-reference",
+    "coordinateSource": "User-supplied coordinate correction, 18 December 2026: Student Affairs Unit at latitude 5.378913, longitude 6.997594; stored as [longitude, latitude].",
+    "coordinateSourceUrl": null
   },
   "estate-and-works": {
     "coordinates": [

@@ -175,3 +175,25 @@
 .map-inspection-source{margin-top:8px;color:#7e8d82;font-size:9px;line-height:1.4}
 .map-inspection-offset{margin:7px 0 0;color:#8b7958;font-size:9px;line-height:1.4}
 .map-inspection-footnote{margin-top:10px;padding-top:8px;border-top:1px solid #edf1ed}
+
+
+/* Compact Google Maps-inspired layer picker */
+.map-style-control{position:relative;width:42px;height:42px}
+.map-tool-button.map-style-trigger{width:42px;height:42px;border-radius:12px;color:#425e4a;background:#fff}
+.map-tool-button.map-style-trigger.is-open{border-color:#a9cdb4;color:var(--accent);background:#f2f8f3}
+.map-style-menu{position:absolute;z-index:14;top:50%;right:calc(100% + 8px);display:flex;gap:6px;padding:6px;border:1px solid #e0e8e1;border-radius:13px;background:#fffffff5;box-shadow:0 7px 22px #172b1f2b;backdrop-filter:blur(14px);transform:translateY(-50%)}
+.map-style-option{position:relative;display:flex;flex:0 0 58px;align-items:center;flex-direction:column;justify-content:center;gap:4px;min-width:58px;min-height:68px;padding:5px 4px;border:1px solid transparent;border-radius:9px;color:#607267;background:#f7faf7}
+.map-style-option.selected{border-color:#9fc8ac;color:#176a48;background:#edf7f0}
+.map-style-preview{display:grid;place-items:center;width:43px;height:38px;border:1px solid #dce6de;border-radius:7px}
+.map-preview-map{color:#176a48;background:linear-gradient(145deg,#e8f0e7 0 42%,#f8f7f2 42% 61%,#dce9df 61% 100%)}
+.map-preview-satellite{color:#718071;background:linear-gradient(145deg,#dce4d7,#bfcdbd 45%,#e3dfce 46% 64%,#c5d0c4 65%)}
+.map-style-label{font-size:9px;font-weight:750;line-height:1}
+.map-style-check{position:absolute;top:3px;right:4px;display:grid;place-items:center;color:#176a48}
+.map-style-option.unavailable{opacity:.48;cursor:not-allowed}
+.map-style-option.unavailable .map-style-label{color:#8c978f}
+@media(max-width:760px){
+ .map-style-control,.map-tool-button.map-style-trigger{width:38px;height:38px}
+ .map-style-menu{right:calc(100% + 7px);gap:5px;padding:5px;border-radius:11px}
+ .map-style-option{flex-basis:54px;min-width:54px;min-height:63px;gap:3px}
+ .map-style-preview{width:40px;height:34px}
+}

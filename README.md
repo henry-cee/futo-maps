@@ -40,11 +40,11 @@ Do not recreate these features unless a reproducible defect is found. Fix defect
 
 Current repository data baseline: **18 December 2026**, after the latest user-supplied campus location corrections and search updates.
 
-- **316 catalogue records**, of which **314 have map coordinates** and two are unpinned academic-directory entries.
-- **302 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
+- **315 catalogue records**, of which **313 have map coordinates** and two are unpinned academic-directory entries.
+- **301 visible map markers** after suppressing twelve shared/alias records. The five SESET departments remain independently searchable but share the one SESET school-area marker; TETFUND 1,000-Capacity Lecture Hall is now an alias of Hall of Excellence rather than a second place.
 - **2 unpinned academic-directory entries**: Surveying and Geoinformatics remains listed as a programme, and SICT Building remains a separate directory destination; neither has a building pin. Pharmacy Building and its duplicate master-plan search entry have been removed from the search library entirely.
 - **54 user-observed coordinates**, **6 GIS-survey-derived references**, **110 provisional area references**, and **0 field-verified coordinates**.
-- **11 school/college entries**, **58 conventional departments**, **86 active master-plan legend labels**, and **3 nearby community-area references**.
+- **11 school/college entries**, **58 conventional departments**, **85 active master-plan legend labels**, and **3 nearby community-area references**.
 
 A coordinate on a record is not proof of a building footprint, entrance, or exact destination. Keep screenshot-derived, user-observed, Plus Code, GIS-derived, and broad-area references clearly distinguished from field-surveyed coordinates. Do not promote any of the new screenshot corrections to field-verified status.
 
@@ -140,7 +140,7 @@ The **SOES Block C — Surveying and Geoinformatics** building/location pin and 
 - **SMAT Complex Road** uses the corrected displayed name on the existing road feature whose basemap spelling is “SMART COPMLEX ROAD”; the road geometry is not changed.
 - **SEET Complex** retains its dedicated collision-resistant map label.
 
-The catalogue now contains **317 records**: 314 coordinate-bearing entries and two unpinned academic-directory entries. Twelve shared/alias records are suppressed from marker drawing, leaving **302 visible map markers**. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
+The catalogue now contains **315 records**: 313 coordinate-bearing entries and two unpinned academic-directory entries. Twelve shared/alias records are suppressed from marker drawing, leaving **301 visible map markers**. Screenshot-derived locations require field confirmation before being treated as exact building entrances or navigation destinations.
 
 ## Remaining work
 

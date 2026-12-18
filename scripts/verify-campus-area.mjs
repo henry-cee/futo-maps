@@ -102,8 +102,8 @@ const expected=[
   ["seet-complex",[6.9992343749999995,5.3840125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["plan-old-ict-building",[6.994892,5.387027],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["physiology-building",[6.9903125,5.3864375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
- ["school-seet",[6.999171875,5.383487499999999],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["school-soht",[6.991328125,5.3870375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
+ ["school-seet",[6.999171875,5.383487499999999],"USER_VERIFIED"],
+  ["school-soht",[6.991328125,5.3870375],"USER_VERIFIED"],
   ["dept-public-health-technology",[6.991147,5.386389],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["dept-prosthetics-and-orthotics",[6.99112,5.3872],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["dept-environmental-health-science",[6.9903281250000004,5.3863125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
@@ -360,7 +360,7 @@ for (const [id,coords] of [
  const place=mapped.find(p=>p.id===id);
  assert.ok(place,"Missing additional researched location "+id);
  assert.deepEqual(place.coordinates,coords);
- const expectedStatus = ["futo-staff-school","school-seset"].includes(id) ? "USER_OBSERVED_NOT_FIELD_VERIFIED" : id==="research-hostel-a" ? "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED" : "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
+ const expectedStatus = ["futo-staff-school"].includes(id) ? "USER_OBSERVED_NOT_FIELD_VERIFIED" : id==="school-seset" ? "USER_VERIFIED" : id==="research-hostel-a" ? "PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED" : "GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED";
   assert.equal(place.coordinateStatus,expectedStatus,id+" has unexpected coordinate source "+place.coordinateStatus);
 }
 assert.ok(campusPlaces.some(p=>p.id==="plan-futo-guest-house-55"&&p.coordinateStatus==="GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"&&Array.isArray(p.coordinates)));

@@ -22,7 +22,8 @@ assert.match(map,/if\(!map\|\|pickMode\|\|!onMapLongPress\)return/,"Long press m
 
 assert.match(app,/onMapLongPress=\{inspectMapPoint\}/,"App must receive map inspection points");
 assert.match(app,/haversineDistanceKm\(pressedPoint/,"The nearest catalogue place must be calculated by geographic distance");
-assert.match(app,/const featureName=mapFeature\?\.name\|\|null/,"A directly identified mapped feature must be preferred over a generic nearest-place result");
+assert.match(app,/const featureName=mapFeature\?\.fullName\|\|mapFeature\?\.name\|\|null/,"The inspector must prefer the expanded full place name, then fall back to the basemap label");
+assert.match(map,/fullName:properties\.fullName\|\|null/,"Mapped FUTO GeoJSON features must carry their expanded full name into map inspection");
 assert.match(app,/placeName,/,"The inspector must show the selected building or place name before its coordinates");
 assert.match(app,/!place\.mapPinAliasOf/,"Alias records should not outrank canonical mapped places");
 assert.match(app,/mapInspection\.latitude\.toFixed\(6\)/,"Pressed latitude must be shown clearly");

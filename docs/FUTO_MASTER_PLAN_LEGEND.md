@@ -68,7 +68,6 @@ Source: FUTO Updated Master Plan legend reproduced in the African Development Ba
 | 64 | Administrative Building | Matched to mapped Administrative Building |
 | 65 | Old ICT Building | Existing name-only record |
 | 66 | 500-Capacity Lecture Theatre | Existing name-only record |
-| 67 | Metrology Block Offices | Name-only record |
 | 68 | Hall of Mercy | Existing name-only record |
 | 69 | P.M. Lecture Theatre | Existing name-only record |
 | 70 | Hall of Excellence | Existing name-only record; not SOPS Theatre |

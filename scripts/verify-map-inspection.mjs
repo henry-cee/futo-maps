@@ -61,7 +61,7 @@ assert.match(app,/const clearSearchDestinationRoute=\(place\)=>\{[\s\S]*?destina
 const clearRouteHelperStart=app.indexOf("const clearSearchDestinationRoute=");
 const clearRouteHelperEnd=app.indexOf("const clearLiveLocationWatches=",clearRouteHelperStart);
 const clearRouteHelper=app.slice(clearRouteHelperStart,clearRouteHelperEnd);
-assert.ok(clearRouteHelper.includes("routeRequestIdRef.current++"),"Clearing a destination must invalidate a route request already in progress");
+assert.ok(clearRouteHelper.includes("routeRequestIdRef.current+=1"),"Clearing a destination must invalidate a route request already in progress");
 assert.ok(clearRouteHelper.includes("setRouteResult(null)"),"Removing the searched destination must clear the active route geometry and instructions");
 assert.ok(clearRouteHelper.includes("setDestinationQuery(\"\")")&&clearRouteHelper.includes("setDestinationPlace(null)"),"Removing the searched destination must empty the route destination field");
 assert.ok(clearRouteHelper.includes("setMapDestination(null)"),"Removing the searched destination must clear any map destination associated with the search");

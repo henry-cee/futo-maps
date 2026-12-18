@@ -9,7 +9,9 @@ assert.match(map,/onMapLongPress/,"MapCanvas must accept the map-inspection call
 assert.match(map,/getMapFeatureAtPoint/,"Map inspection must resolve the actual rendered building, POI or FUTO place");
 assert.match(map,/feature\.source==="futo-osm-campus"/,"FUTO-owned mapped pins must take priority over the generic basemap");
 assert.match(map,/sourceLayer==="building"\|\|sourceLayer==="poi"/,"Named basemap buildings and POIs must be inspectable");
-assert.match(map,/map\.on\("click",handleFeatureClick\)/,"A normal tap on a mapped feature must also open its details");
+assert.doesNotMatch(map,/handleFeatureClick/,"An ordinary map tap must never open the coordinate inspector");
+assert.match(map,/canvas\.addEventListener\("pointerdown",handlePointerDown\)/,"Inspection must begin from a deliberate pointer press");
+assert.match(map,/onMapLongPress\(\{longitude:lngLat\.lng,latitude:lngLat\.lat,mapFeature\}\)/,"The inspector must only receive the held map point after the long-press timer");
 assert.match(map,/pointerdown/,"Map inspection must respond to touch and pointer presses");
 assert.match(map,/setTimeout\(\(\)=>\{/,"A hold timer must distinguish a long press from a normal tap");
 assert.match(map,/},650\)/,"The inspection action must require a deliberate hold");
@@ -37,5 +39,12 @@ assert.match(css,/\.map-inspection-marker/,"The selected point must have a visib
 assert.ok(!css.includes(".notice-toast")&&!css.includes(".map-bottom-note"),"Unused floating bottom message-bar styles must be removed");
 assert.match(css,/\.map-inspection-place/,"The identified place name must be visually prominent ahead of its coordinates");
 assert.match(css,/@media\(max-width:760px\)\{\.map-inspection-card/,"The inspector must adapt to phone screens");
+
+
+assert.match(app,/mapStyleMenuOpen/,"The compact map-layer menu must have controlled open/closed state");
+assert.match(app,/aria-label="Map style"/,"The layer choices must be clearly labelled for accessibility");
+assert.match(css,/\.map-style-trigger/,"The map-layer control must use the compact trigger styling");
+assert.match(css,/\.map-style-menu/,"Map and Satellite choices must appear in a compact pop-out menu");
+assert.match(css,/\.map-style-option/,"Layer choices must use compact map-style tiles");
 
 console.log("Map inspection verification passed: long press identifies the pressed coordinates, finds the nearest canonical mapped place, and displays both coordinate sets.");

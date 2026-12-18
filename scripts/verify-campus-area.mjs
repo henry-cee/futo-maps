@@ -132,7 +132,7 @@ const expected=[
   ["futowa-event-hall",[6.9927343749999995,5.3895124999999995],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["gender-building",[6.993390625,5.389237499999999],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["sosc-extension-building",[6.995203125,5.3836375],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
-  ["futo-bus-service-unit",[6.996334,5.383231],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
+  ["futo-bus-service-unit",[6.999216,5.385397],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
  ["nuclear-energy-building",[6.993126,5.384055],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
   ["futo-health-centre",[6.995609374999999,5.3885125],"GOOGLE_MAPS_LISTED_NOT_FIELD_VERIFIED"],
   ["futo-jupeb-lecture-hall-iii",[6.9970,5.3782],"USER_OBSERVED_NOT_FIELD_VERIFIED"],
@@ -432,7 +432,7 @@ assert.ok(campusPlaces.some(p=>p.id==="gender-building"&&Array.isArray(p.coordin
 assert.ok(!campusPlaces.some(p=>p.id==="soes-surveying-department"),"The withdrawn SOES Block C / Surveying and Geoinformatics building pin must not remain in the catalogue.");
 assert.ok(!campusPlaces.some(p=>p.id==="ecobank"||p.id==="plan-ecobank"),"Ecobank and its master-plan search entry must be absent from the active catalogue.");
 assert.ok(campusPlaces.some(p=>p.id==="dept-surveying-and-geoinformatics"&&!Array.isArray(p.coordinates)),"The Surveying and Geoinformatics academic directory entry remains in the catalogue but has no mapped building destination.");
-assert.ok(campusPlaces.some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.996334,5.383231])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
+assert.ok(campusPlaces.some(p=>p.id==="futo-bus-service-unit"&&JSON.stringify(p.coordinates)===JSON.stringify([6.999216,5.385397])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 assert.ok(campusPlaces.some(p=>p.id==="nuclear-energy-building"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993126,5.384055])&&p.coordinateStatus==="USER_OBSERVED_NOT_FIELD_VERIFIED"));
 assert.equal(searchCampusPlaces("Ecobank").length,0);
 assert.equal(searchCampusPlaces("SOES Block C").length,0);

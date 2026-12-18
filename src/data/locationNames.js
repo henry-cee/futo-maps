@@ -51,7 +51,6 @@ export const LOCATION_FULL_NAMES = Object.freeze({
 });
 
 export const LOCATION_FULL_NAME_NOTES = Object.freeze({
-  "scan-unit":"The published FUTO master-plan label says “SCAN Unit”, but an authoritative expansion of SCAN was not found. The abbreviation is retained pending confirmation from FUTO.",
   "pm-lecture-theatre":"The published master-plan label is “P.M. Lecture Theatre”; the initials have not been reliably expanded.",
   "plan-slat-deans-office":"The 2024 master-plan uses “SLAT”. FUTO's current published school name is School of Logistics and Innovation Technology (SLIT), but the historical SLAT expansion and its relationship to this office have not been confirmed.",
   "plan-slat-departmental-building":"The 2024 master-plan uses “SLAT”. FUTO's current published school name is School of Logistics and Innovation Technology (SLIT), but the historical SLAT expansion and its relationship to this building have not been confirmed.",

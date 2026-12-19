@@ -39,3 +39,22 @@ The FUTO pages identify their school galleries and state that all rights are res
 ## Detail-panel behaviour
 
 When a photograph is approved, the place detail panel displays it with alt text and a credit. Until then it displays a clearly labelled pending state. It never silently substitutes a photograph of a different school or building.
+
+
+## Photos added in the December 2026 review
+
+### FUTO Secondary School — approved three-photo gallery
+
+The following Commons files are displayed on the `FUTO Secondary School` place card. Each file page identifies the school/event and declares CC BY-SA 4.0; the UI shows the photographer credit and licence link for each image.
+
+- [School frontage and student event](https://commons.wikimedia.org/wiki/File:FUTO_secondary_school_Wikimedians_with_the_facilitators_at_an_event.jpg) — Onwuka Glory. The photo visibly shows the school frontage and students at the 30 June 2023 school event.
+- [Peer-to-peer learning session](https://commons.wikimedia.org/wiki/File:Peer_to_peer_learning_during_FUTO_secondary_school_event.jpg) — Onwuka Glory. The file description identifies the activity as a FUTO Secondary School training session on 30 June 2023.
+- [School sensitization event](https://commons.wikimedia.org/wiki/File:Sensitization_Event_at_FUTO_secondary_school.jpg) — Onwuka Glory. The file page identifies the event as taking place at FUTO Secondary School on 21 February 2023.
+
+Licence for all three: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). No crop, recolour or other image alteration is applied by FUTO MAPS.
+
+### SOES Lecture Theatre — visible review candidate, not confirmed
+
+[Learning at FUTO](https://commons.wikimedia.org/wiki/File:Learning_at_FUTO.jpg), by Silverly 07, is licensed CC BY-SA 4.0 and its Commons description identifies a lecture in the SOES lecture hall. However, the embedded camera-location metadata is approximately 11.3 km from the current SOES Lecture Theatre catalogue coordinate. It is therefore displayed with a prominent **Photo candidate — needs your confirmation** label and is not treated as a verified building match. Please confirm whether the room shown is the mapped SOES Lecture Theatre before it is promoted to approved.
+
+The official FUTO LinkedIn, SAAT and SEET images remain hidden because permission to reuse them has not been established. No generic, unrelated or AI-generated building photograph has been substituted.

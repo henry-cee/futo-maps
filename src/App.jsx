@@ -590,8 +590,10 @@ export default function App() {
     }
   };
 
-  const locationButtonActive=liveLocationActive||locationState==="loading";
-  const locationButtonLabel=liveLocationActive?"Live location is on · recenter map":locationState==="loading"?"Getting current location":"Show my current location";
+  // The location button is a manual recenter control only. GPS continues
+  // updating the blue dot in the background without locking the map camera.
+  const locationButtonActive=locationState==="loading";
+  const locationButtonLabel=locationState==="loading"?"Getting current location":"Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
   const selectedPhotos=selectedPhoto?.images?.length?selectedPhoto.images:(selectedPhoto?[selectedPhoto]:[]);
@@ -608,7 +610,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} gpsTrackingActive={liveLocationActive||navigation?.status==="active"||navigation?.status==="acquiring"} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       {mapStatus==="error"&&<div className="map-load-error" role="alert">
         <strong>The map could not start.</strong>
         <span>Check your internet connection and reload the map.</span>

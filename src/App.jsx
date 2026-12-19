@@ -30,8 +30,17 @@ export default function App() {
   const [selected,setSelected]=useState(()=>restoredSelectedPlace?resolveMapDestination(restoredSelectedPlace):null);
   const [selectedPhotoIndex,setSelectedPhotoIndex]=useState(0);
   const [mapInspection,setMapInspection]=useState(null);
-  const [gps,setGps]=useState(null);
-  const [locationState,setLocationState]=useState("idle");
+  const [gps,setGps]=useState(()=>{
+    try{
+      const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
+      const age=Date.now()-Number(cached?.updatedAt);
+      if(Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=30000){
+        return {latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
+      }
+    }catch{}
+    return null;
+  });
+  const [locationState,setLocationState]=useState(()=>gps?(isWithinFutoMapArea([gps.longitude,gps.latitude])?"ready":"outside"):"loading");
   const [mapStatus,setMapStatus]=useState("loading");
   // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.
   const setNotice=()=>{};
@@ -53,7 +62,11 @@ export default function App() {
   const mapActions=useRef(null);
   const routeRequestIdRef=useRef(0);
   const locationRequestRef=useRef(0);
-  const gpsFixRef=useRef(null);
+  const gpsFixRef=useRef(gps);
+  const liveLocationWatchRef=useRef(null);
+  const liveLocationPermissionDeniedRef=useRef(false);
+  const latestGpsRef=useRef(gps);
+  latestGpsRef.current=gps;
   const panelScrollRef=useRef(null);
   const pullStartRef=useRef(null);
   const pullDistanceRef=useRef(0);
@@ -64,7 +77,8 @@ export default function App() {
   const [installPrompt,setInstallPrompt]=useState(null);
   const [navigation,setNavigation]=useState(null);
   const navigationWatchRef=useRef(null);
-  const [locationMarkerActive,setLocationMarkerActive]=useState(false);
+  const [liveLocationActive,setLiveLocationActive]=useState(false);
+  const [locationMarkerActive,setLocationMarkerActive]=useState(()=>Boolean(gps&&isWithinFutoMapArea([gps.longitude,gps.latitude])));
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
   useEffect(()=>setSelectedPhotoIndex(0),[selected?.id]);
@@ -196,7 +210,13 @@ export default function App() {
   const mainGate=campusPlaces.find((place)=>place.id==="futo-main-gate");
   const roundabout=campusPlaces.find((place)=>place.id==="landmark-seet-head-roundabout");
 
-  const onMapReady=useCallback((actions)=>{mapActions.current=actions;},[]);
+  const onMapReady=useCallback((actions)=>{
+    mapActions.current=actions;
+    const current=latestGpsRef.current;
+    if(current&&isWithinFutoMapArea([current.longitude,current.latitude])){
+      actions.showLocation?.([current.longitude,current.latitude]);
+    }
+  },[]);
   const toggleSaved=place=>setSavedPlaceIds(current=>{const next=new Set(current);if(next.has(place.id))next.delete(place.id);else next.add(place.id);return next;});
   const persistGpsFix=(position)=>{
     const latitude=position.coords.latitude;
@@ -218,8 +238,70 @@ export default function App() {
     try{localStorage.setItem("futo-maps-last-location",JSON.stringify(fix));}catch{}
     return {fix,inside,ignored:false};
   };
+  // Keep the user's own location live on the map by default, independently of Directions.
+  // Browser/device permission is required. Tracking is paused while the app is hidden.
+  useEffect(()=>{
+    let disposed=false;
+    const stopLiveWatch=()=>{
+      if(liveLocationWatchRef.current!==null&&navigator.geolocation){
+        navigator.geolocation.clearWatch(liveLocationWatchRef.current);
+        liveLocationWatchRef.current=null;
+      }
+      setLiveLocationActive(false);
+    };
+    const startLiveWatch=()=>{
+      if(disposed||document.visibilityState==="hidden"||liveLocationWatchRef.current!==null||liveLocationPermissionDeniedRef.current)return;
+      if(!navigator.geolocation?.watchPosition){setLocationState("error");return;}
+      setLocationState(current=>current==="ready"||current==="outside"?current:"loading");
+      try{
+        liveLocationWatchRef.current=navigator.geolocation.watchPosition(position=>{
+          if(disposed)return;
+          const {inside}=persistGpsFix(position);
+          setLocationState(inside?"ready":"outside");
+          setLocationMarkerActive(inside);
+          setLiveLocationActive(inside);
+        },error=>{
+          if(disposed)return;
+          if(error?.code===1){
+            liveLocationPermissionDeniedRef.current=true;
+            stopLiveWatch();
+            setLocationState("error");
+          }else{
+            // A temporary GPS timeout does not cancel the continuous watch.
+            setLocationState(current=>current==="ready"||current==="outside"?current:"loading");
+          }
+        },{enableHighAccuracy:true,timeout:20000,maximumAge:5000});
+        setLiveLocationActive(true);
+      }catch(error){
+        console.warn("FUTO MAPS live location:",error);
+        setLiveLocationActive(false);
+        setLocationState("error");
+      }
+    };
+    const handleVisibility=()=>{
+      if(document.visibilityState==="hidden"){
+        stopLiveWatch();
+      }else{
+        startLiveWatch();
+      }
+    };
+    if("geolocation" in navigator)startLiveWatch();
+    else setLocationState("error");
+    document.addEventListener("visibilitychange",handleVisibility);
+    window.addEventListener("pageshow",handleVisibility);
+    return()=>{
+      disposed=true;
+      document.removeEventListener("visibilitychange",handleVisibility);
+      window.removeEventListener("pageshow",handleVisibility);
+      if(liveLocationWatchRef.current!==null&&navigator.geolocation){
+        navigator.geolocation.clearWatch(liveLocationWatchRef.current);
+        liveLocationWatchRef.current=null;
+      }
+    };
+  },[]);
+
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
-  const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);setLiveLocationFollowing(false);}
+  const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);}
   const clearSearchDestinationRoute=(place)=>{
     if(!place)return false;
     const destinationMatches=destinationPlace?.id===place.id||
@@ -537,8 +619,8 @@ export default function App() {
     }
   };
 
-  const locationButtonActive=locationState==="loading";
-  const locationButtonLabel=locationState==="loading"?"Getting current location":"Show my current location";
+  const locationButtonActive=liveLocationActive||locationState==="loading";
+  const locationButtonLabel=liveLocationActive?"Live location is on · recenter map":locationState==="loading"?"Getting current location":"Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
   const selectedPhotos=selectedPhoto?.images?.length?selectedPhoto.images:(selectedPhoto?[selectedPhoto]:[]);
@@ -555,7 +637,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} gpsTrackingActive={navigation?.status==="active"||navigation?.status==="acquiring"} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} gpsTrackingActive={liveLocationActive||navigation?.status==="active"||navigation?.status==="acquiring"} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       {mapStatus==="error"&&<div className="map-load-error" role="alert">
         <strong>The map could not start.</strong>
         <span>Check your internet connection and reload the map.</span>

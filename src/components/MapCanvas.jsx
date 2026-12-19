@@ -771,7 +771,7 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
   if(!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude])){gpsMarker.current?.remove();gpsMarker.current=null;return;}
   const coordinates=[userLocation.longitude,userLocation.latitude];
   const markerClass=gpsTrackingActive?"gps-marker gps-marker-live":"gps-marker";
-  const markerLabel=gpsTrackingActive?"Route GPS position":"Your current location";
+  const markerLabel=gpsTrackingActive?"Live GPS location":"Your current location";
   if(!gpsMarker.current){
    const el=document.createElement("div");
    el.className=markerClass;
@@ -782,8 +782,14 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    gpsMarker.current.getElement().className=markerClass;
    gpsMarker.current.getElement().setAttribute("aria-label",markerLabel);
   }
-  // GPS updates only move the marker. Camera movement is handled by the
-  // explicit one-shot showLocation action, never by a background GPS update.
+  // In live mode the camera follows the user's GPS position by default.
+  // The map stays centred on the moving marker without requiring Directions.
+  if(gpsTrackingActive&&map.isStyleLoaded()){
+   const center=map.getCenter();
+   if(Math.abs(center.lng-coordinates[0])>0.000015||Math.abs(center.lat-coordinates[1])>0.000015){
+    map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:450,essential:true});
+   }
+  }
  },[userLocation,gpsTrackingActive]);
  useEffect(()=>{
   const map=mapRef.current;

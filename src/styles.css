@@ -214,3 +214,8 @@
 .place-photo-gallery-controls span{color:#fff;font-size:9px;font-weight:700}
 .place-photo-review-flag{position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);padding:6px 9px;border:1px solid #f2d49a;border-radius:8px;color:#694800;background:#fff4d8ed;font-size:9px;font-weight:800}
 
+
+
+/* Keep the already-selected route location visibly ahead of related suggestions. */
+.route-suggestions button.selected-route-result{background:#edf7f0;box-shadow:inset 3px 0 0 #176a48}
+.route-suggestions button.selected-route-result strong{color:#176a48}

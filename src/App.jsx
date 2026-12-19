@@ -7,6 +7,7 @@ import {requestCampusRoute} from "./lib/routing.js";
 import {isWithinFutoMapArea} from "./data/campusBoundary.js";
 import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
+import {prioritizeSelectedPlace} from "./lib/placeSearchPriority.js";
 
 const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const APP_SESSION_KEY="futo-maps-session-v1";
@@ -67,6 +68,10 @@ export default function App() {
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
   useEffect(()=>setSelectedPhotoIndex(0),[selected?.id]);
+  useEffect(()=>{
+    if(!selected&&!originPlace&&!destinationPlace)return;
+    panelScrollRef.current?.scrollTo({top:0,behavior:"smooth"});
+  },[selected?.id,originPlace?.id,destinationPlace?.id]);
   // Keep the current screen recoverable if Android/browser destroys a background page.
   // Switching apps itself does not navigate, reload or reset the live React screen.
   useEffect(()=>{
@@ -180,14 +185,14 @@ export default function App() {
     };
   },[isRefreshing]);
 
-  const results=useMemo(()=>searchCampusPlaces(query,filter),[query,filter]);
+  const results=useMemo(()=>searchCampusPlaces(query,filter).filter(place=>place.id!==selected?.id),[query,filter,selected]);
   const savedPlaces=useMemo(()=>campusPlaces.filter(place=>savedPlaceIds.has(place.id)),[savedPlaceIds]);
   const nearbyPlaces=useMemo(()=>{
     if(!gps)return [];
     return campusPlaces.filter(place=>Array.isArray(place.coordinates)).map(place=>({...place,distanceKm:haversineDistanceKm(gps,{longitude:place.coordinates[0],latitude:place.coordinates[1]})})).sort((x,y)=>x.distanceKm-y.distanceKm).slice(0,5);
   },[gps]);
-  const originResults=useMemo(()=>searchCampusPlaces(originQuery),[originQuery]);
-  const destinationResults=useMemo(()=>searchCampusPlaces(destinationQuery),[destinationQuery]);
+  const originResults=useMemo(()=>prioritizeSelectedPlace(searchCampusPlaces(originQuery),originPlace),[originQuery,originPlace]);
+  const destinationResults=useMemo(()=>prioritizeSelectedPlace(searchCampusPlaces(destinationQuery),destinationPlace),[destinationQuery,destinationPlace]);
   const mainGate=campusPlaces.find((place)=>place.id==="futo-main-gate");
   const roundabout=campusPlaces.find((place)=>place.id==="landmark-seet-head-roundabout");
 
@@ -570,9 +575,10 @@ export default function App() {
           <section>
             <label className="search-box"><Search size={19}/><input value={query} onChange={(event)=>{const nextQuery=event.target.value;if(selected&&normalizeMapPlaceName(nextQuery)!==normalizeMapPlaceName(selected.name))clearSearchDestinationRoute(selected);setQuery(nextQuery);setSelected(null);}} placeholder="Search FUTO, a department, building, village or hostel" aria-label="Search FUTO and nearby communities"/>{query&&<button className="clear-search" onClick={()=>{if(selected)clearSearchDestinationRoute(selected);setQuery("");setSelected(null);}} aria-label="Clear search"><X size={16}/></button>}<kbd>/</kbd></label>
             <div className="filter-row">{["All","School","College","Department","Programme","Centre","Hostel","Residential","Community","Accommodation area","Place"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
-            {query.trim()&&<div className="search-results"><div className="results-heading"><span>SEARCH RESULTS</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong>{place.fullName&&place.fullName!==place.name&&<small className="result-full-name">{place.fullName}</small>}<small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
-          </section>
           {selected&&<section className="place-detail-card"><div className="place-detail-photo" data-photo-status={selectedPhoto?.status||selectedPhotoProgress.status}>{visiblePhoto?<><img src={visiblePhoto.src} alt={visiblePhoto.alt} loading="lazy" decoding="async"/>{selectedPhoto?.status==="review"&&<span className="place-photo-review-flag">Photo candidate · needs your confirmation</span>}{selectedPhotos.length>1&&<div className="place-photo-gallery-controls" role="group" aria-label="Place photo gallery"><button type="button" onClick={()=>setSelectedPhotoIndex(index=>Math.max(0,index-1))} disabled={selectedPhotoIndex===0}>Previous</button><span>{selectedPhotoIndex+1} of {selectedPhotos.length}</span><button type="button" onClick={()=>setSelectedPhotoIndex(index=>Math.min(selectedPhotos.length-1,index+1))} disabled={selectedPhotoIndex>=selectedPhotos.length-1}>Next</button></div>}</>:<div className="place-photo-pending"><span className="place-photo-pending-icon"><Building2 size={25}/></span><span className="place-photo-pending-copy"><strong>{selectedPhotoProgress.status==="permission-pending"?"Photo found — clearance pending":selectedPhotoProgress.status==="location-pending"?"Photo pending location resolution":"Photograph pending verification"}</strong><small>{selectedPhotoProgress.message}</small></span></div>}</div><div className="place-detail-top"><div className="place-heading"><h2>{selected.name}</h2></div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button></div></section>}
+            {query.trim()&&<div className="search-results"><div className="results-heading"><span>{selected?"OTHER SEARCH RESULTS":"SEARCH RESULTS"}</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong>{place.fullName&&place.fullName!==place.name&&<small className="result-full-name">{place.fullName}</small>}<small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
+          </section>
+
           {directions&&<section className="directions-card">
             <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Close directions sidebar" title="Close directions sidebar"><X size={19}/></button></div>
             <label className="field-label">START FROM</label>
@@ -589,13 +595,13 @@ export default function App() {
             {originMode==="map"&&<div className="route-origin-summary"><MapPin size={15}/><span>{mapOrigin?"Map point selected":"Tap the map to choose your starting point"}</span></div>}
             {originMode==="place"&&<div className="route-search-wrap">
               <label className="route-field destination-field"><Search size={16}/><input value={originQuery} onFocus={()=>setActiveRouteField("origin")} onChange={(event)=>{setOriginQuery(event.target.value);setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");}} placeholder="Smart search starting place in FUTO or nearby villages" aria-label="Smart search starting place"/></label>
-              {activeRouteField==="origin"&&originQuery.trim()&&<div className="route-suggestions" role="listbox">{originResults.length?originResults.map((place)=><button key={place.id} role="option" aria-selected={originPlace?.id===place.id} onClick={()=>selectRoutePlace("origin",place)}><span><strong>{place.name}</strong><small>{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community place. Try a school, building, hostel, village or facility.</p>}</div>}
+              {activeRouteField==="origin"&&originQuery.trim()&&<div className="route-suggestions" role="listbox">{originResults.length?originResults.map((place)=><button key={place.id} role="option" className={originPlace?.id===place.id?"selected-route-result":""} aria-selected={originPlace?.id===place.id} onClick={()=>selectRoutePlace("origin",place)}><span><strong>{place.name}</strong><small>{originPlace?.id===place.id?"Selected starting point · ":""}{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community place. Try a school, building, hostel, village or facility.</p>}</div>}
             </div>}
             <label className="field-label destination-label">DESTINATION</label>
             <div className="route-shortcuts-row"><button className="map-pick-inline" onClick={()=>beginMapPick("destination")}><MapPin size={14}/> Pick on map</button></div>
             <div className="route-search-wrap">
               <label className="route-field destination-field"><Search size={16}/><input value={destinationQuery} onFocus={()=>setActiveRouteField("destination")} onChange={(event)=>{setDestinationQuery(event.target.value);setDestinationPlace(null);setMapDestination(null);setRouteResult(null);setActiveRouteField("destination");}} placeholder="Smart search any FUTO or nearby-community destination" aria-label="Smart search destination"/></label>
-              {activeRouteField==="destination"&&destinationQuery.trim()&&<div className="route-suggestions" role="listbox">{destinationResults.length?destinationResults.map((place)=><button key={place.id} role="option" aria-selected={destinationPlace?.id===place.id} onClick={()=>selectRoutePlace("destination",place)}><span><strong>{place.name}</strong><small>{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community destination. Try a school, building, hostel, village or facility.</p>}</div>}
+              {activeRouteField==="destination"&&destinationQuery.trim()&&<div className="route-suggestions" role="listbox">{destinationResults.length?destinationResults.map((place)=><button key={place.id} role="option" className={destinationPlace?.id===place.id?"selected-route-result":""} aria-selected={destinationPlace?.id===place.id} onClick={()=>selectRoutePlace("destination",place)}><span><strong>{place.name}</strong><small>{destinationPlace?.id===place.id?"Selected destination · ":""}{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community destination. Try a school, building, hostel, village or facility.</p>}</div>}
             </div>
             {(destinationPlace||mapDestination)&&<p className="route-selection"><Check size={13}/> Destination selected: {destinationPlace?.name||"Map point"}</p>}
             <div className="travel-mode-row"><button className={mode==="walk"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("walk");setRouteResult(null);}}><Footprints size={16}/> Walk</button><button className={mode==="transport"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("transport");setRouteResult(null);}}><Bus size={16}/> Road / vehicle</button></div>

@@ -497,7 +497,7 @@ function getMapFeatureAtPoint(map,point){
  return null;
 }
 
-export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
+export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
  const [mapReady,setMapReady]=useState(false);
  useEffect(()=>{
@@ -747,29 +747,25 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
  useEffect(()=>{
   const map=mapRef.current;
   if(!map||!mapReady)return;
-  if(!userLocation||!isWithinMapPanBounds([userLocation.longitude,userLocation.latitude])){gpsMarker.current?.remove();gpsMarker.current=null;return;}
+  if(!userLocation||!isWithinMapPanBounds([userLocation.longitude,userLocation.latitude])){
+   gpsMarker.current?.remove();
+   gpsMarker.current=null;
+   return;
+  }
   const coordinates=[userLocation.longitude,userLocation.latitude];
-  const markerClass=gpsTrackingActive?"gps-marker gps-marker-live":"gps-marker";
-  const markerLabel=gpsTrackingActive?"Live GPS location":"Your current location";
+  // Keep a simple blue location dot. Each GPS fix moves the dot, never the map camera.
   if(!gpsMarker.current){
    const el=document.createElement("div");
-   el.className=markerClass;
-   el.setAttribute("aria-label",markerLabel);
+   el.className="gps-marker";
+   el.setAttribute("aria-label","Your current location");
    gpsMarker.current=new Marker({element:el}).setLngLat(coordinates).addTo(map);
   }else{
    gpsMarker.current.setLngLat(coordinates);
-   gpsMarker.current.getElement().className=markerClass;
-   gpsMarker.current.getElement().setAttribute("aria-label",markerLabel);
+   gpsMarker.current.getElement().className="gps-marker";
+   gpsMarker.current.getElement().setAttribute("aria-label","Your current location");
   }
-  // In live mode the camera follows the user's GPS position by default.
-  // The map stays centred on the moving marker without requiring Directions.
-  if(gpsTrackingActive&&map.isStyleLoaded()){
-   const center=map.getCenter();
-   if(Math.abs(center.lng-coordinates[0])>0.000015||Math.abs(center.lat-coordinates[1])>0.000015){
-    map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:450,essential:true});
-   }
-  }
- },[userLocation,gpsTrackingActive,mapReady]);
+ },[userLocation,mapReady]);
+
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;

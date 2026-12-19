@@ -46,4 +46,5 @@ assert.ok(app.includes("futo-maps-session-v1"),"The app must persist a recoverab
 assert.ok(app.includes('window.addEventListener("pagehide",saveSession)'),"The app must save its screen when hidden or discarded.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
 assert.ok(sw.includes("fetchWithTimeout"),"App-shell requests must have a bounded network wait and cache fallback.");
+assert.doesNotMatch(sw,/self\.skipWaiting|self\.clients\.claim/,"Service-worker updates must wait until the existing app session is closed instead of taking over a live background page.");
 console.log("Startup verification passed: guarded startup, no forced service-worker reload, foreground/WebGL recovery, and persisted screen/camera state.");

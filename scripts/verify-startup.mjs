@@ -10,14 +10,13 @@ const [app,map,main,css,sw]=await Promise.all([
   read("public/sw.js")
 ]);
 
-// Keep the restored original single-basemap experience; no layer picker or satellite code remains.
 assert.doesNotMatch(app,/mapStyleMenuOpen|activeMapStyle|setActiveMapStyle|Layers3|Map layers|map-style-label[^\\n]*>\\s*Satellite/i,
-  "The App must not contain the layer selector or satellite option.");
+  "The App must not contain a layer selector or satellite option.");
 assert.doesNotMatch(app,/basemapMode=/,"App must not pass a selectable basemap mode.");
 assert.doesNotMatch(map,/basemapMode|futo-satellite-imagery|World_Imagery|Satellite/i,
   "MapCanvas must not contain satellite basemap code.");
 assert.match(map,/const LIGHT_STYLE="https:\/\/tiles\.openfreemap\.org\/styles\/liberty"/,
-  "The original OpenFreeMap standard map style must remain the only basemap.");
+  "The OpenFreeMap standard map style remains the only basemap.");
 assert.doesNotMatch(css,/map-style-control|map-style-menu|map-preview-satellite/,
   "Removed layer-picker styling must not remain.");
 assert.match(map,/reportStartupError/,"Map startup errors must be caught and reported.");
@@ -28,8 +27,25 @@ assert.match(app,/window\.location\.reload\(\)/,"The map fallback must offer a w
 assert.match(main,/class AppErrorBoundary extends React\.Component/,"Fatal React render errors must be caught.");
 assert.match(main,/static getDerivedStateFromError/,"The error boundary must render a fallback after React errors.");
 assert.match(main,/Reload FUTO MAPS/,"The app-level fallback must let a user recover by reloading.");
-assert.match(sw,/futo-maps-shell-v6/,"Installed apps must receive a refreshed app-shell cache.");
-assert.doesNotMatch(sw,/futo-maps-shell-v5/,"The previous shell cache must be retired.");
+
+// Every full reload starts from a clean app state and a full-region map view.
+assert.doesNotMatch(app,/restoredSession|restoredSelectedPlace|saveSession|futo-maps-session-v1/,
+  "Search, selection and routing state must not be restored after a full refresh.");
+assert.match(app,/localStorage\.removeItem\("futo-maps-camera-v1"\)/,
+  "The previous zoomed/panned map camera must be cleared on a full refresh.");
+assert.match(app,/const \[query,setQuery\]=useState\("\)/,
+  "Search must start empty after refresh.");
+assert.match(app,/const \[directions,setDirections\]=useState\(false\)/,
+  "Directions must start closed after refresh.");
+assert.match(map,/FUTO_MAP_BOUNDS/,"The map must use the full coverage bounds.");
+assert.match(map,/map\.fitBounds\(FUTO_MAP_BOUNDS/,"The complete FUTO and nearby-community area must be fitted at startup.");
+assert.match(map,/reset:\(\)=>showCampusOverview\(500\)/,
+  "The reset control must restore the complete map overview.");
+
+// The blue GPS marker must not be lost when the first fix arrives before map load.
+assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);
+assert.match(map,/},\[userLocation,gpsTrackingActive,mapReady\]\)/);
+assert.match(map,/isWithinMapPanBounds/);
 
 // Returning from Recent Apps must not trigger a service-worker-driven reload.
 assert.doesNotMatch(main,/controllerchange|reloadedForWorkerUpdate/,
@@ -40,11 +56,8 @@ assert.ok(map.includes("webglcontextlost"),"The map must detect WebGL context lo
 assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL context restoration.");
 assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
 assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
-assert.ok(map.includes("futo-maps-camera-v1"),"The map camera must survive page recreation.");
-assert.ok(map.includes("skipInitialPlaceFlyRef")&&map.includes("skipInitialRouteFitRef"),"Restoring a saved camera must not be overridden by automatic place or route camera animations.");
-assert.ok(app.includes("futo-maps-session-v1"),"The app must persist a recoverable screen snapshot.");
-assert.ok(app.includes('window.addEventListener("pagehide",saveSession)'),"The app must save its screen when hidden or discarded.");
+assert.match(sw,/const CACHE="futo-maps-shell-v7"/,"The new release must refresh the installed app shell.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
 assert.ok(sw.includes("fetchWithTimeout"),"App-shell requests must have a bounded network wait and cache fallback.");
-assert.doesNotMatch(sw,/self\.skipWaiting|self\.clients\.claim/,"Service-worker updates must wait until the existing app session is closed instead of taking over a live background page.");
-console.log("Startup verification passed: guarded startup, no forced service-worker reload, foreground/WebGL recovery, and persisted screen/camera state.");
+assert.doesNotMatch(sw,/self\.skipWaiting|self\.clients\.claim/,"Service-worker updates must wait until the existing app session is closed.");
+console.log("Startup verification passed: clean full-refresh state, full-area overview, foreground/WebGL recovery, and map-ready GPS marker.");

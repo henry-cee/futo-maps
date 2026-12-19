@@ -219,10 +219,14 @@ export default function App() {
     // toggles whether the camera follows; it never stops route progress tracking.
     if(routeTracking){
       setLocationMarkerActive(true);
-      setLiveLocationFollowing(current=>!current);
-      setNotice(liveLocationFollowing
-        ?"Map follow paused. Route progress continues and you can move freely around the map."
-        :"Map is following your live position. Tap the location control again to move the map freely.");
+      const shouldFollow=!liveLocationFollowing;
+      setLiveLocationFollowing(shouldFollow);
+      setNavigation(current=>current?{...current,message:shouldFollow
+        ?"Map follow enabled. Tap the location control again to pause it; route progress continues."
+        :"Map follow paused. Route progress continues and you can pan freely around the map."}:current);
+      setNotice(shouldFollow
+        ?"Map is following your live position."
+        :"Map follow paused. Route progress continues and you can move freely around the map.");
       return;
     }
     if(liveLocationActive){
@@ -324,7 +328,7 @@ export default function App() {
         offRoute,
         message:offRoute
           ?"Live GPS is updating, but you appear to be away from the suggested route. Check your position and local access. No automatic rerouting is active."
-          :"Live GPS tracking is active. The map follows your current position and route progress updates with each fresh GPS reading."
+          :"Live GPS tracking is active. Route progress updates as your position changes; the map remains free to pan."
       });
     },error=>{
       if(error.code===1){
@@ -613,7 +617,7 @@ export default function App() {
 
   const followingCurrentLocation=liveLocationFollowing;
   const locationButtonActive=locationMarkerActive||liveLocationFollowing||navigation?.status==="active"||navigation?.status==="acquiring";
-  const locationButtonLabel=liveLocationFollowing?"Pause map following":locationMarkerActive?"Current location shown":"Show my current location";
+  const locationButtonLabel=liveLocationFollowing?"Pause map following":locationMarkerActive?"Follow my location":"Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
 

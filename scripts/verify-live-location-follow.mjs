@@ -22,7 +22,8 @@ const routeToggleStart=toggle.indexOf("if(routeTracking){");
 const routeToggleEnd=toggle.indexOf("if(liveLocationActive){",routeToggleStart);
 assert.ok(routeToggleStart>=0&&routeToggleEnd>routeToggleStart,"Route GPS should expose a separate camera-follow toggle");
 const routeToggle=toggle.slice(routeToggleStart,routeToggleEnd);
-assert.match(routeToggle,/setLiveLocationFollowing\(current=>!current\)/,"The location button must toggle camera-follow during route progress");
+assert.match(routeToggle,/setLiveLocationFollowing\(shouldFollow\)/,"The location button must toggle camera-follow during route progress");
+assert.match(routeToggle,/setNavigation\(current=>current\?\{/,"The route progress panel must describe the map-follow state");
 assert.doesNotMatch(routeToggle,/stopNavigation\(\)/,"Toggling map-follow must not stop route GPS progress");
 assert.match(toggle,/Route GPS progress is independent from camera-follow/,"Route progress and camera movement must stay independent");
 const activeToggle=toggle.slice(activeToggleStart,activeToggleEnd);
@@ -84,5 +85,7 @@ assert.match(locateHandler,/mapActions\.current\?\.showLocation\?\./,"The one-ti
 assert.doesNotMatch(locateHandler,/watchPosition/,"The directions Current location action must not leave a continuous GPS watch running");
 assert.match(app,/className=\{locationButtonActive\?/,"The current-location indicator remains highlighted after map-follow stops");
 assert.match(map,/showLocation:\(coordinates\)=>/,"MapCanvas must expose a one-time centre-on-location action");
+assert.match(app,/the map remains free to pan/,"Route tracking must not imply that the map camera is locked to GPS");
+assert.match(app,/locationMarkerActive\?"Follow my location"/,"A stored location can remain highlighted while the user is free to pan");
 
 console.log("Live GPS verification passed: marker updates continuously, camera follows only when requested, and no LIVE LOCATION pill remains.");

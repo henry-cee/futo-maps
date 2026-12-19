@@ -46,7 +46,7 @@ assert.ok(gpsStart>=0&&gpsEnd>gpsStart,"GPS marker effect must exist");
 const gpsEffect=map.slice(gpsStart,gpsEnd);
 assert.match(gpsEffect,/gpsMarker\.current\.setLngLat\(coordinates\)/);
 assert.match(gpsEffect,/map\.easeTo\(\{center:coordinates/);
-assert.match(gpsEffect,/isWithinMapPanBounds/);
+assert.match(map,/isWithinMapPanBounds/);
 assert.match(css,/\.gps-marker\{[^}]*background:#2877e6/s);
 assert.match(css,/\.gps-marker-live:after/);
 

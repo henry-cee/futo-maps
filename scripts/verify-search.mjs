@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {campusPlaces,searchCampusPlaces,resolveMapDestination} from "../src/data/places.js";
+import {prioritizeSelectedPlace} from "../src/lib/placeSearchPriority.js";
 assert.ok(searchCampusPlaces("biochmistry").some(p=>p.name==="Biochemistry"));
 assert.ok(searchCampusPlaces("biochemsitry").some(p=>p.name==="Biochemistry"));
 assert.ok(searchCampusPlaces("biology").some(p=>p.name==="Biology"));
@@ -352,3 +353,13 @@ assert.equal(searchCampusPlaces("Sports Extension FUTO").length,0,"Sports Extens
 assert.ok(!campusPlaces.some(p=>["sports-building","sports-extension","plan-sports-building","plan-sports-extension"].includes(p.id)),"Both sports building records must be absent from the active catalogue.");
 
 assert.ok(searchCampusPlaces("Urban and Regional Planning").some(p=>p.id==="dept-urban-and-regional-planning"&&JSON.stringify(p.coordinates)===JSON.stringify([6.993195,5.385165])),"Urban and Regional Planning search must resolve to its latest user-supplied pin.");
+
+
+const prioritySelected={id:"priority-selected",name:"Selected FUTO location"};
+const priorityRelatedOne={id:"priority-related-one"};
+const priorityRelatedTwo={id:"priority-related-two"};
+const prioritizedResults=prioritizeSelectedPlace([priorityRelatedOne,prioritySelected,priorityRelatedTwo,prioritySelected],prioritySelected);
+assert.deepEqual(prioritizedResults.map(place=>place.id),["priority-selected","priority-related-one","priority-related-two"],"The selected route place must be first and must not be duplicated.");
+assert.equal(prioritizeSelectedPlace([priorityRelatedOne],prioritySelected)[0],prioritySelected,"A selected route place remains first even when it is outside the other matches.");
+assert.deepEqual(prioritizeSelectedPlace([priorityRelatedOne],null),[priorityRelatedOne],"Without a selection, normal search ordering is preserved.");
+console.log("Selected-place priority verification passed.");

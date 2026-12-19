@@ -9,32 +9,45 @@ import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
 
 const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const APP_SESSION_KEY="futo-maps-session-v1";
+const readAppSession=()=>{
+  try{
+    const saved=JSON.parse(localStorage.getItem(APP_SESSION_KEY)||"null");
+    return saved?.version===1?saved:null;
+  }catch{return null;}
+};
+const restoredSession=readAppSession();
+const restoredPlace=id=>id?(campusPlaces.find(place=>place.id===id)||null):null;
+const restoredSelectedPlace=restoredPlace(restoredSession?.selectedPlaceId);
+const restoredOriginPlace=restoredPlace(restoredSession?.originPlaceId);
+const restoredDestinationPlace=restoredPlace(restoredSession?.destinationPlaceId);
+const restoredRouteResult=restoredSession?.routeResult?.geometry?.coordinates?.length>1?restoredSession.routeResult:null;
 export default function App() {
-  const [splashVisible,setSplashVisible]=useState(true);
-  const [query,setQuery]=useState("");
-  const [filter,setFilter]=useState("All");
-  const [selected,setSelected]=useState(null);
+  const [splashVisible,setSplashVisible]=useState(()=>!restoredSession);
+  const [query,setQuery]=useState(()=>restoredSession?.query||"");
+  const [filter,setFilter]=useState(()=>restoredSession?.filter||"All");
+  const [selected,setSelected]=useState(()=>restoredSelectedPlace?resolveMapDestination(restoredSelectedPlace):null);
   const [mapInspection,setMapInspection]=useState(null);
   const [gps,setGps]=useState(null);
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
   // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.
   const setNotice=()=>{};
-  const [directions,setDirections]=useState(false);
-  const [originMode,setOriginMode]=useState("main-gate");
-  const [originQuery,setOriginQuery]=useState("");
-  const [originPlace,setOriginPlace]=useState(null);
-  const [destinationQuery,setDestinationQuery]=useState("");
-  const [destinationPlace,setDestinationPlace]=useState(null);
-  const [activeRouteField,setActiveRouteField]=useState("");
-  const [routeMessage,setRouteMessage]=useState("");
-  const [routeResult,setRouteResult]=useState(null);
+  const [directions,setDirections]=useState(()=>Boolean(restoredSession?.directions));
+  const [originMode,setOriginMode]=useState(()=>["main-gate","current","roundabout","place","map"].includes(restoredSession?.originMode)?restoredSession.originMode:"main-gate");
+  const [originQuery,setOriginQuery]=useState(()=>restoredSession?.originQuery||"");
+  const [originPlace,setOriginPlace]=useState(()=>restoredOriginPlace);
+  const [destinationQuery,setDestinationQuery]=useState(()=>restoredSession?.destinationQuery||"");
+  const [destinationPlace,setDestinationPlace]=useState(()=>restoredDestinationPlace);
+  const [activeRouteField,setActiveRouteField]=useState(()=>["origin","destination"].includes(restoredSession?.activeRouteField)?restoredSession.activeRouteField:"");
+  const [routeMessage,setRouteMessage]=useState(()=>restoredSession?.routeMessage||"");
+  const [routeResult,setRouteResult]=useState(()=>restoredRouteResult);
   const [routeLoading,setRouteLoading]=useState(false);
   const [mapPickMode,setMapPickMode]=useState("");
-  const [mapOrigin,setMapOrigin]=useState(null);
-  const [mapDestination,setMapDestination]=useState(null);
-  const [mode,setMode]=useState("walk");
-  const [panel,setPanel]=useState(true);
+  const [mapOrigin,setMapOrigin]=useState(()=>restoredSession?.mapOrigin||null);
+  const [mapDestination,setMapDestination]=useState(()=>restoredSession?.mapDestination||null);
+  const [mode,setMode]=useState(restoredSession?.mode==="transport"?"transport":"walk");
+  const [panel,setPanel]=useState(()=>restoredSession?.panel!==false);
   const mapActions=useRef(null);
   const routeRequestIdRef=useRef(0);
   const locationRequestRef=useRef(0);
@@ -52,6 +65,26 @@ export default function App() {
   const [locationMarkerActive,setLocationMarkerActive]=useState(false);
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
+  // Keep the current screen recoverable if Android/browser destroys a background page.
+  // Switching apps itself does not navigate, reload or reset the live React screen.
+  useEffect(()=>{
+    const saveSession=()=>{
+      try{
+        localStorage.setItem(APP_SESSION_KEY,JSON.stringify({
+          version:1,query,filter,selectedPlaceId:selected?.id||null,directions,originMode,originQuery,
+          originPlaceId:originPlace?.id||null,destinationQuery,destinationPlaceId:destinationPlace?.id||null,
+          activeRouteField,routeMessage,routeResult,mapOrigin,mapDestination,mode,panel
+        }));
+      }catch(error){console.warn("FUTO MAPS session recovery:",error);}
+    };
+    saveSession();
+    window.addEventListener("pagehide",saveSession);
+    document.addEventListener("visibilitychange",saveSession);
+    return()=>{
+      window.removeEventListener("pagehide",saveSession);
+      document.removeEventListener("visibilitychange",saveSession);
+    };
+  },[query,filter,selected,directions,originMode,originQuery,originPlace,destinationQuery,destinationPlace,activeRouteField,routeMessage,routeResult,mapOrigin,mapDestination,mode,panel]);
   useEffect(()=>{
     const updateOnline=()=>setIsOnline(navigator.onLine);
     const beforeInstall=event=>{event.preventDefault();setInstallPrompt(event);};
@@ -62,9 +95,10 @@ export default function App() {
   },[]);
 
   useEffect(()=>{
+    if(!splashVisible)return;
     const splashTimer=window.setTimeout(()=>setSplashVisible(false),1750);
     return()=>window.clearTimeout(splashTimer);
-  },[]);
+  },[splashVisible]);
 
   // Warm the browser's location provider after permission has already been granted.
   // This primes both network/coarse and GPS/high-accuracy caches before the user taps Locate.

@@ -31,4 +31,18 @@ assert.match(main,/Reload FUTO MAPS/,"The app-level fallback must let a user rec
 assert.match(sw,/futo-maps-shell-v6/,"Installed apps must receive a refreshed app-shell cache.");
 assert.doesNotMatch(sw,/futo-maps-shell-v5/,"The previous shell cache must be retired.");
 
-console.log("Startup verification passed: one standard basemap, no layer picker/satellite code, guarded map loading, React crash fallback and refreshed PWA shell.");
+// Returning from Recent Apps must not trigger a service-worker-driven reload.
+assert.doesNotMatch(main,/controllerchange|reloadedForWorkerUpdate/,
+  "Service-worker activation must not force a page reload.");
+assert.ok(map.includes("visibilitychange"),"The map must listen for foreground restoration.");
+assert.ok(map.includes("pageshow"),"The map must recover after a page-show restoration.");
+assert.ok(map.includes("webglcontextlost"),"The map must detect WebGL context loss.");
+assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL context restoration.");
+assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
+assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
+assert.ok(map.includes("futo-maps-camera-v1"),"The map camera must survive page recreation.");
+assert.ok(app.includes("futo-maps-session-v1"),"The app must persist a recoverable screen snapshot.");
+assert.ok(app.includes('window.addEventListener("pagehide",saveSession)'),"The app must save its screen when hidden or discarded.");
+assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
+assert.ok(sw.includes("fetchWithTimeout"),"App-shell requests must have a bounded network wait and cache fallback.");
+console.log("Startup verification passed: guarded startup, no forced service-worker reload, foreground/WebGL recovery, and persisted screen/camera state.");

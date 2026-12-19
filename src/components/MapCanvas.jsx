@@ -3,10 +3,20 @@ import{LngLatBounds,Map as MapLibreMap,Marker,NavigationControl,ScaleControl,set
 import workerUrl from"maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import"maplibre-gl/dist/maplibre-gl.css";
 import{campusPlaces}from"../data/places.js";
-import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea}from"../data/campusBoundary.js";
+import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea,isWithinMapPanBounds}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
 const START={center:[7.0195,5.3925],zoom:12.65};
+const MAP_CAMERA_KEY="futo-maps-camera-v1";
+function getSavedCamera(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(MAP_CAMERA_KEY)||"null");
+  const center=saved?.center;
+  if(!Array.isArray(center)||center.length!==2||!center.every(Number.isFinite)||!isWithinMapPanBounds(center))return null;
+  if(!Number.isFinite(saved.zoom)||saved.zoom<9.8||saved.zoom>20)return null;
+  return {center,zoom:saved.zoom};
+ }catch{return null;}
+}
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 
 function setPaint(map,layerId,property,value){
@@ -503,18 +513,21 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
   if(!node.current||mapRef.current)return;
   let map=null;
   let mapLoaded=false;
+  let contextLost=false;
   let loadTimeout=null;
+  const resumeTimers=[];
   const reportStartupError=(error)=>{
    console.error("FUTO MAPS map startup:",error);
    if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
    onStatus?.("error");
   };
   try{
+   const savedCamera=getSavedCamera();
    map=new MapLibreMap({
     container:node.current,
     style:LIGHT_STYLE,
-    center:START.center,
-    zoom:START.zoom,
+    center:savedCamera?.center||START.center,
+    zoom:savedCamera?.zoom??START.zoom,
     minZoom:9.8,
     maxZoom:20,
     maxBounds:MAP_PAN_BOUNDS,
@@ -528,9 +541,49 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    mapRef.current=map;
    map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
    map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
-   map.on("style.load",()=>{
-    try{applyFutoCartography(map);}catch(error){reportStartupError(error);}
-   });
+   const handleStyleLoad=()=>{
+    try{
+     applyFutoCartography(map);
+     if(contextLost){contextLost=false;onStatus?.("ready");}
+    }catch(error){reportStartupError(error);}
+   };
+   map.on("style.load",handleStyleLoad);
+
+   // Android may suspend the GPU while this PWA sits in Recent Apps.
+   // MapLibre rebuilds the style after WebGL restoration; this code requests
+   // fresh layout/render frames when the page becomes visible again.
+   const refreshAfterResume=()=>{
+    if(document.visibilityState==="hidden")return;
+    [0,120,420,900].forEach(delay=>{
+     const timer=window.setTimeout(()=>{
+      if(mapRef.current!==map||document.visibilityState==="hidden")return;
+      try{
+       map.resize();
+       if(map.isStyleLoaded())map.triggerRepaint();
+      }catch(error){console.warn("FUTO MAPS resume repaint:",error);}
+     },delay);
+     resumeTimers.push(timer);
+    });
+   };
+   const handleVisibilityChange=()=>{if(document.visibilityState==="visible")refreshAfterResume();};
+   const handleContextLost=()=>{contextLost=true;onStatus?.("loading");};
+   const handleContextRestored=()=>refreshAfterResume();
+   document.addEventListener("visibilitychange",handleVisibilityChange);
+   window.addEventListener("pageshow",refreshAfterResume);
+   window.addEventListener("focus",refreshAfterResume);
+   window.addEventListener("orientationchange",refreshAfterResume);
+   map.on("webglcontextlost",handleContextLost);
+   map.on("webglcontextrestored",handleContextRestored);
+
+   const persistCamera=()=>{
+    if(!mapLoaded)return;
+    try{
+     const center=map.getCenter();
+     localStorage.setItem(MAP_CAMERA_KEY,JSON.stringify({center:[center.lng,center.lat],zoom:map.getZoom()}));
+    }catch(error){console.warn("FUTO MAPS camera recovery:",error);}
+   };
+   map.on("moveend",persistCamera);
+   map.on("zoomend",persistCamera);
    loadTimeout=window.setTimeout(()=>{
     if(!mapLoaded){
      reportStartupError(new Error("The map did not finish loading before the startup timeout."));
@@ -569,6 +622,16 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
   }
   return()=>{
    if(loadTimeout!==null)window.clearTimeout(loadTimeout);
+   resumeTimers.forEach(timer=>window.clearTimeout(timer));
+   document.removeEventListener("visibilitychange",handleVisibilityChange);
+   window.removeEventListener("pageshow",refreshAfterResume);
+   window.removeEventListener("focus",refreshAfterResume);
+   window.removeEventListener("orientationchange",refreshAfterResume);
+   map?.off("style.load",handleStyleLoad);
+   map?.off("webglcontextlost",handleContextLost);
+   map?.off("webglcontextrestored",handleContextRestored);
+   map?.off("moveend",persistCamera);
+   map?.off("zoomend",persistCamera);
    gpsMarker.current?.remove();
    inspectionMarker.current?.remove();
    placeMarker.current?.remove();

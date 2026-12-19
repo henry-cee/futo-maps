@@ -1,6 +1,21 @@
 const CACHE="futo-maps-shell-v6";
 const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
 
+async function fetchWithTimeout(request,timeoutMs=7000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await fetch(request,{cache:"no-store",signal:controller.signal});}
+ finally{clearTimeout(timer);}
+}
+
+async function cacheResponse(request,response){
+ if(response?.ok){
+  const cache=await caches.open(CACHE);
+  await cache.put(request,response.clone());
+ }
+ return response;
+}
+
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
@@ -22,19 +37,26 @@ self.addEventListener("fetch",event=>{
  const url=new URL(request.url);
  if(url.origin!==self.location.origin||request.method!=="GET")return;
 
- const isAppShell=request.mode==="navigate"||
-  request.destination==="script"||
-  request.destination==="style"||
-  url.pathname.endsWith(".webmanifest");
+ // Vite production JS/CSS filenames are content-hashed and immutable.
+ // Serve cached app code immediately when Android resumes a backgrounded PWA.
+ if(request.destination==="script"||request.destination==="style"){
+  event.respondWith((async()=>{
+   const cached=await caches.match(request);
+   if(cached)return cached;
+   try{return await cacheResponse(request,await fetchWithTimeout(request));}
+   catch(error){return await caches.match(request)||Response.error();}
+  })());
+  return;
+ }
 
- if(isAppShell){
+ const isNavigation=request.mode==="navigate";
+ const isManifest=url.pathname.endsWith(".webmanifest");
+ if(isNavigation||isManifest){
   event.respondWith((async()=>{
    try{
-    const response=await fetch(request,{cache:"no-store"});
-    if(response.ok){
-     const cache=await caches.open(CACHE);
-     await cache.put(request,response.clone());
-    }
+    const response=await fetchWithTimeout(request);
+    if(response.ok)return await cacheResponse(request,response);
+    if(isNavigation)return await caches.match(request)||await caches.match("./index.html")||response;
     return response;
    }catch(error){
     return await caches.match(request)||await caches.match("./index.html")||Response.error();
@@ -46,11 +68,7 @@ self.addEventListener("fetch",event=>{
  event.respondWith((async()=>{
   const cached=await caches.match(request);
   if(cached)return cached;
-  const response=await fetch(request);
-  if(response.ok){
-   const cache=await caches.open(CACHE);
-   await cache.put(request,response.clone());
-  }
-  return response;
+  try{return await cacheResponse(request,await fetchWithTimeout(request));}
+  catch(error){return Response.error();}
  })());
 });

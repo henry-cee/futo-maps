@@ -33,12 +33,8 @@ createRoot(document.getElementById("root")).render(
 );
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  let reloadedForWorkerUpdate = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloadedForWorkerUpdate) return;
-    reloadedForWorkerUpdate = true;
-    window.location.reload();
-  });
+  // Never reload an already-open app when a new service worker takes control.
+  // The live React screen and interactive map stay in memory until the user leaves.
   window.addEventListener("load", async () => {
     try {
       const registration = await navigator.serviceWorker.register(

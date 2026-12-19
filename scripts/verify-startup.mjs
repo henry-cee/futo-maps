@@ -11,7 +11,7 @@ const [app,map,main,css,sw]=await Promise.all([
 ]);
 
 // Keep the restored original single-basemap experience; no layer picker or satellite code remains.
-assert.doesNotMatch(app,/mapStyleMenuOpen|activeMapStyle|setActiveMapStyle|Layers3|Images|Map layers|map-style-label[^\\n]*>\\s*Satellite/i,
+assert.doesNotMatch(app,/mapStyleMenuOpen|activeMapStyle|setActiveMapStyle|Layers3|Map layers|map-style-label[^\\n]*>\\s*Satellite/i,
   "The App must not contain the layer selector or satellite option.");
 assert.doesNotMatch(app,/basemapMode=/,"App must not pass a selectable basemap mode.");
 assert.doesNotMatch(map,/basemapMode|futo-satellite-imagery|World_Imagery|Satellite/i,

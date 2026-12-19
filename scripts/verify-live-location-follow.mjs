@@ -34,7 +34,7 @@ const directionsStart=app.indexOf("const openDirections=()=>");
 const directionsEnd=app.indexOf("const closeDirectionsPanel=()=>",directionsStart);
 assert.match(app.slice(directionsStart,directionsEnd),/locate\(true\)/,
   "The Directions button must centre on the current position and set the current place as the route origin.");
-assert.match(app,/const \[locationButtonActive/);
+assert.match(app,/const locationButtonActive=/);
 
 // A GPS fix that arrives before map load must still get a marker after load.
 assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);

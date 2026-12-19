@@ -1,22 +1,12 @@
-import{useEffect,useRef}from"react";
+import{useEffect,useRef,useState}from"react";
 import{LngLatBounds,Map as MapLibreMap,Marker,NavigationControl,ScaleControl,setWorkerUrl}from"maplibre-gl";
 import workerUrl from"maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import"maplibre-gl/dist/maplibre-gl.css";
 import{campusPlaces}from"../data/places.js";
-import{MAP_PAN_BOUNDS,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea,isWithinMapPanBounds}from"../data/campusBoundary.js";
+import{MAP_PAN_BOUNDS,FUTO_MAP_BOUNDS,FUTO_MAP_WINDOW_FEATURE,isWithinFutoMapArea,isWithinMapPanBounds}from"../data/campusBoundary.js";
 setWorkerUrl(workerUrl);
 
 const START={center:[7.0195,5.3925],zoom:12.65};
-const MAP_CAMERA_KEY="futo-maps-camera-v1";
-function getSavedCamera(){
- try{
-  const saved=JSON.parse(localStorage.getItem(MAP_CAMERA_KEY)||"null");
-  const center=saved?.center;
-  if(!Array.isArray(center)||center.length!==2||!center.every(Number.isFinite)||!isWithinMapPanBounds(center))return null;
-  if(!Number.isFinite(saved.zoom)||saved.zoom<9.8||saved.zoom>20)return null;
-  return {center,zoom:saved.zoom};
- }catch{return null;}
-}
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
 
 function setPaint(map,layerId,property,value){
@@ -509,14 +499,7 @@ function getMapFeatureAtPoint(map,point){
 
 export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
- const savedCameraRef=useRef(undefined);
- const skipInitialPlaceFlyRef=useRef(false);
- const skipInitialRouteFitRef=useRef(false);
- if(savedCameraRef.current===undefined){
-  savedCameraRef.current=getSavedCamera();
-  skipInitialPlaceFlyRef.current=Boolean(savedCameraRef.current);
-  skipInitialRouteFitRef.current=Boolean(savedCameraRef.current);
- }
+ const [mapReady,setMapReady]=useState(false);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
   let map=null;
@@ -530,12 +513,11 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    onStatus?.("error");
   };
   try{
-   const savedCamera=savedCameraRef.current;
    map=new MapLibreMap({
     container:node.current,
     style:LIGHT_STYLE,
-    center:savedCamera?.center||START.center,
-    zoom:savedCamera?.zoom??START.zoom,
+    center:START.center,
+    zoom:START.zoom,
     minZoom:9.8,
     maxZoom:20,
     maxBounds:MAP_PAN_BOUNDS,
@@ -583,15 +565,6 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    map.on("webglcontextlost",handleContextLost);
    map.on("webglcontextrestored",handleContextRestored);
 
-   const persistCamera=()=>{
-    if(!mapLoaded)return;
-    try{
-     const center=map.getCenter();
-     localStorage.setItem(MAP_CAMERA_KEY,JSON.stringify({center:[center.lng,center.lat],zoom:map.getZoom()}));
-    }catch(error){console.warn("FUTO MAPS camera recovery:",error);}
-   };
-   map.on("moveend",persistCamera);
-   map.on("zoomend",persistCamera);
    loadTimeout=window.setTimeout(()=>{
     if(!mapLoaded){
      reportStartupError(new Error("The map did not finish loading before the startup timeout."));
@@ -602,16 +575,26 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
     if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
     try{
      applyFutoCartography(map);
+     map.resize();
+     const overviewPadding=window.innerWidth<=760
+      ?{top:78,right:26,bottom:78,left:26}
+      :{top:58,right:58,bottom:58,left:440};
+     const showCampusOverview=(duration=500)=>map.fitBounds(FUTO_MAP_BOUNDS,{
+      padding:overviewPadding,maxZoom:13.1,duration,essential:true
+     });
+     // Every full page load starts by fitting the entire FUTO + nearby-community map once.
+     showCampusOverview(0);
+     setMapReady(true);
      onStatus?.("ready");
      onReady?.({
       zoomIn:()=>map.zoomIn({duration:250}),
       zoomOut:()=>map.zoomOut({duration:250}),
       showLocation:(coordinates)=>{
        if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite))return;
-       if(!isWithinFutoMapArea(coordinates))return;
+       if(!isWithinMapPanBounds(coordinates))return;
        map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:650,essential:true});
       },
-      reset:()=>map.flyTo({...START,duration:700}),
+      reset:()=>showCampusOverview(500),
       clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
      });
     }catch(error){reportStartupError(error);}
@@ -638,8 +621,6 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    map?.off("style.load",handleStyleLoad);
    map?.off("webglcontextlost",handleContextLost);
    map?.off("webglcontextrestored",handleContextRestored);
-   map?.off("moveend",persistCamera);
-   map?.off("zoomend",persistCamera);
    gpsMarker.current?.remove();
    inspectionMarker.current?.remove();
    placeMarker.current?.remove();
@@ -648,6 +629,7 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    try{map?.remove();}catch(error){console.warn("FUTO MAPS map cleanup:",error);}
    mapRef.current=null;
   };
+  setMapReady(false);
  },[onReady,onStatus]);
  useEffect(()=>{
   const map=mapRef.current;
@@ -721,8 +703,6 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;
-  const preserveRestoredCamera=skipInitialRouteFitRef.current&&Boolean(routeResult?.geometry?.coordinates?.length>1);
-  skipInitialRouteFitRef.current=false;
   const renderRoute=()=>{
    if(!map.isStyleLoaded())return;
    const data=routeResult?.geometry
@@ -736,7 +716,7 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    if(routeResult?.geometry?.coordinates?.length>1){
     const coordinates=routeResult.geometry.coordinates;
     const bounds=coordinates.reduce((acc,point)=>acc.extend(point),new LngLatBounds(coordinates[0],coordinates[0]));
-    if(!preserveRestoredCamera)map.fitBounds(bounds,{padding:{top:78,bottom:78,left:window.innerWidth<=760?55:435,right:65},maxZoom:17,duration:650});
+    map.fitBounds(bounds,{padding:{top:78,bottom:78,left:window.innerWidth<=760?55:435,right:65},maxZoom:17,duration:650});
    }
   };
   map.on("style.load",renderRoute);
@@ -767,8 +747,8 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
  },[destinationPoint]);
  useEffect(()=>{
   const map=mapRef.current;
-  if(!map)return;
-  if(!userLocation||!isWithinFutoMapArea([userLocation.longitude,userLocation.latitude])){gpsMarker.current?.remove();gpsMarker.current=null;return;}
+  if(!map||!mapReady)return;
+  if(!userLocation||!isWithinMapPanBounds([userLocation.longitude,userLocation.latitude])){gpsMarker.current?.remove();gpsMarker.current=null;return;}
   const coordinates=[userLocation.longitude,userLocation.latitude];
   const markerClass=gpsTrackingActive?"gps-marker gps-marker-live":"gps-marker";
   const markerLabel=gpsTrackingActive?"Live GPS location":"Your current location";
@@ -790,12 +770,10 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
     map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:450,essential:true});
    }
   }
- },[userLocation,gpsTrackingActive]);
+ },[userLocation,gpsTrackingActive,mapReady]);
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;
-  const preserveRestoredCamera=skipInitialPlaceFlyRef.current;
-  skipInitialPlaceFlyRef.current=false;
   placeMarker.current?.remove();
   placeMarker.current=null;
   // Clearing search selection removes only its highlight; preserve the current camera.
@@ -818,6 +796,6 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    label.textContent=hasMapDestination?(selectedPlace.mapDestinationName||"Mapped school")+" area — not an exact department entrance":hasAreaReference?(selectedPlace.community||"Nearby")+" area reference — not exact place":selectedPlace.name;
    el.append(dot,label);
    placeMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat(markerCoordinates).addTo(map);
-   if(!preserveRestoredCamera)map.flyTo({center:markerCoordinates,zoom:hasMapDestination?17:hasAreaReference?13.4:18,duration:800});},[selectedPlace]);
+   map.flyTo({center:markerCoordinates,zoom:hasMapDestination?17:hasAreaReference?13.4:18,duration:800});},[selectedPlace]);
  return <div className="map-canvas" ref={node} aria-label="Interactive regional map of FUTO, Umuchima, Eziobodo and Ihiagwa"/>
 }

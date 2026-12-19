@@ -629,7 +629,6 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    try{map?.remove();}catch(error){console.warn("FUTO MAPS map cleanup:",error);}
    mapRef.current=null;
   };
-  setMapReady(false);
  },[onReady,onStatus]);
  useEffect(()=>{
   const map=mapRef.current;

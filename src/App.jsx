@@ -496,8 +496,8 @@ export default function App() {
     }
   };
 
-  const locationButtonActive=locationMarkerActive;
-  const locationButtonLabel=locationMarkerActive?"Refresh current location":"Show my current location";
+  const locationButtonActive=locationState==="loading";
+  const locationButtonLabel=locationState==="loading"?"Getting current location":"Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
 

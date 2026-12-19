@@ -26,8 +26,9 @@ assert.match(locate,/age<=30000/,"Only a very recent stored position may be show
 assert.match(locate,/hasCenteredOnLocation/,"One tap may centre the map only once");
 assert.match(locate,/mapActions\.current\?\.showLocation\?\./,"A valid fix must centre the map once");
 assert.match(locate,/setLocationMarkerActive\(true\)/,"The blue location indicator remains active after a valid fix");
-assert.match(app,/const locationButtonActive=locationMarkerActive;/,"Blue button state represents a visible location marker only");
-assert.match(app,/locationMarkerActive\?"Refresh current location"/,"Tapping the blue button refreshes location instead of toggling follow");
+assert.match(app,/const locationButtonActive=locationState==="loading";/,"The location button is highlighted only while a one-shot request is in progress");
+assert.match(app,/locationState==="loading"\?"Getting current location":"Show my current location"/,"The button returns to its off appearance after the location request completes");
+assert.match(app,/setLocationMarkerActive\(true\)/,"The saved map marker remains visible independently of the button state");
 assert.match(app,/gpsTrackingActive=\{navigation\?\.status==="active"\|\|navigation\?\.status==="acquiring"\}/,
   "Only route guidance may keep a separate GPS progress watch");
 assert.match(app,/navigationWatchRef\.current=navigator\.geolocation\.watchPosition/,
@@ -46,4 +47,4 @@ assert.doesNotMatch(map,/followUserLocation|liveLocationActive/,
   "MapCanvas must not retain the old continuous camera-follow interface");
 assert.match(css,/\.live-location-active/,"The blue location marker state styling must remain available");
 
-console.log("Location control verification passed: one-shot Locate, persistent blue marker, and unrestricted manual map movement.");
+console.log("Location control verification passed: one-shot Locate, temporary button loading state, persistent map marker, and unrestricted manual map movement.");

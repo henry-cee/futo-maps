@@ -658,7 +658,7 @@ export default function App() {
               {routeResult.steps.length>0&&<ol className="route-step-list">{routeResult.steps.slice(0,10).map((step,index)=><li key={index}><span>{step.instruction}</span><small>{step.distanceMeters>=1000?(step.distanceMeters/1000).toFixed(1)+" km":Math.round(step.distanceMeters)+" m"}</small></li>)}</ol>}
               <p className="route-approx-note">Route source: {routeResult.source}. Check local access and road signs; mapped paths can be incomplete.</p>
             </div>}
-            <p className="route-disclaimer"><Clock3 size={14}/> Routes use OpenStreetMap footpaths or roads. Tapping Find route sends the selected start and destination coordinates to the public FOSSGIS router, which logs route requests.</p>
+            
           </section>}
           {!query&&!selected&&!directions&&<section className="quick-section"><div className="section-title-row"><div><p className="eyebrow">START EXPLORING</p><h2>Popular places</h2></div><Sparkles size={18} className="sparkle-icon"/></div><div className="featured-list">{featuredDestinations.map((place)=><button className="featured-row" key={place.id} onClick={()=>choose(place)}><span className="featured-icon">{place.kind==="Landmark"?<Compass size={17}/>:<Building2 size={17}/>}</span><span><strong>{place.name}</strong><small>{place.kind==="Landmark"?"Primary orientation landmark":place.shortName}</small></span><ArrowUpRight size={16}/></button>)}</div></section>}
           {!query&&!directions&&savedPlaces.length>0&&<section className="saved-places-section"><div className="section-title-row"><div><p className="eyebrow">ON THIS DEVICE</p><h2>Saved places</h2></div><BookmarkCheck size={17}/></div><div className="featured-list">{savedPlaces.map(place=><button className="featured-row" key={place.id} onClick={()=>choose(place)}><span className="featured-icon"><Bookmark size={16}/></span><span><strong>{place.name}</strong><small>{place.kind}{place.coordinates?" · mapped reference":" · research lead"}</small></span><ArrowUpRight size={15}/></button>)}</div></section>}
@@ -666,7 +666,7 @@ export default function App() {
           
 
         </div>
-        <footer className="panel-footer"><span><ShieldCheck size={14}/> GPS is used only when requested</span><span>© OpenStreetMap contributors</span></footer>
+        
       </aside>
       {!panel&&<button className="desktop-panel-open" onClick={()=>setPanel(true)} aria-label="Open sidebar" title="Open sidebar"><Menu size={19}/></button>}
       {mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}

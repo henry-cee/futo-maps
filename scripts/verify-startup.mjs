@@ -46,7 +46,7 @@ assert.match(map,/reset:\(\)=>showCampusOverview\(500\)/,
 
 // The blue GPS marker must not be lost when the first fix arrives before map load.
 assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);
-assert.match(map,/},\[userLocation,gpsTrackingActive,mapReady\]\)/);
+assert.match(map,/},\[userLocation,mapReady\]\)/);
 assert.match(map,/isWithinMapPanBounds/);
 
 // Returning from Recent Apps must not trigger a service-worker-driven reload.

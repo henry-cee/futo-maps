@@ -29,8 +29,10 @@ assert.match(main,/static getDerivedStateFromError/,"The error boundary must ren
 assert.match(main,/Reload FUTO MAPS/,"The app-level fallback must let a user recover by reloading.");
 
 // Every full reload starts from a clean app state and a full-region map view.
-assert.doesNotMatch(app,/restoredSession|restoredSelectedPlace|saveSession|futo-maps-session-v1/,
+assert.doesNotMatch(app,/restoredSession|restoredSelectedPlace|saveSession/,
   "Search, selection and routing state must not be restored after a full refresh.");
+assert.match(app,/localStorage\.removeItem\("futo-maps-session-v1"\)/,
+  "The previous screen snapshot must be cleared on a full refresh.");
 assert.match(app,/localStorage\.removeItem\("futo-maps-camera-v1"\)/,
   "The previous zoomed/panned map camera must be cleared on a full refresh.");
 assert.match(app,/const \[query,setQuery\]=useState\("\)/,

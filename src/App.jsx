@@ -49,10 +49,7 @@ export default function App() {
   const [installPrompt,setInstallPrompt]=useState(null);
   const [navigation,setNavigation]=useState(null);
   const navigationWatchRef=useRef(null);
-  const [liveLocationActive,setLiveLocationActive]=useState(false);
-  const [liveLocationFollowing,setLiveLocationFollowing]=useState(false);
   const [locationMarkerActive,setLocationMarkerActive]=useState(false);
-  const liveLocationWatchRef=useRef(null);
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
   useEffect(()=>{
@@ -200,116 +197,9 @@ export default function App() {
     setRouteMessage("The selected destination was removed from search. The route has been cleared.");
     return true;
   };
-  const clearLiveLocationWatches=()=>{
-    const active=liveLocationWatchRef.current;
-    if(navigator.geolocation&&active!==null){
-      if(typeof active==="number")navigator.geolocation.clearWatch(active);
-      else if(active&&typeof active==="object")Object.values(active).forEach(id=>{if(Number.isInteger(id))navigator.geolocation.clearWatch(id);});
-    }
-    liveLocationWatchRef.current=null;
-  };
-  const stopLiveLocation=()=>{
-    clearLiveLocationWatches();
-    setLiveLocationActive(false);
-    setLiveLocationFollowing(false);
-  };
-  const toggleLiveLocation=()=>{
-    const routeTracking=navigation?.status==="active"||navigation?.status==="acquiring";
-    // Route GPS progress is independent from camera-follow. The map control only
-    // toggles whether the camera follows; it never stops route progress tracking.
-    if(routeTracking){
-      setLocationMarkerActive(true);
-      const shouldFollow=!liveLocationFollowing;
-      setLiveLocationFollowing(shouldFollow);
-      setNavigation(current=>current?{...current,message:shouldFollow
-        ?"Map follow enabled. Tap the location control again to pause it; route progress continues."
-        :"Map follow paused. Route progress continues and you can pan freely around the map."}:current);
-      setNotice(shouldFollow
-        ?"Map is following your live position."
-        :"Map follow paused. Route progress continues and you can move freely around the map.");
-      return;
-    }
-    if(liveLocationActive){
-      if(liveLocationFollowing){setLiveLocationFollowing(false);setNotice("Map follow paused. Your GPS marker will keep moving live.");}
-      else{setLiveLocationFollowing(true);setLocationMarkerActive(true);setNotice("Map is now following your live position.");}
-      return;
-    }
-    if(!navigator.geolocation?.watchPosition){setLocationState("error");setNotice("This browser does not support continuous GPS updates.");return;}
-    setLiveLocationActive(true);setLiveLocationFollowing(true);setLocationState("loading");
-    let hasRecentCachedFix=false;
-    try{
-      const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
-      const age=Date.now()-Number(cached?.updatedAt);
-      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=5*60*1000;
-      if(valid){
-        const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
-        gpsFixRef.current=fix;
-        setGps(fix);
-        const inside=isWithinFutoMapArea([fix.longitude,fix.latitude]);
-        setLocationState(inside?"ready":"outside");
-        setNotice(inside?"Showing your recent position immediately while GPS refreshes…":"Your last known position is outside this map area. Refreshing GPS…");
-        hasRecentCachedFix=true;
-      }
-    }catch{}
-    if(!hasRecentCachedFix)setNotice("Starting fast network location and GPS together…");
-    try{
-      navigator.geolocation.getCurrentPosition(position=>{
-        const {fix,inside,ignored}=persistGpsFix(position);
-        if(ignored)return;
-        setLocationState(inside?"ready":"outside");
-        setNotice(inside
-          ?fix.accuracy>100?"Quick location found; GPS precision is still improving…":fix.accuracy>50?"Location found; refining GPS accuracy…":"Your current location is shown."
-          :"Your GPS position is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
-      },()=>{}, {enableHighAccuracy:false,timeout:4500,maximumAge:120000});
-
-      const watches={quick:null,precise:null};
-      liveLocationWatchRef.current=watches;
-      const onFix=(position,source)=>{
-        const {fix,inside,ignored}=persistGpsFix(position);
-        if(ignored)return;
-        if(source==="precise"&&fix.accuracy<=35&&watches.quick!==null){
-          navigator.geolocation.clearWatch(watches.quick);
-          watches.quick=null;
-        }
-        if(inside){
-          setLocationState("tracking");
-          setNotice(fix.accuracy>100
-            ?"Quick location found; the phone is still improving GPS precision. Move outdoors for a stronger satellite fix."
-            :fix.accuracy>50
-              ?"Location found; refining accuracy while GPS settles…"
-              :fix.accuracy>25
-                ?"GPS location is accurate to about "+Math.round(fix.accuracy)+" metres."
-                :"");
-        }else{
-          setLocationState("outside");
-          setNotice("Your device location is outside the FUTO, Umuchima, Eziobodo and Ihiagwa map coverage.");
-        }
-      };
-      const onError=(error,source)=>{
-        if(error.code===1){
-          stopLiveLocation();setLocationState("error");setNotice("Location permission was denied. Allow precise location access to use GPS tracking.");
-        }else if(source==="precise"&&!hasRecentCachedFix){
-          setNotice("The phone is still searching for GPS. Keep Location enabled; a clear outdoor view usually improves the fix.");
-        }
-      };
-      // Coarse/network positioning returns a useful first fix without waiting for satellites.
-      watches.quick=navigator.geolocation.watchPosition(
-        position=>onFix(position,"quick"),
-        error=>onError(error,"quick"),
-        {enableHighAccuracy:false,timeout:12000,maximumAge:120000}
-      );
-      // High accuracy starts at the same time and replaces the quick estimate as soon as it improves.
-      watches.precise=navigator.geolocation.watchPosition(
-        position=>onFix(position,"precise"),
-        error=>onError(error,"precise"),
-        {enableHighAccuracy:true,timeout:20000,maximumAge:30000}
-      );
-    }catch(error){stopLiveLocation();setLocationState("error");setNotice("GPS tracking could not start in this browser. Check location permission and try again.");}
-  };
   const startNavigation=()=>{
     if(!routeResult?.geometry?.coordinates?.length){setNavigation({status:"error",message:"Find a route before starting GPS progress."});return;}
     if(!navigator.geolocation?.watchPosition){setNavigation({status:"error",message:"This browser does not support continuous GPS updates."});return;}
-    stopLiveLocation();
     stopNavigation();
     setNavigation({status:"acquiring",message:"Getting a fresh, high-accuracy GPS reading. Keep location enabled."});
     navigationWatchRef.current=navigator.geolocation.watchPosition(position=>{
@@ -345,11 +235,7 @@ export default function App() {
   };
   useEffect(()=>()=>{
     if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);
-    const active=liveLocationWatchRef.current;
-    if(navigator.geolocation&&active!==null){
-      if(typeof active==="number")navigator.geolocation.clearWatch(active);
-      else if(active&&typeof active==="object")Object.values(active).forEach(id=>{if(Number.isInteger(id))navigator.geolocation.clearWatch(id);});
-    }
+    navigationWatchRef.current=null;
   },[]);
   const onMapStatus=useCallback((value)=>setMapStatus(value),[]);
 
@@ -429,14 +315,9 @@ export default function App() {
 
   const locate=(forDirections=false)=>{
     if(!("geolocation" in navigator)){setNotice("This browser does not provide GPS.");return;}
-    // Selecting Current location as a route origin is a one-time GPS request.
-    // Stop continuous following, centre on the best available fix, and leave
-    // camera-follow off so the user can pan freely while viewing directions.
-    if(forDirections){
-      stopLiveLocation();
-      stopNavigation();
-      setLiveLocationFollowing(false);
-    }
+    // Every Locate action is one-shot. The map camera is never locked to
+    // the user's movement; route-progress GPS is managed separately.
+    if(forDirections)stopNavigation();
     const requestId=++locationRequestRef.current;
     let hasLocation=false;
     let hasCenteredOnLocation=false;
@@ -445,7 +326,7 @@ export default function App() {
     try{
       const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
       const age=Date.now()-Number(cached?.updatedAt);
-      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=5*60*1000;
+      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=30000;
       if(valid){
         const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
         if(!gpsFixRef.current||fix.updatedAt>=gpsFixRef.current.updatedAt)gpsFixRef.current=fix;
@@ -508,10 +389,10 @@ export default function App() {
 
     // First use a recent browser/device location cache or quick network-based position.
     // A 1-second timeout bounds this fast attempt; it does not cancel the precise request.
-    const quickOptions={enableHighAccuracy:false,timeout:3500,maximumAge:120000};
+    const quickOptions={enableHighAccuracy:false,timeout:5000,maximumAge:0};
     // The page-load warm-up primes this high-accuracy cache when permission is already granted.
     // A recent same-mode fix may be returned immediately while the watch/provider refreshes it.
-    const accurateOptions={enableHighAccuracy:true,timeout:15000,maximumAge:30000};
+    const accurateOptions={enableHighAccuracy:true,timeout:15000,maximumAge:0};
     navigator.geolocation.getCurrentPosition(applyPosition,()=>{},quickOptions);
     navigator.geolocation.getCurrentPosition(applyPosition,handleAccurateError,accurateOptions);
   };
@@ -615,9 +496,8 @@ export default function App() {
     }
   };
 
-  const followingCurrentLocation=liveLocationFollowing;
-  const locationButtonActive=locationMarkerActive||liveLocationFollowing||navigation?.status==="active"||navigation?.status==="acquiring";
-  const locationButtonLabel=liveLocationFollowing?"Pause map following":locationMarkerActive?"Follow my location":"Show my current location";
+  const locationButtonActive=locationMarkerActive;
+  const locationButtonLabel=locationMarkerActive?"Refresh current location":"Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
 
@@ -632,7 +512,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive||navigation?.status==="active"||navigation?.status==="acquiring"} followUserLocation={followingCurrentLocation} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} gpsTrackingActive={navigation?.status==="active"||navigation?.status==="acquiring"} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       {mapStatus==="error"&&<div className="map-load-error" role="alert">
         <strong>The map could not start.</strong>
         <span>Check your internet connection and reload the map.</span>
@@ -641,7 +521,7 @@ export default function App() {
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
-        <div className="mobile-actions"><button className={locationButtonActive?"icon-button live-location-active":"icon-button"} onClick={toggleLiveLocation} aria-pressed={locationButtonActive} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button></div>
+        <div className="mobile-actions"><button className={locationButtonActive?"icon-button live-location-active":"icon-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button></div>
       </header>
       <aside className={"explore-panel " + (panel?"panel-open":"panel-collapsed")}>
         <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span><button className="desktop-panel-close" onClick={()=>setPanel(false)} aria-label="Close sidebar" title="Close sidebar"><X size={18}/></button></div></div>
@@ -734,8 +614,8 @@ export default function App() {
         </div>
         <p className="map-inspection-footnote">Coordinates are shown in latitude/longitude order. Catalogue pins and basemap footprints may still need on-site verification.</p>
       </section>}
-      <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>FUTO, Umuchima, Eziobodo and Ihiagwa stay visible normally. Turn on Live Location to follow your movement.</small></div>
-      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-pressed={locationButtonActive} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
+      <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>Tap the location button to show your current position. You can pan and zoom freely afterwards.</small></div>
+      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
     </main>
   );

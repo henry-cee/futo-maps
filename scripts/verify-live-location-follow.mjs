@@ -24,7 +24,7 @@ assert.ok(routeToggleStart>=0&&routeToggleEnd>routeToggleStart,"Route GPS should
 const routeToggle=toggle.slice(routeToggleStart,routeToggleEnd);
 assert.match(routeToggle,/setLiveLocationFollowing\(current=>!current\)/,"The location button must toggle camera-follow during route progress");
 assert.doesNotMatch(routeToggle,/stopNavigation\(\)/,"Toggling map-follow must not stop route GPS progress");
-assert.match(routeToggle,/Route GPS progress is independent from camera-follow/,"Route progress and camera movement must stay independent");
+assert.match(toggle,/Route GPS progress is independent from camera-follow/,"Route progress and camera movement must stay independent");
 const activeToggle=toggle.slice(activeToggleStart,activeToggleEnd);
 assert.match(activeToggle,/setLiveLocationFollowing\(false\)/);
 assert.match(activeToggle,/setNotice\("Map follow paused\. Your GPS marker will keep moving live\."\)/);

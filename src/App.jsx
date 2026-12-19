@@ -51,6 +51,7 @@ export default function App() {
   const navigationWatchRef=useRef(null);
   const [liveLocationActive,setLiveLocationActive]=useState(false);
   const [liveLocationFollowing,setLiveLocationFollowing]=useState(false);
+  const [locationMarkerActive,setLocationMarkerActive]=useState(false);
   const liveLocationWatchRef=useRef(null);
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
@@ -174,11 +175,13 @@ export default function App() {
     }
     gpsFixRef.current=fix;
     setGps(fix);
+    const inside=isWithinFutoMapArea([longitude,latitude]);
+    setLocationMarkerActive(inside);
     try{localStorage.setItem("futo-maps-last-location",JSON.stringify(fix));}catch{}
-    return {fix,inside:isWithinFutoMapArea([longitude,latitude]),ignored:false};
+    return {fix,inside,ignored:false};
   };
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
-  const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);};
+  const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);setLiveLocationFollowing(false);}
   const clearSearchDestinationRoute=(place)=>{
     if(!place)return false;
     const destinationMatches=destinationPlace?.id===place.id||
@@ -212,10 +215,19 @@ export default function App() {
   };
   const toggleLiveLocation=()=>{
     const routeTracking=navigation?.status==="active"||navigation?.status==="acquiring";
-    if(routeTracking){stopNavigation();setNotice("Route GPS following stopped. Your last position remains on the map.");return;}
+    // Route GPS progress is independent from camera-follow. The map control only
+    // toggles whether the camera follows; it never stops route progress tracking.
+    if(routeTracking){
+      setLocationMarkerActive(true);
+      setLiveLocationFollowing(current=>!current);
+      setNotice(liveLocationFollowing
+        ?"Map follow paused. Route progress continues and you can move freely around the map."
+        :"Map is following your live position. Tap the location control again to move the map freely.");
+      return;
+    }
     if(liveLocationActive){
       if(liveLocationFollowing){setLiveLocationFollowing(false);setNotice("Map follow paused. Your GPS marker will keep moving live.");}
-      else{setLiveLocationFollowing(true);setNotice("Map is now following your live position.");}
+      else{setLiveLocationFollowing(true);setLocationMarkerActive(true);setNotice("Map is now following your live position.");}
       return;
     }
     if(!navigator.geolocation?.watchPosition){setLocationState("error");setNotice("This browser does not support continuous GPS updates.");return;}
@@ -413,8 +425,17 @@ export default function App() {
 
   const locate=(forDirections=false)=>{
     if(!("geolocation" in navigator)){setNotice("This browser does not provide GPS.");return;}
+    // Selecting Current location as a route origin is a one-time GPS request.
+    // Stop continuous following, centre on the best available fix, and leave
+    // camera-follow off so the user can pan freely while viewing directions.
+    if(forDirections){
+      stopLiveLocation();
+      stopNavigation();
+      setLiveLocationFollowing(false);
+    }
     const requestId=++locationRequestRef.current;
     let hasLocation=false;
+    let hasCenteredOnLocation=false;
     setLocationState("loading");
     setNotice("Finding your location…");
     try{
@@ -428,7 +449,9 @@ export default function App() {
         setGps(current);
         hasLocation=true;
         const inside=isWithinFutoMapArea([current.longitude,current.latitude]);
+        setLocationMarkerActive(inside);
         setLocationState(inside?"ready":"outside");
+        if(inside){mapActions.current?.showLocation?.([current.longitude,current.latitude]);hasCenteredOnLocation=true;}
         if(forDirections&&inside){
           setOriginMode("current");setOriginPlace(null);setMapOrigin(null);setRouteResult(null);
           setRouteMessage("Recent GPS position selected as the starting point while location refreshes.");
@@ -444,6 +467,7 @@ export default function App() {
       const {latitude,longitude,accuracy}=fix;
       const coordinates=[longitude,latitude];
       if(!inside){
+        setLocationMarkerActive(false);
         setLocationState("outside");
         if(forDirections){
           setOriginMode("current");
@@ -456,6 +480,8 @@ export default function App() {
         return;
       }
       setLocationState("ready");
+      setLocationMarkerActive(true);
+      if(!hasCenteredOnLocation){mapActions.current?.showLocation?.(coordinates);hasCenteredOnLocation=true;}
       if(forDirections){
         setOriginMode("current");
         setOriginPlace(null);
@@ -585,7 +611,9 @@ export default function App() {
     }
   };
 
-  const followingCurrentLocation=liveLocationFollowing||navigation?.status==="active"||navigation?.status==="acquiring";
+  const followingCurrentLocation=liveLocationFollowing;
+  const locationButtonActive=locationMarkerActive||liveLocationFollowing||navigation?.status==="active"||navigation?.status==="acquiring";
+  const locationButtonLabel=liveLocationFollowing?"Pause map following":locationMarkerActive?"Current location shown":"Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
 
@@ -600,7 +628,7 @@ export default function App() {
         </div>
         <span className="splash-credit">made by Gozie</span>
       </div>}
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive} followUserLocation={followingCurrentLocation} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} liveLocationActive={liveLocationActive||navigation?.status==="active"||navigation?.status==="acquiring"} followUserLocation={followingCurrentLocation} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       {mapStatus==="error"&&<div className="map-load-error" role="alert">
         <strong>The map could not start.</strong>
         <span>Check your internet connection and reload the map.</span>
@@ -609,7 +637,7 @@ export default function App() {
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
-        <div className="mobile-actions"><button className={followingCurrentLocation?"icon-button live-location-active":"icon-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button></div>
+        <div className="mobile-actions"><button className={locationButtonActive?"icon-button live-location-active":"icon-button"} onClick={toggleLiveLocation} aria-pressed={locationButtonActive} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button></div>
       </header>
       <aside className={"explore-panel " + (panel?"panel-open":"panel-collapsed")}>
         <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span><button className="desktop-panel-close" onClick={()=>setPanel(false)} aria-label="Close sidebar" title="Close sidebar"><X size={18}/></button></div></div>
@@ -703,7 +731,7 @@ export default function App() {
         <p className="map-inspection-footnote">Coordinates are shown in latitude/longitude order. Catalogue pins and basemap footprints may still need on-site verification.</p>
       </section>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>FUTO, Umuchima, Eziobodo and Ihiagwa stay visible normally. Turn on Live Location to follow your movement.</small></div>
-      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={followingCurrentLocation?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-label={followingCurrentLocation?"Pause map following":"Follow my location"} title={followingCurrentLocation?"Pause map following":"Follow my location"}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
+      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={toggleLiveLocation} aria-pressed={locationButtonActive} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
     </main>
   );

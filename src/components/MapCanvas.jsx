@@ -545,6 +545,11 @@ export default function MapCanvas({onReady,userLocation,liveLocationActive=false
      onReady?.({
       zoomIn:()=>map.zoomIn({duration:250}),
       zoomOut:()=>map.zoomOut({duration:250}),
+      showLocation:(coordinates)=>{
+       if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite))return;
+       if(!isWithinFutoMapArea(coordinates))return;
+       map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:650,essential:true});
+      },
       reset:()=>map.flyTo({...START,duration:700}),
       clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
      });

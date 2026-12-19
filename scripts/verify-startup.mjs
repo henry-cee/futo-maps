@@ -35,9 +35,9 @@ assert.match(app,/localStorage\.removeItem\("futo-maps-session-v1"\)/,
   "The previous screen snapshot must be cleared on a full refresh.");
 assert.match(app,/localStorage\.removeItem\("futo-maps-camera-v1"\)/,
   "The previous zoomed/panned map camera must be cleared on a full refresh.");
-assert.match(app,/const \[query,setQuery\]=useState\("\)/,
+assert.ok(app.includes('const [query,setQuery]=useState("");'),
   "Search must start empty after refresh.");
-assert.match(app,/const \[directions,setDirections\]=useState\(false\)/,
+assert.ok(app.includes('const [directions,setDirections]=useState(false);'),
   "Directions must start closed after refresh.");
 assert.match(map,/FUTO_MAP_BOUNDS/,"The map must use the full coverage bounds.");
 assert.match(map,/map\.fitBounds\(FUTO_MAP_BOUNDS/,"The complete FUTO and nearby-community area must be fitted at startup.");

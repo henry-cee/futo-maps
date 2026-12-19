@@ -41,6 +41,7 @@ assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL contex
 assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
 assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
 assert.ok(map.includes("futo-maps-camera-v1"),"The map camera must survive page recreation.");
+assert.ok(map.includes("skipInitialPlaceFlyRef")&&map.includes("skipInitialRouteFitRef"),"Restoring a saved camera must not be overridden by automatic place or route camera animations.");
 assert.ok(app.includes("futo-maps-session-v1"),"The app must persist a recoverable screen snapshot.");
 assert.ok(app.includes('window.addEventListener("pagehide",saveSession)'),"The app must save its screen when hidden or discarded.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");

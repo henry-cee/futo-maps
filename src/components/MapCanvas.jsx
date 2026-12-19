@@ -509,6 +509,14 @@ function getMapFeatureAtPoint(map,point){
 
 export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
  const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
+ const savedCameraRef=useRef(undefined);
+ const skipInitialPlaceFlyRef=useRef(false);
+ const skipInitialRouteFitRef=useRef(false);
+ if(savedCameraRef.current===undefined){
+  savedCameraRef.current=getSavedCamera();
+  skipInitialPlaceFlyRef.current=Boolean(savedCameraRef.current);
+  skipInitialRouteFitRef.current=Boolean(savedCameraRef.current);
+ }
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
   let map=null;
@@ -522,7 +530,7 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    onStatus?.("error");
   };
   try{
-   const savedCamera=getSavedCamera();
+   const savedCamera=savedCameraRef.current;
    map=new MapLibreMap({
     container:node.current,
     style:LIGHT_STYLE,
@@ -713,6 +721,8 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;
+  const preserveRestoredCamera=skipInitialRouteFitRef.current&&Boolean(routeResult?.geometry?.coordinates?.length>1);
+  skipInitialRouteFitRef.current=false;
   const renderRoute=()=>{
    if(!map.isStyleLoaded())return;
    const data=routeResult?.geometry
@@ -726,7 +736,7 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    if(routeResult?.geometry?.coordinates?.length>1){
     const coordinates=routeResult.geometry.coordinates;
     const bounds=coordinates.reduce((acc,point)=>acc.extend(point),new LngLatBounds(coordinates[0],coordinates[0]));
-    map.fitBounds(bounds,{padding:{top:78,bottom:78,left:window.innerWidth<=760?55:435,right:65},maxZoom:17,duration:650});
+    if(!preserveRestoredCamera)map.fitBounds(bounds,{padding:{top:78,bottom:78,left:window.innerWidth<=760?55:435,right:65},maxZoom:17,duration:650});
    }
   };
   map.on("style.load",renderRoute);
@@ -778,6 +788,8 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;
+  const preserveRestoredCamera=skipInitialPlaceFlyRef.current;
+  skipInitialPlaceFlyRef.current=false;
   placeMarker.current?.remove();
   placeMarker.current=null;
   // Clearing search selection removes only its highlight; preserve the current camera.
@@ -800,6 +812,6 @@ export default function MapCanvas({onReady,userLocation,gpsTrackingActive=false,
    label.textContent=hasMapDestination?(selectedPlace.mapDestinationName||"Mapped school")+" area — not an exact department entrance":hasAreaReference?(selectedPlace.community||"Nearby")+" area reference — not exact place":selectedPlace.name;
    el.append(dot,label);
    placeMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat(markerCoordinates).addTo(map);
-   map.flyTo({center:markerCoordinates,zoom:hasMapDestination?17:hasAreaReference?13.4:18,duration:800});},[selectedPlace]);
+   if(!preserveRestoredCamera)map.flyTo({center:markerCoordinates,zoom:hasMapDestination?17:hasAreaReference?13.4:18,duration:800});},[selectedPlace]);
  return <div className="map-canvas" ref={node} aria-label="Interactive regional map of FUTO, Umuchima, Eziobodo and Ihiagwa"/>
 }

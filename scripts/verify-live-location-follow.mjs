@@ -40,12 +40,15 @@ assert.match(app,/const locationButtonActive=locationState==="loading"/,
 // A GPS fix that arrives before map load must still get a marker after load.
 assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);
 assert.match(map,/setMapReady\(true\)/);
-assert.match(map,/},\[userLocation,gpsTrackingActive,mapReady\]\)/);
-const gpsStart=map.indexOf("const markerClass=gpsTrackingActive?");
-const gpsEnd=map.indexOf("},[userLocation,gpsTrackingActive,mapReady]);",gpsStart);
+assert.match(map,/},\[userLocation,mapReady\]\)/);
+const gpsStart=map.indexOf('el.className="gps-marker";');
+const gpsEnd=map.indexOf("},[userLocation,mapReady]);",gpsStart);
 assert.ok(gpsStart>=0&&gpsEnd>gpsStart,"GPS marker effect must exist");
 const gpsEffect=map.slice(gpsStart,gpsEnd);
-assert.match(gpsEffect,/gpsMarker\.current\.setLngLat\(coordinates\)/);
+assert.match(gpsEffect,/gpsMarker\.current\.setLngLat\(coordinates\)/,
+  "Every new GPS fix must move the blue location dot.");
+assert.match(gpsEffect,/el\.className="gps-marker"/,
+  "The live position uses the plain blue marker without an active-follow indicator.");
 assert.doesNotMatch(gpsEffect,/easeTo|flyTo|fitBounds|panTo/,
   "Live GPS fixes must move only the blue marker; map panning and zooming remain under the user's control.");
 assert.match(map,/showLocation:\(coordinates\)=>[\s\S]*?map\.easeTo\(/,
@@ -54,6 +57,5 @@ assert.doesNotMatch(map,/gpsTrackingActive/,
   "MapCanvas must not use live GPS state to drive automatic camera following.");
 assert.match(map,/isWithinMapPanBounds/);
 assert.match(css,/\.gps-marker\{[^}]*background:#2877e6/s);
-assert.match(css,/\.gps-marker-live:after/);
 
 console.log("Location verification passed: fresh overview until explicitly located, Directions centres and starts live GPS, the blue marker continues updating, and manual map movement is never overridden.");

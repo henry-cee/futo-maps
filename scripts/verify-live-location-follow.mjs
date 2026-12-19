@@ -34,7 +34,8 @@ const directionsStart=app.indexOf("const openDirections=()=>");
 const directionsEnd=app.indexOf("const closeDirectionsPanel=()=>",directionsStart);
 assert.match(app.slice(directionsStart,directionsEnd),/locate\(true\)/,
   "The Directions button must centre on the current position and set the current place as the route origin.");
-assert.match(app,/const locationButtonActive=/);
+assert.match(app,/const locationButtonActive=locationState==="loading"/,
+  "The live tracker must not latch the location button into an on/follow state.");
 
 // A GPS fix that arrives before map load must still get a marker after load.
 assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);
@@ -45,9 +46,14 @@ const gpsEnd=map.indexOf("},[userLocation,gpsTrackingActive,mapReady]);",gpsStar
 assert.ok(gpsStart>=0&&gpsEnd>gpsStart,"GPS marker effect must exist");
 const gpsEffect=map.slice(gpsStart,gpsEnd);
 assert.match(gpsEffect,/gpsMarker\.current\.setLngLat\(coordinates\)/);
-assert.match(gpsEffect,/map\.easeTo\(\{center:coordinates/);
+assert.doesNotMatch(gpsEffect,/easeTo|flyTo|fitBounds|panTo/,
+  "Live GPS fixes must move only the blue marker; map panning and zooming remain under the user's control.");
+assert.match(map,/showLocation:\(coordinates\)=>[\s\S]*?map\.easeTo\(/,
+  "The explicit locate/directions action may still centre the map on the current position.");
+assert.doesNotMatch(map,/gpsTrackingActive/,
+  "MapCanvas must not use live GPS state to drive automatic camera following.");
 assert.match(map,/isWithinMapPanBounds/);
 assert.match(css,/\.gps-marker\{[^}]*background:#2877e6/s);
 assert.match(css,/\.gps-marker-live:after/);
 
-console.log("Location verification passed: fresh overview until explicitly located, Directions centres and starts live GPS, marker survives map load timing, and live movement follows.");
+console.log("Location verification passed: fresh overview until explicitly located, Directions centres and starts live GPS, the blue marker continues updating, and manual map movement is never overridden.");

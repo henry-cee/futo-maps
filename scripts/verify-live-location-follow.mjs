@@ -5,47 +5,49 @@ const app=readFileSync(new URL("../src/App.jsx",import.meta.url),"utf8");
 const map=readFileSync(new URL("../src/components/MapCanvas.jsx",import.meta.url),"utf8");
 const css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
 
-// A default foreground watcher keeps the user's location live without opening Directions.
+// Refresh starts with no stale screen state or active live tracker.
+assert.match(app,/const \[liveLocationRequested,setLiveLocationRequested\]=useState\(false\)/);
 assert.match(app,/const \[liveLocationActive,setLiveLocationActive\]=useState\(false\)/);
-assert.match(app,/const liveLocationWatchRef=useRef\(null\)/);
-assert.match(app,/navigator\.geolocation\.watchPosition\(position=>/);
-assert.match(app,/enableHighAccuracy:true,timeout:20000,maximumAge:5000/);
-assert.match(app,/liveLocationWatchRef\.current=navigator\.geolocation\.watchPosition/);
-assert.match(app,/gpsTrackingActive=\{liveLocationActive\|\|navigation\?\.status==="active"\|\|navigation\?\.status==="acquiring"\}/,
-  "The normal live watcher must activate the blue/pulsing current-location marker.");
-assert.match(app,/document\.addEventListener\("visibilitychange",handleVisibility\)/,
-  "Live tracking must pause/resume with foreground visibility.");
-assert.match(app,/navigator\.geolocation\.clearWatch\(liveLocationWatchRef\.current\)/,
-  "The default live watcher must stop on background/cleanup.");
-assert.match(app,/setLiveLocationActive\(inside\)/,
-  "The live marker and follow state must reflect whether the fix is inside the FUTO map extent.");
-assert.match(app,/actions\.showLocation\?\.\(\[current\.longitude,current\.latitude\]\)/,
-  "When the map finishes loading after GPS, it must centre on the latest available position.");
-assert.match(app,/const locationButtonActive=liveLocationActive\|\|locationState==="loading"/,
-  "The location button must show when live location is active.");
+assert.match(app,/const \[gps,setGps\]=useState\(null\)/);
+assert.match(app,/const \[directions,setDirections\]=useState\(false\)/);
 
-// The manual Locate action remains a fresh one-shot refresh/recenter control.
+// GPS watch is user-initiated, not auto-started on page load.
+const watchStart=app.indexOf("const startLiveWatch=()=>{");
+const watchEnd=app.indexOf("const installApplication=async()=>",watchStart);
+assert.ok(watchStart>=0&&watchEnd>watchStart,"Live location watcher effect must exist");
+const watch=app.slice(watchStart,watchEnd);
+assert.match(watch,/if\(liveLocationRequested&&"geolocation" in navigator\)startLiveWatch\(\)/);
+assert.match(watch,/navigator\.geolocation\.watchPosition\(position=>/);
+assert.match(watch,/enableHighAccuracy:true,timeout:20000,maximumAge:5000/);
+assert.match(watch,/document\.addEventListener\("visibilitychange",handleVisibility\)/);
+assert.match(watch,/navigator\.geolocation\.clearWatch\(liveLocationWatchRef\.current\)/);
+
+// Both explicit actions request the user's location and start live tracking.
 const locateStart=app.indexOf("const locate=(forDirections=false)=>{");
 const locateEnd=app.indexOf("const openDirections=()=>",locateStart);
-assert.ok(locateStart>=0&&locateEnd>locateStart,"One-shot Locate handler must remain available");
+assert.ok(locateStart>=0&&locateEnd>locateStart,"Locate handler must exist");
 const locate=app.slice(locateStart,locateEnd);
-assert.match(locate,/getCurrentPosition\(applyPosition,\(\)=>\{\},quickOptions\)/);
-assert.match(locate,/getCurrentPosition\(applyPosition,handleAccurateError,accurateOptions\)/);
-assert.match(locate,/maximumAge:0/);
+assert.match(locate,/setLiveLocationRequested\(true\)/);
+assert.match(locate,/getCurrentPosition\(applyPosition/);
 assert.match(locate,/mapActions\.current\?\.showLocation\?\./);
+const directionsStart=app.indexOf("const openDirections=()=>");
+const directionsEnd=app.indexOf("const closeDirectionsPanel=()=>",directionsStart);
+assert.match(app.slice(directionsStart,directionsEnd),/locate\(true\)/,
+  "The Directions button must centre on the current position and set the current place as the route origin.");
+assert.match(app,/const \[locationButtonActive/);
 
-// Route progress may still maintain its own route-specific watcher.
-assert.match(app,/navigationWatchRef\.current=navigator\.geolocation\.watchPosition/);
-
-// A live GPS update must move both the marker and map camera.
+// A GPS fix that arrives before map load must still get a marker after load.
+assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);
+assert.match(map,/setMapReady\(true\)/);
+assert.match(map,/},\[userLocation,gpsTrackingActive,mapReady\]\)/);
 const gpsStart=map.indexOf("const markerClass=gpsTrackingActive?");
-const gpsEnd=map.indexOf("},[userLocation,gpsTrackingActive]);",gpsStart);
+const gpsEnd=map.indexOf("},[userLocation,gpsTrackingActive,mapReady]);",gpsStart);
 assert.ok(gpsStart>=0&&gpsEnd>gpsStart,"GPS marker effect must exist");
 const gpsEffect=map.slice(gpsStart,gpsEnd);
 assert.match(gpsEffect,/gpsMarker\.current\.setLngLat\(coordinates\)/);
-assert.match(gpsEffect,/if\(gpsTrackingActive&&map\.isStyleLoaded\(\)\)/);
 assert.match(gpsEffect,/map\.easeTo\(\{center:coordinates/);
-assert.match(map,/showLocation:\(coordinates\)=>[\s\S]*?map\.easeTo\(/);
-assert.match(css,/\.live-location-active/);
+assert.match(gpsEffect,/isWithinMapPanBounds/);
+assert.match(css,/\.gps-marker\{[^}]*background:#2877e6/s);
+assert.match(css,/\.gps-marker-live:after/);
 
-console.log("Live location verification passed: default foreground GPS watch, live marker and camera follow, background pause/resume, and manual recenter.");
+console.log("Location verification passed: fresh overview until explicitly located, Directions centres and starts live GPS, marker survives map load timing, and live movement follows.");

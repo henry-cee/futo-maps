@@ -4,61 +4,43 @@ import MapCanvas from "./components/MapCanvas.jsx";
 import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces,resolveMapDestination} from "./data/places.js";
 import {getPlaceImage,getPlaceImageProgress} from "./data/placePhotos.js";
 import {requestCampusRoute} from "./lib/routing.js";
-import {isWithinFutoMapArea} from "./data/campusBoundary.js";
+import {isWithinFutoMapArea,isWithinMapPanBounds} from "./data/campusBoundary.js";
 import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
 import {prioritizeSelectedPlace} from "./lib/placeSearchPriority.js";
 
 const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-const APP_SESSION_KEY="futo-maps-session-v1";
-const readAppSession=()=>{
-  try{
-    const saved=JSON.parse(localStorage.getItem(APP_SESSION_KEY)||"null");
-    return saved?.version===1?saved:null;
-  }catch{return null;}
-};
-const restoredSession=readAppSession();
-const restoredPlace=id=>id?(campusPlaces.find(place=>place.id===id)||null):null;
-const restoredSelectedPlace=restoredPlace(restoredSession?.selectedPlaceId);
-const restoredOriginPlace=restoredPlace(restoredSession?.originPlaceId);
-const restoredDestinationPlace=restoredPlace(restoredSession?.destinationPlaceId);
-const restoredRouteResult=restoredSession?.routeResult?.geometry?.coordinates?.length>1?restoredSession.routeResult:null;
+try{
+  localStorage.removeItem("futo-maps-session-v1");
+  localStorage.removeItem("futo-maps-camera-v1");
+}catch{}
 export default function App() {
-  const [splashVisible,setSplashVisible]=useState(()=>!restoredSession);
-  const [query,setQuery]=useState(()=>restoredSession?.query||"");
-  const [filter,setFilter]=useState(()=>restoredSession?.filter||"All");
-  const [selected,setSelected]=useState(()=>restoredSelectedPlace?resolveMapDestination(restoredSelectedPlace):null);
+  const [splashVisible,setSplashVisible]=useState(true);
+  const [query,setQuery]=useState("");
+  const [filter,setFilter]=useState("All");
+  const [selected,setSelected]=useState(null);
   const [selectedPhotoIndex,setSelectedPhotoIndex]=useState(0);
   const [mapInspection,setMapInspection]=useState(null);
-  const [gps,setGps]=useState(()=>{
-    try{
-      const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
-      const age=Date.now()-Number(cached?.updatedAt);
-      if(Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=30000){
-        return {latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
-      }
-    }catch{}
-    return null;
-  });
-  const [locationState,setLocationState]=useState(()=>gps?(isWithinFutoMapArea([gps.longitude,gps.latitude])?"ready":"outside"):"loading");
+  const [gps,setGps]=useState(null);
+  const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
   // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.
   const setNotice=()=>{};
-  const [directions,setDirections]=useState(()=>Boolean(restoredSession?.directions));
-  const [originMode,setOriginMode]=useState(()=>["main-gate","current","roundabout","place","map"].includes(restoredSession?.originMode)?restoredSession.originMode:"main-gate");
-  const [originQuery,setOriginQuery]=useState(()=>restoredSession?.originQuery||"");
-  const [originPlace,setOriginPlace]=useState(()=>restoredOriginPlace);
-  const [destinationQuery,setDestinationQuery]=useState(()=>restoredSession?.destinationQuery||"");
-  const [destinationPlace,setDestinationPlace]=useState(()=>restoredDestinationPlace);
-  const [activeRouteField,setActiveRouteField]=useState(()=>["origin","destination"].includes(restoredSession?.activeRouteField)?restoredSession.activeRouteField:"");
-  const [routeMessage,setRouteMessage]=useState(()=>restoredSession?.routeMessage||"");
-  const [routeResult,setRouteResult]=useState(()=>restoredRouteResult);
+  const [directions,setDirections]=useState(false);
+  const [originMode,setOriginMode]=useState("main-gate");
+  const [originQuery,setOriginQuery]=useState("");
+  const [originPlace,setOriginPlace]=useState(null);
+  const [destinationQuery,setDestinationQuery]=useState("");
+  const [destinationPlace,setDestinationPlace]=useState(null);
+  const [activeRouteField,setActiveRouteField]=useState("");
+  const [routeMessage,setRouteMessage]=useState("");
+  const [routeResult,setRouteResult]=useState(null);
   const [routeLoading,setRouteLoading]=useState(false);
   const [mapPickMode,setMapPickMode]=useState("");
-  const [mapOrigin,setMapOrigin]=useState(()=>restoredSession?.mapOrigin||null);
-  const [mapDestination,setMapDestination]=useState(()=>restoredSession?.mapDestination||null);
-  const [mode,setMode]=useState(restoredSession?.mode==="transport"?"transport":"walk");
-  const [panel,setPanel]=useState(()=>restoredSession?.panel!==false);
+  const [mapOrigin,setMapOrigin]=useState(null);
+  const [mapDestination,setMapDestination]=useState(null);
+  const [mode,setMode]=useState("walk");
+  const [panel,setPanel]=useState(true);
   const mapActions=useRef(null);
   const routeRequestIdRef=useRef(0);
   const locationRequestRef=useRef(0);
@@ -77,6 +59,7 @@ export default function App() {
   const [installPrompt,setInstallPrompt]=useState(null);
   const [navigation,setNavigation]=useState(null);
   const navigationWatchRef=useRef(null);
+  const [liveLocationRequested,setLiveLocationRequested]=useState(false);
   const [liveLocationActive,setLiveLocationActive]=useState(false);
   const [locationMarkerActive,setLocationMarkerActive]=useState(()=>Boolean(gps&&isWithinFutoMapArea([gps.longitude,gps.latitude])));
 
@@ -86,26 +69,6 @@ export default function App() {
     if(!selected&&!originPlace&&!destinationPlace)return;
     panelScrollRef.current?.scrollTo({top:0,behavior:"smooth"});
   },[selected?.id,originPlace?.id,destinationPlace?.id]);
-  // Keep the current screen recoverable if Android/browser destroys a background page.
-  // Switching apps itself does not navigate, reload or reset the live React screen.
-  useEffect(()=>{
-    const saveSession=()=>{
-      try{
-        localStorage.setItem(APP_SESSION_KEY,JSON.stringify({
-          version:1,query,filter,selectedPlaceId:selected?.id||null,directions,originMode,originQuery,
-          originPlaceId:originPlace?.id||null,destinationQuery,destinationPlaceId:destinationPlace?.id||null,
-          activeRouteField,routeMessage,routeResult,mapOrigin,mapDestination,mode,panel
-        }));
-      }catch(error){console.warn("FUTO MAPS session recovery:",error);}
-    };
-    saveSession();
-    window.addEventListener("pagehide",saveSession);
-    document.addEventListener("visibilitychange",saveSession);
-    return()=>{
-      window.removeEventListener("pagehide",saveSession);
-      document.removeEventListener("visibilitychange",saveSession);
-    };
-  },[query,filter,selected,directions,originMode,originQuery,originPlace,destinationQuery,destinationPlace,activeRouteField,routeMessage,routeResult,mapOrigin,mapDestination,mode,panel]);
   useEffect(()=>{
     const updateOnline=()=>setIsOnline(navigator.onLine);
     const beforeInstall=event=>{event.preventDefault();setInstallPrompt(event);};
@@ -213,7 +176,7 @@ export default function App() {
   const onMapReady=useCallback((actions)=>{
     mapActions.current=actions;
     const current=latestGpsRef.current;
-    if(current&&isWithinFutoMapArea([current.longitude,current.latitude])){
+    if(current&&isWithinMapPanBounds([current.longitude,current.latitude])){
       actions.showLocation?.([current.longitude,current.latitude]);
     }
   },[]);
@@ -225,21 +188,22 @@ export default function App() {
     const fix={latitude,longitude,accuracy,updatedAt:position.timestamp||Date.now()};
     const previous=gpsFixRef.current;
     const olderThanCurrent=previous&&Number.isFinite(previous.updatedAt)&&fix.updatedAt<previous.updatedAt-2000;
-    const previousIsFresh=previous&&Date.now()-previous.updatedAt<=45000;
-    const majorAccuracyRegression=previousIsFresh&&fix.accuracy>Math.max(previous.accuracy*2,previous.accuracy+45);
     const lessAccurateAtSameTime=previous&&fix.updatedAt===previous.updatedAt&&fix.accuracy>previous.accuracy;
-    if(olderThanCurrent||majorAccuracyRegression||lessAccurateAtSameTime){
-      return {fix:previous,inside:isWithinFutoMapArea([previous.longitude,previous.latitude]),ignored:true};
+    if(olderThanCurrent||lessAccurateAtSameTime){
+      const coordinates=[previous.longitude,previous.latitude];
+      return {fix:previous,inside:isWithinFutoMapArea(coordinates),visible:isWithinMapPanBounds(coordinates),ignored:true};
     }
     gpsFixRef.current=fix;
     setGps(fix);
-    const inside=isWithinFutoMapArea([longitude,latitude]);
-    setLocationMarkerActive(inside);
+    const coordinates=[longitude,latitude];
+    const inside=isWithinFutoMapArea(coordinates);
+    const visible=isWithinMapPanBounds(coordinates);
+    setLocationMarkerActive(visible);
     try{localStorage.setItem("futo-maps-last-location",JSON.stringify(fix));}catch{}
-    return {fix,inside,ignored:false};
+    return {fix,inside,visible,ignored:false};
   };
-  // Keep the user's own location live on the map by default, independently of Directions.
-  // Browser/device permission is required. Tracking is paused while the app is hidden.
+  // Live GPS begins only after the user taps Directions or the locate control.
+  // It pauses while the page is hidden and resumes when the app returns to the foreground.
   useEffect(()=>{
     let disposed=false;
     const stopLiveWatch=()=>{
@@ -250,16 +214,16 @@ export default function App() {
       setLiveLocationActive(false);
     };
     const startLiveWatch=()=>{
-      if(disposed||document.visibilityState==="hidden"||liveLocationWatchRef.current!==null||liveLocationPermissionDeniedRef.current)return;
+      if(!liveLocationRequested||disposed||document.visibilityState==="hidden"||liveLocationWatchRef.current!==null||liveLocationPermissionDeniedRef.current)return;
       if(!navigator.geolocation?.watchPosition){setLocationState("error");return;}
       setLocationState(current=>current==="ready"||current==="outside"?current:"loading");
       try{
         liveLocationWatchRef.current=navigator.geolocation.watchPosition(position=>{
           if(disposed)return;
-          const {inside}=persistGpsFix(position);
+          const {inside,visible}=persistGpsFix(position);
           setLocationState(inside?"ready":"outside");
-          setLocationMarkerActive(inside);
-          setLiveLocationActive(inside);
+          setLocationMarkerActive(visible);
+          setLiveLocationActive(visible);
         },error=>{
           if(disposed)return;
           if(error?.code===1){
@@ -267,7 +231,7 @@ export default function App() {
             stopLiveWatch();
             setLocationState("error");
           }else{
-            // A temporary GPS timeout does not cancel the continuous watch.
+            // Temporary GPS timeouts do not cancel the continuous watch.
             setLocationState(current=>current==="ready"||current==="outside"?current:"loading");
           }
         },{enableHighAccuracy:true,timeout:20000,maximumAge:5000});
@@ -279,14 +243,11 @@ export default function App() {
       }
     };
     const handleVisibility=()=>{
-      if(document.visibilityState==="hidden"){
-        stopLiveWatch();
-      }else{
-        startLiveWatch();
-      }
+      if(document.visibilityState==="hidden")stopLiveWatch();
+      else startLiveWatch();
     };
-    if("geolocation" in navigator)startLiveWatch();
-    else setLocationState("error");
+    if(liveLocationRequested&&"geolocation" in navigator)startLiveWatch();
+    else if(!("geolocation" in navigator))setLocationState("error");
     document.addEventListener("visibilitychange",handleVisibility);
     window.addEventListener("pageshow",handleVisibility);
     return()=>{
@@ -298,7 +259,7 @@ export default function App() {
         liveLocationWatchRef.current=null;
       }
     };
-  },[]);
+  },[liveLocationRequested]);
 
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);}
@@ -438,8 +399,10 @@ export default function App() {
 
   const locate=(forDirections=false)=>{
     if(!("geolocation" in navigator)){setNotice("This browser does not provide GPS.");return;}
-    // Every Locate action is one-shot. The map camera is never locked to
-    // the user's movement; route-progress GPS is managed separately.
+    setLiveLocationRequested(true);
+    liveLocationPermissionDeniedRef.current=false;
+    // A Locate request starts the continuous foreground GPS tracker as well
+    // as an immediate fresh fix so the map can centre without waiting for the watch.
     if(forDirections)stopNavigation();
     const requestId=++locationRequestRef.current;
     let hasLocation=false;
@@ -456,10 +419,13 @@ export default function App() {
         const current=gpsFixRef.current;
         setGps(current);
         hasLocation=true;
-        const inside=isWithinFutoMapArea([current.longitude,current.latitude]);
-        setLocationMarkerActive(inside);
+        const coordinates=[current.longitude,current.latitude];
+        const inside=isWithinFutoMapArea(coordinates);
+        const visible=isWithinMapPanBounds(coordinates);
+        setLocationMarkerActive(visible);
+        setLiveLocationActive(visible);
         setLocationState(inside?"ready":"outside");
-        if(inside){mapActions.current?.showLocation?.([current.longitude,current.latitude]);hasCenteredOnLocation=true;}
+        if(visible){mapActions.current?.showLocation?.(coordinates);hasCenteredOnLocation=true;}
         if(forDirections&&inside){
           setOriginMode("current");setOriginPlace(null);setMapOrigin(null);setRouteResult(null);
           setRouteMessage("Recent GPS position selected as the starting point while location refreshes.");
@@ -471,11 +437,12 @@ export default function App() {
     const applyPosition=(position)=>{
       if(requestId!==locationRequestRef.current)return;
       hasLocation=true;
-      const {fix,inside}=persistGpsFix(position);
+      const {fix,inside,visible}=persistGpsFix(position);
       const {latitude,longitude,accuracy}=fix;
       const coordinates=[longitude,latitude];
-      if(!inside){
+      if(!visible){
         setLocationMarkerActive(false);
+        setLiveLocationActive(false);
         setLocationState("outside");
         if(forDirections){
           setOriginMode("current");
@@ -487,15 +454,18 @@ export default function App() {
         setNotice("Your GPS position is outside the FUTO and nearby-community regional map area.");
         return;
       }
-      setLocationState("ready");
+      setLocationState(inside?"ready":"outside");
       setLocationMarkerActive(true);
+      setLiveLocationActive(true);
       if(!hasCenteredOnLocation){mapActions.current?.showLocation?.(coordinates);hasCenteredOnLocation=true;}
-      if(forDirections){
+      if(forDirections&&inside){
         setOriginMode("current");
         setOriginPlace(null);
         setMapOrigin(null);
         setRouteResult(null);
         setRouteMessage("Your current GPS position is selected as the starting point.");
+      }else if(forDirections){
+        setRouteMessage("Your current position is visible, but it is outside the supported FUTO route area.");
       }
       setNotice(accuracy>100
         ?"Approximate location shown immediately. A more accurate GPS reading may update it shortly."
@@ -528,7 +498,8 @@ export default function App() {
       setDestinationPlace(selected);
     }
     setRouteResult(null);
-    setNotice("Start from FUTO Main Entrance, then search FUTO, Umuchima, Eziobodo or Ihiagwa—or pick a point on the regional map.");
+    setNotice("Finding your current position and setting it as the starting point…");
+    locate(true);
   };
   const closeDirectionsPanel=()=>{
     setDirections(false);

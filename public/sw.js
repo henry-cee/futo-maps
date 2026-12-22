@@ -1,7 +1,7 @@
-const CACHE="futo-maps-shell-v8";
+const CACHE="futo-maps-shell-v9";
 const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
 
-async function fetchWithTimeout(request,timeoutMs=7000){
+async function fetchWithTimeout(request,timeoutMs=5000){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),timeoutMs);
  try{return await fetch(request,{cache:"no-store",signal:controller.signal});}
@@ -41,7 +41,7 @@ self.addEventListener("fetch",event=>{
   event.respondWith((async()=>{
    const cached=await caches.match(request);
    if(cached)return cached;
-   try{return await cacheResponse(request,await fetchWithTimeout(request));}
+   try{return await cacheResponse(request,await fetchWithTimeout(request,4500));}
    catch(error){return await caches.match(request)||Response.error();}
   })());
   return;
@@ -52,7 +52,7 @@ self.addEventListener("fetch",event=>{
  if(isNavigation||isManifest){
   event.respondWith((async()=>{
    try{
-    const response=await fetchWithTimeout(request);
+    const response=await fetchWithTimeout(request,3000);
     if(response.ok)return await cacheResponse(request,response);
     if(isNavigation)return await caches.match(request)||await caches.match("./index.html")||response;
     return response;

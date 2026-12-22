@@ -504,6 +504,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   if(!node.current||mapRef.current)return;
   let map=null;
   let mapLoaded=false;
+  let mapStyleReady=false;
   let contextLost=false;
   let loadTimeout=null;
   const resumeTimers=[];
@@ -534,6 +535,13 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    const handleStyleLoad=()=>{
     try{
      applyFutoCartography(map);
+     // The map style and overlay are ready before all visible tiles finish loading.
+     // Show the live GPS marker at this point; never make it wait for the full load event.
+     if(!mapStyleReady){
+      mapStyleReady=true;
+      setMapReady(true);
+      onStatus?.("ready");
+     }
      if(contextLost){contextLost=false;onStatus?.("ready");}
     }catch(error){reportStartupError(error);}
    };
@@ -566,8 +574,8 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    map.on("webglcontextrestored",handleContextRestored);
 
    loadTimeout=window.setTimeout(()=>{
-    if(!mapLoaded){
-     reportStartupError(new Error("The map did not finish loading before the startup timeout."));
+    if(!mapStyleReady){
+     reportStartupError(new Error("The map style did not finish loading before the startup timeout."));
     }
    },20000);
    map.once("load",()=>{
@@ -585,6 +593,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
      // Every full page load starts by fitting the entire FUTO + nearby-community map once.
      showCampusOverview(0);
      setMapReady(true);
+     mapStyleReady=true;
      onStatus?.("ready");
      onReady?.({
       zoomIn:()=>map.zoomIn({duration:250}),

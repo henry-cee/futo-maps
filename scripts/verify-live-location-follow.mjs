@@ -28,7 +28,8 @@ assert.ok(warmStart>=0&&warmEnd>warmStart,"The warm provider flow must be presen
 const warm=app.slice(warmStart,warmEnd);
 assert.match(warm,/persistGpsFix\(position\)/,"Warm-up positions must be saved and displayed, not discarded.");
 assert.match(warm,/timeout:2500,maximumAge:120000/,"Use a quick cached/coarse location request on app entry.");
-assert.match(warm,/timeout:7500,maximumAge:30000/,"A precise request should refine the first position.");
+assert.match(warm,/timeout:2500,maximumAge:120000/,"Use a fast cached/network-assisted location request on app entry.");
+assert.doesNotMatch(warm,/enableHighAccuracy:true/,"The continuous high-accuracy watcher must be the only active precision request.");
 assert.match(warm,/permissionStatus\.addEventListener\?\.\("change",onPermissionChange\)/,
   "If permission is granted after entry, the provider should warm immediately.");
 // Permission changes after the initial prompt must restart continuous tracking.

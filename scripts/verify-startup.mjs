@@ -20,6 +20,7 @@ assert.match(map,/const LIGHT_STYLE="https:\/\/tiles\.openfreemap\.org\/styles\/
 assert.doesNotMatch(css,/map-style-control|map-style-menu|map-preview-satellite/,
   "Removed layer-picker styling must not remain.");
 assert.match(map,/reportStartupError/,"Map startup errors must be caught and reported.");
+assert.match(map,/mapStyleReady/,"Map readiness must be separated from the slower basemap tile load.");
 assert.match(map,/loadTimeout/,"A stalled map must trigger a recoverable startup state.");
 assert.match(map,/onStatus\?\.\("error"\)/,"Map initialisation failures must be exposed to the app.");
 assert.match(app,/mapStatus==="error"/,"A failed basemap must show an in-app retry prompt.");
@@ -58,8 +59,9 @@ assert.ok(map.includes("webglcontextlost"),"The map must detect WebGL context lo
 assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL context restoration.");
 assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
 assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
-assert.match(sw,/const CACHE="futo-maps-shell-v8"/,"The new release must refresh the installed app shell.");
+assert.match(sw,/const CACHE="futo-maps-shell-v9"/,"The new release must refresh the installed app shell.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
-assert.ok(sw.includes("fetchWithTimeout"),"App-shell requests must have a bounded network wait and cache fallback.");
+assert.ok(sw.includes("fetchWithTimeout(request,3000)"),"Navigation must fall back to its cached app shell quickly on a weak connection.");
+assert.ok(sw.includes("fetchWithTimeout(request,4500)"),"A missing app script or stylesheet must have a bounded network wait.");
 assert.doesNotMatch(sw,/self\.skipWaiting|self\.clients\.claim/,"Service-worker updates must wait until the existing app session is closed.");
 console.log("Startup verification passed: clean full-refresh state, full-area overview, foreground/WebGL recovery, and map-ready GPS marker.");

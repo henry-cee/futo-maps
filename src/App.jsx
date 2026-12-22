@@ -10,6 +10,17 @@ import {calculateRouteProgress} from "./lib/routeProgress.js";
 import {prioritizeSelectedPlace} from "./lib/placeSearchPriority.js";
 
 const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const readRecentGpsFix=()=>{
+  try{
+    const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
+    const age=Date.now()-Number(cached?.updatedAt);
+    if(!Number.isFinite(cached?.latitude)||cached.latitude < -90||cached.latitude > 90||
+       !Number.isFinite(cached?.longitude)||cached.longitude < -180||cached.longitude > 180||
+       !Number.isFinite(cached?.updatedAt)||age<0||age>120000)return null;
+    return {latitude:cached.latitude,longitude:cached.longitude,
+      accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
+  }catch{return null;}
+};
 try{
   localStorage.removeItem("futo-maps-session-v1");
   localStorage.removeItem("futo-maps-camera-v1");
@@ -21,7 +32,7 @@ export default function App() {
   const [selected,setSelected]=useState(null);
   const [selectedPhotoIndex,setSelectedPhotoIndex]=useState(0);
   const [mapInspection,setMapInspection]=useState(null);
-  const [gps,setGps]=useState(null);
+  const [gps,setGps]=useState(()=>readRecentGpsFix());
   const [locationState,setLocationState]=useState("idle");
   const [mapStatus,setMapStatus]=useState("loading");
   // Transient bottom notification toasts are intentionally disabled for a cleaner map UI.
@@ -42,6 +53,7 @@ export default function App() {
   const [mode,setMode]=useState("walk");
   const [panel,setPanel]=useState(true);
   const mapActions=useRef(null);
+  const pendingLocationCenterRef=useRef(null);
   const routeRequestIdRef=useRef(0);
   const locationRequestRef=useRef(0);
   const gpsFixRef=useRef(gps);
@@ -59,9 +71,9 @@ export default function App() {
   const [installPrompt,setInstallPrompt]=useState(null);
   const [navigation,setNavigation]=useState(null);
   const navigationWatchRef=useRef(null);
-  const [liveLocationRequested,setLiveLocationRequested]=useState(false);
+  const [liveLocationRequested,setLiveLocationRequested]=useState(true);
   const [liveLocationActive,setLiveLocationActive]=useState(false);
-  const [locationMarkerActive,setLocationMarkerActive]=useState(()=>Boolean(gps&&isWithinFutoMapArea([gps.longitude,gps.latitude])));
+  const [locationMarkerActive,setLocationMarkerActive]=useState(()=>Boolean(gps&&isWithinMapPanBounds([gps.longitude,gps.latitude])));
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
   useEffect(()=>setSelectedPhotoIndex(0),[selected?.id]);
@@ -173,11 +185,26 @@ export default function App() {
   const mainGate=campusPlaces.find((place)=>place.id==="futo-main-gate");
   const roundabout=campusPlaces.find((place)=>place.id==="landmark-seet-head-roundabout");
 
+  const centerMapOnLocation=useCallback((coordinates)=>{
+    if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite)||
+       !isWithinMapPanBounds(coordinates))return false;
+    const showLocation=mapActions.current?.showLocation;
+    if(typeof showLocation==="function"){
+      showLocation(coordinates);
+      pendingLocationCenterRef.current=null;
+    }else{
+      pendingLocationCenterRef.current=coordinates;
+    }
+    return true;
+  },[]);
   const onMapReady=useCallback((actions)=>{
     mapActions.current=actions;
-    const current=latestGpsRef.current;
-    if(current&&isWithinMapPanBounds([current.longitude,current.latitude])){
-      actions.showLocation?.([current.longitude,current.latitude]);
+    // Only an explicit locate tap may zoom the camera. GPS fixes on entry
+    // update the marker but leave the full-area startup overview unchanged.
+    const pending=pendingLocationCenterRef.current;
+    if(pending){
+      actions.showLocation?.(pending);
+      pendingLocationCenterRef.current=null;
     }
   },[]);
   const toggleSaved=place=>setSavedPlaceIds(current=>{const next=new Set(current);if(next.has(place.id))next.delete(place.id);else next.add(place.id);return next;});
@@ -202,8 +229,9 @@ export default function App() {
     try{localStorage.setItem("futo-maps-last-location",JSON.stringify(fix));}catch{}
     return {fix,inside,visible,ignored:false};
   };
-  // Live GPS begins only after the user taps Directions or the locate control.
-  // It pauses while the page is hidden and resumes when the app returns to the foreground.
+  // Live GPS starts automatically when FUTO MAPS opens. The opening camera
+  // remains at the regional overview; GPS updates only move the blue marker.
+  // The watch pauses while hidden and resumes when the app returns to foreground.
   useEffect(()=>{
     let disposed=false;
     const stopLiveWatch=()=>{
@@ -223,7 +251,7 @@ export default function App() {
           const {inside,visible}=persistGpsFix(position);
           setLocationState(inside?"ready":"outside");
           setLocationMarkerActive(visible);
-          setLiveLocationActive(visible);
+          setLiveLocationActive(true);
         },error=>{
           if(disposed)return;
           if(error?.code===1){
@@ -234,7 +262,7 @@ export default function App() {
             // Temporary GPS timeouts do not cancel the continuous watch.
             setLocationState(current=>current==="ready"||current==="outside"?current:"loading");
           }
-        },{enableHighAccuracy:true,timeout:20000,maximumAge:5000});
+        },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
         setLiveLocationActive(true);
       }catch(error){
         console.warn("FUTO MAPS live location:",error);
@@ -410,9 +438,13 @@ export default function App() {
     setLocationState("loading");
     setNotice("Finding your location…");
     try{
-      const cached=JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
+      const inMemory=gpsFixRef.current;
+      const inMemoryAge=Date.now()-Number(inMemory?.updatedAt);
+      const inMemoryValid=Number.isFinite(inMemory?.latitude)&&Number.isFinite(inMemory?.longitude)&&
+        Number.isFinite(inMemory?.updatedAt)&&inMemoryAge>=0&&inMemoryAge<=120000;
+      const cached=inMemoryValid?inMemory:JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
       const age=Date.now()-Number(cached?.updatedAt);
-      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=30000;
+      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=120000;
       if(valid){
         const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
         if(!gpsFixRef.current||fix.updatedAt>=gpsFixRef.current.updatedAt)gpsFixRef.current=fix;
@@ -423,9 +455,9 @@ export default function App() {
         const inside=isWithinFutoMapArea(coordinates);
         const visible=isWithinMapPanBounds(coordinates);
         setLocationMarkerActive(visible);
-        setLiveLocationActive(visible);
+        setLiveLocationActive(true);
         setLocationState(inside?"ready":"outside");
-        if(visible){mapActions.current?.showLocation?.(coordinates);hasCenteredOnLocation=true;}
+        if(visible){centerMapOnLocation(coordinates);hasCenteredOnLocation=true;}
         if(forDirections&&inside){
           setOriginMode("current");setOriginPlace(null);setMapOrigin(null);setRouteResult(null);
           setRouteMessage("Recent GPS position selected as the starting point while location refreshes.");
@@ -442,7 +474,7 @@ export default function App() {
       const coordinates=[longitude,latitude];
       if(!visible){
         setLocationMarkerActive(false);
-        setLiveLocationActive(false);
+        setLiveLocationActive(true);
         setLocationState("outside");
         if(forDirections){
           setOriginMode("current");
@@ -457,7 +489,7 @@ export default function App() {
       setLocationState(inside?"ready":"outside");
       setLocationMarkerActive(true);
       setLiveLocationActive(true);
-      if(!hasCenteredOnLocation){mapActions.current?.showLocation?.(coordinates);hasCenteredOnLocation=true;}
+      if(!hasCenteredOnLocation){centerMapOnLocation(coordinates);hasCenteredOnLocation=true;}
       if(forDirections&&inside){
         setOriginMode("current");
         setOriginPlace(null);
@@ -482,10 +514,10 @@ export default function App() {
 
     // First use a recent browser/device location cache or quick network-based position.
     // A 1-second timeout bounds this fast attempt; it does not cancel the precise request.
-    const quickOptions={enableHighAccuracy:false,timeout:5000,maximumAge:0};
-    // The page-load warm-up primes this high-accuracy cache when permission is already granted.
-    // A recent same-mode fix may be returned immediately while the watch/provider refreshes it.
-    const accurateOptions={enableHighAccuracy:true,timeout:15000,maximumAge:0};
+    const quickOptions={enableHighAccuracy:false,timeout:3500,maximumAge:60000};
+    // Prefer a recent high-accuracy fix when available, while the continuous watch
+    // keeps refreshing the blue marker after this one-time recenter action.
+    const accurateOptions={enableHighAccuracy:true,timeout:10000,maximumAge:15000};
     navigator.geolocation.getCurrentPosition(applyPosition,()=>{},quickOptions);
     navigator.geolocation.getCurrentPosition(applyPosition,handleAccurateError,accurateOptions);
   };
@@ -592,8 +624,10 @@ export default function App() {
 
   // The location button is a manual recenter control only. GPS continues
   // updating the blue dot in the background without locking the map camera.
-  const locationButtonActive=locationState==="loading";
-  const locationButtonLabel=locationState==="loading"?"Getting current location":"Show my current location";
+  // The locate control is momentary: it recentres the map, then remains visually off.
+  // Background GPS tracking continues independently.
+  const locationButtonActive=false;
+  const locationButtonLabel="Show my current location";
   const selectedPhoto=getPlaceImage(selected);
   const selectedPhotoProgress=getPlaceImageProgress(selected);
   const selectedPhotos=selectedPhoto?.images?.length?selectedPhoto.images:(selectedPhoto?[selectedPhoto]:[]);

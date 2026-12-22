@@ -58,6 +58,7 @@ export default function App() {
   const locationRequestRef=useRef(0);
   const gpsFixRef=useRef(gps);
   const liveLocationWatchRef=useRef(null);
+  const liveLocationRestartRef=useRef(null);
   const liveLocationPermissionDeniedRef=useRef(false);
   const latestGpsRef=useRef(gps);
   latestGpsRef.current=gps;
@@ -124,25 +125,27 @@ export default function App() {
         }
         warming=true;
         warmedAt=Date.now();
-        let pending=2;
-        const finish=()=>{pending-=1;if(pending<=0)warming=false;};
+        let finished=false;
+        const finish=()=>{if(finished)return;finished=true;warming=false;};
         const fail=()=>finish();
-        // First request accepts a recent network/device cache without waiting for GPS lock.
+        // Request one fast cached/network-assisted fix. The continuous high-accuracy
+        // watcher below supplies fresh fixes without starting a second GPS request.
         navigator.geolocation.getCurrentPosition(
           position=>acceptWarmFix(position,finish),fail,
           {enableHighAccuracy:false,timeout:2500,maximumAge:120000}
-        );
-        // A precise request can refine the marker; it still never recentres the map.
-        navigator.geolocation.getCurrentPosition(
-          position=>acceptWarmFix(position,finish),fail,
-          {enableHighAccuracy:true,timeout:7500,maximumAge:30000}
         );
       }catch{
         warming=false;
       }
     };
     const onPermissionChange=()=>{
-      if(permissionStatus?.state==="granted")void warmLocationProvider();
+      if(permissionStatus?.state==="granted"){
+        // Android may report a denial before the user changes the app permission
+        // in Settings. Clear that stale denial and restart the continuous watcher.
+        liveLocationPermissionDeniedRef.current=false;
+        liveLocationRestartRef.current?.();
+        void warmLocationProvider();
+      }
     };
     const onVisible=()=>{if(document.visibilityState==="visible")void warmLocationProvider();};
     void warmLocationProvider();
@@ -297,6 +300,11 @@ export default function App() {
         setLocationState("error");
       }
     };
+    const restartLiveWatch=()=>{
+      liveLocationPermissionDeniedRef.current=false;
+      if(liveLocationWatchRef.current===null)startLiveWatch();
+    };
+    liveLocationRestartRef.current=restartLiveWatch;
     const handleVisibility=()=>{
       if(document.visibilityState==="hidden")stopLiveWatch();
       else startLiveWatch();
@@ -307,6 +315,7 @@ export default function App() {
     window.addEventListener("pageshow",handleVisibility);
     return()=>{
       disposed=true;
+      if(liveLocationRestartRef.current===restartLiveWatch)liveLocationRestartRef.current=null;
       document.removeEventListener("visibilitychange",handleVisibility);
       window.removeEventListener("pageshow",handleVisibility);
       if(liveLocationWatchRef.current!==null&&navigator.geolocation){
@@ -456,12 +465,14 @@ export default function App() {
     if(!("geolocation" in navigator)){setNotice("This browser does not provide GPS.");return;}
     setLiveLocationRequested(true);
     liveLocationPermissionDeniedRef.current=false;
+    liveLocationRestartRef.current?.();
     // A Locate request starts the continuous foreground GPS tracker as well
     // as an immediate fresh fix so the map can centre without waiting for the watch.
     if(forDirections)stopNavigation();
     const requestId=++locationRequestRef.current;
     let hasLocation=false;
     let hasCenteredOnLocation=false;
+    let centeredFixTimestamp=0;
     setLocationState("loading");
     setNotice("Finding your location…");
     try{
@@ -484,7 +495,11 @@ export default function App() {
         setLocationMarkerActive(visible);
         setLiveLocationActive(true);
         setLocationState(inside?"ready":"outside");
-        if(visible){centerMapOnLocation(coordinates);hasCenteredOnLocation=true;}
+        if(visible){
+          centerMapOnLocation(coordinates);
+          hasCenteredOnLocation=true;
+          centeredFixTimestamp=current.updatedAt;
+        }
         if(forDirections&&inside){
           setOriginMode("current");setOriginPlace(null);setMapOrigin(null);setRouteResult(null);
           setRouteMessage("Recent GPS position selected as the starting point while location refreshes.");
@@ -516,7 +531,11 @@ export default function App() {
       setLocationState(inside?"ready":"outside");
       setLocationMarkerActive(true);
       setLiveLocationActive(true);
-      if(!hasCenteredOnLocation){centerMapOnLocation(coordinates);hasCenteredOnLocation=true;}
+      if(!hasCenteredOnLocation||fix.updatedAt>centeredFixTimestamp){
+        centerMapOnLocation(coordinates);
+        hasCenteredOnLocation=true;
+        centeredFixTimestamp=fix.updatedAt;
+      }
       if(forDirections&&inside){
         setOriginMode("current");
         setOriginPlace(null);

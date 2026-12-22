@@ -16,11 +16,21 @@ const watch=app.slice(watchStart,watchEnd);
 assert.match(watch,/if\(liveLocationRequested&&"geolocation" in navigator\)startLiveWatch\(\)/,
   "The watcher must start on page entry, not wait for a button tap.");
 assert.match(watch,/navigator\.geolocation\.watchPosition\(position=>/);
-assert.match(watch,/enableHighAccuracy:true,timeout:12000,maximumAge:30000/,
+assert.match(watch,/enableHighAccuracy:true,timeout:10000,maximumAge:60000/,
   "The watcher should accept a recent provider fix quickly, then keep receiving fresh fixes.");
 assert.match(watch,/document\.addEventListener\("visibilitychange",handleVisibility\)/);
 assert.match(watch,/navigator\.geolocation\.clearWatch\(liveLocationWatchRef\.current\)/);
 
+// A granted permission must turn the warm-up requests into usable marker fixes.
+const warmStart=app.indexOf("const acceptWarmFix=(position,finish)=>{");
+const warmEnd=app.indexOf("const onVisible=()=>",warmStart);
+assert.ok(warmStart>=0&&warmEnd>warmStart,"The warm provider flow must be present.");
+const warm=app.slice(warmStart,warmEnd);
+assert.match(warm,/persistGpsFix\(position\)/,"Warm-up positions must be saved and displayed, not discarded.");
+assert.match(warm,/timeout:2500,maximumAge:120000/,"Use a quick cached/coarse location request on app entry.");
+assert.match(warm,/timeout:7500,maximumAge:30000/,"A precise request should refine the first position.");
+assert.match(warm,/permissionStatus\.addEventListener\?\.\("change",onPermissionChange\)/,
+  "If permission is granted after entry, the provider should warm immediately.");
 // Starting or refreshing GPS must never zoom the opening map away from its overview.
 const readyStart=app.indexOf("const onMapReady=useCallback((actions)=>{");
 const readyEnd=app.indexOf("const toggleSaved=",readyStart);
@@ -42,6 +52,9 @@ const locateStart=app.indexOf("const locate=(forDirections=false)=>{");
 const locateEnd=app.indexOf("const openDirections=()=>",locateStart);
 assert.ok(locateStart>=0&&locateEnd>locateStart,"Locate handler must exist.");
 const locate=app.slice(locateStart,locateEnd);
+assert.match(locate,/inMemoryAge<=30000/,"The manual button must not centre on an outdated saved position.");
+assert.match(locate,/age<=30000/,"The manual button must not centre on an outdated persisted position.");
+assert.match(locate,/timeout:2500,maximumAge:60000/,"Manual locate should use the quick provider cache before waiting for high accuracy.");
 assert.match(locate,/centerMapOnLocation\(coordinates\)/,
   "A manual locate tap must centre on the latest available position immediately.");
 assert.match(locate,/setLiveLocationRequested\(true\)/);

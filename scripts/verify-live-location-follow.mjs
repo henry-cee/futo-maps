@@ -31,6 +31,18 @@ assert.match(warm,/timeout:2500,maximumAge:120000/,"Use a quick cached/coarse lo
 assert.match(warm,/timeout:7500,maximumAge:30000/,"A precise request should refine the first position.");
 assert.match(warm,/permissionStatus\.addEventListener\?\.\("change",onPermissionChange\)/,
   "If permission is granted after entry, the provider should warm immediately.");
+// Permission changes after the initial prompt must restart continuous tracking.
+assert.match(app,/const liveLocationRestartRef=useRef\(null\)/);
+assert.match(app,/liveLocationRestartRef\.current\?\.\(\)/,
+  "A later permission grant must restart a watcher that previously failed.");
+assert.match(app,/const restartLiveWatch=\(\)=>\{/);
+const warmSectionStart=app.indexOf("const warmLocationProvider=async()=>{");
+const warmSectionEnd=app.indexOf("const onVisible=()=>",warmSectionStart);
+const warmSection=app.slice(warmSectionStart,warmSectionEnd);
+assert.match(warmSection,/liveLocationPermissionDeniedRef\.current=false/);
+assert.match(warmSection,/navigator\.geolocation\.getCurrentPosition\(/);
+assert.doesNotMatch(warmSection,/enableHighAccuracy:true/,
+  "Do not run a second competing high-accuracy one-shot request alongside the live watch.");
 // Starting or refreshing GPS must never zoom the opening map away from its overview.
 const readyStart=app.indexOf("const onMapReady=useCallback((actions)=>{");
 const readyEnd=app.indexOf("const toggleSaved=",readyStart);
@@ -65,6 +77,8 @@ assert.match(app.slice(directionsStart,directionsEnd),/locate\(true\)/,
 
 // Every GPS fix moves only the blue marker, never the map camera.
 assert.match(map,/const \[mapReady,setMapReady\]=useState\(false\)/);
+assert.match(map,/mapStyleReady=true;[\s\S]*?setMapReady\(true\)/,
+  "The live marker must be allowed to render as soon as the map style loads, not after all map tiles.");
 assert.match(map,/},\[userLocation,mapReady\]\)/);
 const gpsStart=map.indexOf('el.className="gps-marker";');
 const gpsEnd=map.indexOf("},[userLocation,mapReady]);",gpsStart);

@@ -1,4 +1,4 @@
-const CACHE="futo-maps-shell-v7";
+const CACHE="futo-maps-shell-v8";
 const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
 
 async function fetchWithTimeout(request,timeoutMs=7000){

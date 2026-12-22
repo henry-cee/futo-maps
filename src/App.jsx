@@ -96,34 +96,61 @@ export default function App() {
     return()=>window.clearTimeout(splashTimer);
   },[splashVisible]);
 
-  // Warm the browser's location provider after permission has already been granted.
-  // This primes both network/coarse and GPS/high-accuracy caches before the user taps Locate.
+  // Prime the position provider and immediately feed any cached/network fix
+  // into the blue marker. This never moves the camera; only a Locate tap may do that.
+  // When Android grants permission after the map opens, warm the provider at once.
   useEffect(()=>{
     let warming=false;
     let warmedAt=0;
     let cancelled=false;
+    let permissionStatus=null;
+    const acceptWarmFix=(position,finish)=>{
+      if(!cancelled){
+        const {inside,visible}=persistGpsFix(position);
+        setLocationState(inside?"ready":"outside");
+        setLocationMarkerActive(visible);
+        setLiveLocationActive(true);
+      }
+      finish();
+    };
     const warmLocationProvider=async()=>{
-      if(cancelled||document.visibilityState==="hidden"||!navigator.geolocation||!navigator.permissions?.query)return;
+      if(cancelled||document.visibilityState==="hidden"||!navigator.geolocation)return;
       if(warming||Date.now()-warmedAt<120000)return;
       try{
-        const permission=await navigator.permissions.query({name:"geolocation"});
-        if(cancelled||permission.state!=="granted")return;
+        if(navigator.permissions?.query){
+          permissionStatus=await navigator.permissions.query({name:"geolocation"});
+          permissionStatus.addEventListener?.("change",onPermissionChange);
+          if(cancelled||permissionStatus.state!=="granted")return;
+        }
         warming=true;
         warmedAt=Date.now();
         let pending=2;
         const finish=()=>{pending-=1;if(pending<=0)warming=false;};
-        navigator.geolocation.getCurrentPosition(finish,finish,{enableHighAccuracy:false,timeout:5000,maximumAge:120000});
-        navigator.geolocation.getCurrentPosition(finish,finish,{enableHighAccuracy:true,timeout:9000,maximumAge:120000});
+        const fail=()=>finish();
+        // First request accepts a recent network/device cache without waiting for GPS lock.
+        navigator.geolocation.getCurrentPosition(
+          position=>acceptWarmFix(position,finish),fail,
+          {enableHighAccuracy:false,timeout:2500,maximumAge:120000}
+        );
+        // A precise request can refine the marker; it still never recentres the map.
+        navigator.geolocation.getCurrentPosition(
+          position=>acceptWarmFix(position,finish),fail,
+          {enableHighAccuracy:true,timeout:7500,maximumAge:30000}
+        );
       }catch{
         warming=false;
       }
     };
-    const onVisible=()=>{if(document.visibilityState==="visible")warmLocationProvider();};
-    warmLocationProvider();
+    const onPermissionChange=()=>{
+      if(permissionStatus?.state==="granted")void warmLocationProvider();
+    };
+    const onVisible=()=>{if(document.visibilityState==="visible")void warmLocationProvider();};
+    void warmLocationProvider();
     document.addEventListener("visibilitychange",onVisible);
     window.addEventListener("pageshow",onVisible);
     return()=>{
       cancelled=true;
+      permissionStatus?.removeEventListener?.("change",onPermissionChange);
       document.removeEventListener("visibilitychange",onVisible);
       window.removeEventListener("pageshow",onVisible);
     };
@@ -262,7 +289,7 @@ export default function App() {
             // Temporary GPS timeouts do not cancel the continuous watch.
             setLocationState(current=>current==="ready"||current==="outside"?current:"loading");
           }
-        },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+        },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
         setLiveLocationActive(true);
       }catch(error){
         console.warn("FUTO MAPS live location:",error);
@@ -441,10 +468,10 @@ export default function App() {
       const inMemory=gpsFixRef.current;
       const inMemoryAge=Date.now()-Number(inMemory?.updatedAt);
       const inMemoryValid=Number.isFinite(inMemory?.latitude)&&Number.isFinite(inMemory?.longitude)&&
-        Number.isFinite(inMemory?.updatedAt)&&inMemoryAge>=0&&inMemoryAge<=120000;
+        Number.isFinite(inMemory?.updatedAt)&&inMemoryAge>=0&&inMemoryAge<=30000;
       const cached=inMemoryValid?inMemory:JSON.parse(localStorage.getItem("futo-maps-last-location")||"null");
       const age=Date.now()-Number(cached?.updatedAt);
-      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=120000;
+      const valid=Number.isFinite(cached?.latitude)&&Number.isFinite(cached?.longitude)&&Number.isFinite(cached?.updatedAt)&&age>=0&&age<=30000;
       if(valid){
         const fix={latitude:cached.latitude,longitude:cached.longitude,accuracy:Number.isFinite(cached.accuracy)?cached.accuracy:999,updatedAt:cached.updatedAt};
         if(!gpsFixRef.current||fix.updatedAt>=gpsFixRef.current.updatedAt)gpsFixRef.current=fix;
@@ -514,10 +541,10 @@ export default function App() {
 
     // First use a recent browser/device location cache or quick network-based position.
     // A 1-second timeout bounds this fast attempt; it does not cancel the precise request.
-    const quickOptions={enableHighAccuracy:false,timeout:3500,maximumAge:60000};
-    // Prefer a recent high-accuracy fix when available, while the continuous watch
-    // keeps refreshing the blue marker after this one-time recenter action.
-    const accurateOptions={enableHighAccuracy:true,timeout:10000,maximumAge:15000};
+    const quickOptions={enableHighAccuracy:false,timeout:2500,maximumAge:60000};
+    // The quick fix recentres immediately when available; the high-accuracy request
+    // and always-running watch refine the blue marker without camera-follow.
+    const accurateOptions={enableHighAccuracy:true,timeout:8000,maximumAge:15000};
     navigator.geolocation.getCurrentPosition(applyPosition,()=>{},quickOptions);
     navigator.geolocation.getCurrentPosition(applyPosition,handleAccurateError,accurateOptions);
   };

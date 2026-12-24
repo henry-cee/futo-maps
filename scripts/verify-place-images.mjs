@@ -106,3 +106,18 @@ assert.ok(fullscreenSource.includes('onCancel={event=>{event.preventDefault();on
 assert.match(styleSource,/\.fullscreen-photo\{[^}]*height:100dvh[^}]*max-width:none/);
 assert.match(styleSource,/\.fullscreen-photo>img\{[^}]*object-fit:contain/);
 console.log("Full-screen gallery viewer verification passed.");
+
+// Viewer arrows reuse the normal gallery's index; only the image, not the
+// dialog, is keyed on the photo so the modal stays open during navigation.
+assert.ok(appSource.includes('onPrevious={previousPhoto} onNext={nextPhoto}'));
+assert.ok(appSource.includes('index={selectedPhotoIndex} count={selectedPhotos.length}'));
+assert.ok(!appSource.includes('<FullscreenPhoto key='));
+assert.ok(fullscreenSource.includes('key={photo.src}'));
+assert.ok(fullscreenSource.includes('aria-label="Previous photo" disabled={index<=0} onClick={onPrevious}'));
+assert.ok(fullscreenSource.includes('aria-label="Next photo" disabled={index>=count-1} onClick={onNext}'));
+assert.ok(fullscreenSource.includes('count>1'));
+assert.ok(fullscreenSource.includes('event.key==="ArrowLeft"'));
+assert.ok(fullscreenSource.includes('event.key==="ArrowRight"'));
+assert.match(styleSource,/\.fullscreen-photo-previous\{left:/);
+assert.match(styleSource,/\.fullscreen-photo-next\{right:/);
+console.log("Full-screen previous/next navigation verification passed.");

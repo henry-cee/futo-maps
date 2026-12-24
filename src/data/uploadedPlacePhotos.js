@@ -357,6 +357,16 @@ export const PHOTO_IDENTITY_ALIASES = Object.freeze({
 // Place-specific photos first. Where a school covers multiple facilities, a
 // selected school view is clearly identified as context, not an exact entrance.
 export const ADDITIONAL_PLACE_PHOTOS = Object.freeze({
+  // User-confirmed shared facilities: each keeps its own location and receives
+  // the parent gallery, labelled as context rather than its exact entrance.
+  ...Object.fromEntries(["a","b","c","d","e","f"].map(letter=>[
+    "plan-hospital-"+letter,
+    UPLOADED_PHOTO_FILES["futo-health-centre"].map(file=>[file,"FUTO Medical Centre","Medical Centre photo"])
+  ])),
+  ...Object.fromEntries(["stacc-chapel-of-adoration","stacc-hall-of-glory","stacc-multipurpose-centre"].map(id=>[
+    id,
+    UPLOADED_PHOTO_FILES["catholic-church"].map(file=>[file,"St. Thomas Aquinas Catholic Chaplaincy","St. Thomas chaplaincy photo"])
+  ])),
   "saat-building": [
     ["SAAT BUILDING.jpg","SAAT Building"],
     ["saat 4.jpg","SAAT Building"],
@@ -378,7 +388,7 @@ export const ADDITIONAL_PLACE_PHOTOS = Object.freeze({
   "public-health-building": [["public health technology 2.jpg","Public Health Technology department building","Public Health Technology"]],
   "plan-chemistry-department": [["department of chemistry 1.jpg","Department of Chemistry entrance","Chemistry department"]],
   "health-services": [["medical center 0.jpg","FUTO Health Centre","Health Centre"]],
-  "hospital-complex": [["medical center 0.jpg","FUTO Health Centre","Health Centre"]],
+  "hospital-complex": UPLOADED_PHOTO_FILES["futo-health-centre"].map(file=>[file,"FUTO Medical Centre","Medical Centre photo"]),
   "soes-faculty": [["SOES 5.jpg","SOES Block A school view","SOES school photo"]],
   "wogds": [["new ce-spess 2.jpg","Institute for Women, Gender and Development Studies / CE-sPESS group"]],
   "gender-building": [["new ce-spess 2.jpg","Institute for Women, Gender and Development Studies / CE-sPESS building"]],
@@ -461,6 +471,9 @@ export const SCHOOL_FACILITY_PHOTOS = Object.freeze({
   "soes-sos-departmental-building":["SOES","SOPS","SOBS"],
   // SMAT/SLIT: catalogue explicitly lists SLIT Auditorium as an alias.
   "smat-auditorium":["SLIT"],
+  // User confirmed SLAT locations can use the SLIT school photo.
+  "slat-deans-office":["SLIT"],
+  "slat-departmental-building":["SLIT"],
   // SOHT: the two lecture-hall records remain distinct.
   "soht-lecture-hall":["SOHT"],
   "dept-public-health-lecture-hall":["SOHT"],

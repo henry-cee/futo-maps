@@ -141,7 +141,7 @@ for(const id of ["community-umuchima","community-eziobodo","community-ihiagwa"])
   assert.ok(liveIds.has(id),"Village map entry must not be deleted.");
   assert.equal(getPlaceImage(byId.get(id)),null,"No unrelated school image for a village.");
 }
-for(const id of ["slat-deans-office","slat-departmental-building","department-building-osm","short-deans-building"])assert.equal(getPlaceImage(byId.get(id)),null,"Unconfirmed school affiliation must not be guessed: "+id);
+for(const id of ["department-building-osm","short-deans-building"])assert.equal(getPlaceImage(byId.get(id)),null,"Unconfirmed school affiliation must not be guessed: "+id);
 console.log("School facility photo verification passed: "+Object.keys(SCHOOL_FACILITY_PHOTOS).length+" affiliated locations now have school context.");
 
 // A thumbnail displays immediately; the full-size image is separate and
@@ -162,3 +162,17 @@ const optimizer=await readFile(new URL("./prepare-place-image-previews.mjs",impo
 assert.ok(optimizer.includes('thumbnailLimit=36*1024'));
 assert.ok(optimizer.includes('size:')===false||optimizer.includes('withoutEnlargement:true'));
 console.log("Weak-network image delivery verification passed: thumbnail first, on-demand full preview, cached photos.");
+
+// User-confirmed medical and chaplaincy parent galleries must be complete.
+for(const id of ["plan-hospital-a","plan-hospital-b","plan-hospital-c","plan-hospital-d","plan-hospital-e","plan-hospital-f","hospital-complex"]){
+  const photos=getPlaceImage(byId.get(id)).images;
+  assert.deepEqual(photos.map(p=>p.filename),UPLOADED_PHOTO_FILES["futo-health-centre"]);
+  assert.ok(photos.every(p=>p.contextLabel==="Medical Centre photo"));
+}
+for(const id of ["stacc-chapel-of-adoration","stacc-hall-of-glory","stacc-multipurpose-centre"]){
+  const photos=getPlaceImage(byId.get(id)).images;
+  assert.deepEqual(photos.map(p=>p.filename),UPLOADED_PHOTO_FILES["catholic-church"]);
+  assert.ok(photos.every(p=>p.contextLabel==="St. Thomas chaplaincy photo"));
+}
+for(const id of ["slat-deans-office","slat-departmental-building"])assert.equal(getPlaceImage(byId.get(id)).images[0].filename,SCHOOL_REPRESENTATIVE_PHOTOS.SLIT[0]);
+console.log("User-confirmed hospital, STACC and SLAT photo associations verified.");

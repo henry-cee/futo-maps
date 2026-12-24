@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {campusPlaces} from "../src/data/places.js";
 import {APPROVED_PLACE_IMAGES,REVIEW_PLACE_IMAGES,PLACE_IMAGE_CANDIDATES,buildPlaceImageInventory,getPlaceImage} from "../src/data/placePhotos.js";
-import {UPLOADED_PHOTO_FILES,PHOTO_IDENTITY_ALIASES,ADDITIONAL_PLACE_PHOTOS,SCHOOL_REPRESENTATIVE_PHOTOS} from "../src/data/uploadedPlacePhotos.js";
+import {UPLOADED_PHOTO_FILES,PHOTO_IDENTITY_ALIASES,ADDITIONAL_PLACE_PHOTOS,SCHOOL_REPRESENTATIVE_PHOTOS,SCHOOL_FACILITY_PHOTOS} from "../src/data/uploadedPlacePhotos.js";
 
 const inventory=buildPlaceImageInventory(campusPlaces);
 const liveIds=new Set(campusPlaces.map(p=>p.id));
@@ -121,3 +121,20 @@ assert.ok(fullscreenSource.includes('event.key==="ArrowRight"'));
 assert.match(styleSource,/\.fullscreen-photo-previous\{left:/);
 assert.match(styleSource,/\.fullscreen-photo-next\{right:/);
 console.log("Full-screen previous/next navigation verification passed.");
+
+// Related facilities must have context from their correct school. Retain the
+// previous galleries, village records, and deliberately unknown identities.
+for(const [id,codes] of Object.entries(SCHOOL_FACILITY_PHOTOS)){
+  assert.ok(liveIds.has(id),"Unknown school facility "+id);
+  const photo=getPlaceImage(byId.get(id));
+  assert.equal(photo.status,"approved");
+  assert.deepEqual(photo.images.map(p=>p.filename),codes.map(code=>SCHOOL_REPRESENTATIVE_PHOTOS[code][0]),"Incorrect school photo for "+id);
+  assert.ok(photo.images.every(p=>p.schoolContext&&p.contextLabel),"Clearly label school context: "+id);
+}
+for(const p of campusPlaces.filter(p=>p.school&&SCHOOL_REPRESENTATIVE_PHOTOS[p.school]))assert.ok(getPlaceImage(p),"Missing school-affiliated location: "+p.id);
+for(const id of ["community-umuchima","community-eziobodo","community-ihiagwa"]){
+  assert.ok(liveIds.has(id),"Village map entry must not be deleted.");
+  assert.equal(getPlaceImage(byId.get(id)),null,"No unrelated school image for a village.");
+}
+for(const id of ["slat-deans-office","slat-departmental-building","department-building-osm","short-deans-building"])assert.equal(getPlaceImage(byId.get(id)),null,"Unconfirmed school affiliation must not be guessed: "+id);
+console.log("School facility photo verification passed: "+Object.keys(SCHOOL_FACILITY_PHOTOS).length+" affiliated locations now have school context.");

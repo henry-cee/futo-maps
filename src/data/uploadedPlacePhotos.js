@@ -414,3 +414,62 @@ export const UPLOAD_PHOTO_CONTEXT = Object.freeze({
   "workshop.jpeg":["Campus workshop building (number not identified)","Campus workshop"],
   "STACC.jpg":["St. Thomas Aquinas Catholic Chaplaincy grounds","Chaplaincy grounds"],
 });
+
+// School-related facilities can use a representative school image if they
+// have no exact photo. These are context images; they do not identify an
+// individual building entrance. Use explicit IDs instead of proximity alone.
+export const SCHOOL_FACILITY_PHOTOS = Object.freeze({
+  // SAAT: agriculture teaching facilities and named department locations.
+  "plant-science-building":["SAAT"],
+  "agricultural-extension":["SAAT"],
+  "saat-extension":["SAAT"],
+  "saat-new-lecture-hall":["SAAT"],
+  // SEET: named engineering facilities and engineering-area references.
+  "instrumentation-building":["SEET"],
+  "instrumentation-block":["SEET"],
+  "engineering-education-building":["SEET"],
+  "chemical-engineering-building":["SEET"],
+  "plan-chemical-engineering-department":["SEET"],
+  "plan-petroleum-engineering-department":["SEET"],
+  "workshop-2":["SEET"],
+  // SICT: computer science and cybersecurity are current SICT departments.
+  "computer-science-laboratory":["SICT"],
+  "cyb-auditorium":["SICT"],
+  // SOBS: buildings, hall and biochemistry laboratory.
+  "sobs-building":["SOBS"],
+  "sobs-hall":["SOBS"],
+  "biochemistry-laboratory":["SOBS"],
+  // SOPS: physical sciences and science laboratory technology.
+  "physics-central-lab":["SOPS"],
+  "slt-head-building":["SOPS"],
+  "slt-departmental-building":["SOPS"],
+  "slt-building":["SOPS"],
+  "plan-slt-departmental-building-24":["SOPS"],
+  "plan-slt-departmental-building-32":["SOPS"],
+  "sops-theatre":["SOPS"],
+  // SOES: environmental sciences and architecture teaching facilities.
+  "architecture-laboratory":["SOES"],
+  "administrative-building":["SOES"],
+  "architecture-administration-building":["SOES"],
+  "architecture-studio-building":["SOES"],
+  "studio-2":["SOES"],
+  "studio-4":["SOES"],
+  "soes-auditorium":["SOES"],
+  "soes-faculty-building":["SOES"],
+  "soes-extension":["SOES"],
+  "soes-staff-office":["SOES"],
+  "soes-sos-departmental-building":["SOES","SOPS","SOBS"],
+  // SMAT/SLIT: catalogue explicitly lists SLIT Auditorium as an alias.
+  "smat-auditorium":["SLIT"],
+  // SOHT: the two lecture-hall records remain distinct.
+  "soht-lecture-hall":["SOHT"],
+  "dept-public-health-lecture-hall":["SOHT"],
+  "school-health-technology-lecture-hall":["SOHT"],
+  // The former School of Science split into SOPS and SOBS in 2015.
+  // Show only clearly labelled successor-school context on legacy records.
+  "sos-building":["SOPS","SOBS"],
+  "sos-office":["SOPS","SOBS"],
+  "sosc-building":["SOPS","SOBS"],
+  "sosc-extension-building":["SOPS","SOBS"],
+  "school-of-science-lecture-theatre":["SOPS","SOBS"]
+});

@@ -1,4 +1,4 @@
-import {UPLOADED_PHOTO_FILES, PHOTO_IDENTITY_ALIASES, ADDITIONAL_PLACE_PHOTOS, SCHOOL_REPRESENTATIVE_PHOTOS, UPLOAD_PHOTO_CONTEXT} from "./uploadedPlacePhotos.js";
+import {UPLOADED_PHOTO_FILES, PHOTO_IDENTITY_ALIASES, ADDITIONAL_PLACE_PHOTOS, SCHOOL_REPRESENTATIVE_PHOTOS, UPLOAD_PHOTO_CONTEXT, SCHOOL_FACILITY_PHOTOS} from "./uploadedPlacePhotos.js";
 
 // FUTO MAPS photo catalogue.
 // Each image is matched to a specific place and carries its own creator credit and licence.
@@ -137,7 +137,13 @@ export function getPlaceImage(place){
     else merge[existing]={...merge[existing],schoolContext:true};
   }
   if(merge.length)return gallery(merge);
-  return REVIEW_PLACE_IMAGES[id]||null;
+  if(REVIEW_PLACE_IMAGES[id])return REVIEW_PLACE_IMAGES[id];
+  // Preserve a verified school association without claiming the shared photo
+  // depicts this facility. Do not overwrite exact or review-only photographs.
+  const schoolCodes=SCHOOL_FACILITY_PHOTOS[place.id]||[];
+  const schoolGallery=schoolCodes.map(code=>SCHOOL_REPRESENTATIVE_PHOTOS[code])
+    .filter(Boolean).map(args=>({...uploadedPhoto(...args),schoolContext:true}));
+  return gallery(schoolGallery);
 }
 
 export function getPlaceImageProgress(place){

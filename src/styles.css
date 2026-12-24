@@ -219,3 +219,8 @@
 /* Keep the already-selected route location visibly ahead of related suggestions. */
 .route-suggestions button.selected-route-result{background:#edf7f0;box-shadow:inset 3px 0 0 #176a48}
 .route-suggestions button.selected-route-result strong{color:#176a48}
+
+/* Keep context photos distinguishable from an exact destination photo. */
+.place-photo-context{position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);padding:4px 8px;border-radius:7px;background:#17241bd9;color:#fff;font-size:10px;font-weight:700;line-height:1.3}
+
+.place-detail-photo>img{object-fit:contain;background:#e8f2e9;min-height:0}

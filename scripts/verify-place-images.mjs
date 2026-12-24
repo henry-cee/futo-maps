@@ -1,56 +1,92 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readFile,readdir} from "node:fs/promises";
 import {campusPlaces} from "../src/data/places.js";
 import {APPROVED_PLACE_IMAGES,REVIEW_PLACE_IMAGES,PLACE_IMAGE_CANDIDATES,buildPlaceImageInventory,getPlaceImage} from "../src/data/placePhotos.js";
+import {UPLOADED_PHOTO_FILES,PHOTO_IDENTITY_ALIASES,ADDITIONAL_PLACE_PHOTOS,SCHOOL_REPRESENTATIVE_PHOTOS} from "../src/data/uploadedPlacePhotos.js";
 
-const inventory = buildPlaceImageInventory(campusPlaces);
-const liveIds = new Set(campusPlaces.map(place => place.id));
-const inventoryIds = new Set(inventory.map(row => row.id));
-assert.equal(inventory.length, campusPlaces.length, "Every current catalogue record must receive an image-inventory row.");
-const appSource = await readFile(new URL("../src/App.jsx", import.meta.url), "utf8");
-assert.doesNotMatch(appSource, /<a href=\{selectedPhoto\.sourcePage\}/, "Place details must not expose clickable source-page links.");
-assert.doesNotMatch(appSource, /place-photo-credit|place-photo-review-note|visiblePhoto\.credit|visiblePhoto\.caption/, "Photo credit, licence and caption text must not appear on place detail cards.");
+const inventory=buildPlaceImageInventory(campusPlaces);
+const liveIds=new Set(campusPlaces.map(p=>p.id));
+const inventoryIds=new Set(inventory.map(row=>row.id));
+const byId=new Map(campusPlaces.map(p=>[p.id,p]));
+const appSource=await readFile(new URL("../src/App.jsx",import.meta.url),"utf8");
+assert.doesNotMatch(appSource, /<a href=\{selectedPhoto\.sourcePage\}/);
+assert.doesNotMatch(appSource, /place-photo-credit|place-photo-review-note|visiblePhoto\.credit|visiblePhoto\.caption/);
+assert.ok(appSource.includes('loading="lazy"'),"Photographs must remain lazy loaded.");
+assert.ok(appSource.includes("Photo candidate · needs your confirmation"),"Review images retain a distinct label.");
+assert.ok(appSource.includes("visiblePhoto.contextLabel"),"School-context photos must be distinguishable.");
+assert.equal(inventory.length,campusPlaces.length);
+assert.equal(inventoryIds.size,campusPlaces.length);
+assert.deepEqual(inventoryIds,liveIds);
 
-assert.equal(inventoryIds.size, campusPlaces.length, "The image inventory must not duplicate a location ID.");
-for (const id of liveIds) assert.ok(inventoryIds.has(id), "Missing image inventory row for " + id);
-for (const id of Object.keys(APPROVED_PLACE_IMAGES)) {
-  assert.ok(liveIds.has(id), "Approved image points to a removed or unknown location: " + id);
-  const image = APPROVED_PLACE_IMAGES[id];
-  assert.equal(image.status, "approved", "Approved image must declare approved status: " + id);
-  assert.equal(image.rightsStatus, "approved", "Approved image must have approved reuse rights: " + id);
-  assert.ok(image.src && image.alt && image.credit && image.sourcePage && image.licenseName && image.licenseUrl, "Approved image needs source, alt text, credit and license: " + id);
-  assert.ok(Array.isArray(image.images) && image.images.length > 0, "Approved image must expose its complete gallery: " + id);
-  for (const photo of image.images) {
-    assert.ok(photo.src && photo.alt && photo.credit && photo.sourcePage && photo.licenseName && photo.licenseUrl, "Every gallery photo needs its own source, alt text, credit and licence: " + id);
-    assert.equal(photo.licenseName, "CC BY-SA 4.0", "The school gallery must display the correct reuse licence: " + id);
+const diskFiles=(await readdir(new URL("../public/place-images/",import.meta.url))).filter(file=>/\.(jpe?g|png|webp)$/i.test(file)).sort();
+const assigned=Object.values(UPLOADED_PHOTO_FILES).flat();
+assert.equal(new Set(assigned).size,assigned.length,"Every original filename has one primary assignment.");
+assert.deepEqual([...assigned].sort(),diskFiles,"Every uploaded image must have a reviewed mapping; no image can be silently ignored.");
+for(const id of [...Object.keys(UPLOADED_PHOTO_FILES),...Object.keys(PHOTO_IDENTITY_ALIASES),...Object.values(PHOTO_IDENTITY_ALIASES),...Object.keys(ADDITIONAL_PLACE_PHOTOS)])assert.ok(liveIds.has(id),"Unknown catalogue location "+id);
+const seen=new Set();
+for(const place of campusPlaces){
+  const resolved=getPlaceImage(place);
+  if(!resolved)continue;
+  assert.equal(resolved.rightsStatus,"approved");
+  assert.ok(resolved.images.length);
+  const keys=resolved.images.map(photo=>photo.filename||photo.src);
+  assert.equal(new Set(keys).size,keys.length,"Duplicate gallery entry at "+place.id);
+  for(const photo of resolved.images){
+    assert.ok(photo.src&&photo.alt&&photo.credit&&photo.sourcePage&&photo.licenseName);
+    if(photo.filename){
+      assert.ok(assigned.includes(photo.filename),"Unassigned image "+photo.filename);
+      assert.equal(decodeURIComponent(photo.src.split("/").at(-1)),photo.filename+".webp");
+      assert.equal(decodeURIComponent(photo.originalSrc.split("/").at(-1)),photo.filename);
+      seen.add(photo.filename);
+    }else{
+      assert.equal(photo.licenseName,"CC BY-SA 4.0");
+      assert.ok(photo.licenseUrl);
+    }
   }
-  assert.ok(getPlaceImage(campusPlaces.find(place => place.id === id)), "Approved image was not resolved: " + id);
+  if(["Department","Programme"].includes(place.kind)){
+    const expected=SCHOOL_REPRESENTATIVE_PHOTOS[place.school];
+    assert.ok(expected,"No faculty context for "+place.id);
+    assert.equal(resolved.images.filter(p=>p.schoolContext).length,1,"Exactly one school photo for "+place.id);
+    assert.equal(resolved.images.find(p=>p.schoolContext).filename,expected[0],"Wrong school photo: "+place.id);
+  }
 }
-for (const id of Object.keys(REVIEW_PLACE_IMAGES)) {
-  assert.ok(liveIds.has(id), "Review image points to an unknown location: " + id);
-  const image = REVIEW_PLACE_IMAGES[id];
-  assert.equal(image.status, "review", "A provisional photograph must remain labelled for human review: " + id);
-  assert.equal(image.rightsStatus, "approved", "A review photograph must still have clear reuse rights: " + id);
-  assert.ok(image.reviewNote && image.sourcePage && image.src && image.alt && image.credit && image.licenseName && image.licenseUrl, "Review image needs its warning and full attribution: " + id);
-  assert.ok(getPlaceImage(campusPlaces.find(place => place.id === id)), "Review image must be visible for the user to inspect: " + id);
+assert.deepEqual([...seen].sort(),diskFiles,"All uploads appear in at least one actual gallery.");
+for(const p of campusPlaces.filter(p=>["Department","Programme"].includes(p.kind)))assert.ok(getPlaceImage(p)?.images.length,"Missing department gallery: "+p.id);
+for(const id of Object.keys(APPROVED_PLACE_IMAGES))assert.ok(liveIds.has(id));
+for(const id of Object.keys(REVIEW_PLACE_IMAGES)){
+  assert.ok(liveIds.has(id));
+  assert.equal(getPlaceImage(byId.get(id)).status,"review");
+  assert.ok(REVIEW_PLACE_IMAGES[id].reviewNote);
 }
-assert.equal(Object.keys(APPROVED_PLACE_IMAGES).includes("futo-secondary-school"), true, "FUTO Secondary School must have a confirmed photo set.");
-assert.equal(APPROVED_PLACE_IMAGES["futo-secondary-school"].images.length, 3, "FUTO Secondary School should show the three verified school-event photographs.");
-assert.equal(Object.keys(REVIEW_PLACE_IMAGES).includes("soes-lecture-theatre"), true, "The SOES lecture-hall image must remain a separately labelled user-review candidate.");
+for(const [id,candidate] of Object.entries(PLACE_IMAGE_CANDIDATES)){
+  assert.ok(liveIds.has(id));
+  for(const photo of getPlaceImage(byId.get(id))?.images||[]){
+    assert.notEqual(photo.src,candidate.imageUrl,"Unlicensed external candidate cannot render.");
+    assert.notEqual(photo.sourcePage,candidate.sourcePage);
+  }
+}
+const filesFor=id=>getPlaceImage(byId.get(id))?.images.map(photo=>photo.filename);
+assert.equal(filesFor("futo-secondary-school")[0],"futo secondary school (make this image to be the first in futo secondary school).jpg");
+assert.equal(filesFor("futo-secondary-school").length,4,"Preserve previous approved gallery after user's first image.");
+assert.ok(filesFor("school-saat").includes("SAAT.jpg"));
+assert.ok(filesFor("school-saat").includes("saat 6.jpg"));
+assert.ok(filesFor("school-soes").includes("SOES BLOCK C.jpg"),"Keep the uploaded Block C photo as school context without restoring a retired place.");
+assert.ok(filesFor("dept-cybersecurity").includes("cyber security .jpg"));
+assert.ok(filesFor("dept-software-engineering").includes("software engineering 9.jpg"));
+assert.equal(filesFor("dept-computer-engineering").at(-1),"SESET 1.jpg");
+assert.equal(filesFor("dept-computer-science").at(-1),"SICT.jpg");
+assert.equal(filesFor("dept-forensic-science").at(-1),"biology 1.jpg");
+assert.equal(filesFor("dept-architecture").at(-1),"SOES 5.jpg");
+assert.equal(filesFor("dept-statistics").at(-1),"geology 1.jpeg");
+assert.equal(filesFor("dept-prosthetics-and-orthotics").at(-1),"dept of radiography 2.jpg");
+assert.equal(filesFor("dept-human-anatomy").at(-1),"college of medicine.jpeg");
+assert.deepEqual(filesFor("teaching-hostels"),filesFor("research-hostel-a"));
 
-for (const id of Object.keys(PLACE_IMAGE_CANDIDATES)) {
-  assert.ok(liveIds.has(id), "Photo candidate points to a removed or unknown location: " + id);
-  assert.equal(getPlaceImage(campusPlaces.find(place => place.id === id)), null, "Uncleared candidate must never render: " + id);
-}
-const currentText = campusPlaces.map(place => [place.name,...(place.aliases || [])].join(" ")).join(" ");
-assert.doesNotMatch(currentText, /\bFWT Hall\b|\bBukateria\b|\bBus Park\b|\bSOES GPS Study Reference\b/i,
-  "Retired locations must not re-enter the image inventory through names or aliases.");
-for (const id of ["kingx-lodge","sict-building","futo-secondary-school","cng-station-futo"]) {
-  assert.ok(liveIds.has(id), "A recently added current location must stay in the image inventory: " + id);
-}
-const csv = await readFile(new URL("../docs/PLACE_IMAGE_INVENTORY.csv", import.meta.url), "utf8");
-const csvIds = csv.trim().split(/\r?\n/).slice(1).map(line => line.match(/^"([^"]+)"/)?.[1]).filter(Boolean);
-assert.deepEqual(new Set(csvIds), inventoryIds, "The committed CSV checklist must match the active catalogue exactly.");
-assert.equal(csvIds.length, inventory.length, "The committed CSV checklist must contain one row per current record.");
-assert.ok(appSource.includes("Photo candidate · needs your confirmation"), "Review images must be visibly labelled for user confirmation.");
-console.log("Place-image verification passed: " + inventory.length + " active catalogue entries, 3 confirmed school photos, 1 review-only candidate, and no unlicensed candidates rendered.");
+const currentText=campusPlaces.map(p=>[p.name,...(p.aliases||[])].join(" ")).join(" ");
+assert.doesNotMatch(currentText,/\bFWT Hall\b|\bBukateria\b|\bBus Park\b|\bSOES GPS Study Reference\b/);
+for(const id of ["kingx-lodge","sict-building","futo-secondary-school","cng-station-futo"])assert.ok(liveIds.has(id));
+const csv=await readFile(new URL("../docs/PLACE_IMAGE_INVENTORY.csv",import.meta.url),"utf8");
+const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+const expectedCsv=["id,name,kind,coordinate_state,image_status,source_page",...inventory.map(row=>[row.id,row.name,row.kind,row.coordinateState,row.imageStatus,row.sourcePage].map(quote).join(","))].join("\n")+"\n";
+assert.equal(csv,expectedCsv,"Regenerate the current photo inventory after changes.");
+console.log("Place-image verification passed: "+diskFiles.length+" uploaded files, "+inventory.filter(row=>row.imageStatus==="approved").length+" approved/context galleries, 62 department/programme galleries, all current catalogue IDs retained.");

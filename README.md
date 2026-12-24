@@ -217,14 +217,14 @@ The catalogue now contains **308 records**: 306 coordinate-bearing entries and t
 
 - Research and select legally usable satellite and hybrid map layers; the existing satellite option is not a completed imagery implementation.
 - Add suitable high-resolution aerial imagery where licensing, coverage, and cost permit.
-- Capture or obtain original, permitted, correctly geotagged building and entrance photos.
+- Capture or obtain original, permitted, correctly geotagged building and entrance photos for locations still missing suitable images.
 - Add geotagged 360-degree panoramas where permission and practical coverage allow.
 - Explore a Street-View-like experience using properly licensed imagery.
-- Connect every image to the correct place record and distinguish a building photo from an entrance photo. Record image source and permissions.
+- Verify remaining uncertain photo identities and gather the missing faculty frontages, building and entrance photos. Keep the [current image inventory](docs/PLACE_IMAGE_INVENTORY.csv) and permissions accurate.
 
 ### 6. Expand place profiles
 
-- Expand the existing basic detail panel with verified photos, entrance coordinates, building/facility descriptions, school and department associations, and useful public-facility information.
+- Expand the existing image-enabled detail panel with verified entrance coordinates, building/facility information, and any remaining photo coverage.
 - Show opening hours, accessibility, public-access constraints, and service information only when supported by reliable sources or direct verification.
 - Create individual profiles for confirmed lodges and community services; never treat an approximate community anchor as a property entrance.
 - Show source and verification status in every profile and make stale or disputed information easy to identify.

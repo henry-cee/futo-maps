@@ -1,60 +1,31 @@
 # FUTO MAPS place-image workflow
 
-## Current catalogue baseline
+## 24 December 2026 upload integration
 
-This inventory is generated from `campusPlaces` in `src/data/places.js`, not from an older location count or a manually maintained list. At the baseline commit `24ac5dc55324512ec608ead5cbe355d138ebd147`, the active catalogue resolves to **308 records**: **307 have coordinates** and one catalogue-only department record has no coordinate. The 307 coordinate-bearing records occupy **197 distinct coordinate pairs**. Coordinate overlap is not proof that two names refer to the same building; do not remove or merge records on that basis alone.
+The 172 user-supplied photo files in `public/place-images/` have been reviewed against their filenames, the active catalogue, and visible image content. The explicit manifest `src/data/uploadedPlacePhotos.js` maps all 172 files to 84 primary galleries. The expanded inventory includes additional school-context and known alias galleries; all 58 departments and four programmes have one image representing their parent academic unit. The image inventory CSV is generated from the active catalogue and includes 143 approved or contextual galleries plus the separate existing SOES lecture-theatre review candidate. These counts are catalogue rows, not independently verified building entrances or distinct photographic subjects.
 
-The register includes all current mapped categories, not only faculties: academic buildings, halls, offices, laboratories, libraries, research facilities, hostels, student services, community references, gates, worship places, shops and other campus destinations. Department/programme entries are included too, but an image must only be assigned when it actually represents that exact place or a confirmed shared building.
+Numbering is optional. Incomplete names, spelling variations and abbreviations are resolved by reviewed mapping, not by guessing at runtime. All relevant uploads are included even when several names refer to the same place. The requested FUTO Secondary School file is first, with the previous three licensed photos retained. The uploaded SOES Block C photo is school context only; the removed map/search building is not restored. The old SEET Head and Old SEET Roundabout remain separate. CE-sPESS main building and centre photographs are not proof of the exact auditorium entrance. Workshop numbering is not established, so that view is labelled as campus-workshop context.
 
-## Change-aware inventory rules
+A parent-school photo is used once in each department gallery, after any actual department views. The SOBS photo is its school sign. The SBMS photo identifies the Dean's Office on the College of Medicine sign. SOPS and SOHT have school-member reference photos (Geology sign and Environmental Health Science/Radiography building respectively), not separately verified faculty frontages. The SLIT representative is the Logistics and Transport Technology building. These are labelled as school context, not as photos of the department being searched. Replace a contextual reference with a suitable genuine faculty photograph when one becomes available.
 
-- The current `campusPlaces` array is the sole source of truth. The image inventory is regenerated from it, so newly added records enter the checklist automatically and removed records disappear.
-- Retired entries must not receive candidate or approved image records. In the current catalogue, FWT Hall, Bukateria, Bus Park and the SOES GPS Study Reference are absent; the verification script protects these removals.
-- Recently added/current records including KINGX LODGE, SICT Building, FUTO Secondary School and CNG Station FUTO are checked to remain in the inventory.
-- Do not infer that two records share a building merely because their map coordinates match. There are 110 record overlaps among the 197 distinct coordinate pairs in the baseline.
-- The single no-coordinate record remains in the checklist with `no-coordinate` status; its photo must not be used to imply that its exact map pin is resolved.
+All original filenames and bytes remain unchanged. `npm run build` generates 1200-pixel, orientation-corrected, lazy-loaded WebP gallery previews from the original images, with a fallback to the original if a preview cannot load. The gallery displays full photographs with no source/credit captions. The original filename, source path, user-supplied status and any known licences are kept separately. User upload for FUTO Maps does not independently establish authorship or an open licence; do not remove embedded photographer watermarks or assert unconfirmed rights.
 
-## Photograph acceptance requirements
+## Future upload checks
 
-1. The photograph must show the actual FUTO building or exact physical destination, not a generic university building, AI-generated substitute, unrelated campus block or an approximate community scene.
-2. Confirm the building identity against official signage, the official FUTO source page, a trustworthy record, or a user-provided photograph of the correct location.
-3. Record the original source page, direct image URL, creator/credit and permission/licence. A publicly viewable image is not automatically licensed for reuse.
-4. Add an entry to `APPROVED_PLACE_IMAGES` only after both the exact match and reuse rights are confirmed. The detail panel deliberately hides candidate images until then.
-5. Keep photographs reasonably sized and optimized. Use descriptive alt text, lazy loading and a stable hosted asset URL.
-6. If a location has no reliable photograph, keep it marked pending rather than display a misleading substitute.
+- Review the actual subject, using visible signage and user-provided filenames. Do not force an uncertain photo to the nearest similar name.
+- Map each file once to an active primary location; use explicitly related academic/alias records only where appropriate. Keep retired records retired.
+- Add a school-context photo from the correct school, distinguish it from exact departmental entrance images, and never use an unrelated image.
+- Run `npm run generate:place-image-inventory`, `npm test`, and `npm run build`. The photo verifier checks every upload, every active catalogue ID, the school grouping, the requested first photo, and absence of unlicensed remote candidates.
+- Keep the UI free of attribution and source clutter while preserving necessary attribution separately.
 
-## First research candidates (not displayed)
+## Previously licensed and review images
 
-- **SAAT Building** — candidate image URL: `https://cms.futo.edu.ng/uploads/saat_building_2_Akachi_Ikwuakolam_a0ce31b657.jpg`; official source page: `https://futo.edu.ng/school/saat`; filename credits Akachi Ikwuakolam. Exact building match and reuse permission still need confirmation.
-- **SEET Complex** — candidate image URL: `https://cms.futo.edu.ng/uploads/IMG_20250306_WA_0098_Destiny_Ndubueze_91cc2ff8ed.jpg`; official source page: `https://futo.edu.ng/school/seet`; filename credits Destiny Ndubueze. Exact building match and reuse permission still need confirmation.
+The following FUTO Secondary School photos remain available, after the user-uploaded cover photograph:
 
-The FUTO pages identify their school galleries and state that all rights are reserved. These candidates are therefore not treated as licensed assets and are not shown in FUTO MAPS yet.
+- [School frontage and student event](https://commons.wikimedia.org/wiki/File:FUTO_secondary_school_Wikimedians_with_the_facilitators_at_an_event.jpg), Onwuka Glory, CC BY-SA 4.0.
+- [Peer-to-peer learning session](https://commons.wikimedia.org/wiki/File:Peer_to_peer_learning_during_FUTO_secondary_school_event.jpg), Onwuka Glory, CC BY-SA 4.0.
+- [School sensitization event](https://commons.wikimedia.org/wiki/File:Sensitization_Event_at_FUTO_secondary_school.jpg), Onwuka Glory, CC BY-SA 4.0.
 
-## Regenerating and checking the checklist
+[Learning at FUTO](https://commons.wikimedia.org/wiki/File:Learning_at_FUTO.jpg), Silverly 07, CC BY-SA 4.0, remains a separate SOES Lecture Theatre review candidate. Its photo location metadata conflicts with the map pin, so it remains explicitly provisional.
 
-- Run `npm run generate:place-image-inventory` after catalogue changes.
-- Run `npm run verify:place-images` to confirm every active record has exactly one checklist row, image references still point to active records, retired locations remain absent, and candidate images cannot render.
-- `npm test` includes the same image-inventory verification.
-
-## Detail-panel behaviour
-
-When a photograph is approved, the place detail panel displays it with alt text and a credit. Until then it displays a clearly labelled pending state. It never silently substitutes a photograph of a different school or building.
-
-
-## Photos added in the December 2026 review
-
-### FUTO Secondary School — approved three-photo gallery
-
-The following Commons files are displayed on the `FUTO Secondary School` place card. Each file page identifies the school/event and declares CC BY-SA 4.0; the UI shows the photographer credit and licence link for each image.
-
-- [School frontage and student event](https://commons.wikimedia.org/wiki/File:FUTO_secondary_school_Wikimedians_with_the_facilitators_at_an_event.jpg) — Onwuka Glory. The photo visibly shows the school frontage and students at the 30 June 2023 school event.
-- [Peer-to-peer learning session](https://commons.wikimedia.org/wiki/File:Peer_to_peer_learning_during_FUTO_secondary_school_event.jpg) — Onwuka Glory. The file description identifies the activity as a FUTO Secondary School training session on 30 June 2023.
-- [School sensitization event](https://commons.wikimedia.org/wiki/File:Sensitization_Event_at_FUTO_secondary_school.jpg) — Onwuka Glory. The file page identifies the event as taking place at FUTO Secondary School on 21 February 2023.
-
-Licence for all three: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). No crop, recolour or other image alteration is applied by FUTO MAPS.
-
-### SOES Lecture Theatre — visible review candidate, not confirmed
-
-[Learning at FUTO](https://commons.wikimedia.org/wiki/File:Learning_at_FUTO.jpg), by Silverly 07, is licensed CC BY-SA 4.0 and its Commons description identifies a lecture in the SOES lecture hall. However, the embedded camera-location metadata is approximately 11.3 km from the current SOES Lecture Theatre catalogue coordinate. It is therefore displayed with a prominent **Photo candidate — needs your confirmation** label and is not treated as a verified building match. Please confirm whether the room shown is the mapped SOES Lecture Theatre before it is promoted to approved.
-
-The official FUTO LinkedIn, SAAT and SEET images remain hidden because permission to reuse them has not been established. No generic, unrelated or AI-generated building photograph has been substituted.
+Licence: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). These Commons originals are unmodified. The historic remote Senate, SAAT and SEET permission-pending candidates remain excluded; the new user-supplied local photos replace those unresolved external candidates.

@@ -1,3 +1,5 @@
+import {UPLOADED_PHOTO_FILES, PHOTO_IDENTITY_ALIASES, ADDITIONAL_PLACE_PHOTOS, SCHOOL_REPRESENTATIVE_PHOTOS, UPLOAD_PHOTO_CONTEXT} from "./uploadedPlacePhotos.js";
+
 // FUTO MAPS photo catalogue.
 // Each image is matched to a specific place and carries its own creator credit and licence.
 // Wikimedia Commons files are used only where the file page declares a reusable licence.
@@ -45,7 +47,7 @@ const soesLectureTheatreCandidate=Object.freeze({
   caption:"The Commons description identifies this as a SOES lecture-hall lecture, 10 October 2017."
 });
 
-export const APPROVED_PLACE_IMAGES=Object.freeze({
+const LEGACY_APPROVED_PLACE_IMAGES=Object.freeze({
   "futo-secondary-school":Object.freeze({
     status:"approved",
     rightsStatus:"approved",
@@ -53,6 +55,36 @@ export const APPROVED_PLACE_IMAGES=Object.freeze({
     images:futoSecondarySchoolPhotos
   })
 });
+
+// Vite's production base includes /futo-maps/ on GitHub Pages. Encode the
+// literal uploaded names (spaces, ellipses, parentheses, mixed case) once.
+const assetBase=import.meta.env?.BASE_URL||"/";
+const uploadedPhoto=(filename,subject,contextLabel)=>{
+  const encoded=encodeURIComponent(filename);
+  return {
+    src:assetBase+(import.meta.env?.DEV?"place-images/"+encoded:"place-image-previews/"+encoded+".webp"),
+    originalSrc:assetBase+"place-images/"+encoded,
+    filename,
+    alt:subject,
+    contextLabel:contextLabel||null,
+    credit:"User-supplied photograph; original creator not specified",
+    sourcePage:"https://github.com/henry-cee/futo-maps/blob/main/public/place-images/"+encoded,
+    licenseName:"User supplied for FUTO Maps; no additional licence asserted",
+    licenseUrl:null
+  };
+};
+const filenameSubject=filename=>filename.replace(/\.[^.]+$/,"").replace(/\s*\(make this image to be the first in futo secondary school\)/i,"").replace(/[ ._()-]*\d+[ ._()-]*$/,"").trim();
+const toPhoto=(filename)=>uploadedPhoto(filename,...(UPLOAD_PHOTO_CONTEXT[filename]||[filenameSubject(filename)+" — FUTO"]));
+const gallery=(images)=>{
+  const seen=new Set();
+  const unique=images.filter(photo=>{const key=photo.filename||photo.src;if(seen.has(key))return false;seen.add(key);return true;});
+  return unique.length?Object.freeze({status:"approved",rightsStatus:"approved",...unique[0],images:Object.freeze(unique)}):null;
+};
+export const APPROVED_PLACE_IMAGES=Object.freeze(Object.fromEntries(
+  [...new Set([...Object.keys(UPLOADED_PHOTO_FILES),...Object.keys(LEGACY_APPROVED_PLACE_IMAGES)])].map(id=>[
+    id,gallery([...(UPLOADED_PHOTO_FILES[id]||[]).map(toPhoto),...(LEGACY_APPROVED_PLACE_IMAGES[id]?.images||[])])
+  ])
+));
 
 // This image is licensed for reuse, and its file caption names the SOES lecture hall.
 // However, its embedded camera coordinates are about 11.3 km from this catalogue pin.
@@ -92,15 +124,27 @@ export const PLACE_IMAGE_CANDIDATES=Object.freeze({
 
 export function getPlaceImage(place){
   if(!place?.id)return null;
-  const image=APPROVED_PLACE_IMAGES[place.id]||REVIEW_PLACE_IMAGES[place.id];
-  if(!image||!["approved","review"].includes(image.status)||image.rightsStatus!=="approved")return null;
-  return image;
+  const id=PHOTO_IDENTITY_ALIASES[place.id]||place.id;
+  const direct=APPROVED_PLACE_IMAGES[id]?.images||[];
+  const extra=(ADDITIONAL_PLACE_PHOTOS[place.id]||[]).map(args=>uploadedPhoto(...args));
+  const school=["Department","Programme"].includes(place.kind)?SCHOOL_REPRESENTATIVE_PHOTOS[place.school]:null;
+  const merge=[...direct,...extra];
+  if(school){
+    // Only one school-context image per department. If an upload is also
+    // the same exact photograph, keep it once with its proper subject.
+    const existing=merge.findIndex(photo=>photo.filename===school[0]);
+    if(existing===-1)merge.push({...uploadedPhoto(...school),schoolContext:true});
+    else merge[existing]={...merge[existing],schoolContext:true};
+  }
+  if(merge.length)return gallery(merge);
+  return REVIEW_PLACE_IMAGES[id]||null;
 }
 
 export function getPlaceImageProgress(place){
   if(!place?.id)return {status:"pending",message:"A photograph has not yet been matched to this location."};
-  const review=REVIEW_PLACE_IMAGES[place.id];
-  if(review)return {status:"review",message:review.reviewNote};
+  const image=getPlaceImage(place);
+  if(image?.status==="approved")return {status:"approved",message:""};
+  if(image?.status==="review")return {status:"review",message:image.reviewNote};
   const candidate=PLACE_IMAGE_CANDIDATES[place.id];
   if(candidate)return {
     status:"permission-pending",
@@ -110,7 +154,7 @@ export function getPlaceImageProgress(place){
     status:"location-pending",
     message:"This catalogue entry does not yet have a map coordinate. Its photograph will be matched after its physical location is resolved."
   };
-  return {status:"pending",message:"The photograph for this exact location is still being researched and verified."};
+  return {status:"pending",message:"No photograph available yet."};
 }
 
 export function buildPlaceImageInventory(places){

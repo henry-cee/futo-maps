@@ -8,7 +8,7 @@ Numbering is optional. Incomplete names, spelling variations and abbreviations a
 
 A parent-school photo is used once in each department gallery, after any actual department views. The SOBS photo is its school sign. The SBMS photo identifies the Dean's Office on the College of Medicine sign. SOPS and SOHT have school-member reference photos (Geology sign and Environmental Health Science/Radiography building respectively), not separately verified faculty frontages. The SLIT representative is the Logistics and Transport Technology building. These are labelled as school context, not as photos of the department being searched. Replace a contextual reference with a suitable genuine faculty photograph when one becomes available.
 
-All original filenames and bytes remain unchanged. `npm run build` generates 1200-pixel, orientation-corrected, lazy-loaded WebP gallery previews from the original images, with a fallback to the original if a preview cannot load. The gallery displays full photographs with no source/credit captions. The original filename, source path, user-supplied status and any known licences are kept separately. User upload for FUTO Maps does not independently establish authorship or an open licence; do not remove embedded photographer watermarks or assert unconfirmed rights.
+All original filenames and bytes remain unchanged. `npm run build` generates lightweight gallery thumbnails (maximum 36 KiB per uploaded photo) and larger 1200-pixel, orientation-corrected WebP previews. Full-screen viewers keep the thumbnail visible until the larger photo loads. Photos are cached on demand without delaying map startup or forcing original-size downloads. The gallery displays full photographs with no source/credit captions. The original filename, source path, user-supplied status and any known licences are kept separately. User upload for FUTO Maps does not independently establish authorship or an open licence; do not remove embedded photographer watermarks or assert unconfirmed rights.
 
 ## Future upload checks
 
@@ -28,7 +28,7 @@ The following FUTO Secondary School photos remain available, after the user-uplo
 
 [Learning at FUTO](https://commons.wikimedia.org/wiki/File:Learning_at_FUTO.jpg), Silverly 07, CC BY-SA 4.0, remains a separate SOES Lecture Theatre review candidate. Its photo location metadata conflicts with the map pin, so it remains explicitly provisional.
 
-Licence: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). These Commons originals are unmodified. The historic remote Senate, SAAT and SEET permission-pending candidates remain excluded; the new user-supplied local photos replace those unresolved external candidates.
+Licence: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). The same credited Commons images are now served as locally hosted resized WebP copies; no cropping or content alteration is applied, and CC BY-SA 4.0 remains applicable. The historic remote Senate, SAAT and SEET permission-pending candidates remain excluded; the new user-supplied local photos replace those unresolved external candidates.
 
 ## Additional school-location coverage
 

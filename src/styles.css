@@ -242,3 +242,7 @@
 .fullscreen-photo-next{right:calc(12px + env(safe-area-inset-right,0px))}
 .fullscreen-photo-arrow:disabled{opacity:.34;cursor:default}
 .fullscreen-photo-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Keep the small, cached image visible while the larger viewer image arrives. */
+.fullscreen-photo>img.fullscreen-photo-enhanced{position:absolute;inset:0;opacity:0;pointer-events:none}
+.fullscreen-photo>img.fullscreen-photo-enhanced.ready{opacity:1}

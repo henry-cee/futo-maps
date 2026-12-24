@@ -1,10 +1,13 @@
-import {useEffect,useRef} from "react";
+import {useEffect,useRef,useState} from "react";
 import {ChevronLeft,ChevronRight,X} from "lucide-react";
 
 // A native modal sits above MapLibre and the sidebar without changing either
 // their state. Viewer navigation shares the parent gallery index.
 export default function FullscreenPhoto({photo,index,count,onPrevious,onNext,onClose}){
   const dialogRef=useRef(null);
+  const [enhancedSrc,setEnhancedSrc]=useState(null);
+  const thumbnail=photo.thumbnailSrc||photo.src;
+  const hasLarger=thumbnail!==photo.src;
   useEffect(()=>{
     const dialog=dialogRef.current;
     if(dialog&&!dialog.open)dialog.showModal();
@@ -22,18 +25,30 @@ export default function FullscreenPhoto({photo,index,count,onPrevious,onNext,onC
       }}
     >
       <img
-        key={photo.src}
-        src={photo.src}
+        key={thumbnail}
+        src={thumbnail}
         alt={photo.alt}
         decoding="async"
+        fetchPriority="high"
         onError={event=>{
           const image=event.currentTarget;
-          if(photo.originalSrc&&!image.dataset.fallback){
+          if(hasLarger&&!image.dataset.fallback){
             image.dataset.fallback="true";
-            image.src=photo.originalSrc;
+            image.src=photo.src;
           }
         }}
       />
+      {hasLarger&&<img
+        key={photo.src}
+        className={"fullscreen-photo-enhanced"+(enhancedSrc===photo.src?" ready":"")}
+        src={photo.src}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchPriority="low"
+        onLoad={()=>setEnhancedSrc(photo.src)}
+        onError={()=>setEnhancedSrc(null)}
+      />}
       {count>1&&<>
         <button type="button" className="fullscreen-photo-arrow fullscreen-photo-previous" aria-label="Previous photo" disabled={index<=0} onClick={onPrevious}><ChevronLeft size={28} strokeWidth={2}/></button>
         <button type="button" className="fullscreen-photo-arrow fullscreen-photo-next" aria-label="Next photo" disabled={index>=count-1} onClick={onNext}><ChevronRight size={28} strokeWidth={2}/></button>

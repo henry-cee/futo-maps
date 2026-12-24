@@ -1,4 +1,5 @@
 const CACHE="futo-maps-shell-v9";
+const PHOTO_CACHE="futo-maps-photo-assets-v1";
 const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
 
 async function fetchWithTimeout(request,timeoutMs=5000){
@@ -34,6 +35,28 @@ self.addEventListener("fetch",event=>{
  const request=event.request;
  const url=new URL(request.url);
  if(url.origin!==self.location.origin||request.method!=="GET")return;
+ // The photo galleries use small, versioned local assets. A poor connection
+ // must not abort a valid image after the app-shell timeout. Cache on demand,
+ // never prefetch the whole gallery or compete with GPS / map startup.
+ if(request.destination==="image"&&(
+   url.pathname.includes("/place-image-thumbnails/")||
+   url.pathname.includes("/place-image-previews/")
+ )){
+  event.respondWith((async()=>{
+   try{
+    const cache=await caches.open(PHOTO_CACHE);
+    const cached=await cache.match(request)||await caches.match(request);
+    if(cached)return cached;
+    const response=await fetch(request);
+    if(response.ok)event.waitUntil(cache.put(request,response.clone()).catch(()=>{}));
+    return response;
+   }catch(error){
+    return await caches.match(request)||Response.error();
+   }
+  })());
+  return;
+ }
+
 
  // Vite production JS/CSS filenames are content-hashed and immutable.
  // Serve cached app code immediately when Android resumes a backgrounded PWA.

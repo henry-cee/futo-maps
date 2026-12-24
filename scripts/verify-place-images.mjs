@@ -11,7 +11,8 @@ const byId=new Map(campusPlaces.map(p=>[p.id,p]));
 const appSource=await readFile(new URL("../src/App.jsx",import.meta.url),"utf8");
 assert.doesNotMatch(appSource, /<a href=\{selectedPhoto\.sourcePage\}/);
 assert.doesNotMatch(appSource, /place-photo-credit|place-photo-review-note|visiblePhoto\.credit|visiblePhoto\.caption/);
-assert.ok(appSource.includes('loading="lazy"'),"Photographs must remain lazy loaded.");
+assert.ok(appSource.includes('src={visiblePhoto.thumbnailSrc||visiblePhoto.src}'),"Gallery must request its small image first.");
+assert.ok(appSource.includes('loading="eager" decoding="async" fetchPriority="high"'),"Only the selected image should load immediately.");
 assert.ok(appSource.includes("Photo candidate · needs your confirmation"),"Review images retain a distinct label.");
 assert.ok(appSource.includes("visiblePhoto.contextLabel"),"School-context photos must be distinguishable.");
 assert.equal(inventory.length,campusPlaces.length);
@@ -37,10 +38,14 @@ for(const place of campusPlaces){
       assert.ok(assigned.includes(photo.filename),"Unassigned image "+photo.filename);
       assert.equal(decodeURIComponent(photo.src.split("/").at(-1)),photo.filename+".webp");
       assert.equal(decodeURIComponent(photo.originalSrc.split("/").at(-1)),photo.filename);
+      assert.equal(decodeURIComponent(photo.thumbnailSrc.split("/").at(-1)),photo.filename+".webp");
+      assert.ok(photo.thumbnailSrc.includes("/place-image-thumbnails/"));
       seen.add(photo.filename);
     }else{
       assert.equal(photo.licenseName,"CC BY-SA 4.0");
       assert.ok(photo.licenseUrl);
+      assert.ok(photo.thumbnailSrc.includes("/place-image-thumbnails/"));
+      assert.ok(photo.src.includes("/place-image-previews/"));
     }
   }
   if(["Department","Programme"].includes(place.kind)){
@@ -138,3 +143,22 @@ for(const id of ["community-umuchima","community-eziobodo","community-ihiagwa"])
 }
 for(const id of ["slat-deans-office","slat-departmental-building","department-building-osm","short-deans-building"])assert.equal(getPlaceImage(byId.get(id)),null,"Unconfirmed school affiliation must not be guessed: "+id);
 console.log("School facility photo verification passed: "+Object.keys(SCHOOL_FACILITY_PHOTOS).length+" affiliated locations now have school context.");
+
+// A thumbnail displays immediately; the full-size image is separate and
+// becomes visible only after decoding/loading successfully.
+assert.ok(fullscreenSource.includes('src={thumbnail}'));
+assert.ok(fullscreenSource.includes('src={photo.src}'));
+assert.ok(fullscreenSource.includes('fetchPriority="low"'));
+assert.ok(fullscreenSource.includes('onLoad={()=>setEnhancedSrc(photo.src)}'));
+assert.doesNotMatch(fullscreenSource,/image\.src=photo\.originalSrc/);
+assert.doesNotMatch(appSource,/event\.currentTarget\.src=visiblePhoto\.originalSrc/);
+const swSource=await readFile(new URL("../public/sw.js",import.meta.url),"utf8");
+assert.match(swSource,/const PHOTO_CACHE="futo-maps-photo-assets-v1"/);
+assert.ok(swSource.includes('/place-image-thumbnails/'));
+assert.ok(swSource.includes('/place-image-previews/'));
+assert.ok(swSource.includes('const response=await fetch(request);'));
+assert.ok(swSource.includes('cache.put(request,response.clone()).catch'));
+const optimizer=await readFile(new URL("./prepare-place-image-previews.mjs",import.meta.url),"utf8");
+assert.ok(optimizer.includes('thumbnailLimit=36*1024'));
+assert.ok(optimizer.includes('size:')===false||optimizer.includes('withoutEnlargement:true'));
+console.log("Weak-network image delivery verification passed: thumbnail first, on-demand full preview, cached photos.");

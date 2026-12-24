@@ -6,10 +6,13 @@ import {UPLOADED_PHOTO_FILES, PHOTO_IDENTITY_ALIASES, ADDITIONAL_PLACE_PHOTOS, S
 
 const CC_BY_SA_4="Creative Commons Attribution-ShareAlike 4.0 International";
 const CC_BY_SA_4_URL="https://creativecommons.org/licenses/by-sa/4.0/";
+const assetBase=import.meta.env?.BASE_URL||"/";
 
 const futoSecondarySchoolPhotos=Object.freeze([
   {
-    src:"https://upload.wikimedia.org/wikipedia/commons/0/00/FUTO_secondary_school_Wikimedians_with_the_facilitators_at_an_event.jpg",
+    src:assetBase+"place-image-previews/commons-secondary-frontage.webp",
+    thumbnailSrc:assetBase+"place-image-thumbnails/commons-secondary-frontage.webp",
+    originalSrc:"https://upload.wikimedia.org/wikipedia/commons/0/00/FUTO_secondary_school_Wikimedians_with_the_facilitators_at_an_event.jpg",
     alt:"Students and facilitators outside the FUTO Secondary School building during a school event; the school frontage is visible behind them.",
     credit:"Onwuka Glory · Wikimedia Commons",
     sourcePage:"https://commons.wikimedia.org/wiki/File:FUTO_secondary_school_Wikimedians_with_the_facilitators_at_an_event.jpg",
@@ -18,7 +21,9 @@ const futoSecondarySchoolPhotos=Object.freeze([
     caption:"School-frontage and student event photograph, 30 June 2023."
   },
   {
-    src:"https://upload.wikimedia.org/wikipedia/commons/3/3b/Peer_to_peer_learning_during_FUTO_secondary_school_event.jpg",
+    src:assetBase+"place-image-previews/commons-secondary-learning.webp",
+    thumbnailSrc:assetBase+"place-image-thumbnails/commons-secondary-learning.webp",
+    originalSrc:"https://upload.wikimedia.org/wikipedia/commons/3/3b/Peer_to_peer_learning_during_FUTO_secondary_school_event.jpg",
     alt:"FUTO Secondary School students taking part in a peer-to-peer learning session in a classroom.",
     credit:"Onwuka Glory · Wikimedia Commons",
     sourcePage:"https://commons.wikimedia.org/wiki/File:Peer_to_peer_learning_during_FUTO_secondary_school_event.jpg",
@@ -27,7 +32,9 @@ const futoSecondarySchoolPhotos=Object.freeze([
     caption:"Peer-to-peer learning during a FUTO Secondary School event, 30 June 2023."
   },
   {
-    src:"https://upload.wikimedia.org/wikipedia/commons/4/4a/Sensitization_Event_at_FUTO_secondary_school.jpg",
+    src:assetBase+"place-image-previews/commons-secondary-event.webp",
+    thumbnailSrc:assetBase+"place-image-thumbnails/commons-secondary-event.webp",
+    originalSrc:"https://upload.wikimedia.org/wikipedia/commons/4/4a/Sensitization_Event_at_FUTO_secondary_school.jpg",
     alt:"Students attending a sensitization event inside FUTO Secondary School.",
     credit:"Onwuka Glory · Wikimedia Commons",
     sourcePage:"https://commons.wikimedia.org/wiki/File:Sensitization_Event_at_FUTO_secondary_school.jpg",
@@ -38,7 +45,9 @@ const futoSecondarySchoolPhotos=Object.freeze([
 ]);
 
 const soesLectureTheatreCandidate=Object.freeze({
-  src:"https://upload.wikimedia.org/wikipedia/commons/0/06/Learning_at_FUTO.jpg",
+  src:assetBase+"place-image-previews/commons-soes-lecture.webp",
+    thumbnailSrc:assetBase+"place-image-thumbnails/commons-soes-lecture.webp",
+    originalSrc:"https://upload.wikimedia.org/wikipedia/commons/0/06/Learning_at_FUTO.jpg",
   alt:"Students attending a lecture by Professor Jerry Obi-Okogbo in a lecture hall identified by the photographer as the SOES lecture hall at FUTO.",
   credit:"Silverly 07 · Wikimedia Commons",
   sourcePage:"https://commons.wikimedia.org/wiki/File:Learning_at_FUTO.jpg",
@@ -58,11 +67,12 @@ const LEGACY_APPROVED_PLACE_IMAGES=Object.freeze({
 
 // Vite's production base includes /futo-maps/ on GitHub Pages. Encode the
 // literal uploaded names (spaces, ellipses, parentheses, mixed case) once.
-const assetBase=import.meta.env?.BASE_URL||"/";
+
 const uploadedPhoto=(filename,subject,contextLabel)=>{
   const encoded=encodeURIComponent(filename);
   return {
     src:assetBase+(import.meta.env?.DEV?"place-images/"+encoded:"place-image-previews/"+encoded+".webp"),
+    thumbnailSrc:assetBase+(import.meta.env?.DEV?"place-images/"+encoded:"place-image-thumbnails/"+encoded+".webp"),
     originalSrc:assetBase+"place-images/"+encoded,
     filename,
     alt:subject,

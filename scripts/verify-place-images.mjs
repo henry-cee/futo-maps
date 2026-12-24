@@ -90,3 +90,19 @@ const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
 const expectedCsv=["id,name,kind,coordinate_state,image_status,source_page",...inventory.map(row=>[row.id,row.name,row.kind,row.coordinateState,row.imageStatus,row.sourcePage].map(quote).join(","))].join("\n")+"\n";
 assert.equal(csv,expectedCsv,"Regenerate the current photo inventory after changes.");
 console.log("Place-image verification passed: "+diskFiles.length+" uploaded files, "+inventory.filter(row=>row.imageStatus==="approved").length+" approved/context galleries, 62 department/programme galleries, all current catalogue IDs retained.");
+
+// Full-screen viewer is independent of the map and preserves gallery selection.
+const fullscreenSource=await readFile(new URL("../src/components/FullscreenPhoto.jsx",import.meta.url),"utf8");
+const styleSource=await readFile(new URL("../src/styles.css",import.meta.url),"utf8");
+assert.ok(appSource.includes('aria-label="View photo full screen"'));
+assert.ok(appSource.includes('onClick={()=>setPhotoViewerOpen(true)}'));
+assert.ok(appSource.includes('photoViewerOpen&&visiblePhoto&&<FullscreenPhoto'));
+assert.match(appSource,/const closePhotoViewer=\(\)=>\{\s*setPhotoViewerOpen\(false\);\s*requestAnimationFrame/);
+assert.match(fullscreenSource,/<dialog[\s\S]*?className="fullscreen-photo"/);
+assert.ok(fullscreenSource.includes("dialog.showModal()"));
+assert.ok(fullscreenSource.includes('aria-label="Close full-screen photo"'));
+assert.ok(fullscreenSource.includes('onClick={onClose}'));
+assert.ok(fullscreenSource.includes('onCancel={event=>{event.preventDefault();onClose();}}'));
+assert.match(styleSource,/\.fullscreen-photo\{[^}]*height:100dvh[^}]*max-width:none/);
+assert.match(styleSource,/\.fullscreen-photo>img\{[^}]*object-fit:contain/);
+console.log("Full-screen gallery viewer verification passed.");

@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Copy,Download,Footprints,GraduationCap,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
+import FullscreenPhoto from "./components/FullscreenPhoto.jsx";
 import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces,resolveMapDestination} from "./data/places.js";
 import {getPlaceImage,getPlaceImageProgress} from "./data/placePhotos.js";
 import {requestCampusRoute} from "./lib/routing.js";
@@ -31,6 +32,8 @@ export default function App() {
   const [filter,setFilter]=useState("All");
   const [selected,setSelected]=useState(null);
   const [selectedPhotoIndex,setSelectedPhotoIndex]=useState(0);
+  const [photoViewerOpen,setPhotoViewerOpen]=useState(false);
+  const photoTriggerRef=useRef(null);
   const [mapInspection,setMapInspection]=useState(null);
   const [gps,setGps]=useState(()=>readRecentGpsFix());
   const [locationState,setLocationState]=useState("idle");
@@ -77,7 +80,7 @@ export default function App() {
   const [locationMarkerActive,setLocationMarkerActive]=useState(()=>Boolean(gps&&isWithinMapPanBounds([gps.longitude,gps.latitude])));
 
   useEffect(()=>{try{localStorage.setItem("futo-maps-saved-places",JSON.stringify([...savedPlaceIds]));}catch{}},[savedPlaceIds]);
-  useEffect(()=>setSelectedPhotoIndex(0),[selected?.id]);
+  useEffect(()=>{setSelectedPhotoIndex(0);setPhotoViewerOpen(false);},[selected?.id]);
   useEffect(()=>{
     if(!selected&&!originPlace&&!destinationPlace)return;
     panelScrollRef.current?.scrollTo({top:0,behavior:"smooth"});
@@ -678,6 +681,10 @@ export default function App() {
   const selectedPhotoProgress=getPlaceImageProgress(selected);
   const selectedPhotos=selectedPhoto?.images?.length?selectedPhoto.images:(selectedPhoto?[selectedPhoto]:[]);
   const visiblePhoto=selectedPhotos.length?selectedPhotos[Math.min(selectedPhotoIndex,selectedPhotos.length-1)]:null;
+  const closePhotoViewer=()=>{
+    setPhotoViewerOpen(false);
+    requestAnimationFrame(()=>photoTriggerRef.current?.focus({preventScroll:true}));
+  };
 
   return (
     <main className="app-shell" data-theme="light">
@@ -710,7 +717,7 @@ export default function App() {
           <section>
             <label className="search-box"><Search size={19}/><input value={query} onChange={(event)=>{const nextQuery=event.target.value;if(selected&&normalizeMapPlaceName(nextQuery)!==normalizeMapPlaceName(selected.name))clearSearchDestinationRoute(selected);setQuery(nextQuery);setSelected(null);}} placeholder="Search FUTO, a department, building, village or hostel" aria-label="Search FUTO and nearby communities"/>{query&&<button className="clear-search" onClick={()=>{if(selected)clearSearchDestinationRoute(selected);setQuery("");setSelected(null);}} aria-label="Clear search"><X size={16}/></button>}<kbd>/</kbd></label>
             <div className="filter-row">{["All","School","College","Department","Programme","Centre","Hostel","Residential","Community","Accommodation area","Place"].map((item)=><button key={item} className={filter===item?"filter-chip active":"filter-chip"} onClick={()=>setFilter(item)}>{item}</button>)}</div>
-          {selected&&<section className="place-detail-card"><div className="place-detail-photo" data-photo-status={selectedPhoto?.status||selectedPhotoProgress.status}>{visiblePhoto?<><img key={visiblePhoto.src} src={visiblePhoto.src} alt={visiblePhoto.alt} loading="lazy" decoding="async" onError={event=>{if(visiblePhoto.originalSrc&&!event.currentTarget.dataset.fallback){event.currentTarget.dataset.fallback="true";event.currentTarget.src=visiblePhoto.originalSrc;}}}/>{visiblePhoto.contextLabel&&<span className="place-photo-context" title={visiblePhoto.alt}>{visiblePhoto.contextLabel}</span>}{selectedPhoto?.status==="review"&&<span className="place-photo-review-flag">Photo candidate · needs your confirmation</span>}{selectedPhotos.length>1&&<div className="place-photo-gallery-controls" role="group" aria-label="Place photo gallery"><button type="button" onClick={()=>setSelectedPhotoIndex(index=>Math.max(0,index-1))} disabled={selectedPhotoIndex===0}>Previous</button><span>{selectedPhotoIndex+1} of {selectedPhotos.length}</span><button type="button" onClick={()=>setSelectedPhotoIndex(index=>Math.min(selectedPhotos.length-1,index+1))} disabled={selectedPhotoIndex>=selectedPhotos.length-1}>Next</button></div>}</>:<div className="place-photo-pending"><span className="place-photo-pending-icon"><Building2 size={25}/></span><span className="place-photo-pending-copy"><strong>{selectedPhotoProgress.status==="permission-pending"?"Photo found — clearance pending":selectedPhotoProgress.status==="location-pending"?"Photo pending location resolution":"Photograph pending verification"}</strong><small>{selectedPhotoProgress.message}</small></span></div>}</div><div className="place-detail-top"><div className="place-heading"><h2>{selected.name}</h2></div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button></div></section>}
+          {selected&&<section className="place-detail-card"><div className="place-detail-photo" data-photo-status={selectedPhoto?.status||selectedPhotoProgress.status}>{visiblePhoto?<><button type="button" className="place-photo-open" ref={photoTriggerRef} onClick={()=>setPhotoViewerOpen(true)} aria-label="View photo full screen"><img key={visiblePhoto.src} src={visiblePhoto.src} alt={visiblePhoto.alt} loading="lazy" decoding="async" onError={event=>{if(visiblePhoto.originalSrc&&!event.currentTarget.dataset.fallback){event.currentTarget.dataset.fallback="true";event.currentTarget.src=visiblePhoto.originalSrc;}}}/></button>{visiblePhoto.contextLabel&&<span className="place-photo-context" title={visiblePhoto.alt}>{visiblePhoto.contextLabel}</span>}{selectedPhoto?.status==="review"&&<span className="place-photo-review-flag">Photo candidate · needs your confirmation</span>}{selectedPhotos.length>1&&<div className="place-photo-gallery-controls" role="group" aria-label="Place photo gallery"><button type="button" onClick={()=>setSelectedPhotoIndex(index=>Math.max(0,index-1))} disabled={selectedPhotoIndex===0}>Previous</button><span>{selectedPhotoIndex+1} of {selectedPhotos.length}</span><button type="button" onClick={()=>setSelectedPhotoIndex(index=>Math.min(selectedPhotos.length-1,index+1))} disabled={selectedPhotoIndex>=selectedPhotos.length-1}>Next</button></div>}</>:<div className="place-photo-pending"><span className="place-photo-pending-icon"><Building2 size={25}/></span><span className="place-photo-pending-copy"><strong>{selectedPhotoProgress.status==="permission-pending"?"Photo found — clearance pending":selectedPhotoProgress.status==="location-pending"?"Photo pending location resolution":"Photograph pending verification"}</strong><small>{selectedPhotoProgress.message}</small></span></div>}</div><div className="place-detail-top"><div className="place-heading"><h2>{selected.name}</h2></div><button className="subtle-icon" onClick={()=>setSelected(null)} aria-label="Close details"><X size={16}/></button></div><div className="detail-actions"><button className="primary-button small" onClick={openDirections}><Route size={15}/> Directions</button><button className="save-place-button" onClick={()=>toggleSaved(selected)}>{savedPlaceIds.has(selected.id)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {savedPlaceIds.has(selected.id)?"Saved":"Save place"}</button></div></section>}
             {query.trim()&&<div className="search-results"><div className="results-heading"><span>{selected?"OTHER SEARCH RESULTS":"SEARCH RESULTS"}</span><span>{results.length} found</span></div>{results.length?results.map((place)=><button className="result-row" key={place.id} onClick={()=>choose(place)}><span className="result-icon">{place.kind==="Department"?<GraduationCap size={17}/>:place.kind==="Landmark"?<MapPin size={17}/>:<Building2 size={17}/>}</span><span className="result-text"><strong>{place.name}</strong>{place.fullName&&place.fullName!==place.name&&<small className="result-full-name">{place.fullName}</small>}<small>{place.school?place.school+" · ":""}{place.kind}</small></span><ChevronRight size={16}/></button>):<p className="empty-results">No match. Try the full department name or school abbreviation.</p>}</div>}
           </section>
 
@@ -796,6 +803,7 @@ export default function App() {
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>Tap the location button to show your current position. You can pan and zoom freely afterwards.</small></div>
       <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
+      {photoViewerOpen&&visiblePhoto&&<FullscreenPhoto key={visiblePhoto.src} photo={visiblePhoto} onClose={closePhotoViewer}/>}
     </main>
   );
 }

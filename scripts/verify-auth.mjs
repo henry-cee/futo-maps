@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {classifySession,getDeviceId} from "../src/lib/accountSession.js";
+const id="b90c49f1-d7ae-4b98-a2e7-74bc14ca3897",other="b90c49f1-d7ae-4b98-a2e7-74bc14ca3898";
+const snap=(deviceId,authTime,fromCache=false,hasPendingWrites=false,exists=true)=>({metadata:{fromCache,hasPendingWrites},exists:()=>exists,data:()=>({deviceId,authTime})});
+assert.equal(classifySession(snap(id,10),id,10),"active");
+assert.equal(classifySession(snap(other,11),id,10),"displaced");
+assert.equal(classifySession(snap(id,10,true),id,10),"checking");
+assert.equal(classifySession(snap(id,10,false,true),id,10),"checking");
+assert.equal(classifySession(snap(id,11),id,10),"displaced");
+assert.equal(classifySession(snap(id,10,false,false,false),id,10),"displaced");
+const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+assert.equal(getDeviceId(storage),getDeviceId(storage));
+const [main,gate,app,rules]=await Promise.all(["src/main.jsx","src/AuthGate.jsx","src/App.jsx","firestore.rules"].map(f=>readFile(f,"utf8")));
+assert.match(main,/<AuthGate\s*\/>/);assert.match(gate,/lazy\(\(\)=>import\("\.\/App\.jsx"\)\)/);
+assert.match(app,/mobile-actions"><AccountButton/);assert.match(app,/map-tool-button.*locate\(false\)/);
+assert.match(rules,/request.auth.uid == uid/);assert.match(rules,/request.auth.token.email_verified == true/);
+console.log("Auth checks passed: server-confirmed active session, displacement, cache lock, stable device key, protected map entry and retained GPS control.");

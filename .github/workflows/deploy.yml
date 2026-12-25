@@ -28,6 +28,7 @@ jobs:
       - run: npm run verify:map-inspection
       - run: npm run verify:startup
       - run: npm run verify:place-images
+      - run: npm run verify:auth
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

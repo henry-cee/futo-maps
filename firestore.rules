@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;
+    }
+    function validSession() {
+      return request.resource.data.keys().hasOnly(['deviceId','authTime','updatedAt'])
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.matches('^[a-f0-9-]{36}$')
+        && request.resource.data.authTime == request.auth.token.auth_time
+        && request.resource.data.updatedAt == request.time;
+    }
+    function currentSession(uid) {
+      return owner(uid) && get(/databases/$(database)/documents/sessions/$(uid)).data.authTime == request.auth.token.auth_time;
+    }
+    match /sessions/{uid} {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && validSession();
+      allow update: if owner(uid) && validSession() && request.resource.data.authTime >= resource.data.authTime;
+    }
+    match /profiles/{uid} {
+      allow get: if currentSession(uid);
+      allow create, update: if currentSession(uid)
+        && request.resource.data.keys().hasOnly(['avatarDataUrl','updatedAt'])
+        && request.resource.data.avatarDataUrl is string
+        && request.resource.data.avatarDataUrl.size() < 150000
+        && (request.resource.data.avatarDataUrl == '' || request.resource.data.avatarDataUrl.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'))
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

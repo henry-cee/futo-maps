@@ -302,3 +302,12 @@ The catalogue now contains **308 records**: 306 coordinate-bearing entries and t
 
 
 - Urban and Regional Planning is mapped at `[6.993195, 5.385165]` (longitude, latitude), using the user-supplied coordinate; it is marked user-observed, not field-verified.
+
+## FUTO Maps accounts and session security
+
+- Dedicated Firebase project: `futo-maps`, Spark plan. Email/password and Google authentication are enabled, with `henry-cee.github.io` authorized. Apple login is intentionally excluded.
+- New email accounts must verify their address; returning users may sign in or request a password reset. The map component loads only after authentication and a server-confirmed active browser session.
+- The top-right mobile button now opens the profile. Desktop access is provided in the map toolbar; the existing live-location control remains intact.
+- Custom avatars are resized and compressed locally, then stored in the user's private Firestore profile. The owner-only `firestore.rules` were published to the new project.
+- A fresh login takes over the user's active session. Other connected browsers observe the replacement and sign out; disconnected browsers cannot reopen the map until the session is revalidated. No forced page reload is used. This is an application/session gate, not a restriction on downloading public static GitHub Pages assets or revocation of Firebase refresh tokens on the free plan.
+- Run `npm test` and `npm run build` to verify the changes.

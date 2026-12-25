@@ -2,6 +2,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Copy,Download,Footprints,GraduationCap,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
 import FullscreenPhoto from "./components/FullscreenPhoto.jsx";
+import {AccountButton} from "./components/AccountAvatar.jsx";
 import {campusPlaces,campusSummary,featuredDestinations,searchCampusPlaces,resolveMapDestination} from "./data/places.js";
 import {getPlaceImage,getPlaceImageProgress} from "./data/placePhotos.js";
 import {requestCampusRoute} from "./lib/routing.js";
@@ -26,7 +27,7 @@ try{
   localStorage.removeItem("futo-maps-session-v1");
   localStorage.removeItem("futo-maps-camera-v1");
 }catch{}
-export default function App() {
+export default function App({account,onOpenAccount}) {
   const [splashVisible,setSplashVisible]=useState(true);
   const [query,setQuery]=useState("");
   const [filter,setFilter]=useState("All");
@@ -708,7 +709,7 @@ export default function App() {
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
-        <div className="mobile-actions"><button className={locationButtonActive?"icon-button live-location-active":"icon-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button></div>
+        <div className="mobile-actions"><AccountButton account={account} onClick={onOpenAccount}/></div>
       </header>
       <aside className={"explore-panel " + (panel?"panel-open":"panel-collapsed")}>
         <div className="panel-brand"><div className="brand-lockup"><div className="brand-mark"><Compass size={23}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div><div className="panel-brand-actions"><span className="campus-pill"><i className="status-dot"/> FUTO CAMPUS</span><button className="desktop-panel-close" onClick={()=>setPanel(false)} aria-label="Close sidebar" title="Close sidebar"><X size={18}/></button></div></div>
@@ -803,7 +804,7 @@ export default function App() {
         <p className="map-inspection-footnote">Coordinates are shown in latitude/longitude order. Catalogue pins and basemap footprints may still need on-site verification.</p>
       </section>}
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>Tap the location button to show your current position. You can pan and zoom freely afterwards.</small></div>
-      <div className="map-tools"><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
+      <div className="map-tools"><AccountButton account={account} onClick={onOpenAccount} className="desktop-account-button"/><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
       {photoViewerOpen&&visiblePhoto&&<FullscreenPhoto photo={visiblePhoto} index={selectedPhotoIndex} count={selectedPhotos.length} onPrevious={previousPhoto} onNext={nextPhoto} onClose={closePhotoViewer}/>}
     </main>

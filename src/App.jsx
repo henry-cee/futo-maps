@@ -28,7 +28,6 @@ try{
   localStorage.removeItem("futo-maps-camera-v1");
 }catch{}
 export default function App({account,onOpenAccount}) {
-  const [splashVisible,setSplashVisible]=useState(true);
   const [query,setQuery]=useState("");
   const [filter,setFilter]=useState("All");
   const [selected,setSelected]=useState(null);
@@ -94,12 +93,6 @@ export default function App({account,onOpenAccount}) {
     window.addEventListener("beforeinstallprompt",beforeInstall);window.addEventListener("appinstalled",installed);
     return()=>{window.removeEventListener("online",updateOnline);window.removeEventListener("offline",updateOnline);window.removeEventListener("beforeinstallprompt",beforeInstall);window.removeEventListener("appinstalled",installed);};
   },[]);
-
-  useEffect(()=>{
-    if(!splashVisible)return;
-    const splashTimer=window.setTimeout(()=>setSplashVisible(false),1750);
-    return()=>window.clearTimeout(splashTimer);
-  },[splashVisible]);
 
   // Prime the position provider and immediately feed any cached/network fix
   // into the blue marker. This never moves the camera; only a Locate tap may do that.
@@ -691,15 +684,6 @@ export default function App({account,onOpenAccount}) {
 
   return (
     <main className="app-shell" data-theme="light">
-      {splashVisible&&<div className="splash-screen" role="status" aria-label="FUTO MAPS loading">
-        <div className="splash-brand">
-          <div className="splash-mark"><Compass size={31} strokeWidth={1.7}/></div>
-          <p className="splash-eyebrow">FEDERAL UNIVERSITY OF TECHNOLOGY, OWERRI</p>
-          <h1>FUTO MAPS</h1>
-          <p className="splash-subtitle">Explore your campus</p>
-        </div>
-        <span className="splash-credit">made by Gozie</span>
-      </div>}
       <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
       {mapStatus==="error"&&<div className="map-load-error" role="alert">
         <strong>The map could not start.</strong>

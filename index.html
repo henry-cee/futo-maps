@@ -3,5 +3,32 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#101714"/><meta name="description" content="Explore FUTO, Umuchima, Eziobodo and Ihiagwa with the FUTO MAPS regional campus guide."/>
 <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg"/><link rel="manifest" href="%BASE_URL%manifest.webmanifest"/>
-<title>FUTO MAPS</title></head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<title>FUTO MAPS</title>
+<style>
+/* Paint the original splash directly from HTML, before JavaScript or Firebase loads. */
+#startup-splash{position:fixed;z-index:5000;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f5fff7;background:radial-gradient(ellipse at 50% 42%,#24734e 0%,#176a48 45%,#0d3e2b 100%);font-family:Manrope,system-ui,sans-serif;animation:none}
+#startup-splash:before{content:"";position:absolute;width:min(80vw,520px);aspect-ratio:1;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 64px #ffffff05}
+#startup-splash .splash-brand{position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;text-align:center;padding:24px}
+#startup-splash .splash-mark{display:grid;place-items:center;width:72px;height:72px;margin-bottom:22px;border:1px solid #ffffff70;border-radius:23px;color:#176a48;background:#f4fff6;box-shadow:0 12px 35px #04241560}
+#startup-splash .splash-eyebrow{margin:0 0 10px;color:#c5e7d1;font-size:8px;font-weight:800;letter-spacing:.2em}
+#startup-splash h1{margin:0;color:#fff;font:800 clamp(31px,7vw,43px)/1.05 Manrope,system-ui,sans-serif;letter-spacing:.075em}
+#startup-splash .splash-subtitle{margin:12px 0 0;color:#d7eddd;font-size:12px;letter-spacing:.05em}
+#startup-splash .splash-credit{position:absolute;z-index:2;left:0;right:0;bottom:max(13px,env(safe-area-inset-bottom));color:#d7e9ddaa;font-size:7px;font-weight:500;letter-spacing:.08em;text-align:center}
+#startup-splash.startup-splash-ready{animation:startup-splash-hide .55s ease 1.2s forwards}
+#startup-splash .startup-retry{position:absolute;bottom:12%;z-index:3;visibility:hidden;opacity:0;animation:startup-splash-retry .2s ease 12s forwards;border:1px solid #d7eddd;color:#fff;background:transparent;padding:10px 16px;border-radius:12px;font:600 12px system-ui,sans-serif;cursor:pointer}
+#startup-splash.startup-splash-ready .startup-retry{display:none}
+@keyframes startup-splash-hide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes startup-splash-retry{to{opacity:1;visibility:visible}}
+@media(prefers-reduced-motion:reduce){#startup-splash.startup-splash-ready{animation-duration:.01ms;animation-delay:.5s}}
+</style></head>
+<body>
+<div id="startup-splash" role="status" aria-label="FUTO MAPS loading">
+  <div class="splash-brand">
+    <div class="splash-mark"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></div>
+    <p class="splash-eyebrow">FEDERAL UNIVERSITY OF TECHNOLOGY, OWERRI</p>
+    <h1>FUTO MAPS</h1><p class="splash-subtitle">Explore your campus</p>
+  </div>
+  <span class="splash-credit">made by Gozie</span>
+  <button type="button" class="startup-retry" onclick="location.reload()">Retry opening FUTO Maps</button>
+</div>
+<div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>

@@ -28,8 +28,19 @@ class AppErrorBoundary extends React.Component {
   }
 }
 
+function Startup(){
+  React.useEffect(()=>{
+    const splash=document.getElementById("startup-splash");
+    if(!splash)return;
+    splash.classList.add("startup-splash-ready");
+    const timeout=window.setTimeout(()=>splash.remove(),1750);
+    return()=>window.clearTimeout(timeout);
+  },[]);
+  return <AuthGate/>;
+}
+
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode><AppErrorBoundary><AuthGate /></AppErrorBoundary></React.StrictMode>
+  <React.StrictMode><AppErrorBoundary><Startup /></AppErrorBoundary></React.StrictMode>
 );
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {

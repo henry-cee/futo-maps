@@ -311,3 +311,5 @@ The catalogue now contains **308 records**: 306 coordinate-bearing entries and t
 - Custom avatars are resized and compressed locally, then stored in the user's private Firestore profile. The owner-only `firestore.rules` were published to the new project.
 - A fresh login takes over the user's active session. Other connected browsers observe the replacement and sign out; disconnected browsers cannot reopen the map until the session is revalidated. No forced page reload is used. This is an application/session gate, not a restriction on downloading public static GitHub Pages assets or revocation of Firebase refresh tokens on the free plan.
 - Run `npm test` and `npm run build` to verify the changes.
+
+- The original branded startup splash paints from the HTML before Firebase or the login form loads; it appears once per page launch.

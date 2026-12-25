@@ -690,6 +690,7 @@ export default function App({account,onOpenAccount}) {
         <span>Check your internet connection and reload the map.</span>
         <button onClick={()=>window.location.reload()}>Reload map</button>
       </div>}
+      {mapStatus==="limited"&&<div className="map-limited-banner" role="status"><span>Showing campus locations · basemap connection unavailable</span><button onClick={()=>window.location.reload()}>Retry map</button></div>}
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>

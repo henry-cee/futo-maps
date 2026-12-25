@@ -315,3 +315,5 @@ The catalogue now contains **308 records**: 306 coordinate-bearing entries and t
 - The original branded startup splash paints from the HTML before Firebase or the login form loads; it appears once per page launch.
 
 - Returning confirmed sessions reuse Firebase's cached identity token, warm the map bundle in parallel, and revalidate access without an account-checking screen. The account is now a separate full page; sign-out requires confirmation.
+
+- Map initialization and teardown share visibility/WebGL callbacks, avoiding a runtime error after login or sign-out. A local catalogue-only map shows mapped campus points if the external basemap fails; the normal map remains unchanged when the basemap loads.

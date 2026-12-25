@@ -8,6 +8,20 @@ setWorkerUrl(workerUrl);
 
 const START={center:[7.0195,5.3925],zoom:12.65};
 const LIGHT_STYLE="https://tiles.openfreemap.org/styles/liberty";
+// A local, geographically honest fallback: display the campus catalogue and
+// coverage extent if the external basemap cannot load. No roads or buildings
+// are fabricated, and normal map styling is unchanged when service is available.
+function localCampusStyle(){
+ const points=campusPlaces.filter(place=>!place.mapPinAliasOf&&isWithinFutoMapArea(place.coordinates));
+ return {version:8,sources:{
+  "futo-osm-campus":{type:"geojson",data:{type:"FeatureCollection",features:points.map(place=>({type:"Feature",id:place.id,geometry:{type:"Point",coordinates:place.coordinates},properties:{id:place.id,name:place.name,fullName:place.fullName||null,kind:place.kind,coordinateStatus:place.coordinateStatus,source:place.coordinateSource||"Campus catalogue"}}))}},
+  "futo-map-area-outline":{type:"geojson",data:FUTO_MAP_WINDOW_FEATURE}
+ },layers:[
+  {id:"campus-fallback-background",type:"background",paint:{"background-color":"#e9f0e8"}},
+  {id:"futo-map-area-outline",type:"line",source:"futo-map-area-outline",paint:{"line-color":"#236b45","line-width":2,"line-opacity":0.65,"line-dasharray":[2,1.5]}},
+  {id:"futo-fallback-circles",type:"circle",source:"futo-osm-campus",filter:["!=",["get","id"],"smat-complex"],paint:{"circle-radius":["interpolate",["linear"],["zoom"],9.8,1.8,13,3,16,5,19,6.2],"circle-color":["match",["get","kind"],"Community","#286a83","#176a48"],"circle-stroke-color":"#fff","circle-stroke-width":1.2}}
+ ]};
+}
 
 function setPaint(map,layerId,property,value){
  try{if(map.getLayer(layerId))map.setPaintProperty(layerId,property,value);}catch(error){console.warn("FUTO map style:",layerId,property,error);}
@@ -507,11 +521,21 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   let mapStyleReady=false;
   let contextLost=false;
   let loadTimeout=null;
+  let fallbackActive=false;
+  // These callbacks need effect scope: both construction and cleanup use them.
+  let handleStyleLoad,refreshAfterResume,handleVisibilityChange,handleContextLost,handleContextRestored;
   const resumeTimers=[];
   const reportStartupError=(error)=>{
    console.error("FUTO MAPS map startup:",error);
    if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
    onStatus?.("error");
+  };
+  const useLocalFallback=()=>{
+   if(!map||fallbackActive||mapStyleReady)return;
+   fallbackActive=true;
+   if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
+   try{map.setStyle(localCampusStyle(),{diff:false});}
+   catch(error){reportStartupError(error);}
   };
   try{
    map=new MapLibreMap({
@@ -532,17 +556,17 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    mapRef.current=map;
    map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
    map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
-   const handleStyleLoad=()=>{
+   handleStyleLoad=()=>{
     try{
-     applyFutoCartography(map);
+     if(!fallbackActive)applyFutoCartography(map);
      // The map style and overlay are ready before all visible tiles finish loading.
      // Show the live GPS marker at this point; never make it wait for the full load event.
      if(!mapStyleReady){
       mapStyleReady=true;
       setMapReady(true);
-      onStatus?.("ready");
+      onStatus?.(fallbackActive?"limited":"ready");
      }
-     if(contextLost){contextLost=false;onStatus?.("ready");}
+     if(contextLost){contextLost=false;onStatus?.(fallbackActive?"limited":"ready");}
     }catch(error){reportStartupError(error);}
    };
    map.on("style.load",handleStyleLoad);
@@ -550,7 +574,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    // Android may suspend the GPU while this PWA sits in Recent Apps.
    // MapLibre rebuilds the style after WebGL restoration; this code requests
    // fresh layout/render frames when the page becomes visible again.
-   const refreshAfterResume=()=>{
+   refreshAfterResume=()=>{
     if(document.visibilityState==="hidden")return;
     [0,120,420,900].forEach(delay=>{
      const timer=window.setTimeout(()=>{
@@ -563,9 +587,9 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
      resumeTimers.push(timer);
     });
    };
-   const handleVisibilityChange=()=>{if(document.visibilityState==="visible")refreshAfterResume();};
-   const handleContextLost=()=>{contextLost=true;onStatus?.("loading");};
-   const handleContextRestored=()=>refreshAfterResume();
+   handleVisibilityChange=()=>{if(document.visibilityState==="visible")refreshAfterResume();};
+   handleContextLost=()=>{contextLost=true;onStatus?.("loading");};
+   handleContextRestored=()=>refreshAfterResume();
    document.addEventListener("visibilitychange",handleVisibilityChange);
    window.addEventListener("pageshow",refreshAfterResume);
    window.addEventListener("focus",refreshAfterResume);
@@ -574,15 +598,13 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    map.on("webglcontextrestored",handleContextRestored);
 
    loadTimeout=window.setTimeout(()=>{
-    if(!mapStyleReady){
-     reportStartupError(new Error("The map style did not finish loading before the startup timeout."));
-    }
-   },20000);
+    if(!mapStyleReady)useLocalFallback();
+   },6500);
    map.once("load",()=>{
     mapLoaded=true;
     if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
     try{
-     applyFutoCartography(map);
+     if(!fallbackActive)applyFutoCartography(map);
      map.resize();
      const overviewPadding=window.innerWidth<=760
       ?{top:78,right:26,bottom:78,left:26}
@@ -594,7 +616,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
      showCampusOverview(0);
      setMapReady(true);
      mapStyleReady=true;
-     onStatus?.("ready");
+     onStatus?.(fallbackActive?"limited":"ready");
      onReady?.({
       zoomIn:()=>map.zoomIn({duration:250}),
       zoomOut:()=>map.zoomOut({duration:250}),
@@ -611,7 +633,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    map.on("error",event=>{
     if(event?.error){
      console.warn("Map service:",event.error.message);
-     if(!mapLoaded)onStatus?.("error");
+     if(!mapLoaded&&!mapStyleReady&&!fallbackActive)useLocalFallback();
     }
    });
   }catch(error){
@@ -623,18 +645,20 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   return()=>{
    if(loadTimeout!==null)window.clearTimeout(loadTimeout);
    resumeTimers.forEach(timer=>window.clearTimeout(timer));
-   document.removeEventListener("visibilitychange",handleVisibilityChange);
-   window.removeEventListener("pageshow",refreshAfterResume);
-   window.removeEventListener("focus",refreshAfterResume);
-   window.removeEventListener("orientationchange",refreshAfterResume);
-   map?.off("style.load",handleStyleLoad);
-   map?.off("webglcontextlost",handleContextLost);
-   map?.off("webglcontextrestored",handleContextRestored);
-   gpsMarker.current?.remove();
-   inspectionMarker.current?.remove();
-   placeMarker.current?.remove();
-   originMarker.current?.remove();
-   destinationMarker.current?.remove();
+   if(handleVisibilityChange)document.removeEventListener("visibilitychange",handleVisibilityChange);
+   if(refreshAfterResume){
+    window.removeEventListener("pageshow",refreshAfterResume);
+    window.removeEventListener("focus",refreshAfterResume);
+    window.removeEventListener("orientationchange",refreshAfterResume);
+   }
+   if(handleStyleLoad)map?.off("style.load",handleStyleLoad);
+   if(handleContextLost)map?.off("webglcontextlost",handleContextLost);
+   if(handleContextRestored)map?.off("webglcontextrestored",handleContextRestored);
+   gpsMarker.current?.remove();gpsMarker.current=null;
+   inspectionMarker.current?.remove();inspectionMarker.current=null;
+   placeMarker.current?.remove();placeMarker.current=null;
+   originMarker.current?.remove();originMarker.current=null;
+   destinationMarker.current?.remove();destinationMarker.current=null;
    try{map?.remove();}catch(error){console.warn("FUTO MAPS map cleanup:",error);}
    mapRef.current=null;
   };

@@ -32,8 +32,11 @@ function Startup(){
   React.useEffect(()=>{
     const splash=document.getElementById("startup-splash");
     if(!splash)return;
+    let returning=false;
+    try{returning=localStorage.getItem("futo-maps-auth-active-v1")==="1";}catch{}
     splash.classList.add("startup-splash-ready");
-    const timeout=window.setTimeout(()=>splash.remove(),1750);
+    if(returning)splash.classList.add("startup-splash-fast");
+    const timeout=window.setTimeout(()=>splash.remove(),returning?300:1750);
     return()=>window.clearTimeout(timeout);
   },[]);
   return <AuthGate/>;

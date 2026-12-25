@@ -313,3 +313,5 @@ The catalogue now contains **308 records**: 306 coordinate-bearing entries and t
 - Run `npm test` and `npm run build` to verify the changes.
 
 - The original branded startup splash paints from the HTML before Firebase or the login form loads; it appears once per page launch.
+
+- Returning confirmed sessions reuse Firebase's cached identity token, warm the map bundle in parallel, and revalidate access without an account-checking screen. The account is now a separate full page; sign-out requires confirmation.

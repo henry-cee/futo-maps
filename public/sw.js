@@ -1,4 +1,4 @@
-const CACHE="futo-maps-shell-v11";
+const CACHE="futo-maps-shell-v12";
 const PHOTO_CACHE="futo-maps-photo-assets-v1";
 const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
 

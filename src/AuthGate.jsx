@@ -1,12 +1,19 @@
 import {lazy,Suspense,useEffect,useRef,useState} from "react";
-import {Compass,LogOut,Mail,Camera,X,ShieldCheck} from "lucide-react";
+import {Compass,LogOut,Mail,Camera,ArrowLeft,ShieldCheck} from "lucide-react";
 import {onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,sendEmailVerification,sendPasswordResetEmail,signOut,updateProfile,reload,getIdTokenResult} from "firebase/auth";
 import {doc,onSnapshot,setDoc,serverTimestamp,getDocFromServer} from "firebase/firestore";
 import {auth,db,persistenceReady} from "./lib/firebase.js";
 import {getDeviceId,classifySession,processAvatar} from "./lib/accountSession.js";
 import AccountAvatar from "./components/AccountAvatar.jsx";
 import "./auth.css";
-const MapApp=lazy(()=>import("./App.jsx"));
+let mapImport;
+const loadMap=()=>mapImport||(mapImport=import("./App.jsx"));
+const MapApp=lazy(loadMap);
+const ACTIVE_HINT="futo-maps-auth-active-v1";
+const hint=(active)=>{try{if(active)localStorage.setItem(ACTIVE_HINT,"1");else localStorage.removeItem(ACTIVE_HINT);}catch{}};
+function OpeningScreen({slow=false,message,onRetry,onSignOut}){
+  return <main className="auth-opening" role="status" aria-label="Opening FUTO Maps"><Brand/><div className="auth-loader" aria-hidden="true"/>{slow&&<div className="auth-opening-help"><p>{message||"The connection is taking longer than expected. Try again."}</p>{onRetry&&<button className="auth-secondary" onClick={onRetry}>Try again</button>}{onSignOut&&<button className="auth-link" onClick={onSignOut}>Sign out</button>}</div>}</main>;
+}
 
 const errorText=error=>{
  const code=error?.code;
@@ -26,7 +33,7 @@ const errorText=error=>{
 function Brand(){return <div className="auth-brand"><div className="auth-mark"><Compass size={27}/></div><div><strong>FUTO MAPS</strong><small>Explore Every Corner</small></div></div>}
 function GoogleIcon(){return <svg viewBox="0 0 48 48" width="21" height="21" aria-hidden="true"><path fill="#4285F4" d="M43.6 20.5H24v7.2h11.2a9.6 9.6 0 0 1-4.2 6.3v5.2h6.8c4-3.7 6.3-9.1 6.3-15.5 0-1.1-.2-2.2-.5-3.2z"/><path fill="#34A853" d="M24 44c5.4 0 10-1.8 13.3-4.8L30.5 34c-1.9 1.3-4.2 2-6.5 2-5.2 0-9.6-3.5-11.2-8.3h-7v5.4A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.8 27.7a12 12 0 0 1 0-7.4v-5.4h-7a20 20 0 0 0 0 18.2z"/><path fill="#EA4335" d="M24 12c2.9 0 5.5 1 7.5 2.9l5.9-5.8A20 20 0 0 0 5.8 14.9l7 5.4C14.4 15.5 18.8 12 24 12z"/></svg>}
 function Screen({children}){return <main className="auth-screen"><section className="auth-card"><Brand/>{children}</section></main>}
-function BusyScreen({text="Checking your account…",children}){return <Screen><div className="auth-loader" role="status"/><h1>{text}</h1>{children}</Screen>}
+
 export default function AuthGate(){
  const [user,setUser]=useState(undefined);
  const [phase,setPhase]=useState("checking");
@@ -40,6 +47,9 @@ export default function AuthGate(){
  const [avatar,setAvatar]=useState("");
  const [accountOpen,setAccountOpen]=useState(false);
  const [mapMounted,setMapMounted]=useState(false);
+ const [slowOpening,setSlowOpening]=useState(false);
+ const [confirmSignOut,setConfirmSignOut]=useState(false);
+ useEffect(()=>{if(phase!=="checking"){setSlowOpening(false);return;}const timer=setTimeout(()=>setSlowOpening(true),7000);return()=>clearTimeout(timer);},[phase,attempt]);
  const action=useRef(false),claim=useRef(false),sessionRef=useRef(null);
  const openAccount=()=>{setMessage("");setAccountOpen(true);};
  useEffect(()=>{if(!accountOpen)return;const key=e=>{if(e.key==="Escape")setAccountOpen(false);};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[accountOpen]);
@@ -49,50 +59,61 @@ export default function AuthGate(){
       if(action.current)return;
       claim.current=false;
       setUser(next);setAttempt(n=>n+1);
-      if(!next){setPhase("signedout");setMapMounted(false);setAccountOpen(false);setAvatar("");}
-      else setPhase(next.emailVerified?"checking":"verify");
+      if(!next){hint(false);setPhase("signedout");setMapMounted(false);setAccountOpen(false);setAvatar("");}
+      else {if(next.emailVerified)loadMap().catch(()=>{});setPhase(next.emailVerified?"checking":"verify");}
    });}).catch(e=>{setMessage(errorText(e));setUser(null);setPhase("signedout");});
    return()=>{disposed=true;unsub();};
  },[]);
  useEffect(()=>{
    if(!user||!user.emailVerified)return;
-   let cancelled=false,unsub=()=>{},profileUnsub=()=>{},sessionVersion=0;
+   let cancelled=false,unsub=()=>{},profileUnsub=()=>{},sessionVersion=0,serverConfirmed=false;
    const shouldClaim=claim.current;claim.current=false;
-   const lock=()=>{if(!cancelled)setPhase("checking");};
+   const lock=()=>{serverConfirmed=false;if(!cancelled)setPhase("checking");};
    const displaced=async()=>{
      if(cancelled)return;
-     setPhase("signedout");setMapMounted(false);setAccountOpen(false);setAvatar("");
+     hint(false);setPhase("signedout");setMapMounted(false);setAccountOpen(false);setConfirmSignOut(false);setAvatar("");
      setMessage("You signed in on another device or browser. Sign in again to use FUTO Maps here.");
      await signOut(auth); 
    };
    async function start(){
      try{
        const deviceId=getDeviceId();
-       const authTime=Number((await getIdTokenResult(user,true)).claims.auth_time);
+       // A restored user already has a valid cached ID token. Avoid an unnecessary
+       // network refresh; Firebase refreshes an expired token automatically.
+       loadMap().catch(()=>{});
+       const authTime=Number((await getIdTokenResult(user)).claims.auth_time);
        if(cancelled)return;
        const reference=doc(db,"sessions",user.uid);
        sessionRef.current=reference;
-       if(shouldClaim)await setDoc(reference,{deviceId,authTime,updatedAt:serverTimestamp()});
-       if(cancelled)return;
        let profileListening=false;
-       const evaluate=async(snapshot)=>{
+       const activate=()=>{
          if(cancelled)return;
-         const status=classifySession(snapshot,deviceId,authTime);
-         if(status==="checking"){setPhase("checking");return;}
-         if(status==="displaced"){await displaced();return;}
-         setPhase("active");setMapMounted(true);
+         serverConfirmed=true;hint(true);setPhase("active");setMapMounted(true);
          if(!profileListening){
            profileListening=true;
            profileUnsub=onSnapshot(doc(db,"profiles",user.uid),snap=>{if(!cancelled)setAvatar(snap.data()?.avatarDataUrl||"");},()=>{});
          }
        };
-       unsub=onSnapshot(reference,{includeMetadataChanges:true},evaluate,err=>{if(!cancelled){setPhase("checking");setMessage(errorText(err));}});
+       // An acknowledged server write has already authenticated the new session.
+       // Open immediately instead of waiting for a second round trip.
+       if(shouldClaim){await setDoc(reference,{deviceId,authTime,updatedAt:serverTimestamp()});if(cancelled)return;activate();}
+       if(cancelled)return;
+       const evaluate=async(snapshot)=>{
+         if(cancelled)return;
+         const status=classifySession(snapshot,deviceId,authTime);
+         if(status==="checking"){if(!serverConfirmed||!navigator.onLine)lock();return;}
+         if(status==="displaced"){await displaced();return;}
+         activate();
+       };
+       unsub=onSnapshot(reference,{includeMetadataChanges:true},evaluate,err=>{if(!cancelled){lock();setMessage(errorText(err));}});
        const verify=async()=>{
          if(cancelled)return;
          const version=++sessionVersion;
-         lock();
+         // Foreground/resume checks are silent while an already-confirmed
+         // session stays online. An offline or never-verified session remains locked.
+         if(!serverConfirmed||!navigator.onLine)lock();
          try{const snapshot=await getDocFromServer(reference);if(!cancelled&&version===sessionVersion)await evaluate(snapshot);}
-         catch{if(!cancelled&&version===sessionVersion)lock();}
+         catch{if(!cancelled&&version===sessionVersion&&!serverConfirmed)lock();}
        };
        sessionRef.current={verify,lock};
      }catch(err){
@@ -115,6 +136,7 @@ export default function AuthGate(){
  }
  function proceed(next,claimSession){
    claim.current=claimSession;
+   if(next.emailVerified)loadMap().catch(()=>{});
    setUser(next);setAttempt(n=>n+1);setPhase(next.emailVerified?"checking":"verify");setPassword("");
  }
  const submit=event=>{
@@ -134,7 +156,9 @@ export default function AuthGate(){
    });
  };
  const google=()=>run(async()=>{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await signInWithPopup(auth,provider);proceed(result.user,result.user.emailVerified);});
- const logout=()=>run(async()=>{setMapMounted(false);setAccountOpen(false);setPhase("signedout");await signOut(auth);setUser(null);setAvatar("");setMessage("");});
+ const logout=()=>run(async()=>{hint(false);setConfirmSignOut(false);setMapMounted(false);setAccountOpen(false);setPhase("signedout");await signOut(auth);setUser(null);setAvatar("");setMessage("");});
+ const requestSignOut=()=>setConfirmSignOut(true);
+ const confirmation=confirmSignOut&&<div className="signout-overlay"><section className="signout-dialog" role="alertdialog" aria-modal="true" aria-labelledby="signout-title"><h2 id="signout-title">Sign out?</h2><p>You'll need to sign in again to use FUTO Maps.</p><div className="signout-actions"><button className="auth-secondary" onClick={()=>setConfirmSignOut(false)}>Cancel</button><button className="auth-danger" disabled={busy} onClick={logout}>Sign out</button></div></section></div>;
  const verify=()=>run(async()=>{await reload(user);if(!user.emailVerified){setMessage("Your email is not verified yet. Open the verification link, then try again.");return;}await user.getIdToken(true);proceed(user,true);});
  const resend=()=>run(async()=>{await sendEmailVerification(user);setMessage("A new verification email has been sent.");});
  async function changeAvatar(event){
@@ -143,8 +167,8 @@ export default function AuthGate(){
    await run(async()=>{const data=await processAvatar(file);await setDoc(doc(db,"profiles",user.uid),{avatarDataUrl:data,updatedAt:serverTimestamp()});setAvatar(data);setMessage("Profile picture updated.");});
  }
  const account=user?{displayName:user.displayName,email:user.email,photoURL:user.photoURL,avatar}:null;
- if(user===undefined)return <BusyScreen/>;
- if(phase==="verify"&&user)return <Screen><Mail className="auth-feature-icon" size={35}/><h1>Verify your email</h1><p>Open the verification link sent to <strong>{user.email}</strong>, then return here.</p>{message&&<p role="status" className="auth-message">{message}</p>}<button className="auth-primary" disabled={busy} onClick={verify}>I've verified my email</button><button className="auth-secondary" disabled={busy} onClick={resend}>Resend verification email</button><button className="auth-link" disabled={busy} onClick={logout}>Sign out</button></Screen>;
+ if(user===undefined)return <OpeningScreen slow={slowOpening} message={message} onRetry={()=>window.location.reload()}/>;
+ if(phase==="verify"&&user)return <><Screen><Mail className="auth-feature-icon" size={35}/><h1>Verify your email</h1><p>Open the verification link sent to <strong>{user.email}</strong>, then return here.</p>{message&&<p role="status" className="auth-message">{message}</p>}<button className="auth-primary" disabled={busy} onClick={verify}>I've verified my email</button><button className="auth-secondary" disabled={busy} onClick={resend}>Resend verification email</button><button className="auth-link" disabled={busy} onClick={requestSignOut}>Sign out</button></Screen>{confirmation}</>;
  if(!user||phase==="signedout")return <Screen>
     <h1>{mode==="signup"?"Create your account":mode==="reset"?"Reset your password":"Welcome to FUTO Maps"}</h1><p>{mode==="signup"?"Create an account to explore your campus.":mode==="reset"?"Enter your email to receive a reset link.":"Sign in to find your way around FUTO."}</p>
     {mode!=="reset"&&<><button className="auth-google" disabled={busy} onClick={google}><GoogleIcon/> Continue with Google</button><div className="auth-divider"><span/>or use email<span/></div></>}
@@ -158,8 +182,9 @@ export default function AuthGate(){
     </form><p className="auth-switch">{mode==="signin"?"New to FUTO Maps?":"Already have an account?"} <button className="auth-link" onClick={()=>{setMessage("");setMode(mode==="signin"?"signup":"signin");}}>{mode==="signin"?"Create account":"Sign in"}</button></p>
  </Screen>;
  return <>
-   {mapMounted&&<div className={phase==="active"?"auth-map-host":"auth-map-host auth-map-suspended"} inert={phase!=="active"?true:undefined} aria-hidden={phase!=="active"||undefined}><Suspense fallback={<BusyScreen text="Opening FUTO Maps…"/>}><MapApp account={account} onOpenAccount={openAccount}/></Suspense></div>}
-   {phase!=="active"&&<BusyScreen text="Checking your session…"><p>Connect to the internet to securely open your account.</p>{message&&<p role="status" className="auth-message">{message}</p>}<button className="auth-secondary" onClick={()=>{if(sessionRef.current?.verify)sessionRef.current.verify();else setAttempt(v=>v+1);}}>Try again</button><button className="auth-link" onClick={logout}>Sign out</button></BusyScreen>}
-   {phase==="active"&&accountOpen&&<div className="account-overlay" onClick={()=>setAccountOpen(false)}><section className="account-card" role="dialog" aria-modal="true" aria-label="Your account" onClick={e=>e.stopPropagation()}><button className="account-close" aria-label="Close account" onClick={()=>{setAccountOpen(false);setMessage("");}}><X size={22}/></button><h2>Your account</h2><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p><label className="auth-secondary account-photo-change"><Camera size={17}/> {busy?"Please wait…":"Change profile picture"}<input type="file" accept="image/*" disabled={busy} onChange={changeAvatar}/></label>{message&&<p className="auth-message" role="status">{message}</p>}<div className="account-session"><ShieldCheck size={19}/> One active device or browser</div><button className="auth-primary" disabled={busy} onClick={logout}><LogOut size={17}/> Sign out</button></section></div>}
+   {mapMounted&&<div className={phase==="active"&&!accountOpen?"auth-map-host":"auth-map-host auth-map-suspended"} inert={phase!=="active"||accountOpen?true:undefined} aria-hidden={phase!=="active"||accountOpen||undefined}><Suspense fallback={<OpeningScreen/>}><MapApp account={account} onOpenAccount={openAccount}/></Suspense></div>}
+   {phase!=="active"&&<OpeningScreen slow={slowOpening||!!message} message={message} onRetry={()=>{if(sessionRef.current?.verify)sessionRef.current.verify();else setAttempt(v=>v+1);}} onSignOut={requestSignOut}/>}
+   {phase==="active"&&accountOpen&&<main className="account-page" aria-label="Your account"><header className="account-page-header"><button type="button" className="account-back" aria-label="Back to FUTO Maps" onClick={()=>{setAccountOpen(false);setMessage("");}}><ArrowLeft size={23}/></button><div><h1>Your account</h1><p>FUTO Maps</p></div></header><div className="account-page-content"><section className="account-page-profile"><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p><label className="auth-secondary account-photo-change"><Camera size={17}/> {busy?"Please wait…":"Change profile picture"}<input type="file" accept="image/*" disabled={busy} onChange={changeAvatar}/></label>{message&&<p className="auth-message" role="status">{message}</p>}</section><section className="account-page-security"><h2>Security</h2><div className="account-session"><ShieldCheck size={22}/><div><strong>One active device or browser</strong><p>Signing in somewhere else signs out this session.</p></div></div><button className="auth-danger account-signout" disabled={busy} onClick={requestSignOut}><LogOut size={18}/> Sign out</button></section></div></main>}
+   {confirmation}
  </>;
 }

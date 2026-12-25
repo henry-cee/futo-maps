@@ -23,6 +23,10 @@ assert.match(map,/reportStartupError/,"Map startup errors must be caught and rep
 assert.match(map,/let handleStyleLoad,refreshAfterResume,handleVisibilityChange/,"Map teardown must share callback scope with setup.");
 assert.match(map,/localCampusStyle/,"A failed remote basemap must retain local campus pins.");
 assert.match(map,/mapStyleReady/,"Map readiness must be separated from the slower basemap tile load.");
+assert.match(css,/\.map-canvas\.maplibregl-map\{position:absolute;inset:0;width:100%;height:100%/,
+  "A lazy-loaded MapLibre stylesheet must never collapse the map container.");
+assert.match(map,/mapContentRendered/,"Do not stop the watchdog until real basemap features have rendered.");
+assert.match(map,/resizeObserver=new ResizeObserver/,"Map dimensions must recover after container changes.");
 assert.match(map,/loadTimeout/,"A stalled map must trigger a recoverable startup state.");
 assert.match(map,/onStatus\?\.\("error"\)/,"Map initialisation failures must be exposed to the app.");
 assert.match(app,/mapStatus==="error"/,"A failed basemap must show an in-app retry prompt.");
@@ -61,10 +65,10 @@ assert.ok(map.includes("webglcontextlost"),"The map must detect WebGL context lo
 assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL context restoration.");
 assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
 assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
-assert.match(sw,/const CACHE="futo-maps-shell-v13"/,"The new release must refresh the installed app shell.");
+assert.match(sw,/const CACHE="futo-maps-shell-v14"/,"The new release must refresh the installed app shell.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
 assert.ok(sw.includes("fetchWithTimeout(request,3000)"),"Navigation must fall back to its cached app shell quickly on a weak connection.");
-assert.ok(sw.includes("fetchWithTimeout(request,4500)"),"A missing app script or stylesheet must have a bounded network wait.");
+assert.ok(sw.includes("fetchWithTimeout(request,30000)"),"A missing app script or stylesheet must have a bounded network wait.");
 assert.doesNotMatch(sw,/self\.skipWaiting|self\.clients\.claim/,"Service-worker updates must wait until the existing app session is closed.");
 const html=await read("index.html");
 assert.match(html,/id="startup-splash"/,"The original branded splash must be present before the auth application begins loading.");

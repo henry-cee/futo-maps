@@ -30,7 +30,7 @@ function setLayout(map,layerId,property,value){
  try{if(map.getLayer(layerId))map.setLayoutProperty(layerId,property,value);}catch(error){console.warn("FUTO map layout:",layerId,property,error);}
 }
 function applyFutoCartography(map){
- if(!map.isStyleLoaded())return;
+ // style.load means the layer definitions are available; tile downloads may still be pending.
  const dark=false;
  const layers=map.getStyle()?.layers||[];
  const smatRoadNameValues=["smart complex road","smart complex rd","smart copmlex road","smart copmlex rd"];
@@ -198,7 +198,7 @@ function applyFutoCartography(map){
    filter:["!=",["get","id"],"smat-complex"],
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],13.2,2.8,14.5,3.7,16,5,19,6.2],
-    "circle-color":["match",["get","kind"],"Community",dark?"#9bc8df":"#286a83",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"],
+    "circle-color":["case",["==",["get","kind"],"Community"],dark?"#9bc8df":"#286a83",["match",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"]],
     "circle-stroke-color":dark?"#f8faf7":"#ffffff",
     "circle-stroke-width":1.6,
     "circle-opacity":0.98
@@ -522,6 +522,8 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   let contextLost=false;
   let loadTimeout=null;
   let fallbackActive=false;
+  let mapContentRendered=false;
+  let resizeObserver=null;
   // These callbacks need effect scope: both construction and cleanup use them.
   let handleStyleLoad,refreshAfterResume,handleVisibilityChange,handleContextLost,handleContextRestored;
   const resumeTimers=[];
@@ -531,10 +533,10 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    onStatus?.("error");
   };
   const useLocalFallback=()=>{
-   if(!map||fallbackActive||mapStyleReady)return;
+   if(!map||fallbackActive||mapContentRendered)return;
    fallbackActive=true;
    if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
-   try{map.setStyle(localCampusStyle(),{diff:false});}
+   try{map.setStyle(localCampusStyle(),{diff:false});onStatus?.("limited");}
    catch(error){reportStartupError(error);}
   };
   try{
@@ -554,11 +556,44 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
     touchPitch:false
    });
    mapRef.current=map;
+   // The map is lazy-loaded after authentication. Its container must stay
+   // viewport-sized even when MapLibre's own stylesheet arrives later.
+   if(typeof ResizeObserver!=="undefined"){
+    resizeObserver=new ResizeObserver(()=>{if(mapRef.current===map){map.resize();map.triggerRepaint();}});
+    resizeObserver.observe(node.current);
+   }
    map.addControl(new NavigationControl({showCompass:true,showZoom:false}),"top-right");
    map.addControl(new ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
+   const initializeMapControls=()=>{
+    if(mapLoaded)return;
+    mapLoaded=true;
+    try{
+     map.resize();
+     const overviewPadding=window.innerWidth<=760
+      ?{top:78,right:26,bottom:78,left:26}
+      :{top:58,right:58,bottom:58,left:440};
+     const showCampusOverview=(duration=500)=>map.fitBounds(FUTO_MAP_BOUNDS,{
+      padding:overviewPadding,maxZoom:13.1,duration,essential:true
+     });
+     // Every full page load starts by fitting the entire FUTO + nearby-community map once.
+     showCampusOverview(0);
+     onReady?.({
+      zoomIn:()=>map.zoomIn({duration:250}),
+      zoomOut:()=>map.zoomOut({duration:250}),
+      showLocation:(coordinates)=>{
+       if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite))return;
+       if(!isWithinMapPanBounds(coordinates))return;
+       map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:650,essential:true});
+      },
+      reset:()=>showCampusOverview(500),
+      clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
+     });
+    }catch(error){reportStartupError(error);}
+   };
    handleStyleLoad=()=>{
     try{
      if(!fallbackActive)applyFutoCartography(map);
+     initializeMapControls();
      // The map style and overlay are ready before all visible tiles finish loading.
      // Show the live GPS marker at this point; never make it wait for the full load event.
      if(!mapStyleReady){
@@ -566,10 +601,21 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
       setMapReady(true);
       onStatus?.(fallbackActive?"limited":"ready");
      }
-     if(contextLost){contextLost=false;onStatus?.(fallbackActive?"limited":"ready");}
+     if(contextLost||fallbackActive){contextLost=false;onStatus?.(fallbackActive?"limited":"ready");}
     }catch(error){reportStartupError(error);}
    };
    map.on("style.load",handleStyleLoad);
+   // A downloaded style alone is not evidence that streets and buildings
+   // actually rendered. Only stop the loading watchdog when real map data is visible.
+   map.on("render",()=>{
+    if(mapContentRendered||fallbackActive||!mapStyleReady)return;
+    try{
+     if(map.queryRenderedFeatures().some(feature=>feature.source==="openmaptiles")){
+      mapContentRendered=true;
+      if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
+     }
+    }catch{}
+   });
 
    // Android may suspend the GPU while this PWA sits in Recent Apps.
    // MapLibre rebuilds the style after WebGL restoration; this code requests
@@ -598,38 +644,8 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    map.on("webglcontextrestored",handleContextRestored);
 
    loadTimeout=window.setTimeout(()=>{
-    if(!mapStyleReady)useLocalFallback();
-   },6500);
-   map.once("load",()=>{
-    mapLoaded=true;
-    if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
-    try{
-     if(!fallbackActive)applyFutoCartography(map);
-     map.resize();
-     const overviewPadding=window.innerWidth<=760
-      ?{top:78,right:26,bottom:78,left:26}
-      :{top:58,right:58,bottom:58,left:440};
-     const showCampusOverview=(duration=500)=>map.fitBounds(FUTO_MAP_BOUNDS,{
-      padding:overviewPadding,maxZoom:13.1,duration,essential:true
-     });
-     // Every full page load starts by fitting the entire FUTO + nearby-community map once.
-     showCampusOverview(0);
-     setMapReady(true);
-     mapStyleReady=true;
-     onStatus?.(fallbackActive?"limited":"ready");
-     onReady?.({
-      zoomIn:()=>map.zoomIn({duration:250}),
-      zoomOut:()=>map.zoomOut({duration:250}),
-      showLocation:(coordinates)=>{
-       if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite))return;
-       if(!isWithinMapPanBounds(coordinates))return;
-       map.easeTo({center:coordinates,zoom:Math.max(map.getZoom(),16.8),duration:650,essential:true});
-      },
-      reset:()=>showCampusOverview(500),
-      clearInspectionMarker:()=>{inspectionMarker.current?.remove();inspectionMarker.current=null;}
-     });
-    }catch(error){reportStartupError(error);}
-   });
+    if(!mapContentRendered)useLocalFallback();
+   },12000);
    map.on("error",event=>{
     if(event?.error){
      console.warn("Map service:",event.error.message);
@@ -644,6 +660,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   }
   return()=>{
    if(loadTimeout!==null)window.clearTimeout(loadTimeout);
+   resizeObserver?.disconnect();
    resumeTimers.forEach(timer=>window.clearTimeout(timer));
    if(handleVisibilityChange)document.removeEventListener("visibilitychange",handleVisibilityChange);
    if(refreshAfterResume){

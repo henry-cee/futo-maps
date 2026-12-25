@@ -1,4 +1,4 @@
-const CACHE="futo-maps-shell-v13";
+const CACHE="futo-maps-shell-v14";
 const PHOTO_CACHE="futo-maps-photo-assets-v1";
 const SHELL=["./","./index.html","./manifest.webmanifest","./favicon.svg"];
 
@@ -60,11 +60,11 @@ self.addEventListener("fetch",event=>{
 
  // Vite production JS/CSS filenames are content-hashed and immutable.
  // Serve cached app code immediately when Android resumes a backgrounded PWA.
- if(request.destination==="script"||request.destination==="style"){
+ if(request.destination==="script"||request.destination==="style"||request.destination==="worker"){
   event.respondWith((async()=>{
    const cached=await caches.match(request);
    if(cached)return cached;
-   try{return await cacheResponse(request,await fetchWithTimeout(request,4500));}
+   try{return await cacheResponse(request,await fetchWithTimeout(request,30000));}
    catch(error){return await caches.match(request)||Response.error();}
   })());
   return;

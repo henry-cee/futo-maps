@@ -19,7 +19,16 @@ function localCampusStyle(){
  },layers:[
   {id:"campus-fallback-background",type:"background",paint:{"background-color":"#e9f0e8"}},
   {id:"futo-map-area-outline",type:"line",source:"futo-map-area-outline",paint:{"line-color":"#236b45","line-width":2,"line-opacity":0.65,"line-dasharray":[2,1.5]}},
-  {id:"futo-fallback-circles",type:"circle",source:"futo-osm-campus",filter:["!=",["get","id"],"smat-complex"],paint:{"circle-radius":["interpolate",["linear"],["zoom"],9.8,1.8,13,3,16,5,19,6.2],"circle-color":["match",["get","kind"],"Community","#286a83","#176a48"],"circle-stroke-color":"#fff","circle-stroke-width":1.2}}
+  // Keep invisible hit targets so long-press inspection still identifies mapped places.
+  {id:"futo-fallback-circles",type:"circle",source:"futo-osm-campus",paint:{"circle-radius":6,"circle-opacity":0,"circle-stroke-opacity":0}},
+  // A style without a glyph URL uses locally rasterized text; keep location
+  // names readable even when the live basemap connection fails.
+  {id:"futo-fallback-labels",type:"symbol",source:"futo-osm-campus",layout:{
+   "symbol-placement":"point","text-field":["get","name"],"text-font":["sans-serif"],
+   "text-size":["interpolate",["linear"],["zoom"],9.8,8,14,10,18,13],
+   "text-max-width":12,"text-padding":3,"text-anchor":"bottom","text-allow-overlap":false,"text-ignore-placement":false,
+   "symbol-sort-key":["match",["get","kind"],"School",0,"College",0,"Landmark",1,"Community",2,3]
+  },paint:{"text-color":"#1f3b2a","text-halo-color":"#ffffff","text-halo-width":2}}
  ]};
 }
 
@@ -189,19 +198,18 @@ function applyFutoCartography(map){
     "text-halo-blur":0.2
    }
   },futoSymbolBefore);
+  // Ordinary locations are text-only. Preserve the invisible hit targets
+  // at their original coordinates for long press, selection and inspection.
   map.addLayer({
    id:"futo-osm-circles",
    type:"circle",
    source:"futo-osm-campus",
    minzoom:13.2,
-   // SMAT Complex remains named, but its separate green point marker is intentionally hidden.
    filter:["!=",["get","id"],"smat-complex"],
    paint:{
     "circle-radius":["interpolate",["linear"],["zoom"],13.2,2.8,14.5,3.7,16,5,19,6.2],
-    "circle-color":["case",["==",["get","kind"],"Community"],dark?"#9bc8df":"#286a83",["match",["get","coordinateStatus"],"THIRD_PARTY_MAPPED_NOT_FIELD_VERIFIED",dark?"#9bc8df":"#286a83","RESEARCH_REFERENCE_NOT_FIELD_VERIFIED",dark?"#f3d28d":"#98630e","GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED",dark?"#c5b4ff":"#62509a","PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED",dark?"#f0c78f":"#92601e","PROVISIONAL_AREA_REFERENCE_NOT_FIELD_VERIFIED",dark?"#d4b5e8":"#76528e",dark?"#edbd79":"#176a48"]],
-    "circle-stroke-color":dark?"#f8faf7":"#ffffff",
-    "circle-stroke-width":1.6,
-    "circle-opacity":0.98
+    "circle-opacity":0,
+    "circle-stroke-opacity":0
    }
   },futoSymbolBefore);
   map.addLayer({

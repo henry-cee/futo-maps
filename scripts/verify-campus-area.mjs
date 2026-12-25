@@ -10,7 +10,7 @@ assert.doesNotMatch(mapCanvasSource,/id:"futo-user-observed-labels"/,"User-obser
 assert.match(mapCanvasSource,/GIS_FIELD_SURVEY_NOT_FIELD_VERIFIED/,"GIS survey-derived references must enter the campus overlay.");
 assert.match(mapCanvasSource,/PUBLIC_DIRECTORY_PLUS_CODE_NOT_FIELD_VERIFIED/,"Plus Code hostel references must enter the campus overlay.");
 assert.doesNotMatch(mapCanvasSource,/cluster:true|clusterRadius|clusterMaxZoom|futo-osm-clusters|futo-osm-cluster-counts|getClusterExpansionZoom|point_count/,"Numbered clusters must not be used.");
-assert.match(mapCanvasSource,/id:"futo-osm-circles"[\s\S]*?minzoom:13\.2/,"Individual place dots must appear at closer zoom levels.");
+assert.match(mapCanvasSource,/id:"futo-osm-circles"[\s\S]*?"circle-opacity":0,[\s\S]*?"circle-stroke-opacity":0/,"Ordinary place dots must remain invisible while their hit targets remain.");
 assert.match(mapCanvasSource,/id:"futo-osm-labels"[\s\S]*?minzoom:13\.6[\s\S]*?"text-allow-overlap":false[\s\S]*?"text-ignore-placement":false/,"Campus labels must use normal collision management.");
 const mapped=campusPlaces.filter(place=>Array.isArray(place.coordinates));
 const urbanPlanning=campusPlaces.find(place=>place.id==="dept-urban-and-regional-planning");

@@ -65,7 +65,7 @@ assert.ok(map.includes("webglcontextlost"),"The map must detect WebGL context lo
 assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL context restoration.");
 assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
 assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
-assert.match(sw,/const CACHE="futo-maps-shell-v14"/,"The new release must refresh the installed app shell.");
+assert.match(sw,/const CACHE="futo-maps-shell-v15"/,"The new release must refresh the installed app shell.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
 assert.ok(sw.includes("fetchWithTimeout(request,3000)"),"Navigation must fall back to its cached app shell quickly on a weak connection.");
 assert.ok(sw.includes("fetchWithTimeout(request,30000)"),"A missing app script or stylesheet must have a bounded network wait.");

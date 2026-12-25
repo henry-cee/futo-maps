@@ -1,9 +1,10 @@
 import {lazy,Suspense,useEffect,useRef,useState} from "react";
-import {Compass,LogOut,Mail,Camera,ArrowLeft,ShieldCheck} from "lucide-react";
+import {Compass,LogOut,Mail,Camera,ArrowLeft,ShieldCheck,House,MapPin} from "lucide-react";
 import {onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,sendEmailVerification,sendPasswordResetEmail,signOut,updateProfile,reload,getIdTokenResult} from "firebase/auth";
-import {doc,onSnapshot,setDoc,serverTimestamp,getDocFromServer} from "firebase/firestore";
+import {doc,onSnapshot,setDoc,serverTimestamp,getDocFromServer,deleteDoc} from "firebase/firestore";
 import {auth,db,persistenceReady} from "./lib/firebase.js";
 import {getDeviceId,classifySession,processAvatar} from "./lib/accountSession.js";
+import {normalizeHomePoint} from "./lib/homeLocation.js";
 import AccountAvatar from "./components/AccountAvatar.jsx";
 import "./auth.css";
 let mapImport;
@@ -47,6 +48,71 @@ export default function AuthGate(){
  const [avatar,setAvatar]=useState("");
  const [accountOpen,setAccountOpen]=useState(false);
  const [mapMounted,setMapMounted]=useState(false);
+ const [homeRecord,setHomeRecord]=useState(null);
+ const [homeAttempt,setHomeAttempt]=useState(0);
+ const [homePicking,setHomePicking]=useState(false);
+ const [homeDraft,setHomeDraft]=useState(null);
+ const [homeBusy,setHomeBusy]=useState(false);
+ const [homeError,setHomeError]=useState("");
+ const [homeMessage,setHomeMessage]=useState("");
+ const [homeRemoveConfirm,setHomeRemoveConfirm]=useState(false);
+ const homeWrite=useRef(false);
+ const home=homeRecord&&homeRecord.uid===user?.uid?homeRecord.point:null;
+ const homeStatus=homeRecord&&homeRecord.uid===user?.uid?homeRecord.status:"loading";
+ const activeUid=phase==="active"?user?.uid:null;
+ // Home data is fetched only after the authenticated session has been confirmed.
+ // It is held in account-scoped memory, never in localStorage or the shared map catalogue.
+ useEffect(()=>{
+   if(!activeUid)return;
+   let disposed=false;
+   const uid=activeUid;
+   const unsubscribe=onSnapshot(doc(db,"homes",uid),{includeMetadataChanges:true},snapshot=>{
+     if(disposed||snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
+     setHomeRecord({uid,status:"ready",point:normalizeHomePoint(snapshot.data())});
+   },()=>{if(!disposed)setHomeRecord({uid,status:"error",point:null});});
+   return()=>{disposed=true;unsubscribe();};
+ },[activeUid,homeAttempt]);
+ useEffect(()=>{
+   setHomePicking(false);setHomeDraft(null);setHomeError("");setHomeMessage("");setHomeRemoveConfirm(false);setHomeRecord(null);
+ },[user?.uid]);
+ const retryHome=()=>{setHomeRecord(null);setHomeAttempt(n=>n+1);};
+ const beginHomePick=()=>{
+   if(homeStatus!=="ready"||homeBusy)return;
+   setHomeError("");setHomeMessage("");setHomeDraft(home);setHomePicking(true);setAccountOpen(false);setHomeRemoveConfirm(false);
+ };
+ const cancelHomePick=()=>{
+   if(homeWrite.current)return;
+   setHomePicking(false);setHomeDraft(null);setHomeError("");setAccountOpen(true);
+ };
+ const selectHomePoint=point=>{
+   if(homeWrite.current)return;
+   const normalized=normalizeHomePoint(point);
+   if(!normalized){setHomeError("Choose a point inside FUTO or the nearby mapped communities.");return;}
+   setHomeDraft(normalized);setHomeError("");
+ };
+ const writeHome=async(remove=false)=>{
+   if(homeWrite.current||!activeUid||auth.currentUser?.uid!==activeUid)return;
+   const point=normalizeHomePoint(homeDraft);
+   if(!remove&&!point){setHomeError("Tap the map to select your Home first.");return;}
+   if(!navigator.onLine){setHomeError("Connect to the internet to save your changes.");return;}
+   const uid=activeUid;
+   homeWrite.current=true;setHomeBusy(true);setHomeError("");setHomeMessage("");
+   try{
+     const reference=doc(db,"homes",uid);
+     if(remove)await deleteDoc(reference);
+     else await setDoc(reference,{...point,updatedAt:serverTimestamp()});
+     if(auth.currentUser?.uid!==uid)return;
+     setHomeRecord({uid,status:"ready",point:remove?null:point});
+     setHomePicking(false);setHomeDraft(null);setHomeRemoveConfirm(false);setAccountOpen(true);
+     setHomeMessage(remove?"Home removed.":"Home location saved.");
+   }catch(error){if(auth.currentUser?.uid===uid)setHomeError(errorText(error));}
+   finally{homeWrite.current=false;setHomeBusy(false);}
+ };
+ useEffect(()=>{
+   if(!homePicking)return;
+   const key=e=>{if(e.key==="Escape")cancelHomePick();};
+   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
+ },[homePicking]);
  const [slowOpening,setSlowOpening]=useState(false);
  const [confirmSignOut,setConfirmSignOut]=useState(false);
  useEffect(()=>{if(phase!=="checking"){setSlowOpening(false);return;}const timer=setTimeout(()=>setSlowOpening(true),7000);return()=>clearTimeout(timer);},[phase,attempt]);
@@ -166,7 +232,7 @@ export default function AuthGate(){
    if(!file)return;
    await run(async()=>{const data=await processAvatar(file);await setDoc(doc(db,"profiles",user.uid),{avatarDataUrl:data,updatedAt:serverTimestamp()});setAvatar(data);setMessage("Profile picture updated.");});
  }
- const account=user?{displayName:user.displayName,email:user.email,photoURL:user.photoURL,avatar}:null;
+ const account=user?{displayName:user.displayName,email:user.email,photoURL:user.photoURL,avatar,home,homeStatus}:null;
  if(user===undefined)return <OpeningScreen slow={slowOpening} message={message} onRetry={()=>window.location.reload()}/>;
  if(phase==="verify"&&user)return <><Screen><Mail className="auth-feature-icon" size={35}/><h1>Verify your email</h1><p>Open the verification link sent to <strong>{user.email}</strong>, then return here.</p>{message&&<p role="status" className="auth-message">{message}</p>}<button className="auth-primary" disabled={busy} onClick={verify}>I've verified my email</button><button className="auth-secondary" disabled={busy} onClick={resend}>Resend verification email</button><button className="auth-link" disabled={busy} onClick={requestSignOut}>Sign out</button></Screen>{confirmation}</>;
  if(!user||phase==="signedout")return <Screen>
@@ -182,9 +248,14 @@ export default function AuthGate(){
     </form><p className="auth-switch">{mode==="signin"?"New to FUTO Maps?":"Already have an account?"} <button className="auth-link" onClick={()=>{setMessage("");setMode(mode==="signin"?"signup":"signin");}}>{mode==="signin"?"Create account":"Sign in"}</button></p>
  </Screen>;
  return <>
-   {mapMounted&&<div className={phase==="active"&&!accountOpen?"auth-map-host":"auth-map-host auth-map-suspended"} inert={phase!=="active"||accountOpen?true:undefined} aria-hidden={phase!=="active"||accountOpen||undefined}><Suspense fallback={<OpeningScreen/>}><MapApp account={account} onOpenAccount={openAccount}/></Suspense></div>}
+   {mapMounted&&<div className={phase==="active"&&!accountOpen?"auth-map-host":"auth-map-host auth-map-suspended"} inert={phase!=="active"||accountOpen?true:undefined} aria-hidden={phase!=="active"||accountOpen||undefined}><Suspense fallback={<OpeningScreen/>}><MapApp account={account} onOpenAccount={openAccount} homePicker={homePicking?{draft:homeDraft,busy:homeBusy,error:homeError,onPick:selectHomePoint,onCancel:cancelHomePick,onSave:()=>writeHome(false)}:null}/></Suspense></div>}
    {phase!=="active"&&<OpeningScreen slow={slowOpening||!!message} message={message} onRetry={()=>{if(sessionRef.current?.verify)sessionRef.current.verify();else setAttempt(v=>v+1);}} onSignOut={requestSignOut}/>}
-   {phase==="active"&&accountOpen&&<main className="account-page" aria-label="Your account"><header className="account-page-header"><button type="button" className="account-back" aria-label="Back to FUTO Maps" onClick={()=>{setAccountOpen(false);setMessage("");}}><ArrowLeft size={23}/></button><div><h1>Your account</h1><p>FUTO Maps</p></div></header><div className="account-page-content"><section className="account-page-profile"><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p><label className="auth-secondary account-photo-change"><Camera size={17}/> {busy?"Please wait…":"Change profile picture"}<input type="file" accept="image/*" disabled={busy} onChange={changeAvatar}/></label>{message&&<p className="auth-message" role="status">{message}</p>}</section><section className="account-page-security"><h2>Security</h2><div className="account-session"><ShieldCheck size={22}/><div><strong>One active device or browser</strong><p>Signing in somewhere else signs out this session.</p></div></div><button className="auth-danger account-signout" disabled={busy} onClick={requestSignOut}><LogOut size={18}/> Sign out</button></section></div></main>}
+   {phase==="active"&&accountOpen&&<main className="account-page" aria-label="Your account"><header className="account-page-header"><button type="button" className="account-back" aria-label="Back to FUTO Maps" onClick={()=>{setAccountOpen(false);setMessage("");}}><ArrowLeft size={23}/></button><div><h1>Your account</h1><p>FUTO Maps</p></div></header><div className="account-page-content"><section className="account-page-profile"><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p><label className="auth-secondary account-photo-change"><Camera size={17}/> {busy?"Please wait…":"Change profile picture"}<input type="file" accept="image/*" disabled={busy} onChange={changeAvatar}/></label>{message&&<p className="auth-message" role="status">{message}</p>}</section><section className="account-page-home" aria-label="Saved Home location"><div className="account-home-title"><div className="account-home-icon"><House size={24}/></div><div><h2>Home</h2><p>Save your home in FUTO for faster directions.</p></div></div>
+    {homeStatus==="loading"?<p role="status">Loading saved Home…</p>:homeStatus==="error"?<><p>Could not load Home. Check your connection.</p><button className="auth-secondary" onClick={retryHome}>Try again</button></>:<>
+    {home?<div className="account-home-saved"><MapPin size={19}/><div><strong>Home saved</strong><small>{home.latitude.toFixed(6)}, {home.longitude.toFixed(6)}</small></div></div>:<p className="account-home-empty">No home location set yet.</p>}
+    <button className="auth-primary" onClick={beginHomePick} disabled={homeBusy}><MapPin size={18}/> {home?"Change Home on map":"Set Home on map"}</button>
+    {home&&(homeRemoveConfirm?<div className="account-home-remove"><p>Remove your saved Home?</p><div className="signout-actions"><button className="auth-secondary" onClick={()=>setHomeRemoveConfirm(false)} disabled={homeBusy}>Cancel</button><button className="auth-danger" onClick={()=>writeHome(true)} disabled={homeBusy}>{homeBusy?"Removing…":"Remove Home"}</button></div></div>:<button className="auth-link" onClick={()=>{setHomeRemoveConfirm(true);setHomeError("");}}>Remove Home</button>)}
+    </>}{homeError&&<p className="auth-message" role="alert">{homeError}</p>}{homeMessage&&<p className="auth-message" role="status">{homeMessage}</p>}<p className="account-home-private"><ShieldCheck size={14}/> Only your signed-in account can access this saved location. Route endpoints are sent to the routing service when you request directions.</p></section><section className="account-page-security"><h2>Security</h2><div className="account-session"><ShieldCheck size={22}/><div><strong>One active device or browser</strong><p>Signing in somewhere else signs out this session.</p></div></div><button className="auth-danger account-signout" disabled={busy} onClick={requestSignOut}><LogOut size={18}/> Sign out</button></section></div></main>}
    {confirmation}
  </>;
 }

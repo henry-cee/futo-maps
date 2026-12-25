@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from "react";
-import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Copy,Download,Footprints,GraduationCap,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
+import {ArrowUpRight,Bookmark,BookmarkCheck,Bus,Building2,Check,ChevronRight,Clock3,Compass,Copy,Download,Footprints,GraduationCap,House,LocateFixed,MapPin,Menu,Minus,Navigation,Plus,RefreshCw,Route,Search,ShieldCheck,Sparkles,WifiOff,X} from "lucide-react";
 import MapCanvas from "./components/MapCanvas.jsx";
 import FullscreenPhoto from "./components/FullscreenPhoto.jsx";
 import {AccountButton} from "./components/AccountAvatar.jsx";
@@ -9,6 +9,7 @@ import {requestCampusRoute} from "./lib/routing.js";
 import {isWithinFutoMapArea,isWithinMapPanBounds} from "./data/campusBoundary.js";
 import {haversineDistanceKm} from "./lib/geo.js";
 import {calculateRouteProgress} from "./lib/routeProgress.js";
+import {HOME_PLACE_ID,homeCoordinates,privateHomePlace} from "./lib/homeLocation.js";
 import {prioritizeSelectedPlace} from "./lib/placeSearchPriority.js";
 
 const normalizeMapPlaceName=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -27,7 +28,7 @@ try{
   localStorage.removeItem("futo-maps-session-v1");
   localStorage.removeItem("futo-maps-camera-v1");
 }catch{}
-export default function App({account,onOpenAccount}) {
+export default function App({account,onOpenAccount,homePicker=null}) {
   const [query,setQuery]=useState("");
   const [filter,setFilter]=useState("All");
   const [selected,setSelected]=useState(null);
@@ -57,6 +58,20 @@ export default function App({account,onOpenAccount}) {
   const [panel,setPanel]=useState(true);
   const mapActions=useRef(null);
   const pendingLocationCenterRef=useRef(null);
+  const homePoint=account?.home||null;
+  const savedHomeCoordinates=homeCoordinates(homePoint);
+  const homeKey=savedHomeCoordinates?.join(",")||"";
+  const isHomeDestination=destinationPlace?.id===HOME_PLACE_ID;
+  const priorHomeKey=useRef(homeKey);
+  const homePickerActive=Boolean(homePicker);
+  // Editing an existing Home starts near it without changing the opening
+  // camera or automatic GPS behavior in normal map mode.
+  useEffect(()=>{
+    if(homePickerActive&&savedHomeCoordinates){
+      mapActions.current?.showLocation(savedHomeCoordinates);
+    }
+  },[homePickerActive]);
+
   const routeRequestIdRef=useRef(0);
   const locationRequestRef=useRef(0);
   const gpsFixRef=useRef(gps);
@@ -324,6 +339,44 @@ export default function App({account,onOpenAccount}) {
 
   const installApplication=async()=>{if(!installPrompt)return;try{await installPrompt.prompt();await installPrompt.userChoice;}catch(error){console.warn("FUTO MAPS install prompt:",error);}setInstallPrompt(null);};
   const stopNavigation=()=>{if(navigationWatchRef.current!==null&&navigator.geolocation)navigator.geolocation.clearWatch(navigationWatchRef.current);navigationWatchRef.current=null;setNavigation(null);}
+  const invalidateHomeRoute=()=>{
+    routeRequestIdRef.current+=1;
+    stopNavigation();
+    setRouteLoading(false);
+    setRouteResult(null);
+  };
+  const clearRouteIfHome=()=>{
+    if(originMode==="home"||isHomeDestination)invalidateHomeRoute();
+  };
+  useEffect(()=>{
+    if(priorHomeKey.current===homeKey)return;
+    priorHomeKey.current=homeKey;
+    if(originMode!=="home"&&!isHomeDestination)return;
+    invalidateHomeRoute();
+    if(!savedHomeCoordinates){
+      if(originMode==="home")setOriginMode("main-gate");
+      if(isHomeDestination){setDestinationPlace(null);setDestinationQuery("");setMapDestination(null);}
+      setRouteMessage("Home is no longer saved. Choose another route endpoint.");
+    }else{
+      if(isHomeDestination)setDestinationPlace(privateHomePlace(homePoint));
+      setRouteMessage("Home updated. Find your route again.");
+    }
+  },[homeKey]);
+  const selectHomeEndpoint=field=>{
+    if(!savedHomeCoordinates){onOpenAccount?.();return;}
+    invalidateHomeRoute();
+    setActiveRouteField("");setMapPickMode("");
+    if(field==="origin"){
+      // Do not let an earlier one-shot GPS request overwrite an explicitly chosen Home.
+      locationRequestRef.current+=1;
+      pendingLocationCenterRef.current=null;
+      setOriginMode("home");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);
+      setRouteMessage("Home selected as the starting point.");
+    }else{
+      setDestinationPlace(privateHomePlace(homePoint));setDestinationQuery("Home");setMapDestination(null);
+      setRouteMessage("Home selected as the destination.");
+    }
+  };
   const clearSearchDestinationRoute=(place)=>{
     if(!place)return false;
     const destinationMatches=destinationPlace?.id===place.id||
@@ -465,7 +518,7 @@ export default function App({account,onOpenAccount}) {
     liveLocationRestartRef.current?.();
     // A Locate request starts the continuous foreground GPS tracker as well
     // as an immediate fresh fix so the map can centre without waiting for the watch.
-    if(forDirections)stopNavigation();
+    if(forDirections){clearRouteIfHome();stopNavigation();}
     const requestId=++locationRequestRef.current;
     let hasLocation=false;
     let hasCenteredOnLocation=false;
@@ -566,11 +619,13 @@ export default function App({account,onOpenAccount}) {
   };
 
   const openDirections=()=>{
+    clearRouteIfHome();
     setDirections(true);
     setPanel(true);
     if(selected){
       setDestinationQuery(selected.name);
       setDestinationPlace(selected);
+      setMapDestination(null);
     }
     setRouteResult(null);
     setNotice("Finding your current position and setting it as the starting point…");
@@ -585,6 +640,7 @@ export default function App({account,onOpenAccount}) {
   };
 
   const beginMapPick=(field)=>{
+    clearRouteIfHome();
     setActiveRouteField("");
     setMapPickMode(field);
     setPanel(false);
@@ -594,6 +650,7 @@ export default function App({account,onOpenAccount}) {
   };
 
   const selectRoutePlace=(field,place)=>{
+    clearRouteIfHome();
     const resolvedPlace=resolveMapDestination(place);
     if(field==="origin"){
       setOriginMode("place");
@@ -618,13 +675,17 @@ export default function App({account,onOpenAccount}) {
   const checkRoute=async({destinationPoint=null,reopenPanel=false}={})=>{
     if(originMode==="place"&&!originPlace){setRouteMessage("Search for and select a starting place from the suggestions.");if(reopenPanel)setPanel(true);return;}
     if(originMode==="current"&&!gps){setRouteMessage(locationState==="outside"?"Your GPS position is outside the expanded FUTO and nearby-community map area. Move into this region and update your location.":"Your GPS position is not ready. Tap Current location and allow location access.");if(reopenPanel)setPanel(true);return;}
+    if(originMode==="home"&&!savedHomeCoordinates){setRouteMessage("Set your Home location in Your account first.");if(reopenPanel)setPanel(true);return;}
     if(originMode==="map"&&!mapOrigin){setRouteMessage("Choose a starting point on the map.");if(reopenPanel)setPanel(true);return;}
     if(!destinationPoint&&!destinationPlace&&!mapDestination){setRouteMessage("Search for a destination or use Pick on map to choose its exact position.");if(reopenPanel)setPanel(true);return;}
-    const originCoordinates=originMode==="current"&&gps?[gps.longitude,gps.latitude]:originMode==="map"&&mapOrigin?[mapOrigin.longitude,mapOrigin.latitude]:originMode==="main-gate"?mainGate?.coordinates:originMode==="roundabout"?roundabout?.coordinates:originPlace?.mapDestinationCoordinates||originPlace?.coordinates;
-    const destinationCoordinates=destinationPoint?[destinationPoint.longitude,destinationPoint.latitude]:mapDestination?[mapDestination.longitude,mapDestination.latitude]:destinationPlace?.mapDestinationCoordinates||destinationPlace?.coordinates;
+    const originCoordinates=originMode==="current"&&gps?[gps.longitude,gps.latitude]:originMode==="map"&&mapOrigin?[mapOrigin.longitude,mapOrigin.latitude]:originMode==="main-gate"?mainGate?.coordinates:originMode==="roundabout"?roundabout?.coordinates:originMode==="home"?savedHomeCoordinates:originPlace?.mapDestinationCoordinates||originPlace?.coordinates;
+    const destinationCoordinates=destinationPoint?[destinationPoint.longitude,destinationPoint.latitude]:mapDestination?[mapDestination.longitude,mapDestination.latitude]:isHomeDestination?savedHomeCoordinates:destinationPlace?.mapDestinationCoordinates||destinationPlace?.coordinates;
     if(!originCoordinates){setRouteMessage("This starting place has no mapped pin. Choose FUTO Main Entrance, use GPS, or pick a point on the map.");if(reopenPanel)setPanel(true);return;}
     if(!destinationCoordinates){setRouteMessage("This place has no mapped pin yet. Use Pick on map and tap the campus building or facility location.");if(reopenPanel)setPanel(true);return;}
     if(!isWithinFutoMapArea(originCoordinates)||!isWithinFutoMapArea(destinationCoordinates)){setRouteMessage("Both route endpoints must be inside the FUTO and nearby-community regional map area.");if(reopenPanel)setPanel(true);return;}
+    if((originMode==="home"||isHomeDestination)&&originCoordinates[0]===destinationCoordinates[0]&&originCoordinates[1]===destinationCoordinates[1]){
+      invalidateHomeRoute();setRouteMessage("You're already at the selected destination. Choose a different starting point or destination.");if(reopenPanel)setPanel(true);return;
+    }
     stopNavigation();
     const requestId=++routeRequestIdRef.current;
     setRouteLoading(true);setRouteResult(null);setRouteMessage("Calculating a mapped "+(mode==="walk"?"walking":"road")+" route…");
@@ -633,19 +694,21 @@ export default function App({account,onOpenAccount}) {
       if(requestId!==routeRequestIdRef.current)return;
       const distance=result.distanceMeters>=1000?(result.distanceMeters/1000).toFixed(2)+" km":Math.round(result.distanceMeters)+" m";
       const minutes=Math.max(1,Math.round(result.durationSeconds/60));
-      setRouteResult({...result,originCoordinates,destinationCoordinates,fromLabel:originMode==="main-gate"?"FUTO Main Entrance":originMode==="current"?"Current location":originMode==="map"?"Map starting point":originPlace?.name||"Old SEET Roundabout",toLabel:destinationPoint||mapDestination?"Selected map point":destinationPlace?.name||"Selected destination",approximateDestination:false});
+      setRouteResult({...result,originCoordinates,destinationCoordinates,fromLabel:originMode==="main-gate"?"FUTO Main Entrance":originMode==="current"?"Current location":originMode==="map"?"Map starting point":originMode==="home"?"Home":originPlace?.name||"Old SEET Roundabout",toLabel:destinationPoint||mapDestination?"Selected map point":destinationPlace?.name||"Selected destination",approximateDestination:false});
       setRouteMessage("Route found: "+distance+" · estimated "+minutes+" min. The line follows the available OpenStreetMap "+(mode==="walk"?"footpath":"road")+" network.");
     }catch(error){if(requestId===routeRequestIdRef.current){setRouteResult(null);setRouteMessage(error instanceof Error?error.message:"A route could not be calculated. Please try again.");}}
     finally{if(requestId===routeRequestIdRef.current){setRouteLoading(false);if(reopenPanel)setPanel(true);}}
   };
   
   const handleMapPick=(point)=>{
+    if(homePicker){homePicker.onPick(point);return;}
     if(!isWithinFutoMapArea([point.longitude,point.latitude])){
       setRouteMessage("Choose a point inside the FUTO and nearby-community regional map area.");
       setPanel(true);
       return;
     }
     if(mapPickMode==="origin"){
+      clearRouteIfHome();
       setOriginMode("map");
       setOriginPlace(null);
       setOriginQuery("");
@@ -655,6 +718,7 @@ export default function App({account,onOpenAccount}) {
       setMapPickMode("");
       setPanel(true);
     }else if(mapPickMode==="destination"){
+      clearRouteIfHome();
       setDestinationPlace(null);
       setDestinationQuery("");
       setMapDestination(point);
@@ -683,8 +747,8 @@ export default function App({account,onOpenAccount}) {
   };
 
   return (
-    <main className="app-shell" data-theme="light">
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} pickMode={mapPickMode} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:mapDestination} routeResult={routeResult}/>
+    <main className={homePickerActive?"app-shell home-picking":"app-shell"} data-theme="light">
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} pickMode={homePickerActive?"home":mapPickMode} homePreviewPoint={homePicker?.draft} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:originMode==="home"?homePoint:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:isHomeDestination?homePoint:mapDestination} routeResult={routeResult}/>
       {mapStatus==="error"&&<div className="map-load-error" role="alert">
         <strong>The map could not start.</strong>
         <span>Check your internet connection and reload the map.</span>
@@ -713,25 +777,27 @@ export default function App({account,onOpenAccount}) {
             <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Close directions sidebar" title="Close directions sidebar"><X size={19}/></button></div>
             <label className="field-label">START FROM</label>
             <div className="origin-shortcuts">
-              <button className={originMode==="main-gate"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("main-gate");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("FUTO Main Entrance selected as the starting point.");}}><MapPin size={15}/> FUTO Main Entrance</button>
+              <button className={originMode==="main-gate"?"origin-chip selected":"origin-chip"} onClick={()=>{clearRouteIfHome();setOriginMode("main-gate");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("FUTO Main Entrance selected as the starting point.");}}><MapPin size={15}/> FUTO Main Entrance</button>
               <button className={originMode==="current"?"origin-chip selected":"origin-chip"} onClick={()=>locate(true)}><LocateFixed size={15}/> Current location</button>
-              <button className={originMode==="roundabout"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("roundabout");setOriginPlace(roundabout);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("Old SEET Roundabout selected. Its mapped reference has not been field-survey verified.");}}><Compass size={15}/> Old SEET Roundabout</button>
-              <button className={originMode==="place"?"origin-chip selected":"origin-chip"} onClick={()=>{setOriginMode("place");setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");setRouteMessage("Search for any school, department, building, landmark or facility in FUTO.");}}><Search size={15}/> Search any place</button>
+              <button className={originMode==="roundabout"?"origin-chip selected":"origin-chip"} onClick={()=>{clearRouteIfHome();setOriginMode("roundabout");setOriginPlace(roundabout);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("Old SEET Roundabout selected. Its mapped reference has not been field-survey verified.");}}><Compass size={15}/> Old SEET Roundabout</button>
+              <button type="button" aria-label="Start from Home" className={originMode==="home"?"origin-chip selected":"origin-chip"} onClick={()=>selectHomeEndpoint("origin")}><House size={15}/> {savedHomeCoordinates?"Home":"Set Home"}</button>
+              <button className={originMode==="place"?"origin-chip selected":"origin-chip"} onClick={()=>{clearRouteIfHome();setOriginMode("place");setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");setRouteMessage("Search for any school, department, building, landmark or facility in FUTO.");}}><Search size={15}/> Search any place</button>
               <button className={originMode==="map"?"origin-chip selected":"origin-chip"} onClick={()=>beginMapPick("origin")}><MapPin size={15}/> Pick on map</button>
             </div>
             {originMode==="current"&&<div className="route-origin-summary"><LocateFixed size={15}/><span>{gps?"Current GPS location selected":locationState==="loading"?"Getting your location…":"GPS location not set"}</span><button onClick={()=>locate(true)}>Update</button></div>}
             {originMode==="main-gate"&&<div className="route-origin-summary"><MapPin size={15}/><span>FUTO Main Entrance</span><small>Default starting point</small></div>}
             {originMode==="roundabout"&&<div className="route-origin-summary"><Compass size={15}/><span>Old SEET Roundabout</span><small>Mapped landmark · not field verified</small></div>}
+            {originMode==="home"&&<div className="route-origin-summary"><House size={15}/><span>Home</span><small>Saved location</small></div>}
             {originMode==="map"&&<div className="route-origin-summary"><MapPin size={15}/><span>{mapOrigin?"Map point selected":"Tap the map to choose your starting point"}</span></div>}
             {originMode==="place"&&<div className="route-search-wrap">
-              <label className="route-field destination-field"><Search size={16}/><input value={originQuery} onFocus={()=>setActiveRouteField("origin")} onChange={(event)=>{setOriginQuery(event.target.value);setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");}} placeholder="Smart search starting place in FUTO or nearby villages" aria-label="Smart search starting place"/></label>
+              <label className="route-field destination-field"><Search size={16}/><input value={originQuery} onFocus={()=>setActiveRouteField("origin")} onChange={(event)=>{clearRouteIfHome();setOriginQuery(event.target.value);setOriginPlace(null);setRouteResult(null);setActiveRouteField("origin");}} placeholder="Smart search starting place in FUTO or nearby villages" aria-label="Smart search starting place"/></label>
               {activeRouteField==="origin"&&originQuery.trim()&&<div className="route-suggestions" role="listbox">{originResults.length?originResults.map((place)=><button key={place.id} role="option" className={originPlace?.id===place.id?"selected-route-result":""} aria-selected={originPlace?.id===place.id} onClick={()=>selectRoutePlace("origin",place)}><span><strong>{place.name}</strong><small>{originPlace?.id===place.id?"Selected starting point · ":""}{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community place. Try a school, building, hostel, village or facility.</p>}</div>}
             </div>}
             <label className="field-label destination-label">DESTINATION</label>
-            <div className="route-shortcuts-row"><button className="map-pick-inline" onClick={()=>beginMapPick("destination")}><MapPin size={14}/> Pick on map</button></div>
+            <div className="route-shortcuts-row"><button type="button" aria-label="Go to Home" aria-pressed={isHomeDestination} className={isHomeDestination?"map-pick-inline home-destination-active":"map-pick-inline"} onClick={()=>selectHomeEndpoint("destination")}><House size={14}/> {savedHomeCoordinates?"Home":"Set Home"}</button><button className="map-pick-inline" onClick={()=>beginMapPick("destination")}><MapPin size={14}/> Pick on map</button></div>
             <div className="route-search-wrap">
-              <label className="route-field destination-field"><Search size={16}/><input value={destinationQuery} onFocus={()=>setActiveRouteField("destination")} onChange={(event)=>{setDestinationQuery(event.target.value);setDestinationPlace(null);setMapDestination(null);setRouteResult(null);setActiveRouteField("destination");}} placeholder="Smart search any FUTO or nearby-community destination" aria-label="Smart search destination"/></label>
-              {activeRouteField==="destination"&&destinationQuery.trim()&&<div className="route-suggestions" role="listbox">{destinationResults.length?destinationResults.map((place)=><button key={place.id} role="option" className={destinationPlace?.id===place.id?"selected-route-result":""} aria-selected={destinationPlace?.id===place.id} onClick={()=>selectRoutePlace("destination",place)}><span><strong>{place.name}</strong><small>{destinationPlace?.id===place.id?"Selected destination · ":""}{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community destination. Try a school, building, hostel, village or facility.</p>}</div>}
+              <label className="route-field destination-field"><Search size={16}/><input value={destinationQuery} onFocus={()=>setActiveRouteField("destination")} onChange={(event)=>{clearRouteIfHome();setDestinationQuery(event.target.value);setDestinationPlace(null);setMapDestination(null);setRouteResult(null);setActiveRouteField("destination");}} placeholder="Smart search any FUTO or nearby-community destination" aria-label="Smart search destination"/></label>
+              {!isHomeDestination&&activeRouteField==="destination"&&destinationQuery.trim()&&<div className="route-suggestions" role="listbox">{destinationResults.length?destinationResults.map((place)=><button key={place.id} role="option" className={destinationPlace?.id===place.id?"selected-route-result":""} aria-selected={destinationPlace?.id===place.id} onClick={()=>selectRoutePlace("destination",place)}><span><strong>{place.name}</strong><small>{destinationPlace?.id===place.id?"Selected destination · ":""}{place.kind}{place.school?" · "+place.school:""}</small></span><ChevronRight size={15}/></button>):<p>No matching FUTO or nearby-community destination. Try a school, building, hostel, village or facility.</p>}</div>}
             </div>
             {(destinationPlace||mapDestination)&&<p className="route-selection"><Check size={13}/> Destination selected: {destinationPlace?.name||"Map point"}</p>}
             <div className="travel-mode-row"><button className={mode==="walk"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("walk");setRouteResult(null);}}><Footprints size={16}/> Walk</button><button className={mode==="transport"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("transport");setRouteResult(null);}}><Bus size={16}/> Road / vehicle</button></div>
@@ -755,7 +821,7 @@ export default function App({account,onOpenAccount}) {
         
       </aside>
       {!panel&&<button className="desktop-panel-open" onClick={()=>setPanel(true)} aria-label="Open sidebar" title="Open sidebar"><Menu size={19}/></button>}
-      {mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}
+      {!homePickerActive&&mapPickMode&&<div className="map-pick-banner"><MapPin size={15}/> Tap the map to set the {mapPickMode==="origin"?"starting point":"destination"} <button onClick={()=>setMapPickMode("")}>Cancel</button></div>}
       {mapInspection&&<section className="map-inspection-card" aria-live="polite" aria-label="Selected map place details">
         <div className="map-inspection-head">
           <div><span className="eyebrow">FUTO MAP LOCATION</span><h2>Place details</h2></div>
@@ -791,6 +857,16 @@ export default function App({account,onOpenAccount}) {
       <div className="map-top-left"><span className="map-kicker"><i className="status-dot"/> FUTO + VILLAGES</span><strong>Federal University of Technology, Owerri</strong><small>Tap the location button to show your current position. You can pan and zoom freely afterwards.</small></div>
       <div className="map-tools"><AccountButton account={account} onClick={onOpenAccount} className="desktop-account-button"/><div className="map-control-group"><button onClick={()=>mapActions.current?.zoomIn()} aria-label="Zoom in"><Plus size={19}/></button><button onClick={()=>mapActions.current?.zoomOut()} aria-label="Zoom out"><Minus size={19}/></button></div><button className={locationButtonActive?"map-tool-button located live-location-active":"map-tool-button"} onClick={()=>locate(false)} aria-label={locationButtonLabel} title={locationButtonLabel}><LocateFixed size={19}/></button><button className="map-tool-button" onClick={()=>{mapActions.current?.reset();setNotice("Returned to the FUTO overview.");}} aria-label="Reset map"><Compass size={19}/></button></div>
       <button className="floating-directions" onClick={openDirections}><Route size={17}/> Directions</button>
+      {homePicker&&<>
+        <header className="home-pick-header"><div className="home-pick-icon"><House size={22}/></div><div><strong>Set your Home</strong><small>FUTO MAPS · PRIVATE LOCATION</small></div><button className="icon-button" aria-label="Cancel Home selection" disabled={homePicker.busy} onClick={homePicker.onCancel}><X size={21}/></button></header>
+        <section className="home-pick-card" aria-label="Confirm Home location">
+          <strong>{homePicker.draft?"Is this your Home?":"Choose your Home on the map"}</strong>
+          <p>{homePicker.draft?"Tap elsewhere to move the pin, or save this exact point.":"Pan or zoom to your home, then tap its exact position."}</p>
+          {homePicker.draft&&<div className="home-pick-coordinates"><MapPin size={16}/><span>{homePicker.draft.latitude.toFixed(6)}, {homePicker.draft.longitude.toFixed(6)}</span></div>}
+          {homePicker.error&&<p className="home-pick-error" role="alert">{homePicker.error}</p>}
+          <div className="home-pick-actions"><button type="button" disabled={homePicker.busy} onClick={homePicker.onCancel}>Cancel</button><button type="button" className="primary-button" disabled={!homePicker.draft||homePicker.busy} onClick={homePicker.onSave}><Check size={18}/> {homePicker.busy?"Saving…":"Save Home"}</button></div>
+        </section>
+      </>}
       {photoViewerOpen&&visiblePhoto&&<FullscreenPhoto photo={visiblePhoto} index={selectedPhotoIndex} count={selectedPhotos.length} onPrevious={previousPhoto} onNext={nextPhoto} onClose={closePhotoViewer}/>}
     </main>
   );

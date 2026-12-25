@@ -519,8 +519,8 @@ function getMapFeatureAtPoint(map,point){
  return null;
 }
 
-export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult}){
- const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null);
+export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,pickMode="",onMapPick,onMapLongPress,originPoint,destinationPoint,routeResult,homePreviewPoint}){
+ const node=useRef(null),mapRef=useRef(null),gpsMarker=useRef(null),placeMarker=useRef(null),originMarker=useRef(null),destinationMarker=useRef(null),inspectionMarker=useRef(null),homePreviewMarker=useRef(null);
  const [mapReady,setMapReady]=useState(false);
  useEffect(()=>{
   if(!node.current||mapRef.current)return;
@@ -684,6 +684,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    placeMarker.current?.remove();placeMarker.current=null;
    originMarker.current?.remove();originMarker.current=null;
    destinationMarker.current?.remove();destinationMarker.current=null;
+   homePreviewMarker.current?.remove();homePreviewMarker.current=null;
    try{map?.remove();}catch(error){console.warn("FUTO MAPS map cleanup:",error);}
    mapRef.current=null;
   };
@@ -748,7 +749,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   if(!mapRef.current||!pickMode||!onMapPick)return;
   const handleMapClick=event=>{
    const coordinates=[event.lngLat.lng,event.lngLat.lat];
-   if(isWithinFutoMapArea(coordinates))onMapPick({longitude:coordinates[0],latitude:coordinates[1]});
+   if(pickMode==="home"||isWithinFutoMapArea(coordinates))onMapPick({longitude:coordinates[0],latitude:coordinates[1]});
   };
   mapRef.current.on("click",handleMapClick);
   return()=>{mapRef.current?.off("click",handleMapClick);};
@@ -791,6 +792,16 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   el.setAttribute("aria-label","Selected route starting point");
   originMarker.current=new Marker({element:el}).setLngLat([originPoint.longitude,originPoint.latitude]).addTo(map);
  },[originPoint]);
+ useEffect(()=>{
+  const map=mapRef.current;
+  homePreviewMarker.current?.remove();homePreviewMarker.current=null;
+  if(!map||!homePreviewPoint||!isWithinFutoMapArea([homePreviewPoint.longitude,homePreviewPoint.latitude]))return;
+  const el=document.createElement("div");el.className="home-preview-marker";
+  el.setAttribute("aria-label","Selected Home location");
+  el.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>';
+  homePreviewMarker.current=new Marker({element:el,anchor:"bottom"}).setLngLat([homePreviewPoint.longitude,homePreviewPoint.latitude]).addTo(map);
+  return()=>{homePreviewMarker.current?.remove();homePreviewMarker.current=null;};
+ },[homePreviewPoint]);
  useEffect(()=>{
   const map=mapRef.current;
   if(!map)return;

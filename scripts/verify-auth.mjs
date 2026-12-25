@@ -18,3 +18,22 @@ assert.match(rules,/request.auth.uid == uid/);assert.match(rules,/request.auth.t
 assert.doesNotMatch(gate,/Checking your account|Checking your session/);
 assert.match(gate,/className="account-page"/);assert.match(gate,/role="alertdialog"/);assert.match(gate,/getIdTokenResult\(user\)/);
 console.log("Auth checks passed: server-confirmed active session, displacement, cache lock, stable device key, protected map entry and retained GPS control.");
+
+const homeModule=await import("../src/lib/homeLocation.js");
+const {validHomePoint,normalizeHomePoint,homeCoordinates,privateHomePlace,HOME_PLACE_ID}=homeModule;
+assert.equal(validHomePoint({latitude:5.3854,longitude:6.996}),true);
+for(const invalid of [{latitude:90,longitude:6.996},{latitude:5.3854,longitude:9},{latitude:"5.3854",longitude:6.996},null,{latitude:NaN,longitude:6.996}]){
+  assert.equal(validHomePoint(invalid),false);assert.equal(normalizeHomePoint(invalid),null);
+}
+assert.deepEqual(normalizeHomePoint({latitude:5.38541234,longitude:6.99612345}),{latitude:5.385412,longitude:6.996123});
+assert.deepEqual(homeCoordinates({latitude:5.3854,longitude:6.996}),[6.996,5.3854]);
+assert.deepEqual(privateHomePlace({latitude:5.3854,longitude:6.996}),{id:HOME_PLACE_ID,name:"Home",kind:"Private saved location",coordinates:[6.996,5.3854]});
+assert.match(rules,/match \/homes\/\{uid\} \{[\s\S]*?allow get, delete: if currentSession\(uid\)/);
+assert.match(rules,/request.resource.data.latitude >= 5\.3650[\s\S]*?request.resource.data.longitude <= 7\.0650/);
+assert.match(gate,/doc\(db,"homes",uid\)/);assert.match(gate,/snapshot.metadata.fromCache\|\|snapshot.metadata.hasPendingWrites/);
+assert.match(gate,/setDoc\(reference,\{\.\.\.point,updatedAt:serverTimestamp\(\)\}\)/);
+assert.match(app,/originMode==="home"\?savedHomeCoordinates/);
+assert.match(app,/isHomeDestination\?savedHomeCoordinates/);
+assert.match(app,/Start from Home/);assert.match(app,/Go to Home/);
+assert.match(app,/homePicker.onPick\(point\);return;/,"Home map taps must not change routing endpoints");
+console.log("Private Home checks passed: regional bounds, account-only storage, exact coordinates, both route endpoints, separate map picker.");

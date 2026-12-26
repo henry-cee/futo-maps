@@ -1,4 +1,4 @@
-const CACHE="futo-maps-shell-v17";
+const CACHE="futo-maps-shell-v18";
 const PHOTO_CACHE="futo-maps-photo-assets-v1";
 const MAP_CACHE="futo-map-public-tiles-v1";
 const MAP_CACHE_LIMIT=180;

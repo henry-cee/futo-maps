@@ -70,6 +70,7 @@ assert.match(app,/finally\{if\(requestId===routeRequestIdRef\.current\)/,"A stal
 
 const cancel=app.slice(app.indexOf("const closeDirectionsPanel=()=>"),app.indexOf("const beginMapPick=",app.indexOf("const closeDirectionsPanel=()=>")));
 for(const code of ['routeRequestIdRef.current+=1','locationRequestRef.current+=1','stopNavigation()','setRouteLoading(false)','setRouteResult(null)','setOriginMode("main-gate")','setMapOrigin(null)','setMapDestination(null)','setDestinationPlace(null)','setDirections(false)','setMapPickMode("")'])assert.ok(cancel.includes(code),"Cancel directions must run: "+code);
-assert.match(app,/aria-label="Cancel directions"/);
+assert.match(app,/aria-label="END JOURNEY" title="End journey">END JOURNEY<\/button>/);
+assert.match(css,/\.directions-close-button\{[^}]*background:#b32626/);
 assert.match(map,/if\(!routeResult\?\.geometry\)\{[\s\S]*?map\.removeSource\("futo-active-route"\)/,"Cancellation must remove route source and line even while tiles are loading.");
 console.log("Map inspection verification passed: long press identifies the pressed coordinates, finds the nearest canonical mapped place, and displays both coordinate sets.");

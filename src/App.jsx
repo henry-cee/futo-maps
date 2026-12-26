@@ -790,7 +790,7 @@ export default function App({account,onOpenAccount,homePicker=null}) {
           </section>
 
           {directions&&<section className="directions-card">
-            <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Cancel directions" title="Cancel directions"><X size={19}/></button></div>
+            <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button type="button" className="directions-close-button" onClick={closeDirectionsPanel} aria-label="END JOURNEY" title="End journey">END JOURNEY</button></div>
             <label className="field-label">START FROM</label>
             <div className="origin-shortcuts">
               <button className={originMode==="main-gate"?"origin-chip selected":"origin-chip"} onClick={()=>{clearRouteIfHome();setOriginMode("main-gate");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("FUTO Main Entrance selected as the starting point.");}}><MapPin size={15}/> FUTO Main Entrance</button>

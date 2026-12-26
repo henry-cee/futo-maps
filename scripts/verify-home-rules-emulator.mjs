@@ -32,7 +32,7 @@ try{
  await assert.rejects(getDocFromServer(otherRef),e=>e.code==="permission-denied");
  await assert.rejects(setDoc(otherRef,{...point,updatedAt:serverTimestamp()}),e=>e.code==="permission-denied");
  await assert.rejects(deleteDoc(otherRef),e=>e.code==="permission-denied");
- await setDoc(doc(a.db,"profiles",u.uid),{avatarDataUrl:"data:image/jpeg;base64,AAAA",updatedAt:serverTimestamp()});
+ await assert.rejects(setDoc(doc(a.db,"profiles",u.uid),{avatarDataUrl:"data:image/jpeg;base64,AAAA",updatedAt:serverTimestamp()}),e=>e.code==="permission-denied");
  assert.equal((await getDocFromServer(ref)).data().longitude,point.longitude);
  await new Promise(r=>setTimeout(r,1300));
  const next=(await signInWithEmailAndPassword(b.auth,email,pw)).user;
@@ -45,5 +45,5 @@ try{
  await setDoc(nref,{latitude:5.386,longitude:6.997,updatedAt:serverTimestamp()});
  assert.equal((await getDocFromServer(nref)).data().latitude,5.386);
  await deleteDoc(nref);assert.equal((await getDocFromServer(nref)).exists(),false);
- console.log("HOME RULES PASSED: verified current owner only; other owner, anonymous, listing, outside bounds, extra keys and displaced browser denied; edit, delete, cross-browser sync and avatar coexistence passed.");
+ console.log("HOME RULES PASSED: verified current owner only; other owner, anonymous, listing, outside bounds, extra keys and displaced browser denied; edit, delete, cross-browser sync and disabled avatar writes passed.");
 }finally{await Promise.all([a,b,c,anonymous].map(async x=>{await terminate(x.db);await deleteApp(x.app);}));}

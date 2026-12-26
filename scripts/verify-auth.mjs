@@ -37,3 +37,10 @@ assert.match(app,/isHomeDestination\?savedHomeCoordinates/);
 assert.match(app,/Start from Home/);assert.match(app,/Go to Home/);
 assert.match(app,/homePicker.onPick\(point\);return;/,"Home map taps must not change routing endpoints");
 console.log("Private Home checks passed: regional bounds, account-only storage, exact coordinates, both route endpoints, separate map picker.");
+
+const avatarComponent=await readFile("src/components/AccountAvatar.jsx","utf8");
+assert.doesNotMatch(gate,/changeAvatar|processAvatar|avatarDataUrl|doc\(db,"profiles"|type="file"/,"Account must not upload or read stored profile photos.");
+assert.match(avatarComponent,/account\?\.photoURL/,"Use existing sign-in provider photo without duplicating it.");
+assert.doesNotMatch(avatarComponent,/account\?\.avatar/);
+assert.match(rules,/match \/profiles\/\{uid\} \{[\s\S]*?allow create, update: if false;/,"Old app versions must not be able to upload pictures.");
+console.log("Profile storage checks passed: no upload input, no image reads or writes, provider photo or initials retained.");

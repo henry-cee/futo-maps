@@ -1,9 +1,9 @@
 import {lazy,Suspense,useEffect,useRef,useState} from "react";
-import {Compass,LogOut,Mail,Camera,ArrowLeft,ShieldCheck,House,MapPin} from "lucide-react";
+import {Compass,LogOut,Mail,ArrowLeft,ShieldCheck,House,MapPin} from "lucide-react";
 import {onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,sendEmailVerification,sendPasswordResetEmail,signOut,updateProfile,reload,getIdTokenResult} from "firebase/auth";
 import {doc,onSnapshot,setDoc,serverTimestamp,getDocFromServer,deleteDoc} from "firebase/firestore";
 import {auth,db,persistenceReady} from "./lib/firebase.js";
-import {getDeviceId,classifySession,processAvatar} from "./lib/accountSession.js";
+import {getDeviceId,classifySession} from "./lib/accountSession.js";
 import {normalizeHomePoint} from "./lib/homeLocation.js";
 import AccountAvatar from "./components/AccountAvatar.jsx";
 import "./auth.css";
@@ -54,7 +54,6 @@ export default function AuthGate(){
  const [email,setEmail]=useState("");
  const [password,setPassword]=useState("");
  const [name,setName]=useState("");
- const [avatar,setAvatar]=useState("");
  const [accountOpen,setAccountOpen]=useState(false);
  const [mapMounted,setMapMounted]=useState(false);
  const [homeRecord,setHomeRecord]=useState(null);
@@ -134,19 +133,19 @@ export default function AuthGate(){
       if(action.current)return;
       claim.current=false;
       setUser(next);setAttempt(n=>n+1);
-      if(!next){hint(false);setPhase("signedout");setMapMounted(false);setAccountOpen(false);setAvatar("");}
+      if(!next){hint(false);setPhase("signedout");setMapMounted(false);setAccountOpen(false);}
       else {if(next.emailVerified)loadMap().catch(()=>{});setPhase(next.emailVerified?"checking":"verify");}
    });}).catch(e=>{setMessage(errorText(e));setUser(null);setPhase("signedout");});
    return()=>{disposed=true;unsub();};
  },[]);
  useEffect(()=>{
    if(!user||!user.emailVerified)return;
-   let cancelled=false,unsub=()=>{},profileUnsub=()=>{},sessionVersion=0,serverConfirmed=false;
+   let cancelled=false,unsub=()=>{},sessionVersion=0,serverConfirmed=false;
    const shouldClaim=claim.current;claim.current=false;
    const lock=()=>{serverConfirmed=false;if(!cancelled)setPhase("checking");};
    const displaced=async()=>{
      if(cancelled)return;
-     hint(false);setPhase("signedout");setMapMounted(false);setAccountOpen(false);setConfirmSignOut(false);setAvatar("");
+     hint(false);setPhase("signedout");setMapMounted(false);setAccountOpen(false);setConfirmSignOut(false);
      setMessage("You signed in on another device or browser. Sign in again to use FUTO Maps here.");
      await signOut(auth); 
    };
@@ -160,14 +159,9 @@ export default function AuthGate(){
        if(cancelled)return;
        const reference=doc(db,"sessions",user.uid);
        sessionRef.current=reference;
-       let profileListening=false;
        const activate=()=>{
          if(cancelled)return;
          serverConfirmed=true;hint(true);setPhase("active");setMapMounted(true);
-         if(!profileListening){
-           profileListening=true;
-           profileUnsub=onSnapshot(doc(db,"profiles",user.uid),snap=>{if(!cancelled)setAvatar(snap.data()?.avatarDataUrl||"");},()=>{});
-         }
        };
        // An acknowledged server write has already authenticated the new session.
        // Open immediately instead of waiting for a second round trip.
@@ -201,7 +195,7 @@ export default function AuthGate(){
    const resumed=()=>{if(document.visibilityState==="visible")online();};
    window.addEventListener("online",online);window.addEventListener("offline",offline);
    document.addEventListener("visibilitychange",resumed);
-   return()=>{cancelled=true;unsub();profileUnsub();sessionRef.current=null;window.removeEventListener("online",online);window.removeEventListener("offline",offline);document.removeEventListener("visibilitychange",resumed);};
+   return()=>{cancelled=true;unsub();sessionRef.current=null;window.removeEventListener("online",online);window.removeEventListener("offline",offline);document.removeEventListener("visibilitychange",resumed);};
  },[user,attempt]);
  async function run(fn){
    if(action.current)return;
@@ -231,17 +225,12 @@ export default function AuthGate(){
    });
  };
  const google=()=>run(async()=>{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await signInWithPopup(auth,provider);proceed(result.user,result.user.emailVerified);});
- const logout=()=>run(async()=>{hint(false);setConfirmSignOut(false);setMapMounted(false);setAccountOpen(false);setPhase("signedout");await signOut(auth);setUser(null);setAvatar("");setMessage("");});
+ const logout=()=>run(async()=>{hint(false);setConfirmSignOut(false);setMapMounted(false);setAccountOpen(false);setPhase("signedout");await signOut(auth);setUser(null);setMessage("");});
  const requestSignOut=()=>setConfirmSignOut(true);
  const confirmation=confirmSignOut&&<div className="signout-overlay"><section className="signout-dialog" role="alertdialog" aria-modal="true" aria-labelledby="signout-title"><h2 id="signout-title">Sign out?</h2><p>You'll need to sign in again to use FUTO Maps.</p><div className="signout-actions"><button className="auth-secondary" onClick={()=>setConfirmSignOut(false)}>Cancel</button><button className="auth-danger" disabled={busy} onClick={logout}>Sign out</button></div></section></div>;
  const verify=()=>run(async()=>{await reload(user);if(!user.emailVerified){setMessage("Your email is not verified yet. Open the verification link, then try again.");return;}await user.getIdToken(true);proceed(user,true);});
  const resend=()=>run(async()=>{await sendEmailVerification(user);setMessage("A new verification email has been sent.");});
- async function changeAvatar(event){
-   const file=event.target.files?.[0];event.target.value="";
-   if(!file)return;
-   await run(async()=>{const data=await processAvatar(file);await setDoc(doc(db,"profiles",user.uid),{avatarDataUrl:data,updatedAt:serverTimestamp()});setAvatar(data);setMessage("Profile picture updated.");});
- }
- const account=user?{displayName:user.displayName,email:user.email,photoURL:user.photoURL,avatar,home,homeStatus}:null;
+ const account=user?{displayName:user.displayName,email:user.email,photoURL:user.photoURL,home,homeStatus}:null;
  if(user===undefined)return <OpeningScreen slow={slowOpening} message={message}/>;
  if(phase==="verify"&&user)return <><Screen><Mail className="auth-feature-icon" size={35}/><h1>Verify your email</h1><p>Open the verification link sent to <strong>{user.email}</strong>, then return here.</p>{message&&<p role="status" className="auth-message">{message}</p>}<button className="auth-primary" disabled={busy} onClick={verify}>I've verified my email</button><button className="auth-secondary" disabled={busy} onClick={resend}>Resend verification email</button><button className="auth-link" disabled={busy} onClick={requestSignOut}>Sign out</button></Screen>{confirmation}</>;
  if(!user||phase==="signedout")return <Screen>
@@ -259,7 +248,7 @@ export default function AuthGate(){
  return <>
    {mapMounted&&<div className={phase==="active"&&!accountOpen?"auth-map-host":"auth-map-host auth-map-suspended"} inert={phase!=="active"||accountOpen?true:undefined} aria-hidden={phase!=="active"||accountOpen||undefined}><Suspense fallback={<OpeningScreen/>}><MapApp account={account} onOpenAccount={openAccount} homePicker={homePicking?{draft:homeDraft,busy:homeBusy,error:homeError,onPick:selectHomePoint,onCancel:cancelHomePick,onSave:()=>writeHome(false)}:null}/></Suspense></div>}
    {phase!=="active"&&<OpeningScreen slow={slowOpening||!!message} message={message} onSignOut={requestSignOut}/>}
-   {phase==="active"&&accountOpen&&<main className="account-page" aria-label="Your account"><header className="account-page-header"><button type="button" className="account-back" aria-label="Back to FUTO Maps" onClick={()=>{setAccountOpen(false);setMessage("");}}><ArrowLeft size={23}/></button><div><h1>Your account</h1><p>FUTO Maps</p></div></header><div className="account-page-content"><section className="account-page-profile"><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p><label className="auth-secondary account-photo-change"><Camera size={17}/> {busy?"Please wait…":"Change profile picture"}<input type="file" accept="image/*" disabled={busy} onChange={changeAvatar}/></label>{message&&<p className="auth-message" role="status">{message}</p>}</section><section className="account-page-home" aria-label="Saved Home location"><div className="account-home-title"><div className="account-home-icon"><House size={24}/></div><div><h2>Home</h2><p>Save your home in FUTO for faster directions.</p></div></div>
+   {phase==="active"&&accountOpen&&<main className="account-page" aria-label="Your account"><header className="account-page-header"><button type="button" className="account-back" aria-label="Back to FUTO Maps" onClick={()=>{setAccountOpen(false);setMessage("");}}><ArrowLeft size={23}/></button><div><h1>Your account</h1><p>FUTO Maps</p></div></header><div className="account-page-content"><section className="account-page-profile"><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p>{message&&<p className="auth-message" role="status">{message}</p>}</section><section className="account-page-home" aria-label="Saved Home location"><div className="account-home-title"><div className="account-home-icon"><House size={24}/></div><div><h2>Home</h2><p>Save your home in FUTO for faster directions.</p></div></div>
     {homeStatus==="loading"?<p role="status">Loading saved Home…</p>:homeStatus==="error"?<><p>Could not load Home. Check your connection.</p><button className="auth-secondary" onClick={retryHome}>Try again</button></>:<>
     {home?<div className="account-home-saved"><MapPin size={19}/><div><strong>Home saved</strong><small>{home.latitude.toFixed(6)}, {home.longitude.toFixed(6)}</small></div></div>:<p className="account-home-empty">No home location set yet.</p>}
     <button className="auth-primary" onClick={beginHomePick} disabled={homeBusy}><MapPin size={18}/> {home?"Change Home on map":"Set Home on map"}</button>

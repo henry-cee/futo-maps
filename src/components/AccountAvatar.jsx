@@ -1,7 +1,7 @@
 import {useState} from "react";
 export default function AccountAvatar({account,className=""}){
   const [failed,setFailed]=useState("");
-  const src=account?.avatar || account?.photoURL || "";
+  const src=account?.photoURL || "";
   const initial=(account?.displayName||account?.email||"F").trim().charAt(0).toUpperCase();
   return <span className={"account-avatar "+className}>{src&&failed!==src?
     <img src={src} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(src)}/>:initial}</span>;

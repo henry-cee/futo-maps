@@ -20,13 +20,9 @@ service cloud.firestore {
       allow update: if owner(uid) && validSession() && request.resource.data.authTime >= resource.data.authTime;
     }
     match /profiles/{uid} {
+      // Retain owner-only access to existing records; prevent new image uploads.
       allow get: if currentSession(uid);
-      allow create, update: if currentSession(uid)
-        && request.resource.data.keys().hasOnly(['avatarDataUrl','updatedAt'])
-        && request.resource.data.avatarDataUrl is string
-        && request.resource.data.avatarDataUrl.size() < 150000
-        && (request.resource.data.avatarDataUrl == '' || request.resource.data.avatarDataUrl.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'))
-        && request.resource.data.updatedAt == request.time;
+      allow create, update: if false;
     }
 
     // Home coordinates are never part of the shared campus catalogue or profile image.

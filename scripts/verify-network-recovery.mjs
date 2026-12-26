@@ -38,6 +38,6 @@ fail=true;assert.equal(await (await request(publicTile)).text(),"public asset");
 assert.equal(await request("https://firestore.googleapis.com/v1/projects/futo-maps/databases"),null);
 assert.equal(await request("https://identitytoolkit.googleapis.com/v1/accounts:lookup"),null);
 assert.equal(await request("https://routing.openstreetmap.de/routed-foot/route/v1/driving/test"),null);
-await bucket("futo-maps-shell-v18").put("./index.html",new Response("cached app splash"));
+await bucket("futo-maps-shell-v19").put("./index.html",new Response("cached app splash"));
 assert.equal(await (await request(scope,"navigate")).text(),"cached app splash");
 console.log("Network cache checks: public tiles reusable; private authentication and routes never intercepted; cached navigation recovers.");

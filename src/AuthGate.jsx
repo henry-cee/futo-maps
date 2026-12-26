@@ -12,8 +12,17 @@ const loadMap=()=>mapImport||(mapImport=import("./App.jsx"));
 const MapApp=lazy(loadMap);
 const ACTIVE_HINT="futo-maps-auth-active-v1";
 const hint=(active)=>{try{if(active)localStorage.setItem(ACTIVE_HINT,"1");else localStorage.removeItem(ACTIVE_HINT);}catch{}};
-function OpeningScreen({slow=false,message,onRetry,onSignOut}){
-  return <main className="auth-opening" role="status" aria-label="Opening FUTO Maps"><Brand/><div className="auth-loader" aria-hidden="true"/>{slow&&<div className="auth-opening-help"><p>{message||"The connection is taking longer than expected. Try again."}</p>{onRetry&&<button className="auth-secondary" onClick={onRetry}>Try again</button>}{onSignOut&&<button className="auth-link" onClick={onSignOut}>Sign out</button>}</div>}</main>;
+function OpeningScreen({slow=false,message,onSignOut}){
+  // Also used by Suspense while the lazily loaded map bundle is in flight.
+  const [timedOut,setTimedOut]=useState(()=>navigator.onLine===false);
+  useEffect(()=>{
+    const timer=window.setTimeout(()=>setTimedOut(true),8000);
+    const offline=()=>setTimedOut(true);
+    window.addEventListener("offline",offline);
+    return()=>{clearTimeout(timer);window.removeEventListener("offline",offline);};
+  },[]);
+  const failed=slow||timedOut;
+  return <main className="auth-opening" aria-label="Opening FUTO Maps"><Brand/>{!failed&&<div className="auth-loader" role="status" aria-label="Loading FUTO Maps"/>}{failed&&<div className="auth-opening-help network-recovery" role="alert"><strong>{message&&/authorized|sign in again/i.test(message)?"Unable to open account":"Poor network connection"}</strong><p>{message||"FUTO Maps is taking too long to load. Check your connection and retry."}</p><button className="network-retry" onClick={event=>window.futoRetryNow(event.currentTarget)}>Retry</button>{onSignOut&&<button className="auth-link" onClick={onSignOut}>Sign out</button>}</div>}</main>;
 }
 
 const errorText=error=>{
@@ -115,7 +124,7 @@ export default function AuthGate(){
  },[homePicking]);
  const [slowOpening,setSlowOpening]=useState(false);
  const [confirmSignOut,setConfirmSignOut]=useState(false);
- useEffect(()=>{if(phase!=="checking"){setSlowOpening(false);return;}const timer=setTimeout(()=>setSlowOpening(true),7000);return()=>clearTimeout(timer);},[phase,attempt]);
+ useEffect(()=>{if(phase!=="checking"){setSlowOpening(false);return;}const timer=setTimeout(()=>setSlowOpening(true),8000);return()=>clearTimeout(timer);},[phase,attempt]);
  const action=useRef(false),claim=useRef(false),sessionRef=useRef(null);
  const openAccount=()=>{setMessage("");setAccountOpen(true);};
  useEffect(()=>{if(!accountOpen)return;const key=e=>{if(e.key==="Escape")setAccountOpen(false);};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[accountOpen]);
@@ -233,7 +242,7 @@ export default function AuthGate(){
    await run(async()=>{const data=await processAvatar(file);await setDoc(doc(db,"profiles",user.uid),{avatarDataUrl:data,updatedAt:serverTimestamp()});setAvatar(data);setMessage("Profile picture updated.");});
  }
  const account=user?{displayName:user.displayName,email:user.email,photoURL:user.photoURL,avatar,home,homeStatus}:null;
- if(user===undefined)return <OpeningScreen slow={slowOpening} message={message} onRetry={()=>window.location.reload()}/>;
+ if(user===undefined)return <OpeningScreen slow={slowOpening} message={message}/>;
  if(phase==="verify"&&user)return <><Screen><Mail className="auth-feature-icon" size={35}/><h1>Verify your email</h1><p>Open the verification link sent to <strong>{user.email}</strong>, then return here.</p>{message&&<p role="status" className="auth-message">{message}</p>}<button className="auth-primary" disabled={busy} onClick={verify}>I've verified my email</button><button className="auth-secondary" disabled={busy} onClick={resend}>Resend verification email</button><button className="auth-link" disabled={busy} onClick={requestSignOut}>Sign out</button></Screen>{confirmation}</>;
  if(!user||phase==="signedout")return <Screen>
     <h1>{mode==="signup"?"Create your account":mode==="reset"?"Reset your password":"Welcome to FUTO Maps"}</h1><p>{mode==="signup"?"Create an account to explore your campus.":mode==="reset"?"Enter your email to receive a reset link.":"Sign in to find your way around FUTO."}</p>
@@ -249,7 +258,7 @@ export default function AuthGate(){
  </Screen>;
  return <>
    {mapMounted&&<div className={phase==="active"&&!accountOpen?"auth-map-host":"auth-map-host auth-map-suspended"} inert={phase!=="active"||accountOpen?true:undefined} aria-hidden={phase!=="active"||accountOpen||undefined}><Suspense fallback={<OpeningScreen/>}><MapApp account={account} onOpenAccount={openAccount} homePicker={homePicking?{draft:homeDraft,busy:homeBusy,error:homeError,onPick:selectHomePoint,onCancel:cancelHomePick,onSave:()=>writeHome(false)}:null}/></Suspense></div>}
-   {phase!=="active"&&<OpeningScreen slow={slowOpening||!!message} message={message} onRetry={()=>{if(sessionRef.current?.verify)sessionRef.current.verify();else setAttempt(v=>v+1);}} onSignOut={requestSignOut}/>}
+   {phase!=="active"&&<OpeningScreen slow={slowOpening||!!message} message={message} onSignOut={requestSignOut}/>}
    {phase==="active"&&accountOpen&&<main className="account-page" aria-label="Your account"><header className="account-page-header"><button type="button" className="account-back" aria-label="Back to FUTO Maps" onClick={()=>{setAccountOpen(false);setMessage("");}}><ArrowLeft size={23}/></button><div><h1>Your account</h1><p>FUTO Maps</p></div></header><div className="account-page-content"><section className="account-page-profile"><AccountAvatar account={account} className="account-avatar-large"/><strong>{account.displayName||account.email}</strong><p>{account.email}</p><label className="auth-secondary account-photo-change"><Camera size={17}/> {busy?"Please wait…":"Change profile picture"}<input type="file" accept="image/*" disabled={busy} onChange={changeAvatar}/></label>{message&&<p className="auth-message" role="status">{message}</p>}</section><section className="account-page-home" aria-label="Saved Home location"><div className="account-home-title"><div className="account-home-icon"><House size={24}/></div><div><h2>Home</h2><p>Save your home in FUTO for faster directions.</p></div></div>
     {homeStatus==="loading"?<p role="status">Loading saved Home…</p>:homeStatus==="error"?<><p>Could not load Home. Check your connection.</p><button className="auth-secondary" onClick={retryHome}>Try again</button></>:<>
     {home?<div className="account-home-saved"><MapPin size={19}/><div><strong>Home saved</strong><small>{home.latitude.toFixed(6)}, {home.longitude.toFixed(6)}</small></div></div>:<p className="account-home-empty">No home location set yet.</p>}

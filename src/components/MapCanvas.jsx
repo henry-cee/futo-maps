@@ -607,9 +607,9 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
      if(!mapStyleReady){
       mapStyleReady=true;
       setMapReady(true);
-      onStatus?.(fallbackActive?"limited":"ready");
+      onStatus?.(fallbackActive?"limited":mapContentRendered?"ready":"loading");
      }
-     if(contextLost||fallbackActive){contextLost=false;onStatus?.(fallbackActive?"limited":"ready");}
+     if(contextLost||fallbackActive){contextLost=false;onStatus?.(fallbackActive?"limited":mapContentRendered?"ready":"loading");}
     }catch(error){reportStartupError(error);}
    };
    map.on("style.load",handleStyleLoad);
@@ -620,6 +620,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
     try{
      if(map.queryRenderedFeatures().some(feature=>feature.source==="openmaptiles")){
       mapContentRendered=true;
+      onStatus?.("ready");
       if(loadTimeout!==null){window.clearTimeout(loadTimeout);loadTimeout=null;}
      }
     }catch{}
@@ -653,11 +654,12 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
 
    loadTimeout=window.setTimeout(()=>{
     if(!mapContentRendered)useLocalFallback();
-   },12000);
+   },8500);
    map.on("error",event=>{
     if(event?.error){
      console.warn("Map service:",event.error.message);
      if(!mapLoaded&&!mapStyleReady&&!fallbackActive)useLocalFallback();
+     else if(!fallbackActive&&mapContentRendered&&!/abort|cancel/i.test(event.error.message||"")&&(event.sourceId==="openmaptiles"||/failed to fetch|networkerror|network request|connection|timeout|load failed/i.test(event.error.message||"")))onStatus?.("network");
     }
    });
   }catch(error){
@@ -762,10 +764,17 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
   const map=mapRef.current;
   if(!map)return;
   const renderRoute=()=>{
+   // Cancellation must clear the existing source immediately, even while
+   // unrelated basemap tiles are still downloading.
+   if(!routeResult?.geometry){
+    for(const id of ["futo-active-route-line","futo-active-route-casing"]){
+     if(map.getLayer(id))map.removeLayer(id);
+    }
+    if(map.getSource("futo-active-route"))map.removeSource("futo-active-route");
+    return;
+   }
    if(!map.isStyleLoaded())return;
-   const data=routeResult?.geometry
-    ?{type:"FeatureCollection",features:[{type:"Feature",properties:{name:"Selected route"},geometry:routeResult.geometry}]}
-    :{type:"FeatureCollection",features:[]};
+   const data={type:"FeatureCollection",features:[{type:"Feature",properties:{name:"Selected route"},geometry:routeResult.geometry}]};
    if(map.getSource("futo-active-route"))map.getSource("futo-active-route").setData(data);
    else map.addSource("futo-active-route",{type:"geojson",data});
    const firstSymbol=(map.getStyle()?.layers||[]).find(layer=>layer.type==="symbol")?.id;
@@ -778,7 +787,7 @@ export default function MapCanvas({onReady,userLocation,selectedPlace,onStatus,p
    }
   };
   map.on("style.load",renderRoute);
-  if(map.isStyleLoaded())renderRoute();
+  if(!routeResult?.geometry||map.isStyleLoaded())renderRoute();
   return()=>map.off("style.load",renderRoute);
  },[routeResult]);
  useEffect(()=>{

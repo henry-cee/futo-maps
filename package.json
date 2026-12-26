@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/prepare-place-image-previews.mjs",
+    "build": "vite build && node scripts/prepare-app-assets.mjs && node scripts/prepare-place-image-previews.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "verify:campus": "node scripts/verify-campus-area.mjs",
     "verify:search": "node scripts/verify-search.mjs",
@@ -18,7 +18,7 @@
     "verify:roundabout-visibility": "node scripts/verify-roundabout-visibility.mjs",
     "verify:live-location-follow": "node scripts/verify-live-location-follow.mjs",
     "verify:map-inspection": "node scripts/verify-map-inspection.mjs",
-    "verify:startup": "node scripts/verify-startup.mjs",
+    "verify:startup": "node scripts/verify-startup.mjs && node scripts/verify-network-recovery.mjs",
     "generate:place-image-inventory": "node scripts/generate-place-image-inventory.mjs",
     "verify:place-images": "node scripts/verify-place-images.mjs",
     "verify:auth": "node scripts/verify-auth.mjs"

@@ -68,4 +68,8 @@ assert.match(app,/const requestId=\+\+routeRequestIdRef\.current/,"Every new rou
 assert.match(app,/if\(requestId!==routeRequestIdRef\.current\)return/,"A route response arriving after destination removal must be ignored");
 assert.match(app,/finally\{if\(requestId===routeRequestIdRef\.current\)/,"A stale route request must not alter loading state for a newer route");
 
+const cancel=app.slice(app.indexOf("const closeDirectionsPanel=()=>"),app.indexOf("const beginMapPick=",app.indexOf("const closeDirectionsPanel=()=>")));
+for(const code of ['routeRequestIdRef.current+=1','locationRequestRef.current+=1','stopNavigation()','setRouteLoading(false)','setRouteResult(null)','setOriginMode("main-gate")','setMapOrigin(null)','setMapDestination(null)','setDestinationPlace(null)','setDirections(false)','setMapPickMode("")'])assert.ok(cancel.includes(code),"Cancel directions must run: "+code);
+assert.match(app,/aria-label="Cancel directions"/);
+assert.match(map,/if\(!routeResult\?\.geometry\)\{[\s\S]*?map\.removeSource\("futo-active-route"\)/,"Cancellation must remove route source and line even while tiles are loading.");
 console.log("Map inspection verification passed: long press identifies the pressed coordinates, finds the nearest canonical mapped place, and displays both coordinate sets.");

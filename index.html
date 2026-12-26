@@ -16,10 +16,15 @@
 #startup-splash .splash-credit{position:absolute;z-index:2;left:0;right:0;bottom:max(13px,env(safe-area-inset-bottom));color:#d7e9ddaa;font-size:7px;font-weight:500;letter-spacing:.08em;text-align:center}
 #startup-splash.startup-splash-ready{animation:startup-splash-hide .55s ease 1.2s forwards}
 #startup-splash.startup-splash-fast{animation:startup-splash-hide .25s ease forwards}
-#startup-splash .startup-retry{position:absolute;bottom:12%;z-index:3;visibility:hidden;opacity:0;animation:startup-splash-retry .2s ease 12s forwards;border:1px solid #d7eddd;color:#fff;background:transparent;padding:10px 16px;border-radius:12px;font:600 12px system-ui,sans-serif;cursor:pointer}
-#startup-splash.startup-splash-ready .startup-retry{display:none}
+#startup-splash .startup-network{position:relative;margin-top:24px;width:min(310px,100%);padding:14px;border:1px solid #f6b9b9;border-radius:14px;color:#96251f;background:#fff3f2;text-align:left;box-shadow:0 8px 26px #12391f30}
+#startup-splash .startup-network[hidden]{display:none}
+#startup-splash .startup-network strong{display:block;font-size:15px;font-weight:800}
+#startup-splash .startup-network p{margin:6px 0 12px;color:#8f3d37;font-size:12px;line-height:1.5}
+#startup-splash .startup-retry{width:100%;min-height:44px;border:0;color:#fff;background:#b32626;padding:10px 16px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#startup-splash .startup-retry:focus-visible{outline:3px solid #f2a5a5;outline-offset:3px}
+#startup-splash.startup-splash-ready .startup-network{display:none}
 @keyframes startup-splash-hide{to{opacity:0;visibility:hidden;pointer-events:none}}
-@keyframes startup-splash-retry{to{opacity:1;visibility:visible}}
+
 @media(prefers-reduced-motion:reduce){#startup-splash.startup-splash-ready{animation-duration:.01ms;animation-delay:.5s}}
 </style></head>
 <body>
@@ -28,8 +33,38 @@
     <div class="splash-mark"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></div>
     <p class="splash-eyebrow">FEDERAL UNIVERSITY OF TECHNOLOGY, OWERRI</p>
     <h1>FUTO MAPS</h1><p class="splash-subtitle">Explore your campus</p>
+    <section id="startup-network" class="startup-network" hidden role="alert">
+      <strong id="startup-network-title">Poor network connection</strong>
+      <p id="startup-network-copy">FUTO Maps is taking too long to open. Check your connection and retry.</p>
+      <button type="button" class="startup-retry" id="startup-retry">Retry</button>
+    </section>
   </div>
   <span class="splash-credit">made by Gozie</span>
-  <button type="button" class="startup-retry" onclick="location.reload()">Retry opening FUTO Maps</button>
 </div>
-<div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<div id="root"></div>
+<script>
+(function(){
+  var splash=document.getElementById("startup-splash"), warning=document.getElementById("startup-network");
+  function fail(){if(!splash.isConnected||splash.classList.contains("startup-splash-ready"))return;warning.hidden=false;}
+  // This inline watchdog works even when the application bundle never arrives.
+  var timer=setTimeout(fail,8000);
+  function offline(){fail();}
+  function resourceError(event){
+    var target=event.target;
+    if(target&&((target.tagName==="SCRIPT"&&target.type==="module")||(target.tagName==="LINK"&&target.rel==="stylesheet"&&target.media!=="print")))fail();
+  }
+  window.addEventListener("offline",offline);
+  window.addEventListener("error",resourceError,true);
+  window.addEventListener("vite:preloadError",fail);
+  if(navigator.onLine===false)fail();
+  window.futoStartupReady=function(){clearTimeout(timer);window.removeEventListener("offline",offline);window.removeEventListener("error",resourceError,true);window.removeEventListener("vite:preloadError",fail);};
+  window.futoRetryNow=function(button){
+    if(button){button.textContent="Retrying…";button.disabled=true;}
+    // Stop a hung document/resource load before requesting navigation. No delay,
+    // network probe, cache deletion, or service-worker wait on a Retry tap.
+    window.stop();window.location.reload();
+  };
+  document.getElementById("startup-retry").addEventListener("click",function(){window.futoRetryNow(this);});
+})();
+</script>
+<script type="module" src="/src/main.jsx"></script></body></html>

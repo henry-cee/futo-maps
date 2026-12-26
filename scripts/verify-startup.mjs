@@ -33,7 +33,7 @@ assert.match(app,/mapStatus==="error"/,"A failed basemap must show an in-app ret
 assert.match(app,/window\.location\.reload\(\)/,"The map fallback must offer a working reload action.");
 assert.match(main,/class AppErrorBoundary extends React\.Component/,"Fatal React render errors must be caught.");
 assert.match(main,/static getDerivedStateFromError/,"The error boundary must render a fallback after React errors.");
-assert.match(main,/Reload FUTO MAPS/,"The app-level fallback must let a user recover by reloading.");
+assert.match(main,/futoRetryNow/,"The app-level fallback must let a user recover by reloading.");
 
 // Every full reload starts from a clean app state and a full-region map view.
 assert.doesNotMatch(app,/restoredSession|restoredSelectedPlace|saveSession/,
@@ -65,12 +65,20 @@ assert.ok(map.includes("webglcontextlost"),"The map must detect WebGL context lo
 assert.ok(map.includes("webglcontextrestored"),"The map must handle WebGL context restoration.");
 assert.ok(map.includes("map.resize();"),"The map must resize after returning to the foreground.");
 assert.ok(map.includes("map.triggerRepaint();"),"The map must request a fresh frame after returning to the foreground.");
-assert.match(sw,/const CACHE="futo-maps-shell-v16"/,"The new release must refresh the installed app shell.");
+assert.match(sw,/const CACHE="futo-maps-shell-v17"/,"The new release must refresh the installed app shell.");
 assert.ok(sw.includes('request.destination==="script"||request.destination==="style"'),"Hashed JS and CSS assets must use cache-first delivery.");
-assert.ok(sw.includes("fetchWithTimeout(request,3000)"),"Navigation must fall back to its cached app shell quickly on a weak connection.");
-assert.ok(sw.includes("fetchWithTimeout(request,30000)"),"A missing app script or stylesheet must have a bounded network wait.");
+assert.ok(sw.includes("fetchWithTimeout(request,cached?1500:8000)"),"Navigation must fall back to its cached app shell quickly on a weak connection.");
+assert.ok(sw.includes("fetchWithTimeout(request,30000,\"default\")"),"A missing app script or stylesheet must have a bounded network wait.");
 assert.doesNotMatch(sw,/self\.skipWaiting|self\.clients\.claim/,"Service-worker updates must wait until the existing app session is closed.");
 const html=await read("index.html");
+assert.match(html,/window\.stop\(\);window\.location\.reload\(\)/,"Retry must immediately stop a stuck load and start a reload.");
+assert.match(html,/setTimeout\(fail,8000\)/,"The initial HTML must expose recovery even when JS fails.");
+assert.match(html,/Poor network connection/);
+assert.match(app,/mapStatus==="limited"\|\|mapStatus==="network"/);
+assert.match(app,/futoRetryNow/);
+assert.match(sw,/app-assets\.json/);
+assert.match(sw,/MAP_CACHE_LIMIT=180/);
+assert.doesNotMatch(css,/@import url\("https:\/\/fonts/,"Remote fonts must not block app CSS.");
 assert.match(html,/id="startup-splash"/,"The original branded splash must be present before the auth application begins loading.");
 assert.ok(html.indexOf('id="startup-splash"')<html.indexOf('src="/src/main.jsx"'));
 assert.match(main,/startup-splash-ready/);

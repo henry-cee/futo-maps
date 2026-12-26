@@ -632,11 +632,26 @@ export default function App({account,onOpenAccount,homePicker=null}) {
     locate(true);
   };
   const closeDirectionsPanel=()=>{
+    // Cancel the journey, not just its panel. Old route responses and one-shot
+    // route-origin GPS fixes must never put the cancelled journey back on the map.
+    routeRequestIdRef.current+=1;
+    locationRequestRef.current+=1;
+    pendingLocationCenterRef.current=null;
+    stopNavigation();
+    setRouteLoading(false);
+    setRouteResult(null);
+    setRouteMessage("");
+    setOriginMode("main-gate");
+    setOriginPlace(null);
+    setOriginQuery("");
+    setMapOrigin(null);
+    setDestinationPlace(null);
+    setDestinationQuery("");
+    setMapDestination(null);
     setDirections(false);
     setPanel(false);
     setActiveRouteField("");
     setMapPickMode("");
-    // Keep the selected places and route on the map; only dismiss the sidebar.
   };
 
   const beginMapPick=(field)=>{
@@ -748,13 +763,14 @@ export default function App({account,onOpenAccount,homePicker=null}) {
 
   return (
     <main className={homePickerActive?"app-shell home-picking":"app-shell"} data-theme="light">
-      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} pickMode={homePickerActive?"home":mapPickMode} homePreviewPoint={homePicker?.draft} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:originMode==="home"?homePoint:mapOrigin} destinationPoint={routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:isHomeDestination?homePoint:mapDestination} routeResult={routeResult}/>
-      {mapStatus==="error"&&<div className="map-load-error" role="alert">
-        <strong>The map could not start.</strong>
-        <span>Check your internet connection and reload the map.</span>
-        <button onClick={()=>window.location.reload()}>Reload map</button>
+      <MapCanvas onReady={onMapReady} onStatus={onMapStatus} userLocation={gps} selectedPlace={selected} pickMode={homePickerActive?"home":mapPickMode} homePreviewPoint={homePicker?.draft} onMapPick={handleMapPick} onMapLongPress={inspectMapPoint} originPoint={!directions?null:routeResult?.originCoordinates?{longitude:routeResult.originCoordinates[0],latitude:routeResult.originCoordinates[1]}:originMode==="home"?homePoint:mapOrigin} destinationPoint={!directions?null:routeResult?.destinationCoordinates?{longitude:routeResult.destinationCoordinates[0],latitude:routeResult.destinationCoordinates[1]}:isHomeDestination?homePoint:mapDestination} routeResult={routeResult}/>
+      {mapStatus==="loading"&&<div className="map-load-progress" role="status"><RefreshCw size={15} className="refresh-spinning"/> Loading map…</div>}
+      {mapStatus==="error"&&<div className="map-load-error network-recovery" role="alert">
+        <strong>Unable to load the map</strong>
+        <span>Check your network connection and retry.</span>
+        <button className="network-retry" onClick={event=>window.futoRetryNow(event.currentTarget)}>Retry</button>
       </div>}
-      {mapStatus==="limited"&&<div className="map-limited-banner" role="status"><span>Showing campus locations · basemap connection unavailable</span><button onClick={()=>window.location.reload()}>Retry map</button></div>}
+      {(mapStatus==="limited"||mapStatus==="network")&&<div className="map-limited-banner network-recovery" role="alert"><span><strong>Poor network connection</strong><small>{mapStatus==="limited"?"Campus locations are available. Streets and buildings could not load.":"Some map details could not load."}</small></span><button className="network-retry" onClick={event=>window.futoRetryNow(event.currentTarget)}>Retry</button></div>}
       <header className="mobile-topbar">
         <button className="icon-button" onClick={()=>setPanel((value)=>!value)} aria-label="Toggle search panel">{panel?<X size={19}/>:<Menu size={19}/>}</button>
         <div className="brand-lockup compact"><div className="brand-mark"><Compass size={19}/></div><div><strong>FUTO MAPS</strong><span>Explore Every Corner</span></div></div>
@@ -774,7 +790,7 @@ export default function App({account,onOpenAccount,homePicker=null}) {
           </section>
 
           {directions&&<section className="directions-card">
-            <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Close directions sidebar" title="Close directions sidebar"><X size={19}/></button></div>
+            <div className="section-title-row directions-header"><div><p className="eyebrow">REGIONAL ROUTING</p><h2>Plan a journey</h2></div><button className="directions-close-button" onClick={closeDirectionsPanel} aria-label="Cancel directions" title="Cancel directions"><X size={19}/></button></div>
             <label className="field-label">START FROM</label>
             <div className="origin-shortcuts">
               <button className={originMode==="main-gate"?"origin-chip selected":"origin-chip"} onClick={()=>{clearRouteIfHome();setOriginMode("main-gate");setOriginPlace(null);setOriginQuery("");setMapOrigin(null);setRouteResult(null);setRouteMessage("FUTO Main Entrance selected as the starting point.");}}><MapPin size={15}/> FUTO Main Entrance</button>
@@ -802,7 +818,7 @@ export default function App({account,onOpenAccount,homePicker=null}) {
             {(destinationPlace||mapDestination)&&<p className="route-selection"><Check size={13}/> Destination selected: {destinationPlace?.name||"Map point"}</p>}
             <div className="travel-mode-row"><button className={mode==="walk"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("walk");setRouteResult(null);}}><Footprints size={16}/> Walk</button><button className={mode==="transport"?"mode-choice selected":"mode-choice"} onClick={()=>{setMode("transport");setRouteResult(null);}}><Bus size={16}/> Road / vehicle</button></div>
             <button className="primary-button route-button" onClick={checkRoute} disabled={routeLoading}>{routeLoading?<RefreshCw size={16} className="refresh-spinning"/>:<Navigation size={16}/>} {routeLoading?"Finding route…":"Find route"}</button>
-            {routeMessage&&<p className="route-status-message" role="status">{routeMessage}</p>}
+            {routeMessage&&(/could not be reached|timed out|failed to fetch|networkerror/i.test(routeMessage)?<div className="route-network-error network-recovery" role="alert"><strong>Poor network connection</strong><span>The route could not be loaded. Check your connection and retry.</span><button className="network-retry" onClick={event=>window.futoRetryNow(event.currentTarget)}>Retry</button></div>:<p className="route-status-message" role="status">{routeMessage}</p>)}
             {routeResult&&<div className="route-result-card" aria-live="polite">
               <div className="route-result-summary"><div><strong>{routeResult.distanceMeters>=1000?(routeResult.distanceMeters/1000).toFixed(2)+" km":Math.round(routeResult.distanceMeters)+" m"}</strong><small>Route distance</small></div><div><strong>{Math.max(1,Math.round(routeResult.durationSeconds/60))} min</strong><small>Estimated {mode==="walk"?"walking":"road"} time</small></div></div>
               <div className="route-result-head"><strong>{routeResult.fromLabel} → {routeResult.toLabel}</strong><button onClick={()=>{stopNavigation();setRouteResult(null);}}>Clear route</button></div><div className="route-follow-actions"><button className="primary-button route-button route-follow-button" aria-pressed={navigation?.status==="active"} onClick={navigation?.status==="active"||navigation?.status==="acquiring"?stopNavigation:startNavigation}>{navigation?.status==="active"?<LocateFixed size={17}/>:navigation?.status==="acquiring"?<RefreshCw size={17} className="refresh-spinning"/>:<Navigation size={17}/>} {navigation?.status==="active"?"Stop GPS progress":navigation?.status==="acquiring"?"Waiting for GPS…":"Follow route with GPS"}</button></div>{navigation&&<div className="route-progress-card" aria-live="polite"><div className="route-progress-heading"><strong>{navigation.status==="active"?Math.round(navigation.progressPercent)+"% route progress":navigation.status==="acquiring"?"Acquiring GPS…":"GPS progress unavailable"}</strong>{navigation.status==="active"&&<span className="gps-live-indicator"><i/> LIVE GPS</span>}</div>{navigation.status==="active"&&<><div className="route-progress-track"><span style={{width:navigation.progressPercent+"%"}}/></div><div className="route-progress-metrics"><span>{navigation.remainingMeters>=1000?(navigation.remainingMeters/1000).toFixed(2)+" km":Math.round(navigation.remainingMeters)+" m"} remaining</span><span>{Math.round(navigation.distanceFromRouteMeters)} m from route</span></div><small>GPS accuracy ±{Math.round(navigation.accuracy)} m · Updated {new Date(navigation.updatedAt||Date.now()).toLocaleTimeString()}</small>{navigation.speedMetersPerSecond!==null&&navigation.speedMetersPerSecond!==undefined&&<small>Estimated current speed: {(navigation.speedMetersPerSecond*3.6).toFixed(1)} km/h</small>}</>}<p>{navigation.message}</p></div>}
